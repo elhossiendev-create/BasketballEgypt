@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elhossiendev-create.github.io/BasketballEgypt/sitemap.xml
