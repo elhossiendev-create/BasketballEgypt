@@ -20,7 +20,7 @@ function wa(text){return 'https://wa.me/?text='+encodeURIComponent(text)}
 function link(txt,href,cls,ext,dl){var a=document.createElement('a');a.href=href;a.textContent=txt;if(cls)a.className=cls;if(ext){a.target='_blank';a.rel='noopener'}if(dl)a.setAttribute('download',dl);return a}
 function ics(o){var s=o.d,st=o.t;var dt=s.y+pad(s.m)+pad(s.d)+'T'+pad(st.h)+pad(st.mi)+'00';var e=new Date(Date.UTC(s.y,s.m-1,s.d,st.h+2,st.mi));var de=e.getUTCFullYear()+pad(e.getUTCMonth()+1)+pad(e.getUTCDate())+'T'+pad(e.getUTCHours())+pad(e.getUTCMinutes())+'00';
  function esc(x){return (x||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
- var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Basket Egypt//Matches//AR','CALSCALE:GREGORIAN','BEGIN:VTIMEZONE','TZID:Africa/Cairo','BEGIN:STANDARD','DTSTART:19701029T240000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1TH','TZOFFSETFROM:+0300','TZOFFSETTO:+0200','TZNAME:EET','END:STANDARD','BEGIN:DAYLIGHT','DTSTART:19700430T000000','RRULE:FREQ=YEARLY;BYMONTH=4;BYDAY=-1FR','TZOFFSETFROM:+0200','TZOFFSETTO:+0300','TZNAME:EEST','END:DAYLIGHT','END:VTIMEZONE','BEGIN:VEVENT','UID:'+dt+'-'+Math.abs(hash(o.title))+'@egybasketball.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=Africa/Cairo:'+dt,'DTEND;TZID=Africa/Cairo:'+de,'SUMMARY:'+esc(o.title),'DESCRIPTION:'+esc(o.desc)];
+ var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Egy Basketball//Matches//AR','CALSCALE:GREGORIAN','BEGIN:VTIMEZONE','TZID:Africa/Cairo','BEGIN:STANDARD','DTSTART:19701029T240000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1TH','TZOFFSETFROM:+0300','TZOFFSETTO:+0200','TZNAME:EET','END:STANDARD','BEGIN:DAYLIGHT','DTSTART:19700430T000000','RRULE:FREQ=YEARLY;BYMONTH=4;BYDAY=-1FR','TZOFFSETFROM:+0200','TZOFFSETTO:+0300','TZNAME:EEST','END:DAYLIGHT','END:VTIMEZONE','BEGIN:VEVENT','UID:'+dt+'-'+Math.abs(hash(o.title))+'@egybasketball.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=Africa/Cairo:'+dt,'DTEND;TZID=Africa/Cairo:'+de,'SUMMARY:'+esc(o.title),'DESCRIPTION:'+esc(o.desc)];
  if(o.loc)L.push('LOCATION:'+esc(o.loc));L.push('URL:'+o.url,'END:VEVENT','END:VCALENDAR');return L.join('\r\n')}
 function hash(s){var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0}return h}
 function calLinks(o){var s=o.d,st=o.t;var a=s.y+pad(s.m)+pad(s.d)+'T'+pad(st.h)+pad(st.mi)+'00';var e=new Date(Date.UTC(s.y,s.m-1,s.d,st.h+2,st.mi));var b=e.getUTCFullYear()+pad(e.getUTCMonth()+1)+pad(e.getUTCDate())+'T'+pad(e.getUTCHours())+pad(e.getUTCMinutes())+'00';
@@ -28,7 +28,7 @@ function calLinks(o){var s=o.d,st=o.t;var a=s.y+pad(s.m)+pad(s.d)+'T'+pad(st.h)+
  var f=document.createElement('a');f.href='#';f.textContent=T.ics;f.className='cal';f.onclick=function(ev){ev.preventDefault();var blob=new Blob([ics(o)],{type:'text/calendar;charset=utf-8'});var u=URL.createObjectURL(blob);var x=document.createElement('a');x.href=u;x.download='match-'+a.slice(0,8)+'.ics';document.body.appendChild(x);x.click();setTimeout(function(){URL.revokeObjectURL(u);x.remove()},500)};
  return [link(T.gc,g,'cal',true),f]}
 function build(o,box){var div=document.createElement('div');div.className='mx';
- var txt=AR?('مباراة قادمة: '+o.t1+' × '+o.t2+'\n'+(o.cat?o.cat+'\n':'')+'الموعد: '+o.d.txt+' '+o.t.txt+(o.loc?'\nالملعب: '+o.loc:'')+'\nBasket Egypt\n'+o.url):('Upcoming match: '+o.t1+' vs '+o.t2+'\n'+(o.cat?o.cat+'\n':'')+'When: '+o.d.txt+' '+o.t.txt+(o.loc?'\nVenue: '+o.loc:'')+'\nBasket Egypt\n'+o.url);
+ var txt=AR?('مباراة قادمة: '+o.t1+' × '+o.t2+'\n'+(o.cat?o.cat+'\n':'')+'الموعد: '+o.d.txt+' '+o.t.txt+(o.loc?'\nالملعب: '+o.loc:'')+'\nEgy Basketball\n'+o.url):('Upcoming match: '+o.t1+' vs '+o.t2+'\n'+(o.cat?o.cat+'\n':'')+'When: '+o.d.txt+' '+o.t.txt+(o.loc?'\nVenue: '+o.loc:'')+'\nEgy Basketball\n'+o.url);
  div.appendChild(link(T.wa,wa(txt),'',true));calLinks(o).forEach(function(x){div.appendChild(x)});box.appendChild(div)}
 function cleanName(x){return n(x).replace(/^📍\s*/,'')}
 function unknown(x){return !x||/غير محدد|يُعلن لاحقاً|not set|to be announced|^-+$/i.test(x)}
@@ -49,7 +49,7 @@ function run(){
      var t1=n(cells[si-1].textContent),t2=n(cells[si+1].textContent);if(!t1||!t2)return;
      var m=n(cells[si].textContent).match(/(\d+)\s*[-\u2013]\s*(\d+)/);var s1=AR?m[2]:m[1],s2=AR?m[1]:m[2];
      if(!hdInit){hd=headingFor(tb);hdInit=true}
-     var txt=AR?('نتيجة: '+t1+' '+s1+' - '+s2+' '+t2+(hd?'\n'+hd.t:'')+'\nBasket Egypt\n'+url):('Result: '+t1+' '+s1+' - '+s2+' '+t2+(hd?'\n'+hd.t:'')+'\nBasket Egypt\n'+url);
+     var txt=AR?('نتيجة: '+t1+' '+s1+' - '+s2+' '+t2+(hd?'\n'+hd.t:'')+'\nEgy Basketball\n'+url):('Result: '+t1+' '+s1+' - '+s2+' '+t2+(hd?'\n'+hd.t:'')+'\nEgy Basketball\n'+url);
      var div=document.createElement('div');div.className='mx';div.appendChild(link(T.wa,wa(txt),'',true));cells[si].appendChild(div);return}
    // fixture row: cell with 2 team links and separator
    var tc=null;cells.forEach(function(c){var l=c.querySelectorAll('a.tl');if(!tc&&l.length>=2)tc=c});
@@ -58,7 +58,7 @@ function run(){
    var tm=null;cells.forEach(function(c,i){if(!tm){var pt=parseTime(c.textContent);if(pt&&n(c.textContent).length<14)tm=pt}});
    var loc='';heads.forEach(function(h,i){if(/Host club|النادي المضيف|الصالة|Venue/i.test(h)&&cells[i]){var v=cleanName(cells[i].textContent);if(!unknown(v))loc=v}});
    if(!hd||!tm)return;
-   var o={t1:t1,t2:t2,d:hd.d,t:tm,loc:loc,cat:catOf(hd.t),url:url,title:t1+' × '+t2,desc:(catOf(hd.t)?catOf(hd.t)+' | ':'')+'Basket Egypt'};
+   var o={t1:t1,t2:t2,d:hd.d,t:tm,loc:loc,cat:catOf(hd.t),url:url,title:t1+' × '+t2,desc:(catOf(hd.t)?catOf(hd.t)+' | ':'')+'Egy Basketball'};
    if(ymd(hd.d)<TODAY)return;
    build(o,tc);
   });
@@ -70,7 +70,7 @@ function run(){
   var parts=n(sm[1].textContent).split('|');var loc=parts.length>1?n(parts.slice(1).join('|')):'';if(unknown(loc))loc='';
   var cat=n(sm[0].textContent).split('|')[0];var ml=document.querySelector('.card h2 a[href*="matches"]');
   var murl=ml?ml.href:url;
-  var o={t1:n(l[0].textContent),t2:n(l[1].textContent),d:d,t:tm,loc:loc,cat:cat,url:murl,title:n(l[0].textContent)+' × '+n(l[1].textContent),desc:cat+' | Basket Egypt'};
+  var o={t1:n(l[0].textContent),t2:n(l[1].textContent),d:d,t:tm,loc:loc,cat:cat,url:murl,title:n(l[0].textContent)+' × '+n(l[1].textContent),desc:cat+' | Egy Basketball'};
   build(o,mc)});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
