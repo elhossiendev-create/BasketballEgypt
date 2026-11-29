@@ -28,8 +28,9 @@ function calLinks(o){var s=o.d,st=o.t;var a=s.y+pad(s.m)+pad(s.d)+'T'+pad(st.h)+
  var f=document.createElement('a');f.href='#';f.textContent=T.ics;f.className='cal';f.onclick=function(ev){ev.preventDefault();var blob=new Blob([ics(o)],{type:'text/calendar;charset=utf-8'});var u=URL.createObjectURL(blob);var x=document.createElement('a');x.href=u;x.download='match-'+a.slice(0,8)+'.ics';document.body.appendChild(x);x.click();setTimeout(function(){URL.revokeObjectURL(u);x.remove()},500)};
  return [link(T.gc,g,'cal',true),f]}
 function build(o,box){var div=document.createElement('div');div.className='mx';
- var txt=AR?('مباراة قادمة: '+o.t1+' × '+o.t2+'\n'+(o.cat?o.cat+'\n':'')+'الموعد: '+o.d.txt+' '+o.t.txt+(o.loc?'\nالملعب: '+o.loc:'')+'\nEgy Basketball\n'+o.url):('Upcoming match: '+o.t1+' vs '+o.t2+'\n'+(o.cat?o.cat+'\n':'')+'When: '+o.d.txt+' '+o.t.txt+(o.loc?'\nVenue: '+o.loc:'')+'\nEgy Basketball\n'+o.url);
+ var txt=AR?('مباراة قادمة: '+o.t1+' × '+o.t2+'\n'+(o.cat?o.cat+'\n':'')+'الموعد: '+o.d.txt+' '+o.t.txt+(o.loc?'\nالملعب: '+o.loc:'')+(o.map?'\nالموقع: '+o.map:'')+'\nEgy Basketball\n'+o.url):('Upcoming match: '+o.t1+' vs '+o.t2+'\n'+(o.cat?o.cat+'\n':'')+'When: '+o.d.txt+' '+o.t.txt+(o.loc?'\nVenue: '+o.loc:'')+(o.map?'\nLocation: '+o.map:'')+'\nEgy Basketball\n'+o.url);
  div.appendChild(link(T.wa,wa(txt),'',true));calLinks(o).forEach(function(x){div.appendChild(x)});box.appendChild(div)}
+function buildWA(o,box){var div=document.createElement('div');div.className='mx';var txt='مباراة قادمة: '+o.t1+' × '+o.t2+'\n'+(o.cat?o.cat+'\n':'')+'الموعد: '+o.d.txt+' (الوقت يُعلن لاحقاً)'+(o.loc?'\nالملعب: '+o.loc:'')+(o.map?'\nالموقع: '+o.map:'')+'\nEgy Basketball\n'+o.url;div.appendChild(link(T.wa,wa(txt),'',true));box.appendChild(div)}
 function cleanName(x){return n(x).replace(/^📍\s*/,'')}
 function unknown(x){return !x||/غير محدد|يُعلن لاحقاً|not set|to be announced|^-+$/i.test(x)}
 function catOf(t){var p=t.split('|').map(n);return p.slice(1).join(' | ')}
@@ -56,22 +57,22 @@ function run(){
    if(!tc)return;var l=tc.querySelectorAll('a.tl');var t1=n(l[0].textContent),t2=n(l[1].textContent);
    if(!hdInit){hd=headingFor(tb);hdInit=true}
    var tm=null;cells.forEach(function(c,i){if(!tm){var pt=parseTime(c.textContent);if(pt&&n(c.textContent).length<14)tm=pt}});
-   var loc='';heads.forEach(function(h,i){if(/Host club|النادي المضيف|الصالة|Venue/i.test(h)&&cells[i]){var v=cleanName(cells[i].textContent);if(!unknown(v))loc=v}});
+   var loc='',mapu='';heads.forEach(function(h,i){if(/Host club|النادي المضيف|الصالة|Venue/i.test(h)&&cells[i]){var v=cleanName(cells[i].textContent);if(!unknown(v))loc=v;var ml=cells[i].querySelector('a[href*="maps"]');if(ml)mapu=ml.href}});
    if(!hd||!tm)return;
-   var o={t1:t1,t2:t2,d:hd.d,t:tm,loc:loc,cat:catOf(hd.t),url:url,title:t1+' × '+t2,desc:(catOf(hd.t)?catOf(hd.t)+' | ':'')+'Egy Basketball'};
+   var o={map:mapu,t1:t1,t2:t2,d:hd.d,t:tm,loc:loc,cat:catOf(hd.t),url:url,title:t1+' × '+t2,desc:(catOf(hd.t)?catOf(hd.t)+' | ':'')+'Egy Basketball'};
    if(ymd(hd.d)<TODAY)return;
    build(o,tc);
   });
  });
  // home cards
  document.querySelectorAll('.mc').forEach(function(mc){
-  if(mc.querySelector('.mx'))return;var sm=mc.querySelectorAll('small');var l=mc.querySelectorAll('a.tl');if(sm.length<2||l.length<2)return;
-  var d=parseDate(sm[0].textContent),tm=parseTime(sm[1].textContent);if(!d||!tm||ymd(d)<TODAY)return;
-  var parts=n(sm[1].textContent).split('|');var loc=parts.length>1?n(parts.slice(1).join('|')):'';if(unknown(loc))loc='';
-  var cat=n(sm[0].textContent).split('|')[0];var ml=document.querySelector('.card h2 a[href*="matches"]');
+  if(mc.querySelector('.mx'))return;var sm=mc.querySelectorAll('small');var l=mc.querySelectorAll('.tl');if(sm.length<2)return;
+  var d=parseDate(sm[0].textContent),tm=parseTime(sm[1].textContent);if(!d||ymd(d)<TODAY||l.length<2)return;
+  var s1=sm[1].cloneNode(true);s1.querySelectorAll('.mp,.pst').forEach(function(x){x.remove()});var parts=n(s1.textContent).split('|');var loc=parts.length>1?cleanName(parts.slice(1).join('|')):'';if(unknown(loc))loc='';
+  var cat=n(sm[0].textContent).split('|')[0].trim();var ml=document.querySelector('.card h2 a[href*="matches"]');
   var murl=ml?ml.href:url;
-  var o={t1:n(l[0].textContent),t2:n(l[1].textContent),d:d,t:tm,loc:loc,cat:cat,url:murl,title:n(l[0].textContent)+' × '+n(l[1].textContent),desc:cat+' | Egy Basketball'};
-  build(o,mc)});
+  var mpl=mc.querySelector('.mp');var o={map:mpl?mpl.href:'',t1:n(l[0].textContent),t2:n(l[1].textContent),d:d,t:tm,loc:loc,cat:cat,url:murl,title:n(l[0].textContent)+' × '+n(l[1].textContent),desc:cat+' | Egy Basketball'};
+  if(!tm){buildWA(o,mc)}else build(o,mc)});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
