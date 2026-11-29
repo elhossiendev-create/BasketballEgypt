@@ -66,7 +66,7 @@ function run(){
  });
  // home cards
  document.querySelectorAll('.mc').forEach(function(mc){
-  if(mc.querySelector('.mx'))return;var sm=mc.querySelectorAll('small');var l=mc.querySelectorAll('.tl');if(sm.length<2)return;
+  if(mc.querySelector('.mx')||mc.classList.contains('done'))return;var sm=mc.querySelectorAll('small');var l=mc.querySelectorAll('.tl');if(sm.length<2)return;
   var d=parseDate(sm[0].textContent),tm=parseTime(sm[1].textContent);if(!d||ymd(d)<TODAY||l.length<2)return;
   var s1=sm[1].cloneNode(true);s1.querySelectorAll('.mp,.pst').forEach(function(x){x.remove()});var parts=n(s1.textContent).split('|');var loc=parts.length>1?cleanName(parts.slice(1).join('|')):'';if(unknown(loc))loc='';
   var cat=n(sm[0].textContent).split('|')[0].trim();var ml=document.querySelector('.card h2 a[href*="matches"]');
