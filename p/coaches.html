@@ -3557,7 +3557,7 @@ E|يوسف عادل عبد الفتاح محمد الحسينى|القاهرة|M
 </script>
 <script>
 (function(){var el=document.getElementById('coachdata');if(!el)return;
-var ORDER=['A','B','C','D','E','معلم براعم','مدرب','رئيس جهاز'];
+function dn(n){return /^(ال)?كابتن(\s|$)/.test(n)?n:'كابتن '+n}var ORDER=['A','B','C','D','E','معلم براعم','مدرب','رئيس جهاز'];
 var LABEL={'A':'الدرجة A','B':'الدرجة B','C':'الدرجة C','D':'الدرجة D','E':'الدرجة E','معلم براعم':'معلم براعم','مدرب':'مدرب','رئيس جهاز':'رئيس جهاز'};
 var rows=el.textContent.split('\n').map(function(s){return s.trim()}).filter(Boolean).map(function(s){var p=s.split('|');return {g:p[0],n:p[1],b:p[2],x:p[3],me:p[4]==='me',u:(p[4]&&p[4]!=='me')?p[4]:''}});
 var root=document.getElementById('coachlist');
@@ -3570,12 +3570,12 @@ var bar=document.createElement('div');bar.className='cl-bar';var gsel=document.c
 var sum=document.createElement('p');sum.className='cl-sum';
 var box=document.createElement('div');
 root.appendChild(sum);root.appendChild(bar);root.appendChild(box);
-function render(){var t=q.value.trim().toLowerCase(),bf=sel.value,gf=gsel.value,xf=xsel.value,filt=!!(t||bf||gf||xf),shown=0;box.innerHTML='';
+function render(){var t=q.value.trim().toLowerCase().replace(/^(ال)?كابتن\s*/,''),bf=sel.value,gf=gsel.value,xf=xsel.value,filt=!!(t||bf||gf||xf),shown=0;box.innerHTML='';
 ORDER.forEach(function(g){var list=rows.filter(function(r){return r.g===g&&(!gf||g===gf)&&(!xf||r.x===xf)&&(!bf||r.b===bf)&&(!t||r.n.toLowerCase().indexOf(t)>-1)});
 var all=rows.filter(function(r){return r.g===g}).length;if(!all||!list.length)return;shown+=list.length;
 var d=document.createElement('details');if(filt||g==='E')d.open=!!filt;
 var s=document.createElement('summary');s.textContent=LABEL[g]+' ('+(filt?list.length+' من '+all:all)+')';d.appendChild(s);
-var ul=document.createElement('ul');list.forEach(function(r){var li=document.createElement('li');if(r.me)li.className='cl-me';var a=document.createElement('span');if(r.u){var ln=document.createElement('a');ln.href=r.u;ln.textContent=r.n;ln.style.cssText='color:#E8590C;font-weight:700';a.appendChild(ln)}else a.textContent=r.n;var b=document.createElement('small');b.textContent=r.b;li.appendChild(a);li.appendChild(b);li.addEventListener('click',function(){if(r.u){location.href=r.u;return}if(r.me){var c=document.getElementById('mycard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}var n=li.querySelector('.cl-note');if(n){n.remove();return}n=document.createElement('p');n.className='cl-note';n.textContent='السيرة الذاتية لسه ما اتضافتش.';li.appendChild(n)});ul.appendChild(li)});
+var ul=document.createElement('ul');list.forEach(function(r){var li=document.createElement('li');if(r.me)li.className='cl-me';var a=document.createElement('span');if(r.u){var ln=document.createElement('a');ln.href=r.u;ln.textContent=dn(r.n);ln.style.cssText='color:#E8590C;font-weight:700';a.appendChild(ln)}else a.textContent=dn(r.n);var b=document.createElement('small');b.textContent=r.b;li.appendChild(a);li.appendChild(b);li.addEventListener('click',function(){if(r.u){location.href=r.u;return}if(r.me){var c=document.getElementById('mycard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}var n=li.querySelector('.cl-note');if(n){n.remove();return}n=document.createElement('p');n.className='cl-note';n.textContent='السيرة الذاتية لسه ما اتضافتش.';li.appendChild(n)});ul.appendChild(li)});
 d.appendChild(ul);box.appendChild(d)});
 if(!shown){var p=document.createElement('p');p.textContent='مفيش نتيجة.';box.appendChild(p)}
 sum.textContent=filt?('النتيجة: '+shown+' مدرب'):('إجمالي المدربين المقيدين: '+rows.length+' في '+bl.length+' فرع');}
@@ -3583,7 +3583,7 @@ q.addEventListener('input',render);sel.addEventListener('change',render);gsel.ad
 </script>
 
 <div id="mycard" class="wp-block-group has-background" dir="rtl" style="border-radius:16px;background-color:#FFF4E8;padding-top:20px;padding-right:18px;padding-bottom:20px;padding-left:18px">
-<h3 class="wp-block-heading">🧑&#8205;🏫 الحسين محمود محمد</h3>
+<h3 class="wp-block-heading">🧑&#8205;🏫 كابتن الحسين محمود محمد</h3>
 
 
 
