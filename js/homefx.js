@@ -2,9 +2,8 @@
 var AR=document.documentElement.lang?/^ar/.test(document.documentElement.lang):!!document.querySelector('[dir=rtl],body.rtl');
 if(document.querySelector('.cdb'))AR=document.querySelector('.cdb').getAttribute('data-l')==='ar';
 var T=AR?{d:'يوم',h:'ساعة',m:'دقيقة',all:'الكل',cat:'الفئة',day:'اليوم',none:'لا توجد مباريات بهذا الاختيار.',now:'المباراة اليوم'}:{d:'days',h:'hours',m:'min',all:'All',cat:'Category',day:'Day',none:'No matches for this choice.',now:'Match day'};
-var target=new Date('2026-11-30T19:00:00+02:00').getTime();
 function pad(n){return n<10?'0'+n:''+n}
-function tick(){var b=document.querySelector('.cdb');if(!b)return;var box=b.querySelector('.cdc');var diff=target-Date.now();if(diff<=0){box.style.display='none';return}var m=Math.floor(diff/60000);
+function tick(){var b=document.querySelector('.cdb');if(!b)return;var box=b.querySelector('.cdc');var target=new Date(b.getAttribute('data-t')||'').getTime();if(isNaN(target)){box.style.display='none';return}var diff=target-Date.now();if(diff<=0){box.style.display='none';return}var m=Math.floor(diff/60000);
  box.querySelector('[data-u=d]').textContent=pad(Math.floor(m/1440));box.querySelector('[data-u=h]').textContent=pad(Math.floor((m%1440)/60));box.querySelector('[data-u=m]').textContent=pad(m%60)}
 tick();setInterval(tick,30000);
 function mk(label,vals,key,box,st){var g=document.createElement('div');g.className='fg';var l=document.createElement('span');l.className='fl';l.textContent=label;g.appendChild(l);
