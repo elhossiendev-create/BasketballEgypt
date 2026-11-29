@@ -2963,6 +2963,7 @@ C|ياسر طه السيد عبد العال|الجيزة|M
 C|ياسر علاء صلاح الدين محمد|القاهرة|M
 C|يوسف عبد العاطى يوسف عبد العاطى|الدقهلية|M
 D|ابراهيم محمد صلاح الدين زكى زغو|الاسكندرية|M
+D|علي سمير علي مرسي|الجيزة|M|coach-ali-samir.html
 D|احمد احمد عطوه عطوه|القاهرة|M
 D|احمد السيد عبد الظاهر احمد عطيه|القاهرة|M
 D|احمد السيد محمد ابراهيم الجزار|القاهرة|M
@@ -3558,7 +3559,7 @@ E|يوسف عادل عبد الفتاح محمد الحسينى|القاهرة|M
 (function(){var el=document.getElementById('coachdata');if(!el)return;
 var ORDER=['A','B','C','D','E','معلم براعم','مدرب','رئيس جهاز'];
 var LABEL={'A':'الدرجة A','B':'الدرجة B','C':'الدرجة C','D':'الدرجة D','E':'الدرجة E','معلم براعم':'معلم براعم','مدرب':'مدرب','رئيس جهاز':'رئيس جهاز'};
-var rows=el.textContent.split('\n').map(function(s){return s.trim()}).filter(Boolean).map(function(s){var p=s.split('|');return {g:p[0],n:p[1],b:p[2],x:p[3],me:p[4]==='me'}});
+var rows=el.textContent.split('\n').map(function(s){return s.trim()}).filter(Boolean).map(function(s){var p=s.split('|');return {g:p[0],n:p[1],b:p[2],x:p[3],me:p[4]==='me',u:(p[4]&&p[4]!=='me')?p[4]:''}});
 var root=document.getElementById('coachlist');
 var branches={};rows.forEach(function(r){branches[r.b]=(branches[r.b]||0)+1});
 var bl=Object.keys(branches).sort(function(a,b){return branches[b]-branches[a]});
@@ -3574,7 +3575,7 @@ ORDER.forEach(function(g){var list=rows.filter(function(r){return r.g===g&&(!gf|
 var all=rows.filter(function(r){return r.g===g}).length;if(!all||!list.length)return;shown+=list.length;
 var d=document.createElement('details');if(filt||g==='E')d.open=!!filt;
 var s=document.createElement('summary');s.textContent=LABEL[g]+' ('+(filt?list.length+' من '+all:all)+')';d.appendChild(s);
-var ul=document.createElement('ul');list.forEach(function(r){var li=document.createElement('li');if(r.me)li.className='cl-me';var a=document.createElement('span');a.textContent=r.n;var b=document.createElement('small');b.textContent=r.b;li.appendChild(a);li.appendChild(b);li.addEventListener('click',function(){if(r.me){var c=document.getElementById('mycard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}var n=li.querySelector('.cl-note');if(n){n.remove();return}n=document.createElement('p');n.className='cl-note';n.textContent='السيرة الذاتية لسه ما اتضافتش.';li.appendChild(n)});ul.appendChild(li)});
+var ul=document.createElement('ul');list.forEach(function(r){var li=document.createElement('li');if(r.me)li.className='cl-me';var a=document.createElement('span');if(r.u){var ln=document.createElement('a');ln.href=r.u;ln.textContent=r.n;ln.style.cssText='color:#E8590C;font-weight:700';a.appendChild(ln)}else a.textContent=r.n;var b=document.createElement('small');b.textContent=r.b;li.appendChild(a);li.appendChild(b);li.addEventListener('click',function(){if(r.u){location.href=r.u;return}if(r.me){var c=document.getElementById('mycard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}var n=li.querySelector('.cl-note');if(n){n.remove();return}n=document.createElement('p');n.className='cl-note';n.textContent='السيرة الذاتية لسه ما اتضافتش.';li.appendChild(n)});ul.appendChild(li)});
 d.appendChild(ul);box.appendChild(d)});
 if(!shown){var p=document.createElement('p');p.textContent='مفيش نتيجة.';box.appendChild(p)}
 sum.textContent=filt?('النتيجة: '+shown+' مدرب'):('إجمالي المدربين المقيدين: '+rows.length+' في '+bl.length+' فرع');}
