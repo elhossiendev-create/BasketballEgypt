@@ -2,8 +2,8 @@
 var AR=(document.documentElement.lang||'ar').indexOf('ar')===0;
 var MON={'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'ابريل':4,'مايو':5,'يونيو':6,'يوليو':7,'أغسطس':8,'اغسطس':8,'سبتمبر':9,'أكتوبر':10,'اكتوبر':10,'نوفمبر':11,'ديسمبر':12,
 'january':1,'february':2,'march':3,'april':4,'may':5,'june':6,'july':7,'august':8,'september':9,'october':10,'november':11,'december':12};
-var T={wa:AR?'📲 واتساب':'📲 WhatsApp',gc:AR?'📅 تقويم جوجل':'📅 Google Calendar',ics:AR?'📅 ملف التقويم (.ics)':'📅 Calendar file (.ics)'};
-var css='.mx{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;white-space:normal}.mx a{font-size:12px;line-height:1.4;padding:3px 9px;border-radius:12px;background:#25D366;color:#fff!important;text-decoration:none!important;font-weight:700;white-space:nowrap;border:0}.mx a.cal{background:#1B2A41}td .mx{gap:4px}td .mx a{font-size:11px;padding:2px 7px;white-space:normal}td .mx a.cal:last-child{display:none}';
+var T={wa:AR?'📲 واتساب':'📲 WhatsApp',gc:AR?'📅 تقويم جوجل':'📅 Google Calendar',ics:AR?'📅 ملف التقويم (.ics)':'📅 Calendar file (.ics)',cp:AR?'🔗 نسخ الرابط':'🔗 Copy link',ok:AR?'✓ تم النسخ':'✓ Copied'};
+var css='.mx{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;white-space:normal}.mx a{font-size:12px;line-height:1.4;padding:3px 8px;border-radius:12px;background:#25D366;color:#fff!important;text-decoration:none!important;font-weight:700;white-space:nowrap;border:0}.mx a.cal{background:#1B2A41}td .mx{gap:4px}.mx a.cp{background:#E8590C}td .mx a{font-size:11px;padding:2px 7px;white-space:normal}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function n(s){return (s||'').replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\s+/g,' ').trim()}
 function parseDate(t){t=n(t);var m=t.match(/(\d{1,2})\s+([^\s\d|]+)\s+(20\d\d)/);if(!m)return null;var mo=MON[m[2]]||MON[m[2].toLowerCase()];if(!mo)return null;return {y:+m[3],m:mo,d:+m[1],txt:m[0]}}
@@ -26,7 +26,7 @@ function hash(s){var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i)
 function calLinks(o){var s=o.d,st=o.t;var a=s.y+pad(s.m)+pad(s.d)+'T'+pad(st.h)+pad(st.mi)+'00';var e=new Date(Date.UTC(s.y,s.m-1,s.d,st.h+2,st.mi));var b=e.getUTCFullYear()+pad(e.getUTCMonth()+1)+pad(e.getUTCDate())+'T'+pad(e.getUTCHours())+pad(e.getUTCMinutes())+'00';
  var g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(o.title)+'&dates='+a+'/'+b+'&ctz=Africa%2FCairo&details='+encodeURIComponent(o.desc+'\n'+o.url)+(o.loc?'&location='+encodeURIComponent(o.loc):'');
  var f=document.createElement('a');f.href='#';f.textContent=T.ics;f.className='cal';f.onclick=function(ev){ev.preventDefault();var blob=new Blob([ics(o)],{type:'text/calendar;charset=utf-8'});var u=URL.createObjectURL(blob);var x=document.createElement('a');x.href=u;x.download='match-'+a.slice(0,8)+'.ics';document.body.appendChild(x);x.click();setTimeout(function(){URL.revokeObjectURL(u);x.remove()},500)};
- return [link(T.gc,g,'cal',true),f]}
+ return [f]}
 function build(o,box){var div=document.createElement('div');div.className='mx';
  var txt=AR?('مباراة قادمة: '+o.t1+' × '+o.t2+'\n'+(o.cat?o.cat+'\n':'')+'الموعد: '+o.d.txt+' '+o.t.txt+(o.loc?'\nالملعب: '+o.loc:'')+(o.map?'\nالموقع: '+o.map:'')+'\nEgy Basketball\n'+o.url):('Upcoming match: '+o.t1+' vs '+o.t2+'\n'+(o.cat?o.cat+'\n':'')+'When: '+o.d.txt+' '+o.t.txt+(o.loc?'\nVenue: '+o.loc:'')+(o.map?'\nLocation: '+o.map:'')+'\nEgy Basketball\n'+o.url);
  div.appendChild(link(T.wa,wa(txt),'',true));calLinks(o).forEach(function(x){div.appendChild(x)});box.appendChild(div)}
@@ -70,9 +70,17 @@ function run(){
   var d=parseDate(sm[0].textContent),tm=parseTime(sm[1].textContent);if(!d||ymd(d)<TODAY||l.length<2)return;
   var s1=sm[1].cloneNode(true);s1.querySelectorAll('.mp,.pst').forEach(function(x){x.remove()});var parts=n(s1.textContent).split('|');var loc=parts.length>1?cleanName(parts.slice(1).join('|')):'';if(unknown(loc))loc='';
   var cat=n(sm[0].textContent).split('|')[0].trim();var ml=document.querySelector('.card h2 a[href*="matches"]');
-  var murl=ml?ml.href:url;
+  var murl=mc.getAttribute('data-mu')?('https://egybasketball.com/p/'+mc.getAttribute('data-mu')):(ml?ml.href:url);
   var mpl=mc.querySelector('.mp');var o={map:mpl?mpl.href:'',t1:n(l[0].textContent),t2:n(l[1].textContent),d:d,t:tm,loc:loc,cat:cat,url:murl,title:n(l[0].textContent)+' × '+n(l[1].textContent),desc:cat+' | Egy Basketball'};
   if(!tm){buildWA(o,mc)}else build(o,mc)});
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+function copyTxt(t,done){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fb(t,done)})}else fb(t,done)}
+function fb(t,done){var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()}
+function copyBtns(){document.querySelectorAll('.mc[data-mu]').forEach(function(mc){
+  if(mc.querySelector('a.cp'))return;var u='https://egybasketball.com/p/'+mc.getAttribute('data-mu');
+  var box=mc.querySelector('.mx');if(!box){box=document.createElement('div');box.className='mx';mc.appendChild(box)}
+  var a=link(T.cp,u,'cp',false);a.onclick=function(ev){ev.preventDefault();copyTxt(u,function(){a.textContent=T.ok;setTimeout(function(){a.textContent=T.cp},1800)})};box.appendChild(a)})}
+function all(){run();copyBtns()}
+window.__mxCopy=copyBtns;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
 })();
