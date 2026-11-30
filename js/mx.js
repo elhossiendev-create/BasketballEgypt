@@ -2,7 +2,7 @@
 var AR=(document.documentElement.lang||'ar').indexOf('ar')===0;
 var MON={'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'ابريل':4,'مايو':5,'يونيو':6,'يوليو':7,'أغسطس':8,'اغسطس':8,'سبتمبر':9,'أكتوبر':10,'اكتوبر':10,'نوفمبر':11,'ديسمبر':12,
 'january':1,'february':2,'march':3,'april':4,'may':5,'june':6,'july':7,'august':8,'september':9,'october':10,'november':11,'december':12};
-var T={wa:AR?'واتساب':'WhatsApp',gc:AR?'📅 تقويم جوجل':'📅 Google Calendar',ics:AR?'تقويم':'Calendar',cp:AR?'نسخ':'Copy',fb:'فيسبوك',x:'إكس',tg:'تليجرام',ok:AR?'✓ تم النسخ':'✓ Copied'};
+var T={wa:AR?'واتساب':'WhatsApp',gc:AR?'📅 تقويم جوجل':'📅 Google Calendar',ics:AR?'تقويم':'Calendar',cp:AR?'نسخ':'Copy',fb:AR?'فيسبوك':'Facebook',x:AR?'إكس':'X',tg:AR?'تليجرام':'Telegram',ok:AR?'✓ تم النسخ':'✓ Copied'};
 var css='.mx{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;white-space:normal}.mx a{font-size:12px;line-height:1.4;padding:3px 8px;border-radius:12px;background:#25D366;color:#fff!important;text-decoration:none!important;font-weight:700;white-space:nowrap;border:0}.mx a.cal{background:#1B2A41}td .mx{gap:4px}.mx a.cp{background:#E8590C}.mx a.fb{background:#1877F2}.mx a.x{background:#111}.mx a.tg{background:#229ED9}.ms .mcr .mx{gap:3px;flex-wrap:nowrap;overflow-x:auto}.ms .mcr .mx a{font-size:10.5px;padding:2px 6px}td .mx a{font-size:11px;padding:2px 7px;white-space:normal}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function n(s){return (s||'').replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\s+/g,' ').trim()}
