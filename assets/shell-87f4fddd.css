@@ -1,0 +1,20 @@
+body{margin:0;background:#FFF4E8;color:#1B2A41;font-family:Tahoma,Arial,sans-serif;line-height:1.8;direction:rtl}
+a{color:#E8590C}
+.hdr{background:#1B2A41;color:#fff;padding:14px 16px;text-align:center;border-bottom:4px solid #E8590C}
+.hdr h1{margin:0;font-size:22px}.hdr h1 a{color:#fff;text-decoration:none}
+.hdr p{margin:2px 0 0;color:#FFD8B8;font-size:13px}
+.nav{background:#E8590C;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;padding:6px}
+.nav a{color:#fff;text-decoration:none;font-size:14px;padding:4px 10px;border-radius:14px}
+.nav a:hover{background:#1B2A41}
+.wrap{max-width:920px;margin:0 auto;padding:12px}
+h3.post-title{display:none}
+.post-body img{max-width:100%;height:auto}
+.post-body table{max-width:100%}
+.ftr{text-align:center;padding:16px;color:#fff;background:#1B2A41;font-size:13px;margin-top:20px}
+.blog-pager,.post-footer,.date-header,.post-share-buttons{display:none}
+
+.header-outer,.header-bg,.centered-top-container,.search,.tabs-outer{display:none!important}
+.content-outer,.main-inner,.content-inner,.content,.content-fauxcolumns,.body-fauxcolumns,.body-fauxcolumn-outer .cap-top{background:#FFF4E8!important;box-shadow:none!important}
+.post-outer,.post{background:#fff;border-radius:14px}
+h3.post-title,.post-title,.date-header,.post-footer,.blog-pager,.post-share-buttons{display:none!important}
+.ftr{margin-top:10px}
