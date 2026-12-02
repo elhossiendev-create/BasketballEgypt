@@ -2734,7 +2734,7 @@ Egy Basketball - كرة السلة في مصر
     selQ.value = S.q; selH.checked = S.hide;
 
     var filtering = !!(S.region || S.cat || S.age || S.comp || S.stage || S.q);
-    var allMode = filtering && !pinned, active = filtering || S.hide, tk = tokens(S.q), n = 0;
+    var allMode = !!root.querySelector('.dy.on[data-d="all"]'), active = filtering || S.hide, tk = tokens(S.q), n = 0;
     if (root.classList.toggle) { if (allMode) root.classList.add('mf-all'); else root.classList.remove('mf-all'); }
     cards.forEach(function (m) {
       var pn = m.closest('.pn');
@@ -2751,8 +2751,8 @@ Egy Basketball - كرة السلة في مصر
       var any = !!g.querySelector('.mc:not(.mf-x)');
       if (any) g.classList.remove('mf-empty'); else g.classList.add('mf-empty');
     });
-    info.textContent = active ? (n + ' مباراة' + (allMode ? ' (كل الأيام)' : '')) : '';
-    none.style.display = (active && n === 0) ? 'block' : 'none';
+    info.textContent = active ? (n + ' مباراة' + (allMode ? ' (كل الأيام)' : ' (في اليوم المحدد)')) : '';
+    none.textContent = allMode ? 'لا توجد مباريات بهذه الفلاتر — جرّب مسح بعضها.' : 'لا توجد مباريات بهذه الفلاتر في اليوم المحدد — اختر يوم تاني أو «الكل».'; none.style.display = (active && n === 0) ? 'block' : 'none';
     syncURL();
   }
 
