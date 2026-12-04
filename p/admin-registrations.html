@@ -6,22 +6,26 @@
 <meta name="robots" content="noindex,nofollow"/>
 <title>لوحة التسجيلات | Egy Basketball</title>
 <style>
-body{margin:0;background:#FFF4E8;color:#1B2A41;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
-.wrap{max-width:1100px;margin:0 auto;padding:24px 14px 60px}
-h1{font-size:22px;margin:0 0 14px}
-.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:16px}
+*{box-sizing:border-box}
+body{margin:0;background:#FFF4E8;color:#1B2A41;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 12px 50px}
+h1{font-size:20px;margin:0 0 12px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
 input,button{font:inherit}
-input[type=password]{padding:10px 12px;border:1px solid #c9c2b6;border-radius:10px;min-width:240px;background:#fff}
-button{background:#E8590C;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer}
+input[type=password]{display:block;width:100%;max-width:340px;padding:12px 12px;border:1px solid #c9c2b6;border-radius:10px;background:#fff;font-size:16px}
+button{background:#E8590C;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:15px}
+button:disabled{opacity:.55}
 button.g{background:#1B2A41}
-button.s{padding:4px 10px;font-size:13px;background:#b91c1c}
-table{width:100%;border-collapse:collapse;font-size:14px}
+button.s{padding:6px 12px;font-size:13px;background:#b91c1c}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{border-bottom:1px solid #eee;padding:8px 6px;text-align:right;vertical-align:top}
-th{background:#FFF4E8;font-size:13px}
-.msg{font-weight:700;min-height:20px}
+th{background:#FFF4E8;font-size:12.5px;white-space:nowrap}
+.msg{font-weight:700;min-height:22px;margin:10px 0 0}
 .hide{display:none}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 small{color:#6b7280}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:520px){h1{font-size:18px}button{padding:13px 16px}.row{gap:6px}}
 </style>
 </head>
 <body>
@@ -29,24 +33,26 @@ small{color:#6b7280}
 <h1>لوحة التسجيلات</h1>
 
 <div class="card" id="setupBox">
-  <p><b>أول مرة:</b> اختار المفتاح اللي هيحمي اللوحة. اكتبه بنفسك، محدش غيرك يشوفه. لازم 8 حروف على الأقل، ويفضل أرقام وحروف.</p>
-  <div class="row"><input type="password" id="newKey" placeholder="المفتاح الجديد" autocomplete="new-password"/>
-  <button id="setBtn">حفظ المفتاح</button></div>
+  <p style="margin:0 0 6px"><b>أول مرة:</b> اختار المفتاح اللي هيحمي اللوحة. اكتبه بنفسك، محدش غيرك يشوفه. لازم 8 حروف على الأقل، ويفضل أرقام وحروف.</p>
+  <input type="password" id="newKey" placeholder="المفتاح الجديد" autocomplete="new-password"/>
+  <div class="row"><button id="setBtn">حفظ المفتاح</button></div>
   <p class="msg" id="setMsg"></p>
 </div>
 
-<div class="card" id="loginBox">
-  <div class="row"><input type="password" id="key" placeholder="المفتاح" autocomplete="current-password"/>
-  <button id="loginBtn">دخول</button>
-  <button class="g" id="csvBtn" disabled>تحميل CSV</button>
-  <button class="g" id="reloadBtn" disabled>تحديث</button>
-  <button class="g" id="changeBtn">تغيير المفتاح</button></div>
+<div class="card hide" id="loginBox">
+  <input type="password" id="key" placeholder="المفتاح" autocomplete="current-password"/>
+  <div class="row">
+    <button id="loginBtn">دخول</button>
+    <button class="g" id="csvBtn" disabled>تحميل CSV</button>
+    <button class="g" id="reloadBtn" disabled>تحديث</button>
+    <button class="g" id="changeBtn">تغيير المفتاح</button>
+  </div>
   <p class="msg" id="msg"></p>
 </div>
 
 <div class="card hide" id="listBox">
-  <p id="count"></p>
-  <div style="overflow:auto"><table id="tbl"><thead><tr>
+  <p id="count" style="margin:0 0 10px;font-weight:700"></p>
+  <div class="scroll"><table id="tbl"><thead><tr>
     <th>التاريخ</th><th>الاسم</th><th>النوع</th><th>المحافظة</th><th>التواصل</th><th>البريد</th><th>نبذة</th><th></th>
   </tr></thead><tbody></tbody></table></div>
 </div>
@@ -59,33 +65,41 @@ small{color:#6b7280}
   function $(id){return document.getElementById(id);}
   function msg(t,c){var m=$('msg');m.textContent=t;m.style.color=c||'#1B2A41';}
   function sMsg(t,c){var m=$('setMsg');m.textContent=t;m.style.color=c||'#1B2A41';}
-  function api(path,opts){opts=opts||{};opts.headers=Object.assign({'x-admin-key':key},opts.headers||{});return fetch(API+path,opts).then(function(r){return r.json().then(function(j){return {status:r.status,j:j};});});}
 
-  fetch(API+'/status').then(function(r){return r.json();}).then(function(j){
-    if(j&&j.configured){$('setupBox').classList.add('hide');}
-    else{$('loginBox').classList.add('hide');}
-  }).catch(function(){});
+  // one place for every request: never a vague "connection error" when the server answered
+  function req(path,opts){
+    opts=opts||{};
+    opts.headers=Object.assign({'x-admin-key':key},opts.headers||{});
+    return fetch(API+path,opts).then(function(r){
+      return r.text().then(function(txt){
+        var j=null;
+        try{j=JSON.parse(txt);}catch(e){}
+        return {status:r.status,ok:r.ok,j:j,txt:txt};
+      });
+    }).catch(function(e){
+      return {status:0,ok:false,net:true,j:null,txt:String(e&&e.message||e)};
+    });
+  }
+  function explain(r,ctx){
+    if(r.net) return 'تعذر الوصول للسيرفر. اتأكد من النت وجرّب تاني.';
+    if(r.status===401) return 'المفتاح غلط.';
+    if(r.status===403) return (r.j&&r.j.error)||'مش مسموح.';
+    if(r.status===429) return 'محاولات كتير، استنى دقيقة وجرّب.';
+    if(r.status===404) return 'المسار مش موجود على السيرفر (404).';
+    if(r.j&&r.j.error) return r.j.error;
+    if(r.status>=500) return 'خطأ في السيرفر (كود '+r.status+').';
+    return 'حصل خطأ غير متوقع (كود '+r.status+').';
+  }
 
-  $('setBtn').onclick=function(){
-    var k=$('newKey').value;
-    if(k.length<8){sMsg('المفتاح لازم 8 حروف على الأقل.','#b91c1c');return;}
-    fetch(API+'/setup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:k})})
-      .then(function(r){return r.json();}).then(function(j){
-        if(j&&j.ok){sMsg('تم حفظ المفتاح. احتفظ بيه.','#15803d');$('newKey').value='';setTimeout(function(){location.reload();},1200);}
-        else{sMsg((j&&j.error)||'حصل خطأ.','#b91c1c');}
-      }).catch(function(){sMsg('خطأ في الاتصال.','#b91c1c');});
-  };
-
-  $('changeBtn').onclick=function(){
-    var k=prompt('المفتاح الجديد (8 حروف على الأقل):');
-    if(!k)return;
-    if(k.length<8){msg('المفتاح لازم 8 حروف على الأقل.','#b91c1c');return;}
-    api('/setup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:k})})
-      .then(function(r){
-        if(r.j&&r.j.ok){key=k;msg('تم تغيير المفتاح.','#15803d');}
-        else{msg((r.j&&r.j.error)||'حصل خطأ.','#b91c1c');}
-      }).catch(function(){msg('خطأ في الاتصال.','#b91c1c');});
-  };
+  // first run vs configured
+  req('/status').then(function(r){
+    if(r.j&&r.j.configured){
+      $('setupBox').classList.add('hide');$('loginBox').classList.remove('hide');
+    }else{
+      $('setupBox').classList.remove('hide');$('loginBox').classList.add('hide');
+      if(r.net||!r.ok){sMsg(explain(r),'#b91c1c');}
+    }
+  });
 
   function render(rows){
     var tb=$('tbl').querySelector('tbody');tb.innerHTML='';
@@ -96,9 +110,14 @@ small{color:#6b7280}
       var d=new Date(r.ts);td(d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}));
       td(r.name);td(r.type);td(r.gov);var c=td(r.contact);c.dir='ltr';td(r.email);td(r.bio);
       var a=td('');var b=document.createElement('button');b.className='s';b.textContent='مسح';
-      b.onclick=function(){if(!confirm('مسح التسجيل ده؟'))return;
-        api('/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id})})
-          .then(function(x){if(x.j&&x.j.ok){tr.remove();msg('تم المسح.','#15803d');}else{msg('مش اتمسح.','#b91c1c');}});};
+      b.onclick=function(){
+        if(!confirm('مسح التسجيل ده؟'))return;
+        req('/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id})})
+          .then(function(x){
+            if(x.j&&x.j.ok){tr.remove();msg('تم المسح.','#15803d');}
+            else{msg(explain(x),'#b91c1c');}
+          });
+      };
       a.appendChild(b);tb.appendChild(tr);
     });
     $('listBox').classList.remove('hide');
@@ -106,23 +125,66 @@ small{color:#6b7280}
 
   function load(){
     msg('بنحمّل…');
-    api('/list').then(function(r){
-      if(r.status===401){msg('مفتاح غير صحيح.','#b91c1c');return;}
-      if(r.j&&r.j.ok){$('csvBtn').disabled=false;$('reloadBtn').disabled=false;msg('تم الدخول. عدد التسجيلات: '+r.j.count,'#15803d');render(r.j.rows);}
-      else{msg('حصل خطأ.','#b91c1c');}
-    }).catch(function(){msg('خطأ في الاتصال.','#b91c1c');});
+    req('/list').then(function(r){
+      if(r.j&&r.j.ok){
+        $('csvBtn').disabled=false;$('reloadBtn').disabled=false;
+        $('loginBox').classList.add('hide');$('setupBox').classList.add('hide');
+        msg('تم الدخول. عدد التسجيلات: '+r.j.count,'#15803d');
+        render(r.j.rows);
+      }else{msg(explain(r),'#b91c1c');}
+    });
   }
 
-  $('loginBtn').onclick=function(){key=$('key').value;if(!key){msg('اكتب المفتاح.','#b91c1c');return;}load();};
+  $('setBtn').onclick=function(){
+    var k=$('newKey').value;
+    if(k.length<8){sMsg('المفتاح لازم 8 حروف على الأقل.','#b91c1c');return;}
+    $('setBtn').disabled=true;sMsg('بنحفظ…');
+    fetch(API+'/setup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:k})})
+      .then(function(r){return r.text().then(function(txt){var j=null;try{j=JSON.parse(txt);}catch(e){}return {status:r.status,ok:r.ok,j:j};});})
+      .then(function(r){
+        if(r.j&&r.j.ok){
+          key=k;sMsg('تم حفظ المفتاح.','#15803d');
+          $('setupBox').classList.add('hide');$('loginBox').classList.remove('hide');
+          load();
+        }else{sMsg(explain(r),'#b91c1c');}
+      })
+      .catch(function(){sMsg('تعذر الوصول للسيرفر. اتأكد من النت وجرّب تاني.','#b91c1c');})
+      .then(function(){$('setBtn').disabled=false;});
+  };
+
+  $('changeBtn').onclick=function(){
+    var k=prompt('المفتاح الجديد (8 حروف على الأقل):');
+    if(!k)return;
+    if(k.length<8){msg('المفتاح لازم 8 حروف على الأقل.','#b91c1c');return;}
+    req('/setup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:k})})
+      .then(function(r){
+        if(r.j&&r.j.ok){key=k;msg('تم تغيير المفتاح.','#15803d');}
+        else{msg(explain(r),'#b91c1c');}
+      });
+  };
+
+  $('loginBtn').onclick=function(){
+    key=$('key').value;
+    if(!key){msg('اكتب المفتاح.','#b91c1c');return;}
+    load();
+  };
   $('key').addEventListener('keydown',function(e){if(e.key==='Enter')$('loginBtn').click();});
   $('reloadBtn').onclick=load;
   $('csvBtn').onclick=function(){
+    msg('بنحمّل الملف…');
     fetch(API+'/csv',{headers:{'x-admin-key':key}}).then(function(r){
-      if(r.status===401){msg('مفتاح غير صحيح.','#b91c1c');return null;}
-      return r.blob();
-    }).then(function(b){ if(!b)return; var u=URL.createObjectURL(b);var a=document.createElement('a');
-      a.href=u;a.download='registrations-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);
-    }).catch(function(){msg('خطأ في التحميل.','#b91c1c');});
+      if(!r.ok){
+        return r.text().then(function(t){var j=null;try{j=JSON.parse(t);}catch(e){}
+          msg(r.status===401?'المفتاح غلط.':'خطأ في السيرفر (كود '+r.status+').','#b91c1c');});
+      }
+      return r.blob().then(function(b){
+        var u=URL.createObjectURL(b);var a=document.createElement('a');
+        a.href=u;a.download='registrations-'+new Date().toISOString().slice(0,10)+'.csv';
+        document.body.appendChild(a);a.click();a.remove();
+        setTimeout(function(){URL.revokeObjectURL(u);},4000);
+        msg('تم تحميل CSV.','#15803d');
+      });
+    }).catch(function(){msg('تعذر الوصول للسيرفر. اتأكد من النت وجرّب تاني.','#b91c1c');});
   };
 })();
 </script>

@@ -1,5 +1,10 @@
 import { j, preflight, sha256hex, isAdmin, CORS } from '../_lib.js';
 
+export async function onRequestOptions({ request }) {
+  return preflight(request);
+}
+
+
 export async function onRequestPost({ request, env }) {
   const p = preflight(request); if (p) return p;
   let d; try { d = await request.json(); } catch (e) { return j({ ok: false }, 400); }

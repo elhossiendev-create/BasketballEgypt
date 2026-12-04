@@ -220,12 +220,15 @@ Egy Basketball - كرة السلة في مصر
     if(d.minor){m.style.color='#b91c1c';m.textContent='التسجيل للأفراد 18 سنة أو أكتر بس.';return;}
     b.disabled=true;b.style.opacity='.6';m.style.color='#1B2A41';m.textContent='بنرسل…';
     fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
-      .then(function(r){return r.json().catch(function(){return {ok:false,error:'خطأ في الاتصال'};});})
-      .then(function(j){
-        if(j&&j.ok){f.reset();m.style.color='#15803d';m.textContent='تم استلام تسجيلك. شكراً، هن تواصل معاك.';}
-        else{m.style.color='#b91c1c';m.textContent=(j&&j.error)||'حصل خطأ، جرّب تاني.';}
+      .then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t);}catch(e){}return {status:r.status,ok:r.ok,j:j};});})
+      .then(function(x){
+        if(x.j&&x.j.ok){f.reset();m.style.color='#15803d';m.textContent='تم استلام تسجيلك. شكراً، هنتواصل معاك.';}
+        else if(x.j&&x.j.error){m.style.color='#b91c1c';m.textContent=x.j.error;}
+        else if(x.status===429){m.style.color='#b91c1c';m.textContent='محاولات كتير، جرّب بعد شوية.';}
+        else if(x.status>=500){m.style.color='#b91c1c';m.textContent='السيرفر مش متاح دلوقتي (كود '+x.status+'). جرّب تاني بعد شوية.';}
+        else{m.style.color='#b91c1c';m.textContent='حصل خطأ غير متوقع (كود '+x.status+'). جرّب تاني.';}
       })
-      .catch(function(){m.style.color='#b91c1c';m.textContent='حصل خطأ في الاتصال، جرّب تاني.';})
+      .catch(function(){m.style.color='#b91c1c';m.textContent='تعذر الوصول للسيرفر. اتأكد من النت وجرّب تاني.';})
       .then(function(){b.disabled=false;b.style.opacity='1';});
   });
 })();

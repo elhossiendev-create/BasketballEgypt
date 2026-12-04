@@ -1,4 +1,9 @@
-import { j, isAdmin, CORS } from '../_lib.js';
+import { j, preflight, isAdmin, CORS } from '../_lib.js';
+
+export async function onRequestOptions({ request }) {
+  return preflight(request);
+}
+
 
 export async function onRequestGet({ request, env }) {
   const p = request.method === 'OPTIONS' ? new Response(null, { status: 204, headers: CORS }) : null;
