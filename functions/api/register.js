@@ -23,7 +23,6 @@ export async function onRequestPost({ request, env }) {
   if (!/^[0-9+\-\s()]{8,20}$/.test(contact)) return j({ ok: false, error: 'رقم التواصل غير صحيح' }, 400);
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return j({ ok: false, error: 'البريد غير صحيح' }, 400);
   if (!consent) return j({ ok: false, error: 'لازم توافق على حفظ البيانات' }, 400);
-  if (d.minor === true) return j({ ok: false, error: 'التسجيل للمتقدمين 18 سنة أو أكتر فقط' }, 400);
 
   const ip = request.headers.get('cf-connecting-ip') || '';
   const hour = new Date().toISOString().slice(0, 13);
