@@ -95,7 +95,7 @@ small{color:#6b7280}
       function td(t){var c=document.createElement('td');c.textContent=t==null?'':t;tr.appendChild(c);return c;}
       var d=new Date(r.ts);td(d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}));
       td(r.name);td(r.type);td(r.gov);var c=td(r.contact);c.dir='ltr';td(r.email);td(r.bio);
-      var a=document.createElement('td');var b=document.createElement('button');b.className='s';b.textContent='مسح';
+      var a=td('');var b=document.createElement('button');b.className='s';b.textContent='مسح';
       b.onclick=function(){if(!confirm('مسح التسجيل ده؟'))return;
         api('/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id})})
           .then(function(x){if(x.j&&x.j.ok){tr.remove();msg('تم المسح.','#15803d');}else{msg('مش اتمسح.','#b91c1c');}});};

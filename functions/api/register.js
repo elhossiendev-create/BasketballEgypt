@@ -1,6 +1,10 @@
-import { j, preflight, clean, CORS } from './_lib.js';
+import { j, preflight, clean } from './_lib.js';
 
 const TYPES = ['مدرب','حكم','إداري','نادي','أكاديمية','ملعب','غير ذلك'];
+
+export async function onRequestOptions({ request }) {
+  return preflight(request);
+}
 
 export async function onRequestPost({ request, env }) {
   let d;
