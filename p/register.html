@@ -175,7 +175,61 @@ Egy Basketball - كرة السلة في مصر
 <h2 class="wp-block-heading has-text-color" style="color:#1B2A41;font-size:26px;line-height:1.4">سجّل نفسك</h2>
 
 
-<p style="font-size:17px;line-height:1.9">التسجيل مجاني وسهل. لو إنت مدرب أو حكم أو إداري، أو عندك نادي أو بطولة أو ملعب أو أكاديمية، سيب بياناتك وهتظهر لكل اللي بيدوّر عليك. نموذج التسجيل جاي قريب.</p>
+<p style="font-size:17px;line-height:1.9">التسجيل مجاني وسهل. لو إنت مدرب أو حكم أو إداري، أو عندك نادي أو ملعب أو أكاديمية، سيب بياناتك وهنتواصل معاك. البيانات مش بتظهر على الموقع، وبتُستخدم للتواصل بس. <a href="/p/privacy.html" style="color:#E8590C;font-weight:700">سياسة الخصوصية</a></p>
+
+<form id="regf" dir="rtl" style="margin-top:14px;display:grid;gap:12px;font-size:16px" novalidate>
+  <label style="display:grid;gap:6px"><span style="font-weight:700;color:#1B2A41">الاسم <span style="color:#E8590C">*</span></span>
+    <input name="name" type="text" maxlength="80" required style="padding:10px 12px;border:1px solid #c9c2b6;border-radius:10px;font:inherit;background:#fff"/></label>
+  <label style="display:grid;gap:6px"><span style="font-weight:700;color:#1B2A41">النوع <span style="color:#E8590C">*</span></span>
+    <select name="type" required style="padding:10px 12px;border:1px solid #c9c2b6;border-radius:10px;font:inherit;background:#fff">
+      <option value="">اختار…</option>
+      <option>مدرب</option><option>حكم</option><option>إداري</option><option>نادي</option><option>أكاديمية</option><option>ملعب</option><option>غير ذلك</option>
+    </select></label>
+  <label style="display:grid;gap:6px"><span style="font-weight:700;color:#1B2A41">المحافظة <span style="color:#E8590C">*</span></span>
+    <select name="gov" required style="padding:10px 12px;border:1px solid #c9c2b6;border-radius:10px;font:inherit;background:#fff">
+      <option value="">اختار…</option>
+      <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الدقهلية</option><option>الشرقية</option><option>المنوفية</option><option>الغربية</option><option>كفر الشيخ</option><option>البحيرة</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option>
+    </select></label>
+  <label style="display:grid;gap:6px"><span style="font-weight:700;color:#1B2A41">رقم التواصل (واتساب / تليفون) <span style="color:#E8590C">*</span></span>
+    <input name="contact" type="tel" inputmode="tel" maxlength="20" required placeholder="01xxxxxxxxx" dir="ltr" style="padding:10px 12px;border:1px solid #c9c2b6;border-radius:10px;font:inherit;background:#fff"/></label>
+  <label style="display:grid;gap:6px"><span style="font-weight:700;color:#1B2A41">البريد الإلكتروني (اختياري)</span>
+    <input name="email" type="email" maxlength="120" dir="ltr" style="padding:10px 12px;border:1px solid #c9c2b6;border-radius:10px;font:inherit;background:#fff"/></label>
+  <label style="display:grid;gap:6px"><span style="font-weight:700;color:#1B2A41">نبذة قصيرة</span>
+    <textarea name="bio" rows="4" maxlength="600" placeholder="خبرتك، فريقك، أو المكان بتاعك في سطرين." style="padding:10px 12px;border:1px solid #c9c2b6;border-radius:10px;font:inherit;background:#fff"></textarea></label>
+  <label style="display:flex;gap:8px;align-items:flex-start;line-height:1.7"><input name="consent" type="checkbox" required style="margin-top:5px"/>
+    <span>موافق إن بياناتي تتحفظ وتُستخدم للتواصل معايا بخصوص كرة السلة. <a href="/p/privacy.html" style="color:#E8590C;font-weight:700">سياسة الخصوصية</a></span></label>
+  <label style="display:flex;gap:8px;align-items:flex-start;line-height:1.7"><input name="adult" type="checkbox" required style="margin-top:5px"/>
+    <span>أقر إن سني 18 سنة أو أكتر.</span></label>
+  <p style="font-size:14px;line-height:1.7;color:#4a5568;margin:0">التسجيل للأفراد 18 سنة أو أكتر بس. ممنوع إرسال بيانات أي حد تحت 18 سنة.</p>
+  <div><button type="submit" id="regb" style="background:#E8590C;color:#fff;border:0;border-radius:12px;padding:12px 26px;font:inherit;font-weight:800;cursor:pointer">إرسال التسجيل</button></div>
+  <p id="regm" role="status" style="margin:0;font-weight:700;min-height:22px"></p>
+</form>
+<script>
+(function(){
+  var API='https://basket-egypt.pages.dev/api/register';
+  var f=document.getElementById('regf'),b=document.getElementById('regb'),m=document.getElementById('regm');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    m.style.color='#b45309'; m.textContent='';
+    var d={name:f.name.value,type:f.type.value,gov:f.gov.value,contact:f.contact.value,email:f.email.value,bio:f.bio.value,consent:f.consent.checked,minor:!f.adult.checked};
+    if(!d.name.trim()||d.name.trim().length<3){m.style.color='#b91c1c';m.textContent='اكتب الاسم.';return;}
+    if(!d.type){m.style.color='#b91c1c';m.textContent='اختار النوع.';return;}
+    if(!d.gov){m.style.color='#b91c1c';m.textContent='اختار المحافظة.';return;}
+    if(!/^[0-9+\-\s()]{8,20}$/.test(d.contact.trim())){m.style.color='#b91c1c';m.textContent='رقم التواصل غير صحيح.';return;}
+    if(!d.consent){m.style.color='#b91c1c';m.textContent='لازم توافق على حفظ البيانات.';return;}
+    if(d.minor){m.style.color='#b91c1c';m.textContent='التسجيل للأفراد 18 سنة أو أكتر بس.';return;}
+    b.disabled=true;b.style.opacity='.6';m.style.color='#1B2A41';m.textContent='بنرسل…';
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().catch(function(){return {ok:false,error:'خطأ في الاتصال'};});})
+      .then(function(j){
+        if(j&&j.ok){f.reset();m.style.color='#15803d';m.textContent='تم استلام تسجيلك. شكراً، هن تواصل معاك.';}
+        else{m.style.color='#b91c1c';m.textContent=(j&&j.error)||'حصل خطأ، جرّب تاني.';}
+      })
+      .catch(function(){m.style.color='#b91c1c';m.textContent='حصل خطأ في الاتصال، جرّب تاني.';})
+      .then(function(){b.disabled=false;b.style.opacity='1';});
+  });
+})();
+</script>
 
 </div>
 
