@@ -101,15 +101,18 @@ small{color:#6b7280}
     return 'حصل خطأ غير متوقع (كود '+r.status+').';
   }
 
-  // first run vs configured
-  req('/status').then(function(r){
-    if(r.j&&r.j.configured){
-      $('setupBox').classList.add('hide');$('loginBox').classList.remove('hide');
-    }else{
-      $('setupBox').classList.remove('hide');$('loginBox').classList.add('hide');
+  // first run vs configured: ask up to 3 times (KV can answer stale), then decide
+  function showLogin(){$('setupBox').classList.add('hide');$('loginBox').classList.remove('hide');}
+  function showSetup(){$('setupBox').classList.remove('hide');$('loginBox').classList.add('hide');}
+  function checkStatus(n){
+    req('/status?t='+Date.now(),{cache:'no-store'}).then(function(r){
+      if(r.j&&r.j.configured){showLogin();return;}
+      if(n<2&&!r.net){setTimeout(function(){checkStatus(n+1);},900);return;}
+      showSetup();
       if(r.net||!r.ok){sMsg(explain(r),'#b91c1c');}
-    }
-  });
+    });
+  }
+  checkStatus(0);
 
   function render(rows){
     var tb=$('tbl').querySelector('tbody');tb.innerHTML='';
@@ -157,6 +160,8 @@ small{color:#6b7280}
           key=k;sMsg('تم حفظ المفتاح.','#15803d');
           $('setupBox').classList.add('hide');$('loginBox').classList.remove('hide');
           load();
+        }else if(r.status===403&&r.j&&/متظبط بالفعل/.test(r.j.error||'')){
+          showLogin();msg('فيه مفتاح محفوظ بالفعل. ادخل بيه.','#1B2A41');
         }else{sMsg(explain(r),'#b91c1c');}
       })
       .catch(function(){sMsg('تعذر الوصول للسيرفر. اتأكد من النت وجرّب تاني.','#b91c1c');})
