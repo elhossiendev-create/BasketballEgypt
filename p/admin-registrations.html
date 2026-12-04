@@ -26,6 +26,15 @@ th{background:#FFF4E8;font-size:12.5px;white-space:nowrap}
 small{color:#6b7280}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:520px){h1{font-size:18px}button{padding:13px 16px}.row{gap:6px}}
+@media(max-width:640px){
+ table{font-size:14px}
+ thead{display:none}
+ tbody tr{display:block;border:1px solid #eee;border-radius:12px;padding:10px 12px;margin:0 0 10px}
+ tbody td{display:flex;gap:10px;border:0;padding:3px 0;align-items:flex-start}
+ tbody td:before{content:attr(data-label);font-weight:700;color:#E8590C;min-width:74px;flex:none}
+ tbody td:last-child{justify-content:flex-end}
+ tbody td:last-child:before{content:""}
+}
 </style>
 </head>
 <body>
@@ -40,9 +49,10 @@ small{color:#6b7280}
 </div>
 
 <div class="card hide" id="loginBox">
-  <input type="password" id="key" placeholder="المفتاح" autocomplete="current-password"/>
+  <div id="keyRow"><input type="password" id="key" placeholder="المفتاح" autocomplete="current-password"/></div>
   <div class="row">
     <button id="loginBtn">دخول</button>
+    <button class="g hide" id="logoutBtn">خروج</button>
     <button class="g" id="csvBtn" disabled>تحميل CSV</button>
     <button class="g" id="reloadBtn" disabled>تحديث</button>
     <button class="g" id="changeBtn">تغيير المفتاح</button>
@@ -106,9 +116,9 @@ small{color:#6b7280}
     $('count').textContent='عدد التسجيلات: '+rows.length;
     rows.forEach(function(r){
       var tr=document.createElement('tr');
-      function td(t){var c=document.createElement('td');c.textContent=t==null?'':t;tr.appendChild(c);return c;}
-      var d=new Date(r.ts);td(d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}));
-      td(r.name);td(r.type);td(r.gov);var c=td(r.contact);c.dir='ltr';td(r.email);td(r.bio);
+      function td(t,label){var c=document.createElement('td');c.textContent=t==null?'':t;if(label)c.setAttribute('data-label',label);tr.appendChild(c);return c;}
+      var d=new Date(r.ts);td(d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}),'التاريخ');
+      td(r.name,'الاسم');td(r.type,'النوع');td(r.gov,'المحافظة');var c=td(r.contact,'التواصل');c.dir='ltr';td(r.email,'البريد');td(r.bio,'نبذة');
       var a=td('');var b=document.createElement('button');b.className='s';b.textContent='مسح';
       b.onclick=function(){
         if(!confirm('مسح التسجيل ده؟'))return;
@@ -128,7 +138,8 @@ small{color:#6b7280}
     req('/list').then(function(r){
       if(r.j&&r.j.ok){
         $('csvBtn').disabled=false;$('reloadBtn').disabled=false;
-        $('loginBox').classList.add('hide');$('setupBox').classList.add('hide');
+        $('setupBox').classList.add('hide');$('loginBox').classList.remove('hide');
+        $('keyRow').classList.add('hide');$('loginBtn').classList.add('hide');$('logoutBtn').classList.remove('hide');
         msg('تم الدخول. عدد التسجيلات: '+r.j.count,'#15803d');
         render(r.j.rows);
       }else{msg(explain(r),'#b91c1c');}
@@ -169,6 +180,13 @@ small{color:#6b7280}
     load();
   };
   $('key').addEventListener('keydown',function(e){if(e.key==='Enter')$('loginBtn').click();});
+  $('logoutBtn').onclick=function(){
+    key='';$('key').value='';
+    $('keyRow').classList.remove('hide');$('loginBtn').classList.remove('hide');$('logoutBtn').classList.add('hide');
+    $('csvBtn').disabled=true;$('reloadBtn').disabled=true;
+    $('listBox').classList.add('hide');$('tbl').querySelector('tbody').innerHTML='';
+    msg('اتسجلت خروج.','#15803d');
+  };
   $('reloadBtn').onclick=load;
   $('csvBtn').onclick=function(){
     msg('بنحمّل الملف…');
