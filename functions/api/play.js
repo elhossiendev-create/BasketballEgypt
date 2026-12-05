@@ -2,7 +2,7 @@
 // Stores one KV record per sign-up under play:<id>. Optional profile goes to prof:<id> (pending review),
 // the photo to photo:<id>, and only an admin-approved card is copied to pub:<id> (what /api/play-public serves).
 // Free Cloudflare Pages Function, same REG namespace as /api/register.
-import { j, preflight, clean, sha256hex, placeId } from './_lib.js';
+import { j, preflight, clean, sha256hex, placeId, weightGroup } from './_lib.js';
 
 const VENUES = ['helmeya', 'rawd-elfarag'];   // places a player says they play at (optional, multi-select)
 const AGES = ['18-24', '25-34', '35-44', '45+'];
@@ -34,7 +34,7 @@ export async function onRequestPost({ request, env }) {
   const venuesIn = Array.isArray(d.venues) ? d.venues : [];
   const venues = VENUES.filter(v => venuesIn.includes(v));
   const height = heightRaw === '' ? '' : String(parseInt(heightRaw, 10));
-  const weight = weightRaw === 'over120' ? 'over120' : (weightRaw === '' ? '' : String(parseInt(weightRaw, 10)));
+  const weight = weightGroup(weightRaw);
   const consent = d.consent === true;
   const cProfile = d.consentProfile === true;
   const cPhoto = d.consentPhoto === true;
@@ -48,7 +48,7 @@ export async function onRequestPost({ request, env }) {
   if (!POSITIONS.includes(position)) return j({ ok: false, error: 'المركز غير صحيح' }, 400);
   if (!LOOKING.includes(looking)) return j({ ok: false, error: 'قيمة غير صحيحة' }, 400);
   if (height && (!/^[0-9]{2,3}$/.test(height) || +height < 120 || +height > 220)) return j({ ok: false, error: 'الطول لازم يكون بين 120 و220 سم' }, 400);
-  if (weight && weight !== 'over120' && (!/^[0-9]{2,3}$/.test(weight) || +weight < 50 || +weight > 120)) return j({ ok: false, error: 'اختار الوزن من القائمة' }, 400);
+  if (weightRaw && !weight) return j({ ok: false, error: 'اختار الوزن من القائمة' }, 400);
 
   // Photo: optional, only with both consents, jpeg/png data URL, max ~400KB of base64.
   let photoB64 = '', photoType = '';

@@ -1,4 +1,4 @@
-import { j, preflight, isAdmin } from '../_lib.js';
+import { j, preflight, isAdmin, weightGroup, WEIGHT_AR } from '../_lib.js';
 
 const PLACE_AR = { helmeya: 'مركز شباب الحلمية', 'rawd-elfarag': 'مركز شباب روض الفرج', rodelfarag: 'مركز شباب روض الفرج' };
 const LEVEL_AR = { white: 'أبيض', beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم', world: 'عالمي' };
@@ -36,6 +36,7 @@ export async function onRequestGet({ request, env }) {
       profile_photo: prof ? !!prof.photo : false,
       height: prof ? (prof.height || '') : '',
       weight: prof ? (prof.weight || '') : '',
+      weight_ar: prof ? (WEIGHT_AR[weightGroup(prof.weight)] || '') : '',
       clubs: prof ? (prof.clubs || '') : '',
       venues: (prof && Array.isArray(prof.venues) ? prof.venues : []).map(v => PLACE_AR[v]).filter(Boolean)
     });

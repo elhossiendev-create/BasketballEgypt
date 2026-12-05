@@ -31,6 +31,21 @@ export const PLACE_ID = { helmeya: 'helmeya', rodelfarag: 'rawd-elfarag', 'rawd-
 export function placeId(v) {
   return PLACE_ID[String(v == null ? '' : v).trim().slice(0, 20)] || '';
 }
+// Weight is stored as one of six groups (the top one open-ended). Older records hold exact kilos
+// or 'over120'; weightGroup() maps those to the matching group so old data still displays.
+export const WEIGHT_GROUPS = ['lt60', '60-69', '70-79', '80-89', '90-99', '100+'];
+export const WEIGHT_AR = {
+  lt60: 'الوزن أقل من 60 كجم', '60-69': 'الوزن 60–69 كجم', '70-79': 'الوزن 70–79 كجم',
+  '80-89': 'الوزن 80–89 كجم', '90-99': 'الوزن 90–99 كجم', '100+': 'الوزن 100 كجم فأكثر'
+};
+export function weightGroup(v) {
+  const s = String(v == null ? '' : v).trim();
+  if (WEIGHT_GROUPS.includes(s)) return s;
+  if (s === 'over120') return '100+';
+  if (!/^[0-9]{1,3}$/.test(s)) return '';
+  const n = parseInt(s, 10);
+  return n < 60 ? 'lt60' : n < 70 ? '60-69' : n < 80 ? '70-79' : n < 90 ? '80-89' : n < 100 ? '90-99' : '100+';
+}
 export function clean(v, max) {
   return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 }

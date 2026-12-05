@@ -1,5 +1,5 @@
 // Public read: approved player profiles only (pub:<id>, written by an admin approval). Never phones or ages.
-import { j, preflight, placeId } from './_lib.js';
+import { j, preflight, placeId, weightGroup, WEIGHT_AR } from './_lib.js';
 
 const PLACE_AR = { helmeya: 'مركز شباب الحلمية', 'rawd-elfarag': 'مركز شباب روض الفرج', rodelfarag: 'مركز شباب روض الفرج' };
 const LEVEL_AR = { white: 'أبيض', beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم', world: 'عالمي' };
@@ -40,7 +40,7 @@ export async function onRequestGet({ request, env }) {
     days: o.days || '',
     looking_for: LOOK_AR[o.looking_for] || '',
     height: o.height ? ('الطول ' + o.height + ' سم') : '',
-    weight: o.weight ? (o.weight === 'over120' ? 'الوزن أكتر من 120 كجم' : ('الوزن ' + o.weight + ' كجم')) : '',
+    weight: WEIGHT_AR[weightGroup(o.weight)] || '',
     clubs: o.clubs || '',
     venues: (Array.isArray(o.venues) ? o.venues : []).map(v => PLACE_AR[v]).filter(Boolean),
     photo: !!o.photo
