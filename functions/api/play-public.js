@@ -46,6 +46,6 @@ export async function onRequestGet({ request, env }) {
     photo: !!o.photo
   }));
   return new Response(JSON.stringify({ ok: true, count: rows.length, rows }), {
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' }
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' }
   });
 }
