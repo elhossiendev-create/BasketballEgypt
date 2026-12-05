@@ -1,7 +1,7 @@
 // Player saves his own edits after the admin activated his one-time code.
 // Field changes go live at once for a published card; a new photo waits in photonew:<id> for admin approval.
 import { j, preflight, clean, sha256hex } from './_lib.js';
-import { applyFields, applyPhoto, persist, loadRecord } from '../_edit.js';
+import { applyFields, applyPhoto, persist, loadRecord } from './_edit.js';
 
 export async function onRequestOptions({ request }) {
   return preflight(request);

@@ -2,7 +2,7 @@
 // the page issues a one-time code and the request stays inactive until the section admin
 // activates it from the panel. Then the code opens a 45-minute window to edit.
 import { j, preflight, clean, sha256hex } from './_lib.js';
-import { loadRecord } from '../_edit.js';
+import { loadRecord } from './_edit.js';
 
 const PLACE_AR = { helmeya: 'مركز شباب الحلمية', 'rawd-elfarag': 'مركز شباب روض الفرج', rodelfarag: 'مركز شباب روض الفرج' };
 
