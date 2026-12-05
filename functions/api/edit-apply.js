@@ -1,7 +1,9 @@
-// Player saves his own edits after the admin activated his one-time code.
-// Field changes go live at once for a published card; a new photo waits in photonew:<id> for admin approval.
+// Player submits his own edits after a one-time code. Nothing goes live here: the edit is stored
+// as a pending request (papp:<id>) with old -> new per field, and the section admin approves it.
 import { j, preflight, clean, sha256hex } from './_lib.js';
-import { applyFields, applyPhoto, persist, loadRecord, diffProf } from './_edit.js';
+import { applyFields, diffProf, loadRecord } from './_edit.js';
+
+const ALLOWED = ['nick', 'surname', 'place', 'venues', 'level', 'position', 'years', 'days', 'looking_for', 'height', 'weight', 'clubs', 'consentPhoto'];
 
 export async function onRequestOptions({ request }) {
   return preflight(request);
@@ -20,14 +22,13 @@ export async function onRequestPost({ request, env }) {
   if (!id) return j({ ok: false, error: 'الرقم ده مش مسجل عندنا' }, 404);
 
   const raw = await env.REG.get('ereq:' + id);
-  if (!raw) return j({ ok: false, error: 'مفيش طلب تعديل بالرقم ده. اطلب كود من الأول.' }, 404);
+  if (!raw) return j({ ok: false, error: 'مفيش كود شغال بالرقم ده. اطلب كود من الأول.' }, 404);
   let req; try { req = JSON.parse(raw); } catch (e) { return j({ ok: false, error: 'طلب غير صالح' }, 400); }
   if (req.active !== true || (req.expires || 0) < Date.now()) {
-    return j({ ok: false, error: 'الطلب لسه مستني موافقة الإدارة، أو المدة خلصت. اطلب كود جديد.' }, 403);
+    return j({ ok: false, error: 'الكود خلصت مدته. اطلب كود جديد من الصفحة.' }, 403);
   }
   if ((req.tries || 0) >= 8) return j({ ok: false, error: 'محاولات كتير على الكود. اطلب كود جديد.' }, 429);
-  const h = await sha256hex(code);
-  if (h !== req.code_hash) {
+  if ((await sha256hex(code)) !== req.code_hash) {
     req.tries = (req.tries || 0) + 1;
     await env.REG.put('ereq:' + id, JSON.stringify(req));
     return j({ ok: false, error: 'الكود غلط' }, 400);
@@ -37,30 +38,36 @@ export async function onRequestPost({ request, env }) {
   if (!rec) return j({ ok: false, error: 'مفيش تسجيل بالرقم ده' }, 404);
   const { play, prof } = rec;
 
-  // a player can edit his own record a few times a day; more than that is not normal use
+  // a player can send a few edits a day; more than that is not normal use
   const day = new Date().toISOString().slice(0, 10);
   const capKey = 'eself:' + id + ':' + day;
   const usedToday = parseInt(await env.REG.get(capKey) || '0', 10);
-  if (usedToday >= 5) return j({ ok: false, error: 'عدّلت بياناتك كتير النهاردة. جرّب بكرة أو كلّم إدارة القسم.' }, 429);
+  if (usedToday >= 5) return j({ ok: false, error: 'بعته تعديلات كتير النهاردة. جرّب بكرة أو كلّم إدارة القسم.' }, 429);
 
-  const prevProf = JSON.parse(JSON.stringify(prof));
-  const prevPlay = JSON.parse(JSON.stringify(play));
-
-  const a = applyFields(play, prof, d);
+  // validate against copies first, so a bad value never gets stored
+  const tmpPlay = JSON.parse(JSON.stringify(play));
+  const tmpProf = JSON.parse(JSON.stringify(prof));
+  const a = applyFields(tmpPlay, tmpProf, d);
   if (!a.ok) return j({ ok: false, error: a.error }, a.code || 400);
-  const ph = await applyPhoto(env, play, prof, d, { review: true });
-  if (!ph.ok) return j({ ok: false, error: ph.error }, ph.code || 400);
 
-  await persist(env, play, prof);
+  let photo = null;
+  if (typeof d.photo === 'string' && d.photo) {
+    const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(d.photo);
+    if (!m) return j({ ok: false, error: 'الصورة غير صالحة' }, 400);
+    if (m[2].length > 400000) return j({ ok: false, error: 'الصورة كبيرة' }, 400);
+    if (d.consentPhoto !== true) return j({ ok: false, error: 'لازم توافق على ظهور الصورة' }, 400);
+    photo = d.photo;
+  }
+
+  const fields = {};
+  for (const k of ALLOWED) if (Object.prototype.hasOwnProperty.call(d, k)) fields[k] = d[k];
+  const changes = diffProf(prof, tmpProf);
+  if (!changes.length && !photo) return j({ ok: false, error: 'مفيش أي تغيير في البيانات' }, 400);
+
+  const pending = { id, ts: Date.now(), fields, changes, photo, phone_last4: digits.slice(-4) };
+  await env.REG.put('papp:' + id, JSON.stringify(pending));
   await env.REG.delete('ereq:' + id);   // the code is single use
   await env.REG.put(capKey, String(usedToday + 1), { expirationTtl: 60 * 60 * 30 });
 
-  // change log for the admin panel: what changed, from what, and the record as it was (for revert)
-  const changes = diffProf(prevProf, prof);
-  if (changes.length) {
-    const ts = Date.now();
-    await env.REG.put('elog:' + id + ':' + ts, JSON.stringify({ id, ts, by: 'player', changes, prev: { prof: prevProf, play: prevPlay } }),
-      { expirationTtl: 90 * 24 * 60 * 60 });
-  }
-  return j({ ok: true, photo_pending: !!prof.photo_pending, published: prof.status === 'approved', changes: changes.length });
+  return j({ ok: true, pending: true, changes: changes.length, has_photo: !!photo });
 }

@@ -82,6 +82,11 @@ small{color:#6b7280}
 <p id="pcount" style="margin:0 0 10px;font-weight:700"></p>
 <div class="scroll"><table id="ptbl"><thead><tr><th>التاريخ</th><th>المكان</th><th>الاسم</th><th>الموبايل</th><th>الفئة العمرية</th><th>المستوى</th><th>ملاحظة</th><th>البروفايل</th><th></th></tr></thead><tbody></tbody></table></div>
 </div>
+<div class="card hide" id="pendBox">
+  <p style="margin:0 0 10px;font-weight:700">تعديلات مستنية موافقتك</p>
+  <p style="margin:0 0 8px"><small>اللاعب عدّل بياناته بنفسه بكود الموبايل. مفيش حاجة بتظهر على الموقع غير لما تدوس «موافق». «ارفض» بيسيب البروفايل زي ما هو.</small></p>
+  <div id="pendBody" style="font-size:14px;line-height:1.9"></div>
+</div>
 <div class="card hide" id="reqBox">
   <p style="margin:0 0 10px;font-weight:700">سجل تعديلات اللاعبين</p>
   <p style="margin:0 0 8px"><small>كل تعديل عمله لاعب بنفسه من صفحة «عدّل بروفايلك» بيتسجل هنا: مين، إمتى، وإيه اللي اتغير من كذا لكذا. زر «رجّع» بيرجع البروفايل زي ما كان قبل التعديل ده.</small></p>
@@ -307,6 +312,37 @@ small{color:#6b7280}
     if(v===''||v==null)return '—';
     return VAL[v]||v;
   }
+  function loadPend(){
+    req('/play-edits').then(function(r){
+      var box=$('pendBody');
+      if(!(r.j&&r.j.ok)){box.textContent='تعذر تحميل التعديلات: '+explain(r);$('pendBox').classList.remove('hide');return;}
+      if(!r.j.rows.length){box.textContent='مفيش تعديلات مستنية.';$('pendBox').classList.remove('hide');return;}
+      box.innerHTML='';
+      r.j.rows.forEach(function(q){
+        var d=document.createElement('div');
+        d.style.cssText='border:1px solid #eee;border-radius:10px;padding:8px 10px;margin:0 0 8px';
+        var when=new Date(q.ts).toLocaleString('ar-EG',{timeZone:'Africa/Cairo'});
+        var lines=q.changes.map(function(c){return (FL[c.f]||c.f)+': '+show(c.from)+' ← <b>'+show(c.to)+'</b>';}).join(' — ');
+        if(q.has_photo)lines+=(lines?' — ':'')+'صورة جديدة';
+        d.innerHTML='<div><b>'+(q.name||'')+'</b> — <span dir="ltr">'+(q.phone||'')+'</span> — '+(q.place||'')+'</div>'+
+                    '<div style="color:#6b7280;font-size:12.5px">'+when+'</div>'+
+                    '<div style="margin:4px 0 0">'+lines+'</div>';
+        var row=document.createElement('div');row.className='row';
+        function b2(t,fn,color){var x=document.createElement('button');x.className='s';x.textContent=t;x.style.color=color;x.style.borderColor=color;x.onclick=fn;row.appendChild(x);row.appendChild(document.createTextNode(' '));}
+        b2('موافق',function(){
+          req('/play-edits',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:q.id,action:'approve'})})
+            .then(function(x){if(x.j&&x.j.ok){msg('اتوافق عليه وظهر على الموقع.','#15803d');loadPlay();loadPend();loadLog();}else msg(explain(x),'#b91c1c');});
+        },'#15803d');
+        b2('ارفض',function(){
+          req('/play-edits',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:q.id,action:'reject'})})
+            .then(function(x){if(x.j&&x.j.ok){msg('اترفض. البروفايل زي ما هو.','#15803d');loadPend();}else msg(explain(x),'#b91c1c');});
+        },'#b91c1c');
+        d.appendChild(row);box.appendChild(d);
+      });
+      $('pendBox').classList.remove('hide');
+    });
+  }
+
   function loadLog(){
     req('/edit-log').then(function(r){
       var box=$('reqBody');
@@ -353,7 +389,7 @@ small{color:#6b7280}
   }
   function loadPlay(){
     req('/play-list').then(function(r){
-      if(r.j&&r.j.ok){ $('playCsvBtn').disabled=false; renderPlay(r.j.rows); loadLog(); }
+      if(r.j&&r.j.ok){ $('playCsvBtn').disabled=false; renderPlay(r.j.rows); loadPend(); loadLog(); }
       else { $('pcount').textContent='تعذر تحميل تسجيلات اللعب: '+explain(r); $('playBox').classList.remove('hide'); }
     });
   }
