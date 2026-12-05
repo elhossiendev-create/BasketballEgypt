@@ -15,6 +15,7 @@ export function card(prof) {
     position: prof.position, years: prof.years, days: prof.days, looking_for: prof.looking_for,
     height: prof.height || '', weight: prof.weight || '', clubs: prof.clubs || '',
     venues: Array.isArray(prof.venues) ? prof.venues : [],
+    note: prof.note || '',
     photo: !!prof.photo
   };
 }

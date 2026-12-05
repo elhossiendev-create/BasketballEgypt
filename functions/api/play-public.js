@@ -50,6 +50,9 @@ export async function onRequestGet({ request, env }) {
   // like counters live in their own keys so a tap writes one small value, never the profile
   const lk = await Promise.all(rows.map(r => env.REG.get('plike:player:' + r.id).catch(() => null)));
   rows.forEach((r, i) => { r.likes = Math.max(0, parseInt(lk[i] || '0', 10) || 0); });
+  // profiles published before the note field existed: read the note from the live record
+  const nb = await Promise.all(rows.map(r => r.note ? null : env.REG.get('play:' + r.id).catch(() => null)));
+  rows.forEach((r, i) => { if (!r.note && nb[i]) { try { r.note = JSON.parse(nb[i]).note || ''; } catch (e) {} } });
   return new Response(JSON.stringify({ ok: true, count: rows.length, rows }), {
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' }
   });
