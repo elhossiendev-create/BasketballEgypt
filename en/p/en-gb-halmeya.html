@@ -2605,6 +2605,12 @@ Get back into basketball
 .gpshare{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .gpshare a,.gpshare button{border:2px solid #1B2A41;background:#fff;color:#1B2A41;border-radius:10px;padding:9px 14px;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
 .gpshare a.wa{border-color:#25D366;color:#128C4A}
+.gplikebtn{display:inline-flex;align-items:center;gap:6px;border:2px solid #E8590C;background:#fff;color:#E8590C;border-radius:999px;padding:7px 15px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+.gplikebtn.on{background:#E8590C;color:#fff}
+.gplikebtn[disabled]{opacity:.6}
+.gplikebtn .gpheart{font-size:17px;line-height:1}
+.gplikebtn.small{padding:3px 11px;font-size:13px;margin-top:7px}
+.gplike{margin:14px 0 0}
 </style><nav class="gbcrumbs" aria-label="Breadcrumb"><a href="../../en/index.html">Home</a> / <a href="en-get-back-into-basketball.html">Return to Basketball</a> / <a href="en-gb-venues.html">Places and times</a> / <a href="#">Helmeya Youth Center</a></nav><div class="gbhero"><h1>Return to Basketball – Helmeya Youth Center</h1><p>The time at Helmeya Youth Center, news for the place, and the players who play there.</p></div><nav class="gbtabs" aria-label="Return to Basketball sections"><a href="en-get-back-into-basketball.html">Overview</a><a href="gb-news.html">News</a><a href="gb-venues.html" class="on">Places & times</a><a href="gb-players.html">Player profiles</a><a href="gb-register.html">Sign up</a></nav><div class="gbcard"><h3>Time</h3><p style="font-size:18px;margin:0 0 4px"><b>Friday 10:00 pm</b></p><div class="gbmeta">Friendly play · 18–50 years · Fixed time · last updated 5 December 2026</div><p style="margin:12px 0 0"><a class="gbbtn" href="en-gb-register.html?place=helmeya">Sign up with this group</a></p></div><div class="gbcard" id="rsvp" data-place="helmeya" data-day="Friday" data-time="10:00 pm"><h3>Coming next week?</h3><p style="margin:0 0 6px"><b id="rsvp-count">Counting…</b></p><p class="gbmeta" style="margin:0 0 8px">Attendance is confirmed with the mobile number you signed up with, and nobody can answer for someone else. The number is never shown; only the number of players coming is public.</p><div class="row2"><div><label for="rsvp-phone">Mobile you signed up with</label><input type="tel" id="rsvp-phone" maxlength="20" inputmode="tel" placeholder="01xxxxxxxxx"></div><div><label>Your answer</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="gbbtn" data-a="yes">Coming</button><button type="button" class="gbbtn sec" data-a="no">Not coming</button></div></div></div><p class="pmsg" id="rsvp-msg"></p></div><script>(function(){var b=document.getElementById('rsvp');if(!b||b.dataset.init)return;b.dataset.init=1;
 var place=b.getAttribute('data-place'),day=b.getAttribute('data-day'),time=b.getAttribute('data-time'),cnt=document.getElementById('rsvp-count'),msg=document.getElementById('rsvp-msg');
 function fmt(j){if(!j||typeof j.yes==='undefined')return;cnt.textContent=(j.yes===0)?('No one has confirmed yet for '+day):((j.yes===1)?('1 player coming on '+day):(j.yes+' players coming on '+day));}
@@ -2639,10 +2645,27 @@ fetch('https://basket-egypt.pages.dev/api/play-public'+(place?'?place='+encodeUR
    if(r.clubs)t.push('<span class="gbtag">'+esc(r.clubs)+'</span>');
    if(r.venues&&r.venues.length)r.venues.forEach(function(v){t.push('<span class="gbtag">'+esc(v)+'</span>')});
    var pl=(document.documentElement.lang==='en'?'en-gb-player.html':'gb-player.html');
+   var was=liked(r.id);
    return '<div class="gbpl"><div class="gbav">'+ph+'</div><div><b><a class="gbplname" href="'+pl+'?id='+encodeURIComponent(r.id)+'">'+esc(r.nick)+(r.surname?' '+esc(r.surname):'')+'</a></b>'
-     +'<div class="gbmeta">'+esc(r.place||'')+'</div><div style="margin-top:4px">'+t.join('')+'</div></div></div>';
+     +'<div class="gbmeta">'+esc(r.place||'')+'</div><div style="margin-top:4px">'+t.join('')+'</div>'
+     +'<button type="button" class="gplikebtn small'+(was?' on':'')+'" data-like="'+esc(r.id)+'" aria-pressed="'+(was?'true':'false')+'"><span class="gpheart">♥</span> <span class="gpliken">'+(Number(r.likes)||0)+'</span></button>'
+     +'</div></div>';
   }).join('');
  }).catch(function(){});
+function liked(id){try{return localStorage.getItem('gblike:'+id)==='1'}catch(e){return false}}
+box.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest?e.target.closest('[data-like]'):null;if(!b||b.disabled)return;
+ e.preventDefault();
+ var id=b.getAttribute('data-like'),on=!b.classList.contains('on');
+ b.disabled=true;
+ fetch('https://basket-egypt.pages.dev/api/like',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:id,on:on})})
+  .then(function(r){return r.json()}).then(function(o){
+   if(o&&o.ok){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+    var n=b.querySelector('.gpliken');if(n)n.textContent=o.likes;
+    try{if(on)localStorage.setItem('gblike:'+id,'1');else localStorage.removeItem('gblike:'+id)}catch(e){}}
+   b.disabled=false;})
+  .catch(function(){b.disabled=false});
+});
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 })();</script><p><a href="en-gb-venues.html" style="color:#E8590C;font-weight:700">All places and times</a></p></div><div class='post-bottom'>
 <div class='post-footer float-container'>

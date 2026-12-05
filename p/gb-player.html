@@ -227,6 +227,12 @@ Egy Basketball - كرة السلة في مصر
 .gpshare{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .gpshare a,.gpshare button{border:2px solid #1B2A41;background:#fff;color:#1B2A41;border-radius:10px;padding:9px 14px;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
 .gpshare a.wa{border-color:#25D366;color:#128C4A}
+.gplikebtn{display:inline-flex;align-items:center;gap:6px;border:2px solid #E8590C;background:#fff;color:#E8590C;border-radius:999px;padding:7px 15px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+.gplikebtn.on{background:#E8590C;color:#fff}
+.gplikebtn[disabled]{opacity:.6}
+.gplikebtn .gpheart{font-size:17px;line-height:1}
+.gplikebtn.small{padding:3px 11px;font-size:13px;margin-top:7px}
+.gplike{margin:14px 0 0}
 </style><div class="gbhero"><h1>بروفايل لاعب</h1><p>اللي وافق صاحب البروفايل إنه يظهر: المكان والمستوى والمركز والأيام المتاحة وأماكن اللعب. من غير موبايل ولا اسم كامل ولا سن.</p></div><div id="gpp"></div><script>(function(){
 var box=document.getElementById('gpp');if(!box)return;
 var en=document.documentElement.lang==='en';
@@ -253,6 +259,7 @@ fetch('https://basket-egypt.pages.dev/api/play-public',{credentials:'omit',cache
   var url='https://egybasketball.com'+(en?'/en/p/en-gb-player.html':'/p/gb-player.html')+'?id='+encodeURIComponent(id);
   var av=r.photo?'<img src="https://basket-egypt.pages.dev/api/photo?id='+encodeURIComponent(id)+'" alt="'+esc(nm)+'" loading="eager">':esc(nm.slice(0,1));
   var ven=(r.venues&&r.venues.length)?r.venues.join(en?', ':'، '):'';
+  var lk=false;try{lk=localStorage.getItem('gblike:'+id)==='1'}catch(e){}
   var rowshtml=row(T.place,r.place)+row(T.level,r.level)+row(T.pos,r.position)+row(T.since,r.years)
    +row(T.days,r.days)+row(T.look,r.looking_for)+row(T.height,r.height?r.height+' '+T.cm:'')
    +row(T.weight,r.weight)+row(T.clubs,r.clubs)+row(T.venues,ven);
@@ -264,7 +271,9 @@ fetch('https://basket-egypt.pages.dev/api/play-public',{credentials:'omit',cache
    +'<a target="_blank" rel="nofollow noopener" href="https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(nm)+'">'+(en?'Telegram':'تيليجرام')+'</a>'
    +'<button type="button" id="gpcopy">'+esc(T.copy)+'</button></div>';
   box.innerHTML='<div class="gpprof"><div class="gphead"><div class="gpav">'+av+'</div><div><h1 class="gpname">'+esc(nm)+'</h1>'
-   +(r.place?'<p class="gpplace">'+esc(r.place)+'</p>':'')+'</div></div><div class="gprows">'+rowshtml+'</div>'+sh+'</div>';
+   +(r.place?'<p class="gpplace">'+esc(r.place)+'</p>':'')+'</div></div>'
+   +'<div class="gplike"><button type="button" class="gplikebtn'+(lk?' on':'')+'" id="gplikeb" aria-pressed="'+(lk?'true':'false')+'"><span class="gpheart">♥</span> <span id="gpliken">'+(Number(r.likes)||0)+'</span></button></div>'
+   +'<div class="gprows">'+rowshtml+'</div>'+sh+'</div>';
   document.title=nm+' | Egy Basketball';
   setmeta('og:title',nm+' | Egy Basketball');
   setmeta('og:description',(en?'Player profile: ':'بروفايل لاعب: ')+(r.place||'')+(r.level?' — '+r.level:''));
@@ -273,6 +282,18 @@ fetch('https://basket-egypt.pages.dev/api/play-public',{credentials:'omit',cache
    var done=function(){cb.textContent=T.copied;setTimeout(function(){cb.textContent=T.copy},1800)};
    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){window.prompt(T.copy,url)})}
    else{window.prompt(T.copy,url)}
+  });
+  var lkb=document.getElementById('gplikeb');
+  if(lkb)lkb.addEventListener('click',function(){
+   if(lkb.disabled)return;lkb.disabled=true;
+   var on=!lkb.classList.contains('on');
+   fetch('https://basket-egypt.pages.dev/api/like',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:id,on:on})})
+    .then(function(x){return x.json()}).then(function(o){
+      if(o&&o.ok){lkb.classList.toggle('on',on);lkb.setAttribute('aria-pressed',on?'true':'false');
+       var n2=document.getElementById('gpliken');if(n2)n2.textContent=o.likes;
+       try{if(on)localStorage.setItem('gblike:'+id,'1');else localStorage.removeItem('gblike:'+id)}catch(e){}}
+      lkb.disabled=false;})
+    .catch(function(){lkb.disabled=false});
   });
  }).catch(function(){box.innerHTML='<div class="gpprof"><p class="gbmeta" style="margin:0">'+esc(T.miss)+'</p></div>'});
 })();</script><p><a class="gbbtn sec" href="gb-players.html">← كل اللاعبين</a></p><script>if(!window.__nsh){window.__nsh=1;document.addEventListener('click',function(e){var b=e.target.closest('.nsh .cp');if(!b)return;var t=(b.dataset.t?b.dataset.t+'\n':'')+b.dataset.u;function ok(){var o=b.dataset.l;b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=o},1800)}function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(_){}x.remove();ok()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}})}</script></div><div class='post-bottom'>

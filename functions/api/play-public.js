@@ -46,6 +46,9 @@ export async function onRequestGet({ request, env }) {
     venues: (Array.isArray(o.venues) ? o.venues : []).map(v => PLACE_AR[v]).filter(Boolean),
     photo: !!o.photo
   }));
+  // like counters live in their own keys so a tap writes one small value, never the profile
+  const lk = await Promise.all(rows.map(r => env.REG.get('likes:' + r.id).catch(() => null)));
+  rows.forEach((r, i) => { r.likes = Math.max(0, parseInt(lk[i] || '0', 10) || 0); });
   return new Response(JSON.stringify({ ok: true, count: rows.length, rows }), {
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' }
   });

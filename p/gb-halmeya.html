@@ -227,6 +227,12 @@ Egy Basketball - كرة السلة في مصر
 .gpshare{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .gpshare a,.gpshare button{border:2px solid #1B2A41;background:#fff;color:#1B2A41;border-radius:10px;padding:9px 14px;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
 .gpshare a.wa{border-color:#25D366;color:#128C4A}
+.gplikebtn{display:inline-flex;align-items:center;gap:6px;border:2px solid #E8590C;background:#fff;color:#E8590C;border-radius:999px;padding:7px 15px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+.gplikebtn.on{background:#E8590C;color:#fff}
+.gplikebtn[disabled]{opacity:.6}
+.gplikebtn .gpheart{font-size:17px;line-height:1}
+.gplikebtn.small{padding:3px 11px;font-size:13px;margin-top:7px}
+.gplike{margin:14px 0 0}
 </style><nav class="gbcrumbs" aria-label="مسار التنقل"><a href="../index.html">الرئيسية</a> ← <a href="get-back-into-basketball.html">ارجع للعب</a> ← <a href="gb-venues.html">أماكن ومواعيد</a> ← <a href="#">مركز شباب الحلمية</a></nav><div class="gbhero"><h1>ارجع للعب – مركز شباب الحلمية</h1><p>موعد اللعب في مركز شباب الحلمية، وأخبار المكان، واللاعبين اللي بيلعبوا فيه.</p></div><nav class="gbtabs" aria-label="أقسام ارجع للعب"><a href="get-back-into-basketball.html">نظرة عامة</a><a href="gb-news.html">أخبار</a><a href="gb-venues.html" class="on">أماكن ومواعيد</a><a href="gb-players.html">بروفايلات اللاعبين</a><a href="gb-register.html">سجّل للعب</a></nav><div class="gbcard"><h3>الموعد</h3><p style="font-size:18px;margin:0 0 4px"><b>الجمعة 10:00 مساءً</b></p><div class="gbmeta">لعب ودي · 18–50 سنة · موعد ثابت · آخر تحديث 5 ديسمبر 2026</div><p style="margin:12px 0 0"><a class="gbbtn" href="gb-register.html?place=helmeya">سجّل مع المجموعة دي</a></p></div><div class="gbcard" id="rsvp" data-place="helmeya" data-day="الجمعة" data-time="10:00 مساءً"><h3>جاي الأسبوع الجاي؟</h3><p style="margin:0 0 6px"><b id="rsvp-count">بنحسب…</b></p><p class="gbmeta" style="margin:0 0 8px">الحضور بيتأكد برقم الموبايل اللي سجلت بيه، ومحدش يقدر يرد عن حد تاني. الرقم مش بيظهر على الموقع، والظاهر بس عدد اللاعبين الجايين.</p><div class="row2"><div><label for="rsvp-phone">الموبايل اللي سجلت بيه</label><input type="tel" id="rsvp-phone" maxlength="20" inputmode="tel" placeholder="01xxxxxxxxx"></div><div><label>ردك</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="gbbtn" data-a="yes">جاي</button><button type="button" class="gbbtn sec" data-a="no">مش جاي</button></div></div></div><p class="pmsg" id="rsvp-msg"></p></div><script>(function(){var b=document.getElementById('rsvp');if(!b||b.dataset.init)return;b.dataset.init=1;
 var place=b.getAttribute('data-place'),day=b.getAttribute('data-day'),time=b.getAttribute('data-time'),cnt=document.getElementById('rsvp-count'),msg=document.getElementById('rsvp-msg');
 function fmt(j){if(!j||typeof j.yes==='undefined')return;cnt.textContent=(j.yes===0)?('لسه محدش أكد على '+day):((j.yes===1)?('لاعب واحد جاي '+day):(j.yes+' لاعبين جايين '+day));}
@@ -261,10 +267,27 @@ fetch('https://basket-egypt.pages.dev/api/play-public'+(place?'?place='+encodeUR
    if(r.clubs)t.push('<span class="gbtag">'+esc(r.clubs)+'</span>');
    if(r.venues&&r.venues.length)r.venues.forEach(function(v){t.push('<span class="gbtag">'+esc(v)+'</span>')});
    var pl=(document.documentElement.lang==='en'?'en-gb-player.html':'gb-player.html');
+   var was=liked(r.id);
    return '<div class="gbpl"><div class="gbav">'+ph+'</div><div><b><a class="gbplname" href="'+pl+'?id='+encodeURIComponent(r.id)+'">'+esc(r.nick)+(r.surname?' '+esc(r.surname):'')+'</a></b>'
-     +'<div class="gbmeta">'+esc(r.place||'')+'</div><div style="margin-top:4px">'+t.join('')+'</div></div></div>';
+     +'<div class="gbmeta">'+esc(r.place||'')+'</div><div style="margin-top:4px">'+t.join('')+'</div>'
+     +'<button type="button" class="gplikebtn small'+(was?' on':'')+'" data-like="'+esc(r.id)+'" aria-pressed="'+(was?'true':'false')+'"><span class="gpheart">♥</span> <span class="gpliken">'+(Number(r.likes)||0)+'</span></button>'
+     +'</div></div>';
   }).join('');
  }).catch(function(){});
+function liked(id){try{return localStorage.getItem('gblike:'+id)==='1'}catch(e){return false}}
+box.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest?e.target.closest('[data-like]'):null;if(!b||b.disabled)return;
+ e.preventDefault();
+ var id=b.getAttribute('data-like'),on=!b.classList.contains('on');
+ b.disabled=true;
+ fetch('https://basket-egypt.pages.dev/api/like',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:id,on:on})})
+  .then(function(r){return r.json()}).then(function(o){
+   if(o&&o.ok){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+    var n=b.querySelector('.gpliken');if(n)n.textContent=o.likes;
+    try{if(on)localStorage.setItem('gblike:'+id,'1');else localStorage.removeItem('gblike:'+id)}catch(e){}}
+   b.disabled=false;})
+  .catch(function(){b.disabled=false});
+});
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 })();</script><p><a href="gb-venues.html" style="color:#E8590C;font-weight:700">كل الأماكن والمواعيد</a></p><script>if(!window.__nsh){window.__nsh=1;document.addEventListener('click',function(e){var b=e.target.closest('.nsh .cp');if(!b)return;var t=(b.dataset.t?b.dataset.t+'\n':'')+b.dataset.u;function ok(){var o=b.dataset.l;b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=o},1800)}function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(_){}x.remove();ok()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}})}</script></div><div class='post-bottom'>
 <div class='post-footer float-container'>
