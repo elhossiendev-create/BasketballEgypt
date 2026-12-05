@@ -248,7 +248,7 @@ fetch('https://basket-egypt.pages.dev/api/play-public',{credentials:'omit',cache
  .then(function(r){return r.json()}).then(function(j){
   var rows=(j&&j.rows)||[],r=null,i;for(i=0;i<rows.length;i++){if(rows[i].id===id){r=rows[i];break}}
   if(!r){box.innerHTML='<div class="gpprof"><h1 class="gpname">'+esc(T.miss)+'</h1><p class="gbmeta">'+esc(T.missp)+'</p></div>'
-    +'<p><a class="gbbtn sec" href="'+(en?'en-gb-players.html':'gb-players.html')+'">← '+esc(T.back)+'</a></p>';return}
+;return}
   var nm=((r.nick||'')+(r.surname?' '+r.surname:'')).replace(/\s+/g,' ').trim()||(en?'Player':'لاعب');
   var url='https://egybasketball.com'+(en?'/en/p/en-gb-player.html':'/p/gb-player.html')+'?id='+encodeURIComponent(id);
   var av=r.photo?'<img src="https://basket-egypt.pages.dev/api/photo?id='+encodeURIComponent(id)+'" alt="'+esc(nm)+'" loading="eager">':esc(nm.slice(0,1));
@@ -264,8 +264,7 @@ fetch('https://basket-egypt.pages.dev/api/play-public',{credentials:'omit',cache
    +'<a target="_blank" rel="nofollow noopener" href="https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(nm)+'">'+(en?'Telegram':'تيليجرام')+'</a>'
    +'<button type="button" id="gpcopy">'+esc(T.copy)+'</button></div>';
   box.innerHTML='<div class="gpprof"><div class="gphead"><div class="gpav">'+av+'</div><div><h1 class="gpname">'+esc(nm)+'</h1>'
-   +(r.place?'<p class="gpplace">'+esc(r.place)+'</p>':'')+'</div></div><div class="gprows">'+rowshtml+'</div>'+sh+'</div>'
-   +'<p><a class="gbbtn sec" href="'+(en?'en-gb-players.html':'gb-players.html')+'">← '+esc(T.back)+'</a></p>';
+   +(r.place?'<p class="gpplace">'+esc(r.place)+'</p>':'')+'</div></div><div class="gprows">'+rowshtml+'</div>'+sh+'</div>';
   document.title=nm+' | Egy Basketball';
   setmeta('og:title',nm+' | Egy Basketball');
   setmeta('og:description',(en?'Player profile: ':'بروفايل لاعب: ')+(r.place||'')+(r.level?' — '+r.level:''));
