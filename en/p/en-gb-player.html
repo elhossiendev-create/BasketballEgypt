@@ -2639,7 +2639,7 @@ fetch('https://basket-egypt.pages.dev/api/play-public',{credentials:'omit',cache
   var ven=(r.venues&&r.venues.length)?r.venues.join(en?', ':'، '):'';
   var lk=false;try{lk=localStorage.getItem('gblike:'+id)==='1'}catch(e){}
   var rowshtml=row(T.place,r.place)+row(T.level,r.level)+row(T.pos,r.position)+row(T.since,r.years)
-   +row(T.days,r.days)+row(T.look,r.looking_for)+row(T.height,r.height?r.height+' '+T.cm:'')
+   +row(T.days,r.days)+row(T.look,r.looking_for)+row(T.height,r.height)
    +row(T.weight,r.weight)+row(T.clubs,r.clubs)+row(T.note,r.note)+row(T.venues,ven);
   var q=encodeURIComponent(nm+' '+url);
   var sh='<div class="gpshare">'
