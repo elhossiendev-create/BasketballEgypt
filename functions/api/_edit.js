@@ -125,6 +125,7 @@ export async function approvePendingPhoto(env, prof, play) {
 
 export async function persist(env, play, prof) {
   play.nick = prof.nick;
+  if (prof.note_ok === true) play.note_ok = true; else delete play.note_ok;
   play.updated_at = new Date().toISOString();
   await env.REG.put('play:' + prof.id, JSON.stringify(play));
   await env.REG.put('prof:' + prof.id, JSON.stringify(prof));

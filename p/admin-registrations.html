@@ -206,7 +206,13 @@ small{color:#6b7280}
       var pc=td(st+(r.profile_photo?' · بصورة':'')+(ex?' — '+ex:''),'البروفايل');
       if(r.profile_status==='approved')pc.style.color='#15803d';
       var a=td('');
+      if(r.note){var sp=document.createElement('span');sp.textContent=(r.note_ok===true?'الملاحظة ظاهرة':'الملاحظة مخفية');sp.style.cssText='display:block;margin:0 0 4px;font-size:12px;font-weight:800;color:'+(r.note_ok===true?'#15803d':'#b45309');a.appendChild(sp);}
       function btn(txt,fn,color){var x=document.createElement('button');x.className='s';x.textContent=txt;if(color){x.style.color=color;x.style.borderColor=color;}x.onclick=fn;a.appendChild(x);a.appendChild(document.createTextNode(' '));}
+      if(r.note)btn(r.note_ok===true?'إخفاء الملاحظة':'إظهار الملاحظة',function(){
+        var on=!(r.note_ok===true);
+        req('/play-update',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,note_ok:on})})
+          .then(function(x){if(x.j&&x.j.ok){loadPlay();msg(on?'الملاحظة بقت ظاهرة على الموقع.':'الملاحظة اتخفت من الموقع.','#15803d');}else msg(explain(x),'#b91c1c');});
+      }, r.note_ok===true?'#b45309':'#15803d');
       btn('تعديل',function(){openEdit(r);},'#1B2A41');
       if(r.photo_pending)btn('اعتمد الصورة',function(){
         req('/play-update',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,approvePhoto:true})})

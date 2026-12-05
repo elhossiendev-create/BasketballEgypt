@@ -34,6 +34,7 @@ export async function onRequestGet({ request, env }) {
       nick: prof ? prof.nick : '',
       surname: prof ? (prof.surname || '') : (r.surname || ''),
       profile_status: prof ? prof.status : '',
+      note_ok: (prof && prof.note_ok === true) || r.note_ok === true,
       profile_photo: prof ? !!prof.photo : false,
       photo_pending: prof ? !!prof.photo_pending : false,
       height: prof ? (prof.height || '') : '',
