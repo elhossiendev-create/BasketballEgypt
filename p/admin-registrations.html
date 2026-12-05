@@ -70,6 +70,7 @@ small{color:#6b7280}
     <th>التاريخ</th><th>الاسم</th><th>النوع</th><th>المحافظة</th><th>التواصل</th><th>البريد</th><th>نبذة</th><th></th>
   </tr></thead><tbody></tbody></table></div>
 </div>
+<div class="card hide" id="rsvpBox"><p id="rsvpTitle" style="margin:0 0 10px;font-weight:700">حضور الأسبوع</p><div id="rsvpBody" style="font-size:14px;line-height:1.9"></div></div>
 <div class="card hide" id="playBox">
 <p id="pcount" style="margin:0 0 10px;font-weight:700"></p>
 <div class="scroll"><table id="ptbl"><thead><tr><th>التاريخ</th><th>المكان</th><th>الاسم</th><th>الموبايل</th><th>الفئة العمرية</th><th>المستوى</th><th>ملاحظة</th><th>البروفايل</th><th></th></tr></thead><tbody></tbody></table></div>
@@ -178,6 +179,21 @@ small{color:#6b7280}
     });
     $('playBox').classList.remove('hide');
   }
+  function loadRsvp(){
+    req('/rsvp-list').then(function(r){
+      var box=$('rsvpBox'),body=$('rsvpBody');
+      if(!(r.j&&r.j.ok)){body.textContent='تعذر تحميل الحضور: '+explain(r);box.classList.remove('hide');return;}
+      var html='';
+      Object.keys(r.j.places).forEach(function(k){
+        var p=r.j.places[k];
+        html+='<div style="margin:0 0 12px"><b>'+p.place_ar+' — '+p.day_ar+' '+p.week+'</b><br>جاي: '+p.yes+' | مش جاي: '+p.no;
+        if(p.rows.length){html+='<ul style="margin:6px 0 0;padding-inline-start:18px">'+p.rows.map(function(x){
+          return '<li>'+x.name+' — <span dir="ltr">'+x.phone+'</span> — '+(x.answer==='yes'?'جاي':'مش جاي')+'</li>';}).join('')+'</ul>';}
+        html+='</div>';
+      });
+      body.innerHTML=html;box.classList.remove('hide');
+    });
+  }
   function loadPlay(){
     req('/play-list').then(function(r){
       if(r.j&&r.j.ok){ $('playCsvBtn').disabled=false; renderPlay(r.j.rows); }
@@ -194,6 +210,7 @@ small{color:#6b7280}
         msg('تم الدخول. عدد التسجيلات: '+r.j.count,'#15803d');
         render(r.j.rows);
         loadPlay();
+        loadRsvp();
       }else{msg(explain(r),'#b91c1c');}
     });
   }

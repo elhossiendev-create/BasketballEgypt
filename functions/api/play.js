@@ -2,7 +2,7 @@
 // Stores one KV record per sign-up under play:<id>. Optional profile goes to prof:<id> (pending review),
 // the photo to photo:<id>, and only an admin-approved card is copied to pub:<id> (what /api/play-public serves).
 // Free Cloudflare Pages Function, same REG namespace as /api/register.
-import { j, preflight, clean } from './_lib.js';
+import { j, preflight, clean, sha256hex } from './_lib.js';
 
 const PLACES = ['helmeya', 'rodelfarag'];
 const AGES = ['18-24', '25-34', '35-44', '45+'];
@@ -73,6 +73,9 @@ export async function onRequestPost({ request, env }) {
     ip: ip.slice(0, 45)
   };
   await env.REG.put('play:' + id, JSON.stringify(rec));
+  // phone index for weekly RSVP (hashed; the raw number is never used as a key)
+  const digits = phone.replace(/[^0-9]/g, '');
+  if (digits.length >= 8) await env.REG.put('byphone:' + (await sha256hex(digits)), id);
 
   if (cProfile) {
     const nick = name.split(/\s+/)[0].slice(0, 30);
