@@ -35,6 +35,13 @@ small{color:#6b7280}
  tbody td:last-child{justify-content:flex-end}
  tbody td:last-child:before{content:""}
 }
+.ef{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ef .full{grid-column:1/-1}
+.ef label{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
+.ef input[type=text],.ef input[type=number],.ef select,.ef textarea{width:100%;padding:10px;border:1px solid #c9c2b6;border-radius:10px;font-size:15px;background:#fff;font-family:inherit}
+.ef textarea{min-height:70px}
+.ef .ckx{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13.5px;margin:2px 0}
+@media(max-width:640px){.ef{grid-template-columns:1fr}}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.nav a{flex:1 1 140px;text-align:center;padding:13px 16px;border-radius:10px;font-weight:700;text-decoration:none;background:#1B2A41;color:#fff}.nav a.o{background:#E8590C}
 </style>
 <link rel="canonical" href="https://egybasketball.com/p/admin-registrations.html">
@@ -74,6 +81,40 @@ small{color:#6b7280}
 <div class="card hide" id="playBox">
 <p id="pcount" style="margin:0 0 10px;font-weight:700"></p>
 <div class="scroll"><table id="ptbl"><thead><tr><th>التاريخ</th><th>المكان</th><th>الاسم</th><th>الموبايل</th><th>الفئة العمرية</th><th>المستوى</th><th>ملاحظة</th><th>البروفايل</th><th></th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="card hide" id="reqBox">
+  <p style="margin:0 0 10px;font-weight:700">طلبات تعديل من اللاعبين</p>
+  <p class="gbmeta" style="margin:0 0 8px"><small>اللاعب بيكتب موبايله في صفحة «عدّل بروفايلك» فيطلعله كود. مفيش حاجة بتتفتح غير لما تفعّل الطلب من هنا، والكود بيشتغل 45 دقيقة وبمرة واحدة.</small></p>
+  <div id="reqBody" style="font-size:14px;line-height:1.9"></div>
+</div>
+<div class="card hide" id="editBox">
+  <h2 style="font-size:17px;margin:0 0 4px">تعديل البروفايل</h2>
+  <p style="margin:0 0 12px"><small id="eWho"></small></p>
+  <div class="ef">
+    <div><label for="e-nick">الاسم الأول (الظاهر على الكارت)</label><input type="text" id="e-nick" maxlength="30"></div>
+    <div><label for="e-surname">اسم الأب أو اللقب</label><input type="text" id="e-surname" maxlength="20"></div>
+    <div><label for="e-place">المكان الأساسي</label><select id="e-place"></select></div>
+    <div><label for="e-status">حالة البروفايل</label><select id="e-status">
+      <option value="approved">منشور على الموقع</option>
+      <option value="pending">مستني مراجعة (مش منشور)</option>
+      <option value="hidden">متشال من الموقع</option></select></div>
+    <div class="full"><label>أماكن إضافية بيلعب فيها</label><div id="e-venues" style="display:flex;gap:14px;flex-wrap:wrap"></div></div>
+    <div><label for="e-level">المستوى</label><select id="e-level"></select></div>
+    <div><label for="e-pos">المركز</label><select id="e-pos"></select></div>
+    <div><label for="e-years">بتلعب من سنة</label><input type="text" id="e-years" maxlength="30" placeholder="2015"></div>
+    <div><label for="e-days">الأيام المتاحة</label><input type="text" id="e-days" maxlength="60"></div>
+    <div><label for="e-look">بتدور على إيه</label><select id="e-look"></select></div>
+    <div><label for="e-height">الطول بالسنتيمتر</label><input type="number" id="e-height" min="120" max="220" inputmode="numeric"></div>
+    <div><label for="e-weight">الوزن</label><select id="e-weight"></select></div>
+    <div><label for="e-clubs">أندية سابقة</label><input type="text" id="e-clubs" maxlength="80"></div>
+    <div class="full"><label for="e-note">ملاحظة (للإدارة، مش بتظهر على الموقع)</label><textarea id="e-note" maxlength="300"></textarea></div>
+    <div class="full"><label class="ckx"><input type="checkbox" id="e-cphoto"> موافق على ظهور الصورة مع البروفايل</label></div>
+    <div class="full"><label for="e-photo">تغيير الصورة (اختياري)</label><input type="file" id="e-photo" accept="image/*">
+      <label class="ckx" style="margin-top:6px"><input type="checkbox" id="e-nophoto"> شيل الصورة الحالية</label>
+      <p><small id="e-photo-msg"></small></p></div>
+  </div>
+  <div class="row"><button id="e-save">حفظ التعديل</button><button class="g" id="e-cancel">إلغاء</button></div>
+  <p class="msg" id="e-msg"></p>
 </div>
 <p><small>البيانات محفوظة على Cloudflare KV. اللوحة دي مش مربوطة بأي لينك من الموقع.</small></p>
 </div>
@@ -161,6 +202,11 @@ small{color:#6b7280}
       if(r.profile_status==='approved')pc.style.color='#15803d';
       var a=td('');
       function btn(txt,fn,color){var x=document.createElement('button');x.className='s';x.textContent=txt;if(color){x.style.color=color;x.style.borderColor=color;}x.onclick=fn;a.appendChild(x);a.appendChild(document.createTextNode(' '));}
+      btn('تعديل',function(){openEdit(r);},'#1B2A41');
+      if(r.photo_pending)btn('اعتمد الصورة',function(){
+        req('/play-update',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,approvePhoto:true})})
+          .then(function(x){if(x.j&&x.j.ok){loadPlay();msg('الصورة اتعتمدت.','#15803d');}else msg(explain(x),'#b91c1c');});
+      },'#15803d');
       if(r.profile_status&&r.profile_status!=='approved')btn('انشر البروفايل',function(){
           if(!confirm('ينشر بروفايل '+r.nick+' على الموقع؟'))return;
           req('/play-approve',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,action:'approve'})})
@@ -179,6 +225,104 @@ small{color:#6b7280}
     });
     $('playBox').classList.remove('hide');
   }
+  var LV=[['white','أبيض'],['beginner','مبتدئ'],['intermediate','متوسط'],['advanced','متقدم'],['world','عالمي']];
+  var PS=[['any','بلعب كله / أي مركز'],['1','1'],['2','2'],['3','3'],['4','4'],['5','5']];
+  var LK=[['','مش محدد'],['group','عايز مجموعة ألعب معاها'],['friendly','مباريات ودية'],['training','أرجع للتمرين'],['zero','أبدأ من الصفر']];
+  var WT=[['','—'],['lt60','أقل من 60 كجم'],['60-69','60–69 كجم'],['70-79','70–79 كجم'],['80-89','80–89 كجم'],['90-99','90–99 كجم'],['100+','100 كجم فأكثر']];
+  var PL=[['helmeya','مركز شباب الحلمية'],['rawd-elfarag','مركز شباب روض الفرج']];
+  var editId='',editPhoto=null,editPhotoBusy=false;
+  function fillSel(id,items,val){var el=$(id);el.innerHTML='';items.forEach(function(it){var o=document.createElement('option');o.value=it[0];o.textContent=it[1];el.appendChild(o);});el.value=val||items[0][0];if(el.value!==(val||''))el.value=items[0][0];}
+  function openEdit(r){
+    editId=r.id;editPhoto=null;editPhotoBusy=false;
+    $('eWho').textContent='تعديل: '+r.name+(r.surname?' '+r.surname:'')+' — الموبايل '+(r.phone||'');
+    $('e-nick').value=r.nick||String(r.name||'').split(/\s+/)[0]||'';
+    $('e-surname').value=r.surname||'';
+    fillSel('e-place',PL,r.place);fillSel('e-level',LV,r.level);fillSel('e-pos',PS,r.position||'any');
+    fillSel('e-look',LK,r.looking_for||'');fillSel('e-weight',WT,r.weight||'');
+    $('e-years').value=r.years||'';$('e-days').value=r.days||'';
+    $('e-height').value=r.height||'';$('e-clubs').value=r.clubs||'';$('e-note').value=r.note||'';
+    $('e-cphoto').checked=!!r.consent_photo;
+    $('e-nophoto').checked=false;$('e-photo').value='';
+    $('e-photo-msg').textContent=r.profile_photo?'فيه صورة محفوظة دلوقتي.':'مفيش صورة محفوظة.';
+    var vb=$('e-venues');vb.innerHTML='';
+    PL.forEach(function(it){
+      var lb=document.createElement('label');lb.className='ckx';
+      var cb=document.createElement('input');cb.type='checkbox';cb.className='evx';cb.value=it[0];
+      cb.checked=!!(r.venues&&r.venues.indexOf(it[1])>=0);
+      lb.appendChild(cb);lb.appendChild(document.createTextNode(' '+it[1]));vb.appendChild(lb);
+    });
+    $('e-status').value=(r.profile_status==='approved')?'approved':(r.profile_status==='hidden'?'hidden':'pending');
+    $('e-msg').textContent='';
+    $('editBox').classList.remove('hide');
+    $('editBox').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('e-cancel').onclick=function(){$('editBox').classList.add('hide');editId='';};
+  $('e-photo').onchange=function(){
+    var fi=this.files&&this.files[0];if(!fi)return;
+    editPhotoBusy=true;$('e-photo-msg').textContent='بنجهز الصورة…';
+    var rd=new FileReader();
+    rd.onload=function(){var im=new Image();im.onload=function(){
+      var cv=document.createElement('canvas'),mx=520,w=im.width,h=im.height;
+      if(w>h&&w>mx){h=Math.round(h*mx/w);w=mx;}else if(h>=w&&h>mx){w=Math.round(w*mx/h);h=mx;}
+      cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
+      editPhoto=cv.toDataURL('image/jpeg',0.72);
+      if(editPhoto.length>400000){editPhoto=null;$('e-photo-msg').textContent='الصورة كبيرة، جرّب صورة أصغر.';}
+      else{$('e-photo-msg').textContent='الصورة جاهزة، هتتحفظ مع التعديل.';}
+      editPhotoBusy=false;};im.src=rd.result;};rd.readAsDataURL(fi);
+  };
+  $('e-save').onclick=function(){
+    if(!editId)return;
+    if(editPhotoBusy){$('e-msg').textContent='استنى ثانية، بنجهز الصورة.';$('e-msg').style.color='#b91c1c';return;}
+    var b=$('e-save');b.disabled=true;$('e-msg').textContent='بنحفظ…';$('e-msg').style.color='#1B2A41';
+    var payload={id:editId,nick:$('e-nick').value.trim(),surname:$('e-surname').value.trim(),
+      place:$('e-place').value,level:$('e-level').value,position:$('e-pos').value,
+      years:$('e-years').value.trim(),days:$('e-days').value.trim(),looking_for:$('e-look').value,
+      height:$('e-height').value.trim(),weight:$('e-weight').value,clubs:$('e-clubs').value.trim(),
+      note:$('e-note').value.trim(),consentPhoto:$('e-cphoto').checked,status:$('e-status').value,
+      venues:Array.prototype.map.call(document.querySelectorAll('.evx:checked'),function(x){return x.value})};
+    if($('e-nophoto').checked)payload.removePhoto=true;
+    if(editPhoto)payload.photo=editPhoto;
+    req('/play-update',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){
+        if(r.j&&r.j.ok){
+          $('e-msg').textContent=(payload.status==='approved')?'اتحفظ، والكارت ظاهر على الموقع دلوقتي.':'اتحفظ.';
+          $('e-msg').style.color='#15803d';msg('اتحفظ التعديل.','#15803d');
+          loadPlay();setTimeout(function(){$('editBox').classList.add('hide');editId='';},700);
+        }else{$('e-msg').textContent=explain(r);$('e-msg').style.color='#b91c1c';}
+      })
+      .catch(function(){$('e-msg').textContent='تعذر الوصول للسيرفر.';$('e-msg').style.color='#b91c1c';})
+      .then(function(){b.disabled=false;});
+  };
+
+  function loadReq(){
+    req('/edit-requests').then(function(r){
+      var box=$('reqBody');
+      if(!(r.j&&r.j.ok)){box.textContent='تعذر تحميل الطلبات: '+explain(r);$('reqBox').classList.remove('hide');return;}
+      if(!r.j.rows.length){box.textContent='مفيش طلبات تعديل دلوقتي.';$('reqBox').classList.remove('hide');return;}
+      box.innerHTML='';
+      r.j.rows.forEach(function(q){
+        var d=document.createElement('div');
+        d.style.cssText='border:1px solid #eee;border-radius:10px;padding:8px 10px;margin:0 0 8px';
+        var info=document.createElement('div');
+        info.innerHTML='<b>'+(q.name||'')+'</b> — <span dir="ltr">'+(q.phone||'')+'</span> — '+(q.place||'')+
+          (q.active?' <span style="color:#15803d;font-weight:700">مفعّل</span>':' <span style="color:#b45309;font-weight:700">مستني</span>');
+        d.appendChild(info);
+        var row=document.createElement('div');row.className='row';
+        function b2(t,fn,color){var x=document.createElement('button');x.className='s';x.textContent=t;x.style.color=color;x.style.borderColor=color;x.onclick=fn;row.appendChild(x);row.appendChild(document.createTextNode(' '));}
+        b2('فعّل الطلب',function(){
+          req('/edit-requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:q.id,action:'activate'})})
+            .then(function(x){if(x.j&&x.j.ok){msg('اتفعّل. الكود شغال 45 دقيقة.','#15803d');loadReq();}else msg(explain(x),'#b91c1c');});
+        },'#15803d');
+        b2('ارفض',function(){
+          req('/edit-requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:q.id,action:'reject'})})
+            .then(function(x){if(x.j&&x.j.ok){msg('اترفض.','#15803d');loadReq();}else msg(explain(x),'#b91c1c');});
+        },'#b91c1c');
+        d.appendChild(row);box.appendChild(d);
+      });
+      $('reqBox').classList.remove('hide');
+    });
+  }
+
   function loadRsvp(){
     req('/rsvp-list').then(function(r){
       var box=$('rsvpBox'),body=$('rsvpBody');
@@ -196,7 +340,7 @@ small{color:#6b7280}
   }
   function loadPlay(){
     req('/play-list').then(function(r){
-      if(r.j&&r.j.ok){ $('playCsvBtn').disabled=false; renderPlay(r.j.rows); }
+      if(r.j&&r.j.ok){ $('playCsvBtn').disabled=false; renderPlay(r.j.rows); loadReq(); }
       else { $('pcount').textContent='تعذر تحميل تسجيلات اللعب: '+explain(r); $('playBox').classList.remove('hide'); }
     });
   }

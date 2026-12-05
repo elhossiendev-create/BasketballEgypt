@@ -35,6 +35,7 @@ export async function onRequestGet({ request, env }) {
       surname: prof ? (prof.surname || '') : (r.surname || ''),
       profile_status: prof ? prof.status : '',
       profile_photo: prof ? !!prof.photo : false,
+      photo_pending: prof ? !!prof.photo_pending : false,
       height: prof ? (prof.height || '') : '',
       weight: prof ? (prof.weight || '') : '',
       weight_ar: prof ? (WEIGHT_AR[weightGroup(prof.weight)] || '') : '',
