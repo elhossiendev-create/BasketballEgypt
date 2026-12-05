@@ -156,7 +156,7 @@ small{color:#6b7280}
       td(r.age_ar||r.age,'الفئة العمرية');td(r.level_ar||r.level,'المستوى');td(r.note,'ملاحظة');
       var wt=r.weight_ar||r.weight||'';
       var ex=[r.height?('طول '+r.height):'',wt,r.clubs||'',(r.venues&&r.venues.length?('أماكن: '+r.venues.join('، ')):'')].filter(Boolean).join(' · ');
-      var st={pending:'مستني مراجعة',approved:'منشور',rejected:'مرفوض',hidden:'متشال'}[r.profile_status||'']||'مفيش بروفايل';
+      var st={pending:'مستني مراجعة',approved:'منشور',rejected:'مرفوض',hidden:'متشال'}[r.profile_status||'']||'مسجل من غير بروفايل — مفيش حاجة تتنشر';
       var pc=td(st+(r.profile_photo?' · بصورة':'')+(ex?' — '+ex:''),'البروفايل');
       if(r.profile_status==='approved')pc.style.color='#15803d';
       var a=td('');
