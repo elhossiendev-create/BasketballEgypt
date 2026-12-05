@@ -223,7 +223,7 @@ if(!/^[0-9+\-\s()]{8,20}$/.test(ph)){msg.textContent='اكتب رقم الموب
 msg.textContent='بنرسل…';msg.style.color='#1B2A41';btn.disabled=true;
 fetch('https://basket-egypt.pages.dev/api/rsvp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({place:place,phone:ph,answer:btn.getAttribute('data-a')})})
 .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
-.then(function(r){if(r.ok&&r.j&&r.j.ok){if(r.j.answer==='yes'){var dt=r.j.week?new Date(r.j.week+'T12:00:00Z'):null;var ds=dt?dt.toLocaleDateString('ar-EG',{day:'numeric',month:'long',timeZone:'UTC'}):'';msg.textContent='تم تسجيلك لحضور اللعب يوم '+day+(ds?' '+ds:'')+' الساعة '+time+'.';}else{msg.textContent='تم، شكرًا على الرد.';}msg.style.color='#15803d';load();setTimeout(load,9000);}
+.then(function(r){if(r.ok&&r.j&&r.j.ok){if(r.j.answer==='yes'){var dt=r.j.week?new Date(r.j.week+'T12:00:00Z'):null;var ds=dt?dt.toLocaleDateString('ar-EG',{day:'numeric',month:'long',timeZone:'UTC'}):'';msg.textContent='تم تسجيلك لحضور اللعب يوم '+day+(ds?' '+ds:'')+' الساعة '+time+'.';}else{msg.textContent='تم، شكرًا على الرد.';}msg.style.color='#15803d';load();setTimeout(load,2000);setTimeout(load,6000);setTimeout(load,12000);}
 else{msg.textContent=(r.j&&r.j.error)||'حصلت مشكلة. جرّب تاني.';msg.style.color='#b91c1c';}})
 .catch(function(){msg.textContent='حصلت مشكلة. جرّب تاني.';msg.style.color='#b91c1c';})
 .then(function(){btn.disabled=false;});};}

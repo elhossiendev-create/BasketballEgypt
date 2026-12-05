@@ -43,7 +43,7 @@ export async function onRequestGet({ request, env }) {
     cursor = r.list_complete ? null : r.cursor;
   } while (cursor);
   return new Response(JSON.stringify({ ok: true, place, week: wk, day_ar: PLACES[place].ar, day_en: PLACES[place].en, yes, no }), {
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' }
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' }
   });
 }
 
