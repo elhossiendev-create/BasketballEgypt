@@ -11,5 +11,8 @@ export async function onRequestPost({ request, env }) {
   const id = clean(d.id, 40);
   if (!id) return j({ ok: false }, 400);
   await env.REG.delete('play:' + id);
+  await env.REG.delete('prof:' + id);
+  await env.REG.delete('photo:' + id);
+  await env.REG.delete('pub:' + id);
   return j({ ok: true });
 }

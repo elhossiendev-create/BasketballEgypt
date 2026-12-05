@@ -153,13 +153,26 @@ small{color:#6b7280}
       var d=new Date(r.ts);td(d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}),'التاريخ');
       td(r.place_ar||r.place,'المكان');td(r.name,'الاسم');td(r.phone,'الموبايل','ltr');
       td(r.age_ar||r.age,'الفئة العمرية');td(r.level_ar||r.level,'المستوى');td(r.note,'ملاحظة');
-      var a=td('');var b=document.createElement('button');b.className='s';b.textContent='مسح';
-      b.onclick=function(){
+      var st={pending:'مستني مراجعة',approved:'منشور',rejected:'مرفوض',hidden:'متشال'}[r.profile_status||'']||'مفيش بروفايل';
+      var pc=td(st+(r.profile_photo?' · بصورة':''),'البروفايل');
+      if(r.profile_status==='approved')pc.style.color='#15803d';
+      var a=td('');
+      function btn(txt,fn,color){var x=document.createElement('button');x.className='s';x.textContent=txt;if(color){x.style.color=color;x.style.borderColor=color;}x.onclick=fn;a.appendChild(x);a.appendChild(document.createTextNode(' '));}
+      if(r.profile_status&&r.profile_status!=='approved')btn('انشر البروفايل',function(){
+          if(!confirm('ينشر بروفايل '+r.nick+' على الموقع؟'))return;
+          req('/play-approve',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,action:'approve'})})
+            .then(function(x){ if(x.j&&x.j.ok){loadPlay();msg('تم النشر.','#15803d');} else {msg(explain(x),'#b91c1c');} });
+      },'#15803d');
+      if(r.profile_status==='approved')btn('شيل من الموقع',function(){
+          req('/play-approve',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,action:'unpublish'})})
+            .then(function(x){ if(x.j&&x.j.ok){loadPlay();msg('اتشال في نفس اللحظة.','#15803d');} else {msg(explain(x),'#b91c1c');} });
+      },'#b45309');
+      btn('مسح',function(){
         if(!confirm('مسح التسجيل ده؟'))return;
         req('/play-delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id})})
           .then(function(x){ if(x.j&&x.j.ok){tr.remove();msg('تم المسح.','#15803d');} else {msg(explain(x),'#b91c1c');} });
-      };
-      a.appendChild(b);tb.appendChild(tr);
+      },'#b91c1c');
+      tb.appendChild(tr);
     });
     $('playBox').classList.remove('hide');
   }

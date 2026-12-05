@@ -22,11 +22,19 @@ export async function onRequestGet({ request, env }) {
     cursor = r.list_complete ? null : r.cursor;
   } while (cursor);
   out.sort((a, b) => b.ts - a.ts);
-  const rows = out.map(r => ({
-    ...r,
-    place_ar: PLACE_AR[r.place] || r.place,
-    age_ar: AGE_AR[r.age] || r.age,
-    level_ar: LEVEL_AR[r.level] || r.level
-  }));
+  const rows = [];
+  for (const r of out) {
+    let prof = null;
+    try { const pv = await env.REG.get('prof:' + r.id); if (pv) prof = JSON.parse(pv); } catch (e) {}
+    rows.push({
+      ...r,
+      place_ar: PLACE_AR[r.place] || r.place,
+      age_ar: AGE_AR[r.age] || r.age,
+      level_ar: LEVEL_AR[r.level] || r.level,
+      nick: prof ? prof.nick : '',
+      profile_status: prof ? prof.status : '',
+      profile_photo: prof ? !!prof.photo : false
+    });
+  }
   return j({ ok: true, count: rows.length, rows });
 }

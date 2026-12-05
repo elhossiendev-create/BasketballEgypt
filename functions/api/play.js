@@ -1,10 +1,14 @@
-// Public endpoint: sign-up to play at a listed place (get-back-into-basketball page).
-// Stores one KV record per sign-up under play:<id>. Free Cloudflare Pages Function, same REG namespace as /api/register.
+// Public endpoint: sign-up to play at a listed place (get-back-into-basketball section).
+// Stores one KV record per sign-up under play:<id>. Optional profile goes to prof:<id> (pending review),
+// the photo to photo:<id>, and only an admin-approved card is copied to pub:<id> (what /api/play-public serves).
+// Free Cloudflare Pages Function, same REG namespace as /api/register.
 import { j, preflight, clean } from './_lib.js';
 
 const PLACES = ['helmeya', 'rodelfarag'];
 const AGES = ['18-24', '25-34', '35-44', '45+'];
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
+const POSITIONS = ['any', '1', '2', '3', '4', '5'];
+const LOOKING = ['', 'group', 'friendly', 'training', 'zero'];
 
 export async function onRequestOptions({ request }) {
   return preflight(request);
@@ -20,7 +24,13 @@ export async function onRequestPost({ request, env }) {
   const age = clean(d.age, 10);
   const level = clean(d.level, 20);
   const note = clean(d.note, 300);
+  const position = clean(d.position, 6) || 'any';
+  const years = clean(d.years, 30);
+  const days = clean(d.days, 60);
+  const looking = clean(d.looking_for, 12);
   const consent = d.consent === true;
+  const cProfile = d.consentProfile === true;
+  const cPhoto = d.consentPhoto === true;
 
   if (!PLACES.includes(place)) return j({ ok: false, error: 'اختار المكان' }, 400);
   if (name.length < 3) return j({ ok: false, error: 'الاسم مطلوب (3 حروف على الأقل)' }, 400);
@@ -28,6 +38,17 @@ export async function onRequestPost({ request, env }) {
   if (!AGES.includes(age)) return j({ ok: false, error: 'اختار الفئة العمرية' }, 400);
   if (!LEVELS.includes(level)) return j({ ok: false, error: 'اختار المستوى' }, 400);
   if (!consent) return j({ ok: false, error: 'لازم توافق على حفظ البيانات' }, 400);
+  if (!POSITIONS.includes(position)) return j({ ok: false, error: 'المركز غير صحيح' }, 400);
+  if (!LOOKING.includes(looking)) return j({ ok: false, error: 'قيمة غير صحيحة' }, 400);
+
+  // Photo: optional, only with both consents, jpeg/png data URL, max ~400KB of base64.
+  let photoB64 = '', photoType = '';
+  if (d.photo && cProfile && cPhoto) {
+    const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(d.photo));
+    if (!m) return j({ ok: false, error: 'الصورة غير صالحة' }, 400);
+    if (m[2].length > 400000) return j({ ok: false, error: 'الصورة كبيرة' }, 400);
+    photoType = m[1]; photoB64 = m[2];
+  }
 
   const ip = request.headers.get('cf-connecting-ip') || '';
   const hour = new Date().toISOString().slice(0, 13);
@@ -38,7 +59,21 @@ export async function onRequestPost({ request, env }) {
 
   const ts = Date.now();
   const id = String(ts).padStart(15, '0') + '-' + Math.random().toString(36).slice(2, 8);
-  const rec = { id, ts, place, name, phone, age, level, note, consent, ip: ip.slice(0, 45) };
+  const rec = {
+    id, ts, place, name, phone, age, level, note, position, years, days, looking_for: looking,
+    consent, consent_profile: cProfile, consent_photo: cPhoto, photo: !!photoB64,
+    ip: ip.slice(0, 45)
+  };
   await env.REG.put('play:' + id, JSON.stringify(rec));
-  return j({ ok: true, id });
+
+  if (cProfile) {
+    const nick = name.split(/\s+/)[0].slice(0, 30);
+    const prof = {
+      id, ts, nick, place, level, position, years, days, looking_for: looking,
+      photo: !!photoB64, status: 'pending', consent_at: new Date(ts).toISOString()
+    };
+    await env.REG.put('prof:' + id, JSON.stringify(prof));
+    if (photoB64) await env.REG.put('photo:' + id, photoB64, { metadata: { type: photoType } });
+  }
+  return j({ ok: true, id, profile: cProfile });
 }

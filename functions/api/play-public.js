@@ -1,0 +1,47 @@
+// Public read: approved player profiles only (pub:<id>, written by an admin approval). Never phones or ages.
+import { j, preflight } from './_lib.js';
+
+const PLACE_AR = { helmeya: 'مركز شباب الحلمية', rodelfarag: 'مركز شباب روض الفرج' };
+const LEVEL_AR = { beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم' };
+const POS_AR = { any: 'بلعب كله / أي مركز', '1': 'مركز 1', '2': 'مركز 2', '3': 'مركز 3', '4': 'مركز 4', '5': 'مركز 5' };
+const LOOK_AR = { '': '', group: 'عايز مجموعة ألعب معاها', friendly: 'مباريات ودية', training: 'أرجع للتمرين', zero: 'أبدأ من الصفر' };
+
+export async function onRequestOptions({ request }) {
+  return preflight(request);
+}
+
+export async function onRequestGet({ request, env }) {
+  const p = preflight(request); if (p) return p;
+  const url = new URL(request.url);
+  const place = (url.searchParams.get('place') || '').slice(0, 20);
+  const out = [];
+  let cursor;
+  do {
+    const r = await env.REG.list({ prefix: 'pub:', limit: 1000, cursor });
+    for (const k of r.keys) {
+      const v = await env.REG.get(k.name);
+      if (!v) continue;
+      try {
+        const o = JSON.parse(v);
+        if (place && o.place !== place) continue;
+        out.push(o);
+      } catch (e) {}
+    }
+    cursor = r.list_complete ? null : r.cursor;
+  } while (cursor);
+  out.sort((a, b) => b.ts - a.ts);
+  const rows = out.slice(0, 200).map(o => ({
+    id: o.id,
+    nick: o.nick,
+    place: PLACE_AR[o.place] || '',
+    level: LEVEL_AR[o.level] || '',
+    position: POS_AR[o.position] || '',
+    years: o.years || '',
+    days: o.days || '',
+    looking_for: LOOK_AR[o.looking_for] || '',
+    photo: !!o.photo
+  }));
+  return new Response(JSON.stringify({ ok: true, count: rows.length, rows }), {
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' }
+  });
+}
