@@ -2,7 +2,7 @@
 import { j, preflight, placeId } from './_lib.js';
 
 const PLACE_AR = { helmeya: 'مركز شباب الحلمية', 'rawd-elfarag': 'مركز شباب روض الفرج', rodelfarag: 'مركز شباب روض الفرج' };
-const LEVEL_AR = { beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم' };
+const LEVEL_AR = { white: 'أبيض', beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم', world: 'عالمي' };
 const POS_AR = { any: 'بلعب كله / أي مركز', '1': 'مركز 1', '2': 'مركز 2', '3': 'مركز 3', '4': 'مركز 4', '5': 'مركز 5' };
 const LOOK_AR = { '': '', group: 'عايز مجموعة ألعب معاها', friendly: 'مباريات ودية', training: 'أرجع للتمرين', zero: 'أبدأ من الصفر' };
 
