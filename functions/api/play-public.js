@@ -1,7 +1,7 @@
 // Public read: approved player profiles only (pub:<id>, written by an admin approval). Never phones or ages.
-import { j, preflight } from './_lib.js';
+import { j, preflight, placeId } from './_lib.js';
 
-const PLACE_AR = { helmeya: 'مركز شباب الحلمية', rodelfarag: 'مركز شباب روض الفرج' };
+const PLACE_AR = { helmeya: 'مركز شباب الحلمية', 'rawd-elfarag': 'مركز شباب روض الفرج', rodelfarag: 'مركز شباب روض الفرج' };
 const LEVEL_AR = { beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم' };
 const POS_AR = { any: 'بلعب كله / أي مركز', '1': 'مركز 1', '2': 'مركز 2', '3': 'مركز 3', '4': 'مركز 4', '5': 'مركز 5' };
 const LOOK_AR = { '': '', group: 'عايز مجموعة ألعب معاها', friendly: 'مباريات ودية', training: 'أرجع للتمرين', zero: 'أبدأ من الصفر' };
@@ -13,7 +13,7 @@ export async function onRequestOptions({ request }) {
 export async function onRequestGet({ request, env }) {
   const p = preflight(request); if (p) return p;
   const url = new URL(request.url);
-  const place = (url.searchParams.get('place') || '').slice(0, 20);
+  const place = placeId(url.searchParams.get('place'));
   const out = [];
   let cursor;
   do {
@@ -23,7 +23,7 @@ export async function onRequestGet({ request, env }) {
       if (!v) continue;
       try {
         const o = JSON.parse(v);
-        if (place && o.place !== place) continue;
+        if (place && o.place !== place && !(Array.isArray(o.venues) && o.venues.includes(place))) continue;
         out.push(o);
       } catch (e) {}
     }
@@ -42,6 +42,7 @@ export async function onRequestGet({ request, env }) {
     height: o.height ? ('الطول ' + o.height + ' سم') : '',
     weight: o.weight ? (o.weight === 'over120' ? 'الوزن أكتر من 120 كجم' : ('الوزن ' + o.weight + ' كجم')) : '',
     clubs: o.clubs || '',
+    venues: (Array.isArray(o.venues) ? o.venues : []).map(v => PLACE_AR[v]).filter(Boolean),
     photo: !!o.photo
   }));
   return new Response(JSON.stringify({ ok: true, count: rows.length, rows }), {

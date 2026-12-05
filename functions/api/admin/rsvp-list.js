@@ -1,7 +1,7 @@
 // Admin: this week's RSVP per venue — counts plus who answered (name and mobile for admin only).
 import { j, preflight, isAdmin } from '../_lib.js';
 
-const PLACES = { helmeya: { day: 5, ar: 'مركز شباب الحلمية', dayAr: 'الجمعة' }, rodelfarag: { day: 4, ar: 'مركز شباب روض الفرج', dayAr: 'الخميس' } };
+const PLACES = { helmeya: { day: 5, ar: 'مركز شباب الحلمية', dayAr: 'الجمعة' }, 'rawd-elfarag': { day: 4, ar: 'مركز شباب روض الفرج', dayAr: 'الخميس' } };
 
 function cairoToday() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());

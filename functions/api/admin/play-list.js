@@ -1,6 +1,6 @@
 import { j, preflight, isAdmin } from '../_lib.js';
 
-const PLACE_AR = { helmeya: 'مركز شباب الحلمية', rodelfarag: 'مركز شباب روض الفرج' };
+const PLACE_AR = { helmeya: 'مركز شباب الحلمية', 'rawd-elfarag': 'مركز شباب روض الفرج', rodelfarag: 'مركز شباب روض الفرج' };
 const LEVEL_AR = { beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم' };
 const AGE_AR = { '18-24': 'من 18 إلى 24', '25-34': 'من 25 إلى 34', '35-44': 'من 35 إلى 44', '45+': '45 فأكثر' };
 
@@ -36,7 +36,8 @@ export async function onRequestGet({ request, env }) {
       profile_photo: prof ? !!prof.photo : false,
       height: prof ? (prof.height || '') : '',
       weight: prof ? (prof.weight || '') : '',
-      clubs: prof ? (prof.clubs || '') : ''
+      clubs: prof ? (prof.clubs || '') : '',
+      venues: (prof && Array.isArray(prof.venues) ? prof.venues : []).map(v => PLACE_AR[v]).filter(Boolean)
     });
   }
   return j({ ok: true, count: rows.length, rows });

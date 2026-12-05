@@ -2,9 +2,9 @@
 // Stores one KV record per sign-up under play:<id>. Optional profile goes to prof:<id> (pending review),
 // the photo to photo:<id>, and only an admin-approved card is copied to pub:<id> (what /api/play-public serves).
 // Free Cloudflare Pages Function, same REG namespace as /api/register.
-import { j, preflight, clean, sha256hex } from './_lib.js';
+import { j, preflight, clean, sha256hex, placeId } from './_lib.js';
 
-const PLACES = ['helmeya', 'rodelfarag'];
+const VENUES = ['helmeya', 'rawd-elfarag'];   // places a player says they play at (optional, multi-select)
 const AGES = ['18-24', '25-34', '35-44', '45+'];
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
 const POSITIONS = ['any', '1', '2', '3', '4', '5'];
@@ -18,7 +18,7 @@ export async function onRequestPost({ request, env }) {
   let d;
   try { d = await request.json(); } catch (e) { return j({ ok: false, error: 'طلب غير صالح' }, 400); }
 
-  const place = clean(d.place, 20);
+  const place = placeId(d.place);
   const name = clean(d.name, 60);
   const phone = clean(d.phone, 20);
   const age = clean(d.age, 10);
@@ -31,13 +31,15 @@ export async function onRequestPost({ request, env }) {
   const heightRaw = clean(d.height, 3);
   const weightRaw = clean(d.weight, 8);
   const clubs = clean(d.clubs, 80);
+  const venuesIn = Array.isArray(d.venues) ? d.venues : [];
+  const venues = VENUES.filter(v => venuesIn.includes(v));
   const height = heightRaw === '' ? '' : String(parseInt(heightRaw, 10));
   const weight = weightRaw === 'over120' ? 'over120' : (weightRaw === '' ? '' : String(parseInt(weightRaw, 10)));
   const consent = d.consent === true;
   const cProfile = d.consentProfile === true;
   const cPhoto = d.consentPhoto === true;
 
-  if (!PLACES.includes(place)) return j({ ok: false, error: 'اختار المكان' }, 400);
+  if (!place) return j({ ok: false, error: 'اختار المكان' }, 400);
   if (name.length < 3) return j({ ok: false, error: 'الاسم مطلوب (3 حروف على الأقل)' }, 400);
   if (!/^[0-9+\-\s()]{8,20}$/.test(phone)) return j({ ok: false, error: 'رقم الموبايل غير صحيح' }, 400);
   if (!AGES.includes(age)) return j({ ok: false, error: 'اختار الفئة العمرية' }, 400);
@@ -69,7 +71,7 @@ export async function onRequestPost({ request, env }) {
   const rec = {
     id, ts, place, name, phone, age, level, note, position, years, days, looking_for: looking,
     consent, consent_profile: cProfile, consent_photo: cPhoto, photo: !!photoB64,
-    height, weight, clubs,
+    height, weight, clubs, venues,
     ip: ip.slice(0, 45)
   };
   await env.REG.put('play:' + id, JSON.stringify(rec));
@@ -81,7 +83,7 @@ export async function onRequestPost({ request, env }) {
     const nick = name.split(/\s+/)[0].slice(0, 30);
     const prof = {
       id, ts, nick, place, level, position, years, days, looking_for: looking,
-      height, weight, clubs,
+      height, weight, clubs, venues,
       photo: !!photoB64, status: 'pending', consent_at: new Date(ts).toISOString()
     };
     await env.REG.put('prof:' + id, JSON.stringify(prof));

@@ -25,6 +25,12 @@ export async function isAdmin(req, env) {
   if (!stored) return false;
   return (await sha256hex(k)) === stored;
 }
+// Venue ids used by the site pages. The API once accepted a short id for Rod El Farag;
+// both spellings normalise to the canonical page id so stored data and pages agree.
+export const PLACE_ID = { helmeya: 'helmeya', rodelfarag: 'rawd-elfarag', 'rawd-elfarag': 'rawd-elfarag' };
+export function placeId(v) {
+  return PLACE_ID[String(v == null ? '' : v).trim().slice(0, 20)] || '';
+}
 export function clean(v, max) {
   return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 }

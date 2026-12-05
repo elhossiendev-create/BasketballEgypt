@@ -1,11 +1,11 @@
 // Weekly attendance RSVP per venue. A registered player answers for himself only, verified by the
 // phone number he registered with (hashed index byphone:<sha256>). The number is never returned publicly;
 // the public read returns counts only, and the week key resets automatically each week.
-import { j, preflight, clean, sha256hex } from './_lib.js';
+import { j, preflight, clean, sha256hex, placeId } from './_lib.js';
 
 const PLACES = {
-  helmeya: { day: 5, ar: 'الجمعة', en: 'Friday' },      // Friday
-  rodelfarag: { day: 4, ar: 'الخميس', en: 'Thursday' }  // Thursday
+  helmeya: { day: 5, ar: 'الجمعة', en: 'Friday' },        // Friday
+  'rawd-elfarag': { day: 4, ar: 'الخميس', en: 'Thursday' } // Thursday
 };
 
 function cairoNow() {
@@ -29,7 +29,7 @@ export async function onRequestOptions({ request }) {
 export async function onRequestGet({ request, env }) {
   const p = preflight(request); if (p) return p;
   const url = new URL(request.url);
-  const place = (url.searchParams.get('place') || '').slice(0, 20);
+  const place = placeId(url.searchParams.get('place'));
   if (!PLACES[place]) return j({ ok: false, error: 'مكان غير معروف' }, 400);
   const wk = weekKey(place);
   let yes = 0, no = 0, cursor;
@@ -50,7 +50,7 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
   let d;
   try { d = await request.json(); } catch (e) { return j({ ok: false, error: 'طلب غير صالح' }, 400); }
-  const place = clean(d.place, 20);
+  const place = placeId(d.place);
   const phone = clean(d.phone, 20);
   const answer = clean(d.answer, 4);
   if (!PLACES[place]) return j({ ok: false, error: 'مكان غير معروف' }, 400);
