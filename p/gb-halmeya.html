@@ -215,7 +215,7 @@ Egy Basketball - كرة السلة في مصر
 </style><nav class="gbcrumbs" aria-label="مسار التنقل"><a href="../index.html">الرئيسية</a> ← <a href="get-back-into-basketball.html">ارجع للعب</a> ← <a href="gb-venues.html">أماكن ومواعيد</a> ← <a href="#">مركز شباب الحلمية</a></nav><div class="gbhero"><h1>ارجع للعب – مركز شباب الحلمية</h1><p>موعد اللعب في مركز شباب الحلمية، وأخبار المكان، واللاعبين اللي بيلعبوا فيه.</p></div><nav class="gbtabs" aria-label="أقسام ارجع للعب"><a href="get-back-into-basketball.html">نظرة عامة</a><a href="gb-news.html">أخبار</a><a href="gb-venues.html" class="on">أماكن ومواعيد</a><a href="gb-players.html">بروفايلات اللاعبين</a><a href="gb-register.html">سجّل للعب</a></nav><div class="gbcard"><h3>الموعد</h3><p style="font-size:18px;margin:0 0 4px"><b>الجمعة 10:00 مساءً</b></p><div class="gbmeta">لعب ودي · 18–50 سنة · موعد ثابت · آخر تحديث 5 ديسمبر 2026</div><p style="margin:12px 0 0"><a class="gbbtn" href="gb-register.html?place=helmeya">سجّل مع المجموعة دي</a></p></div><div class="gbcard" id="rsvp" data-place="helmeya" data-day="الجمعة"><h3>جاي الأسبوع الجاي؟</h3><p style="margin:0 0 6px"><b id="rsvp-count">بنحسب…</b></p><p class="gbmeta" style="margin:0 0 8px">الحضور بيتأكد برقم الموبايل اللي سجلت بيه، ومحدش يقدر يرد عن حد تاني. الرقم مش بيظهر على الموقع، والظاهر بس عدد اللاعبين الجايين.</p><div class="row2"><div><label for="rsvp-phone">الموبايل اللي سجلت بيه</label><input type="tel" id="rsvp-phone" maxlength="20" inputmode="tel" placeholder="01xxxxxxxxx"></div><div><label>ردك</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="gbbtn" data-a="yes">جاي</button><button type="button" class="gbbtn sec" data-a="no">مش جاي</button></div></div></div><p class="pmsg" id="rsvp-msg"></p></div><script>(function(){var b=document.getElementById('rsvp');if(!b||b.dataset.init)return;b.dataset.init=1;
 var place=b.getAttribute('data-place'),day=b.getAttribute('data-day'),cnt=document.getElementById('rsvp-count'),msg=document.getElementById('rsvp-msg');
 function fmt(j){if(!j||typeof j.yes==='undefined')return;cnt.textContent=(j.yes===0)?('لسه محدش أكد على '+day):((j.yes===1)?('لاعب واحد جاي '+day):(j.yes+' لاعبين جايين '+day));}
-function load(){fetch('/api/rsvp?place='+encodeURIComponent(place)).then(function(r){return r.json()}).then(fmt).catch(function(){cnt.textContent='مش قادرين نحسب دلوقتي';});}
+function load(){fetch('https://basket-egypt.pages.dev/api/rsvp?place='+encodeURIComponent(place)).then(function(r){return r.json()}).then(fmt).catch(function(){cnt.textContent='مش قادرين نحسب دلوقتي';});}
 load();
 var bs=b.querySelectorAll('button[data-a]');
 for(var i=0;i<bs.length;i++){bs[i].onclick=function(){var btn=this,ph=document.getElementById('rsvp-phone').value.trim();
@@ -231,11 +231,11 @@ else{msg.textContent=(r.j&&r.j.error)||'حصلت مشكلة. جرّب تاني.'
 var box=document.getElementById('gbpl');if(!box)return;
 var q=new URLSearchParams(location.search),place=box.getAttribute('data-place')||q.get('place')||'';
 var empty=box.getAttribute('data-empty')||'';
-fetch('/api/play-public'+(place?'?place='+encodeURIComponent(place):''),{credentials:'omit'})
+fetch('https://basket-egypt.pages.dev/api/play-public'+(place?'?place='+encodeURIComponent(place):''),{credentials:'omit'})
  .then(function(r){return r.json()}).then(function(j){
   if(!j||!j.rows||!j.rows.length)return;
   box.innerHTML=j.rows.map(function(r){
-   var ph=r.photo?'<img src="/api/photo?id='+encodeURIComponent(r.id)+'" alt="" loading="lazy">':esc((r.nick||'?').slice(0,1));
+   var ph=r.photo?'<img src="https://basket-egypt.pages.dev/api/photo?id='+encodeURIComponent(r.id)+'" alt="" loading="lazy">':esc((r.nick||'?').slice(0,1));
    var t=[];if(r.level)t.push('<span class="gbtag">'+esc(r.level)+'</span>');
    if(r.position)t.push('<span class="gbtag">'+esc(r.position)+'</span>');
    if(r.years)t.push('<span class="gbtag">'+esc(r.years)+'</span>');
