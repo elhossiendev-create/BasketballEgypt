@@ -32,7 +32,7 @@ export async function onRequestGet({ request, env }) {
     const dt = new Date(r.ts).toLocaleString('en-GB', { timeZone: 'Africa/Cairo' });
     lines.push([dt, PLACE_AR[r.place] || r.place, r.name, r.phone, AGE_AR[r.age] || r.age, LEVEL_AR[r.level] || r.level,
       POS_AR[r.position] || r.position || '', r.years || '', r.days || '', LOOK_AR[r.looking_for] || '',
-      r.height || '', r.weight || '', r.clubs || '',
+      r.height || '', (r.weight === 'over120' ? 'أكثر من 120' : (r.weight || '')), r.clubs || '',
       r.consent_profile ? 'نعم' : 'لا', r.consent_photo ? 'نعم' : 'لا', r.note, r.consent ? 'نعم' : 'لا'].map(q).join(','));
   }
   return new Response('\ufeff' + lines.join('\r\n'), {

@@ -153,7 +153,8 @@ small{color:#6b7280}
       var d=new Date(r.ts);td(d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}),'التاريخ');
       td(r.place_ar||r.place,'المكان');td(r.name,'الاسم');td(r.phone,'الموبايل','ltr');
       td(r.age_ar||r.age,'الفئة العمرية');td(r.level_ar||r.level,'المستوى');td(r.note,'ملاحظة');
-      var ex=[r.height?('طول '+r.height):'',r.weight?('وزن '+r.weight):'',r.clubs||''].filter(Boolean).join(' · ');
+      var wt=(r.weight==='over120')?'أكثر من 120':(r.weight||'');
+      var ex=[r.height?('طول '+r.height):'',wt?('وزن '+wt):'',r.clubs||''].filter(Boolean).join(' · ');
       var st={pending:'مستني مراجعة',approved:'منشور',rejected:'مرفوض',hidden:'متشال'}[r.profile_status||'']||'مفيش بروفايل';
       var pc=td(st+(r.profile_photo?' · بصورة':'')+(ex?' — '+ex:''),'البروفايل');
       if(r.profile_status==='approved')pc.style.color='#15803d';

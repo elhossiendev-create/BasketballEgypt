@@ -40,7 +40,7 @@ export async function onRequestGet({ request, env }) {
     days: o.days || '',
     looking_for: LOOK_AR[o.looking_for] || '',
     height: o.height ? ('الطول ' + o.height + ' سم') : '',
-    weight: o.weight ? ('الوزن ' + o.weight + ' كجم') : '',
+    weight: o.weight ? (o.weight === 'over120' ? 'الوزن أكتر من 120 كجم' : ('الوزن ' + o.weight + ' كجم')) : '',
     clubs: o.clubs || '',
     photo: !!o.photo
   }));

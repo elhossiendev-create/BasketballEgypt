@@ -29,10 +29,10 @@ export async function onRequestPost({ request, env }) {
   const days = clean(d.days, 60);
   const looking = clean(d.looking_for, 12);
   const heightRaw = clean(d.height, 3);
-  const weightRaw = clean(d.weight, 3);
+  const weightRaw = clean(d.weight, 8);
   const clubs = clean(d.clubs, 80);
   const height = heightRaw === '' ? '' : String(parseInt(heightRaw, 10));
-  const weight = weightRaw === '' ? '' : String(parseInt(weightRaw, 10));
+  const weight = weightRaw === 'over120' ? 'over120' : (weightRaw === '' ? '' : String(parseInt(weightRaw, 10)));
   const consent = d.consent === true;
   const cProfile = d.consentProfile === true;
   const cPhoto = d.consentPhoto === true;
@@ -46,7 +46,7 @@ export async function onRequestPost({ request, env }) {
   if (!POSITIONS.includes(position)) return j({ ok: false, error: 'المركز غير صحيح' }, 400);
   if (!LOOKING.includes(looking)) return j({ ok: false, error: 'قيمة غير صحيحة' }, 400);
   if (height && (!/^[0-9]{2,3}$/.test(height) || +height < 120 || +height > 220)) return j({ ok: false, error: 'الطول لازم يكون بين 120 و220 سم' }, 400);
-  if (weight && (!/^[0-9]{2,3}$/.test(weight) || +weight < 40 || +weight > 200)) return j({ ok: false, error: 'الوزن لازم يكون بين 40 و200 كجم' }, 400);
+  if (weight && weight !== 'over120' && (!/^[0-9]{2,3}$/.test(weight) || +weight < 50 || +weight > 120)) return j({ ok: false, error: 'اختار الوزن من القائمة' }, 400);
 
   // Photo: optional, only with both consents, jpeg/png data URL, max ~400KB of base64.
   let photoB64 = '', photoType = '';
