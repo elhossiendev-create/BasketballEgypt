@@ -212,6 +212,21 @@ Egy Basketball - كرة السلة في مصر
 .gbnote a,.gbhero a{background:none!important;color:#E8590C!important;font-weight:700}
 .gbvs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px}
 .gbv{display:inline-flex;align-items:center;gap:6px;background:#FFF4E8;border:1px solid #E8590C;border-radius:10px;padding:6px 10px;font-size:14px;margin:0}
+.gbplname{color:#E8590C!important;font-weight:800;text-decoration:none}
+.gbplname:hover{text-decoration:underline}
+.gpprof{background:#fff;border:2px solid #1B2A41;border-radius:16px;padding:18px;margin:12px 0}
+.gphead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.gpav{width:96px;height:96px;border-radius:50%;overflow:hidden;background:#FFF4E8;border:2px solid #E8590C;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#1B2A41;flex:0 0 auto}
+.gpav img{width:100%;height:100%;object-fit:cover}
+.gpname{margin:0;font-size:24px;color:#1B2A41}
+.gpplace{margin:4px 0 0;color:#E8590C;font-weight:700}
+.gprows{margin-top:14px;border-top:1px solid #eadfd4}
+.gprow{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #eadfd4}
+.gpk{flex:0 0 40%;font-weight:700;color:#1B2A41}
+.gpv{flex:1;color:#333}
+.gpshare{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.gpshare a,.gpshare button{border:2px solid #1B2A41;background:#fff;color:#1B2A41;border-radius:10px;padding:9px 14px;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
+.gpshare a.wa{border-color:#25D366;color:#128C4A}
 </style><nav class="gbcrumbs" aria-label="مسار التنقل"><a href="../index.html">الرئيسية</a> ← <a href="get-back-into-basketball.html">ارجع للعب</a> ← <a href="gb-venues.html">أماكن ومواعيد</a> ← <a href="#">مركز شباب روض الفرج</a></nav><div class="gbhero"><h1>ارجع للعب – مركز شباب روض الفرج</h1><p>موعد اللعب في مركز شباب روض الفرج، وأخبار المكان، واللاعبين اللي بيلعبوا فيه.</p></div><nav class="gbtabs" aria-label="أقسام ارجع للعب"><a href="get-back-into-basketball.html">نظرة عامة</a><a href="gb-news.html">أخبار</a><a href="gb-venues.html" class="on">أماكن ومواعيد</a><a href="gb-players.html">بروفايلات اللاعبين</a><a href="gb-register.html">سجّل للعب</a></nav><div class="gbcard"><h3>الموعد</h3><p style="font-size:18px;margin:0 0 4px"><b>الخميس 7:00 مساءً — كل أسبوع</b></p><div class="gbmeta">لعب ودي · 18–50 سنة · كل خميس · موعد ثابت · آخر تحديث 5 ديسمبر 2026</div><p style="margin:12px 0 0"><a class="gbbtn" href="gb-register.html?place=rawd-elfarag">سجّل مع المجموعة دي</a></p></div><div class="gbcard" id="rsvp" data-place="rawd-elfarag" data-day="الخميس" data-time="7:00 مساءً"><h3>جاي الأسبوع الجاي؟</h3><p style="margin:0 0 6px"><b id="rsvp-count">بنحسب…</b></p><p class="gbmeta" style="margin:0 0 8px">الحضور بيتأكد برقم الموبايل اللي سجلت بيه، ومحدش يقدر يرد عن حد تاني. الرقم مش بيظهر على الموقع، والظاهر بس عدد اللاعبين الجايين.</p><div class="row2"><div><label for="rsvp-phone">الموبايل اللي سجلت بيه</label><input type="tel" id="rsvp-phone" maxlength="20" inputmode="tel" placeholder="01xxxxxxxxx"></div><div><label>ردك</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="gbbtn" data-a="yes">جاي</button><button type="button" class="gbbtn sec" data-a="no">مش جاي</button></div></div></div><p class="pmsg" id="rsvp-msg"></p></div><script>(function(){var b=document.getElementById('rsvp');if(!b||b.dataset.init)return;b.dataset.init=1;
 var place=b.getAttribute('data-place'),day=b.getAttribute('data-day'),time=b.getAttribute('data-time'),cnt=document.getElementById('rsvp-count'),msg=document.getElementById('rsvp-msg');
 function fmt(j){if(!j||typeof j.yes==='undefined')return;cnt.textContent=(j.yes===0)?('لسه محدش أكد على '+day):((j.yes===1)?('لاعب واحد جاي '+day):(j.yes+' لاعبين جايين '+day));}
@@ -245,7 +260,8 @@ fetch('https://basket-egypt.pages.dev/api/play-public'+(place?'?place='+encodeUR
    if(r.weight)t.push('<span class="gbtag">'+esc(r.weight)+'</span>');
    if(r.clubs)t.push('<span class="gbtag">'+esc(r.clubs)+'</span>');
    if(r.venues&&r.venues.length)r.venues.forEach(function(v){t.push('<span class="gbtag">'+esc(v)+'</span>')});
-   return '<div class="gbpl"><div class="gbav">'+ph+'</div><div><b>'+esc(r.nick)+(r.surname?' '+esc(r.surname):'')+'</b>'
+   var pl=(document.documentElement.lang==='en'?'en-gb-player.html':'gb-player.html');
+   return '<div class="gbpl"><div class="gbav">'+ph+'</div><div><b><a class="gbplname" href="'+pl+'?id='+encodeURIComponent(r.id)+'">'+esc(r.nick)+(r.surname?' '+esc(r.surname):'')+'</a></b>'
      +'<div class="gbmeta">'+esc(r.place||'')+'</div><div style="margin-top:4px">'+t.join('')+'</div></div></div>';
   }).join('');
  }).catch(function(){});

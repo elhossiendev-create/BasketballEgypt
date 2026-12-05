@@ -212,6 +212,21 @@ Egy Basketball - كرة السلة في مصر
 .gbnote a,.gbhero a{background:none!important;color:#E8590C!important;font-weight:700}
 .gbvs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px}
 .gbv{display:inline-flex;align-items:center;gap:6px;background:#FFF4E8;border:1px solid #E8590C;border-radius:10px;padding:6px 10px;font-size:14px;margin:0}
+.gbplname{color:#E8590C!important;font-weight:800;text-decoration:none}
+.gbplname:hover{text-decoration:underline}
+.gpprof{background:#fff;border:2px solid #1B2A41;border-radius:16px;padding:18px;margin:12px 0}
+.gphead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.gpav{width:96px;height:96px;border-radius:50%;overflow:hidden;background:#FFF4E8;border:2px solid #E8590C;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#1B2A41;flex:0 0 auto}
+.gpav img{width:100%;height:100%;object-fit:cover}
+.gpname{margin:0;font-size:24px;color:#1B2A41}
+.gpplace{margin:4px 0 0;color:#E8590C;font-weight:700}
+.gprows{margin-top:14px;border-top:1px solid #eadfd4}
+.gprow{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #eadfd4}
+.gpk{flex:0 0 40%;font-weight:700;color:#1B2A41}
+.gpv{flex:1;color:#333}
+.gpshare{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.gpshare a,.gpshare button{border:2px solid #1B2A41;background:#fff;color:#1B2A41;border-radius:10px;padding:9px 14px;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
+.gpshare a.wa{border-color:#25D366;color:#128C4A}
 </style><div class="gbhero"><h1>بروفايلات اللاعبين</h1><p>مين بيلعب في كل مكان، ومستواه، وأيامه المتاحة. النشر بموافقة صريحة من صاحب البروفايل.</p></div><div class="gbcard"><p style="margin:0 0 6px"><b>الكارت بيظهر فيه:</b> الاسم الأول أو اللقب، المكان، الأماكن اللي بيلعب فيها، المستوى، المركز، بتلعب من كام سنة، الأيام المتاحة، «بتدور على إيه»، والصورة لو صاحبها وافق عليها.</p><p class="gbmeta" style="margin:0"><b>مش بيظهر:</b> الاسم الكامل، الموبايل، السن، أي بيانات تواصل، وأي حاجة عن أقل من 18 سنة.</p></div><p class="gbnote">البروفايل بيظهر بس لو صاحبه وافق في التسجيل، وإحنا بنراجع الطلب قبل النشر. وممكن يتشال في نفس اليوم لو طلب صاحبه.</p><div id="gbpl" class="gbgrid"><div class="gbempty"><p style="margin:0 0 10px">لسه مفيش بروفايلات منشورة. مفيش كروت وهمية على الموقع.</p><a class="gbbtn" href="gb-register.html">سجّل وخلّي بروفايلك يظهر</a></div></div><p><a class="gbbtn" href="gb-register.html">سجّل للعب</a> <a class="gbbtn sec" href="gb-edit.html">عدّل بروفايلك</a></p><script>(function(){
 var box=document.getElementById('gbpl');if(!box)return;
 var q=new URLSearchParams(location.search),place=box.getAttribute('data-place')||q.get('place')||'';
@@ -230,7 +245,8 @@ fetch('https://basket-egypt.pages.dev/api/play-public'+(place?'?place='+encodeUR
    if(r.weight)t.push('<span class="gbtag">'+esc(r.weight)+'</span>');
    if(r.clubs)t.push('<span class="gbtag">'+esc(r.clubs)+'</span>');
    if(r.venues&&r.venues.length)r.venues.forEach(function(v){t.push('<span class="gbtag">'+esc(v)+'</span>')});
-   return '<div class="gbpl"><div class="gbav">'+ph+'</div><div><b>'+esc(r.nick)+(r.surname?' '+esc(r.surname):'')+'</b>'
+   var pl=(document.documentElement.lang==='en'?'en-gb-player.html':'gb-player.html');
+   return '<div class="gbpl"><div class="gbav">'+ph+'</div><div><b><a class="gbplname" href="'+pl+'?id='+encodeURIComponent(r.id)+'">'+esc(r.nick)+(r.surname?' '+esc(r.surname):'')+'</a></b>'
      +'<div class="gbmeta">'+esc(r.place||'')+'</div><div style="margin-top:4px">'+t.join('')+'</div></div></div>';
   }).join('');
  }).catch(function(){});
