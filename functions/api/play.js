@@ -1,6 +1,6 @@
 // Public endpoint: sign-up to play at a listed place (get-back-into-basketball page).
 // Stores one KV record per sign-up under play:<id>. Free Cloudflare Pages Function, same REG namespace as /api/register.
-import { j, preflight, clean } from '../_lib.js';
+import { j, preflight, clean } from './_lib.js';
 
 const PLACES = ['helmeya', 'rodelfarag'];
 const AGES = ['18-24', '25-34', '35-44', '45+'];
