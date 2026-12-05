@@ -83,8 +83,8 @@ small{color:#6b7280}
 <div class="scroll"><table id="ptbl"><thead><tr><th>التاريخ</th><th>المكان</th><th>الاسم</th><th>الموبايل</th><th>الفئة العمرية</th><th>المستوى</th><th>ملاحظة</th><th>البروفايل</th><th></th></tr></thead><tbody></tbody></table></div>
 </div>
 <div class="card hide" id="reqBox">
-  <p style="margin:0 0 10px;font-weight:700">طلبات تعديل من اللاعبين</p>
-  <p class="gbmeta" style="margin:0 0 8px"><small>اللاعب بيكتب موبايله في صفحة «عدّل بروفايلك» فيطلعله كود. مفيش حاجة بتتفتح غير لما تفعّل الطلب من هنا، والكود بيشتغل 45 دقيقة وبمرة واحدة.</small></p>
+  <p style="margin:0 0 10px;font-weight:700">سجل تعديلات اللاعبين</p>
+  <p style="margin:0 0 8px"><small>كل تعديل عمله لاعب بنفسه من صفحة «عدّل بروفايلك» بيتسجل هنا: مين، إمتى، وإيه اللي اتغير من كذا لكذا. زر «رجّع» بيرجع البروفايل زي ما كان قبل التعديل ده.</small></p>
   <div id="reqBody" style="font-size:14px;line-height:1.9"></div>
 </div>
 <div class="card hide" id="editBox">
@@ -294,30 +294,43 @@ small{color:#6b7280}
       .then(function(){b.disabled=false;});
   };
 
-  function loadReq(){
-    req('/edit-requests').then(function(r){
+  var FL={nick:'الاسم الأول',surname:'اسم الأب',place:'المكان',level:'المستوى',position:'المركز',years:'بتلعب من سنة',days:'الأيام',looking_for:'بتدور على إيه',height:'الطول',weight:'الوزن',clubs:'الأندية',venues:'الأماكن',photo:'الصورة',status:'حالة النشر'};
+  var VAL={white:'أبيض',beginner:'مبتدئ',intermediate:'متوسط',advanced:'متقدم',world:'عالمي',
+           'any':'أي مركز','1':'1','2':'2','3':'3','4':'4','5':'5',
+           'group':'مجموعة','friendly':'مباريات ودية','training':'تمرين','zero':'من الصفر',
+           'helmeya':'مركز شباب الحلمية','rawd-elfarag':'مركز شباب روض الفرج',
+           'approved':'منشور','pending':'مستني مراجعة','hidden':'متشال',
+           'lt60':'أقل من 60','60-69':'60–69','70-79':'70–79','80-89':'80–89','90-99':'90–99','100+':'100 فأكثر'};
+  function show(v){
+    if(v===true)return 'نعم'; if(v===false)return 'لا';
+    if(Array.isArray(v))return v.map(function(x){return VAL[x]||x;}).join('، ')||'—';
+    if(v===''||v==null)return '—';
+    return VAL[v]||v;
+  }
+  function loadLog(){
+    req('/edit-log').then(function(r){
       var box=$('reqBody');
-      if(!(r.j&&r.j.ok)){box.textContent='تعذر تحميل الطلبات: '+explain(r);$('reqBox').classList.remove('hide');return;}
-      if(!r.j.rows.length){box.textContent='مفيش طلبات تعديل دلوقتي.';$('reqBox').classList.remove('hide');return;}
+      if(!(r.j&&r.j.ok)){box.textContent='تعذر تحميل السجل: '+explain(r);$('reqBox').classList.remove('hide');return;}
+      if(!r.j.rows.length){box.textContent='مفيش تعديلات من اللاعبين لحد الآن.';$('reqBox').classList.remove('hide');return;}
       box.innerHTML='';
       r.j.rows.forEach(function(q){
         var d=document.createElement('div');
         d.style.cssText='border:1px solid #eee;border-radius:10px;padding:8px 10px;margin:0 0 8px';
-        var info=document.createElement('div');
-        info.innerHTML='<b>'+(q.name||'')+'</b> — <span dir="ltr">'+(q.phone||'')+'</span> — '+(q.place||'')+
-          (q.active?' <span style="color:#15803d;font-weight:700">مفعّل</span>':' <span style="color:#b45309;font-weight:700">مستني</span>');
-        d.appendChild(info);
+        var when=new Date(q.ts).toLocaleString('ar-EG',{timeZone:'Africa/Cairo'});
+        var lines=q.changes.map(function(c){
+          return (FL[c.f]||c.f)+': '+show(c.from)+' ← '+show(c.to);
+        }).join(' — ');
+        d.innerHTML='<div><b>'+(q.name||'')+'</b> — <span dir="ltr">'+(q.phone||'')+'</span> — '+(q.place||'')+'</div>'+
+                    '<div style="color:#6b7280;font-size:12.5px">'+when+'</div>'+
+                    '<div style="margin:4px 0 0">'+lines+'</div>';
         var row=document.createElement('div');row.className='row';
-        function b2(t,fn,color){var x=document.createElement('button');x.className='s';x.textContent=t;x.style.color=color;x.style.borderColor=color;x.onclick=fn;row.appendChild(x);row.appendChild(document.createTextNode(' '));}
-        b2('فعّل الطلب',function(){
-          req('/edit-requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:q.id,action:'activate'})})
-            .then(function(x){if(x.j&&x.j.ok){msg('اتفعّل. الكود شغال 45 دقيقة.','#15803d');loadReq();}else msg(explain(x),'#b91c1c');});
-        },'#15803d');
-        b2('ارفض',function(){
-          req('/edit-requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:q.id,action:'reject'})})
-            .then(function(x){if(x.j&&x.j.ok){msg('اترفض.','#15803d');loadReq();}else msg(explain(x),'#b91c1c');});
-        },'#b91c1c');
-        d.appendChild(row);box.appendChild(d);
+        var b=document.createElement('button');b.className='s';b.textContent='رجّع';b.style.color='#b45309';b.style.borderColor='#b45309';
+        b.onclick=function(){
+          if(!confirm('ترجّع البروفايل زي ما كان قبل التعديل ده؟'))return;
+          req('/edit-log',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:q.key})})
+            .then(function(x){if(x.j&&x.j.ok){msg('اترجّع.','#15803d');loadPlay();loadLog();}else msg(explain(x),'#b91c1c');});
+        };
+        row.appendChild(b);d.appendChild(row);box.appendChild(d);
       });
       $('reqBox').classList.remove('hide');
     });
@@ -340,7 +353,7 @@ small{color:#6b7280}
   }
   function loadPlay(){
     req('/play-list').then(function(r){
-      if(r.j&&r.j.ok){ $('playCsvBtn').disabled=false; renderPlay(r.j.rows); loadReq(); }
+      if(r.j&&r.j.ok){ $('playCsvBtn').disabled=false; renderPlay(r.j.rows); loadLog(); }
       else { $('pcount').textContent='تعذر تحميل تسجيلات اللعب: '+explain(r); $('playBox').classList.remove('hide'); }
     });
   }

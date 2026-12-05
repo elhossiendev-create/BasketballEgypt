@@ -1,7 +1,7 @@
 // Player saves his own edits after the admin activated his one-time code.
 // Field changes go live at once for a published card; a new photo waits in photonew:<id> for admin approval.
 import { j, preflight, clean, sha256hex } from './_lib.js';
-import { applyFields, applyPhoto, persist, loadRecord } from './_edit.js';
+import { applyFields, applyPhoto, persist, loadRecord, diffProf } from './_edit.js';
 
 export async function onRequestOptions({ request }) {
   return preflight(request);
@@ -37,6 +37,15 @@ export async function onRequestPost({ request, env }) {
   if (!rec) return j({ ok: false, error: 'مفيش تسجيل بالرقم ده' }, 404);
   const { play, prof } = rec;
 
+  // a player can edit his own record a few times a day; more than that is not normal use
+  const day = new Date().toISOString().slice(0, 10);
+  const capKey = 'eself:' + id + ':' + day;
+  const usedToday = parseInt(await env.REG.get(capKey) || '0', 10);
+  if (usedToday >= 5) return j({ ok: false, error: 'عدّلت بياناتك كتير النهاردة. جرّب بكرة أو كلّم إدارة القسم.' }, 429);
+
+  const prevProf = JSON.parse(JSON.stringify(prof));
+  const prevPlay = JSON.parse(JSON.stringify(play));
+
   const a = applyFields(play, prof, d);
   if (!a.ok) return j({ ok: false, error: a.error }, a.code || 400);
   const ph = await applyPhoto(env, play, prof, d, { review: true });
@@ -44,5 +53,14 @@ export async function onRequestPost({ request, env }) {
 
   await persist(env, play, prof);
   await env.REG.delete('ereq:' + id);   // the code is single use
-  return j({ ok: true, photo_pending: !!prof.photo_pending, published: prof.status === 'approved' });
+  await env.REG.put(capKey, String(usedToday + 1), { expirationTtl: 60 * 60 * 30 });
+
+  // change log for the admin panel: what changed, from what, and the record as it was (for revert)
+  const changes = diffProf(prevProf, prof);
+  if (changes.length) {
+    const ts = Date.now();
+    await env.REG.put('elog:' + id + ':' + ts, JSON.stringify({ id, ts, by: 'player', changes, prev: { prof: prevProf, play: prevPlay } }),
+      { expirationTtl: 90 * 24 * 60 * 60 });
+  }
+  return j({ ok: true, photo_pending: !!prof.photo_pending, published: prof.status === 'approved', changes: changes.length });
 }

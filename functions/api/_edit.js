@@ -144,3 +144,16 @@ export async function loadRecord(env, id) {
   }
   return { play, prof };
 }
+
+const CARD_FIELDS = ['nick', 'surname', 'place', 'level', 'position', 'years', 'days', 'looking_for', 'height', 'weight', 'clubs'];
+export function diffProf(a, b) {
+  const out = [];
+  for (const f of CARD_FIELDS) {
+    const x = a[f] == null ? '' : a[f], y = b[f] == null ? '' : b[f];
+    if (JSON.stringify(x) !== JSON.stringify(y)) out.push({ f, from: x, to: y });
+  }
+  if (JSON.stringify(a.venues || []) !== JSON.stringify(b.venues || [])) out.push({ f: 'venues', from: a.venues || [], to: b.venues || [] });
+  if (!!a.photo !== !!b.photo) out.push({ f: 'photo', from: !!a.photo, to: !!b.photo });
+  if (a.status !== b.status) out.push({ f: 'status', from: a.status, to: b.status });
+  return out;
+}

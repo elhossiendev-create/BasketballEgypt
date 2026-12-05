@@ -62,11 +62,11 @@ export async function onRequestPost({ request, env }) {
   if (!rec) return j({ ok: false, error: 'مفيش تسجيل بالرقم ده' }, 404);
 
   const code = String(Math.floor(100000 + Math.random() * 900000));
-  const req = { id, code_hash: await sha256hex(code), ts: Date.now(), active: false, expires: 0, tries: 0 };
+  const req = { id, code_hash: await sha256hex(code), ts: Date.now(), active: true, expires: Date.now() + 45 * 60 * 1000, tries: 0 };
   await env.REG.put('ereq:' + id, JSON.stringify(req), { expirationTtl: 60 * 60 * 24 * 7 });
 
   return j({
-    ok: true, code, id,
+    ok: true, code, id, active: true, expires: req.expires,
     name: (rec.prof.nick || '') + (rec.prof.surname ? ' ' + rec.prof.surname : ''),
     place: PLACE_AR[rec.prof.place] || ''
   });
