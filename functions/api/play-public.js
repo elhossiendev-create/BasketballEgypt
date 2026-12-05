@@ -43,6 +43,7 @@ export async function onRequestGet({ request, env }) {
     height: o.height ? ('الطول ' + o.height + ' سم') : '',
     weight: WEIGHT_AR[weightGroup(o.weight)] || '',
     clubs: o.clubs || '',
+    note: o.note || '',
     venues: (Array.isArray(o.venues) ? o.venues : []).map(v => PLACE_AR[v]).filter(Boolean),
     photo: !!o.photo
   }));
