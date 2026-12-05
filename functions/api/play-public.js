@@ -33,6 +33,7 @@ export async function onRequestGet({ request, env }) {
   const rows = out.slice(0, 200).map(o => ({
     id: o.id,
     nick: o.nick,
+    surname: o.surname || '',
     place: PLACE_AR[o.place] || '',
     level: LEVEL_AR[o.level] || '',
     position: POS_AR[o.position] || '',

@@ -23,7 +23,7 @@ export async function onRequestPost({ request, env }) {
     prof.published_at = new Date().toISOString();
     await env.REG.put('prof:' + id, JSON.stringify(prof));
     const card = {
-      id: prof.id, ts: prof.ts, nick: prof.nick, place: prof.place, level: prof.level,
+      id: prof.id, ts: prof.ts, nick: prof.nick, surname: prof.surname || '', place: prof.place, level: prof.level,
       position: prof.position, years: prof.years, days: prof.days, looking_for: prof.looking_for,
       height: prof.height || '', weight: prof.weight || '', clubs: prof.clubs || '',
       venues: Array.isArray(prof.venues) ? prof.venues : [],

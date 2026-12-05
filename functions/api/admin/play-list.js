@@ -32,6 +32,7 @@ export async function onRequestGet({ request, env }) {
       age_ar: AGE_AR[r.age] || r.age,
       level_ar: LEVEL_AR[r.level] || r.level,
       nick: prof ? prof.nick : '',
+      surname: prof ? (prof.surname || '') : (r.surname || ''),
       profile_status: prof ? prof.status : '',
       profile_photo: prof ? !!prof.photo : false,
       height: prof ? (prof.height || '') : '',

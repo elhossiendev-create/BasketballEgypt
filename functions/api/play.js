@@ -31,6 +31,7 @@ export async function onRequestPost({ request, env }) {
   const heightRaw = clean(d.height, 3);
   const weightRaw = clean(d.weight, 8);
   const clubs = clean(d.clubs, 80);
+  const surname = clean(d.surname, 20);
   const venuesIn = Array.isArray(d.venues) ? d.venues : [];
   const venues = VENUES.filter(v => venuesIn.includes(v));
   const height = heightRaw === '' ? '' : String(parseInt(heightRaw, 10));
@@ -73,7 +74,7 @@ export async function onRequestPost({ request, env }) {
   const rec = {
     id, ts, place, name, phone, age, level, note, position, years, days, looking_for: looking,
     consent, consent_profile: cProfile, consent_photo: cPhoto, photo: !!photoB64,
-    height, weight, clubs, venues,
+    height, weight, clubs, venues, surname,
     ip: ip.slice(0, 45)
   };
   await env.REG.put('play:' + id, JSON.stringify(rec));
@@ -84,7 +85,7 @@ export async function onRequestPost({ request, env }) {
   if (cProfile) {
     const nick = name.split(/\s+/)[0].slice(0, 30);
     const prof = {
-      id, ts, nick, place, level, position, years, days, looking_for: looking,
+      id, ts, nick, surname, place, level, position, years, days, looking_for: looking,
       height, weight, clubs, venues,
       photo: !!photoB64, status: 'pending', consent_at: new Date(ts).toISOString()
     };

@@ -152,7 +152,7 @@ small{color:#6b7280}
       var tr=document.createElement('tr');
       function td(t,label,dir){var c=document.createElement('td');c.textContent=t==null?'':t;if(label)c.setAttribute('data-label',label);if(dir)c.dir=dir;tr.appendChild(c);return c;}
       var d=new Date(r.ts);td(d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}),'التاريخ');
-      td(r.place_ar||r.place,'المكان');td(r.name,'الاسم');td(r.phone,'الموبايل','ltr');
+      td(r.place_ar||r.place,'المكان');td(r.name+(r.surname?' — '+r.surname:''),'الاسم');td(r.phone,'الموبايل','ltr');
       td(r.age_ar||r.age,'الفئة العمرية');td(r.level_ar||r.level,'المستوى');td(r.note,'ملاحظة');
       var wt=r.weight_ar||r.weight||'';
       var ex=[r.height?('طول '+r.height):'',wt,r.clubs||'',(r.venues&&r.venues.length?('أماكن: '+r.venues.join('، ')):'')].filter(Boolean).join(' · ');

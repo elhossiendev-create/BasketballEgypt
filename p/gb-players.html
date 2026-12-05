@@ -230,7 +230,7 @@ fetch('https://basket-egypt.pages.dev/api/play-public'+(place?'?place='+encodeUR
    if(r.weight)t.push('<span class="gbtag">'+esc(r.weight)+'</span>');
    if(r.clubs)t.push('<span class="gbtag">'+esc(r.clubs)+'</span>');
    if(r.venues&&r.venues.length)r.venues.forEach(function(v){t.push('<span class="gbtag">'+esc(v)+'</span>')});
-   return '<div class="gbpl"><div class="gbav">'+ph+'</div><div><b>'+esc(r.nick)+'</b>'
+   return '<div class="gbpl"><div class="gbav">'+ph+'</div><div><b>'+esc(r.nick)+(r.surname?' '+esc(r.surname):'')+'</b>'
      +'<div class="gbmeta">'+esc(r.place||'')+'</div><div style="margin-top:4px">'+t.join('')+'</div></div></div>';
   }).join('');
  }).catch(function(){});

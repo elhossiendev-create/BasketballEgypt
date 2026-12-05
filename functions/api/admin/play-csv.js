@@ -24,13 +24,13 @@ export async function onRequestGet({ request, env }) {
   } while (cursor);
   rows.sort((a, b) => b.ts - a.ts);
   const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
-  const head = ['التاريخ', 'المكان', 'الاسم', 'الموبايل', 'الفئة العمرية', 'المستوى', 'المركز', 'بتلعب من سنة', 'الأيام', 'بتدور على إيه', 'الطول', 'الوزن', 'أندية سابقة', 'موافقة البروفايل', 'موافقة الصورة', 'ملاحظة', 'الموافقة'];
+  const head = ['التاريخ', 'المكان', 'الاسم', 'اللقب', 'الموبايل', 'الفئة العمرية', 'المستوى', 'المركز', 'بتلعب من سنة', 'الأيام', 'بتدور على إيه', 'الطول', 'الوزن', 'أندية سابقة', 'موافقة البروفايل', 'موافقة الصورة', 'ملاحظة', 'الموافقة'];
   const POS_AR = { any: 'أي مركز', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5' };
   const LOOK_AR = { '': 'مش محدد', group: 'مجموعة', friendly: 'مباريات ودية', training: 'تمرين', zero: 'من الصفر' };
   const lines = [head.map(q).join(',')];
   for (const r of rows) {
     const dt = new Date(r.ts).toLocaleString('en-GB', { timeZone: 'Africa/Cairo' });
-    lines.push([dt, PLACE_AR[r.place] || r.place, r.name, r.phone, AGE_AR[r.age] || r.age, LEVEL_AR[r.level] || r.level,
+    lines.push([dt, PLACE_AR[r.place] || r.place, r.name, r.surname || '', r.phone, AGE_AR[r.age] || r.age, LEVEL_AR[r.level] || r.level,
       POS_AR[r.position] || r.position || '', r.years || '', r.days || '', LOOK_AR[r.looking_for] || '',
       r.height || '', (WEIGHT_AR[weightGroup(r.weight)] || ''), r.clubs || '',
       r.consent_profile ? 'نعم' : 'لا', r.consent_photo ? 'نعم' : 'لا', r.note, r.consent ? 'نعم' : 'لا'].map(q).join(','));
