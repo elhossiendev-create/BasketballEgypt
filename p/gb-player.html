@@ -245,6 +245,10 @@ var T=en?{miss:'This profile is not available.',missp:'It may have been removed,
  since:'بيلعب من',days:'الأيام المتاحة',look:'بيدور على',height:'الطول',weight:'الوزن',note:'ملاحظة',
  clubs:'أندية سابقة',venues:'بيلعب في',cm:'سم',copy:'انسخ اللينك',copied:'تم نسخ اللينك',share:'شارك البروفايل'};
 var id=(new URLSearchParams(location.search)).get('id')||'';
+if(id&&/(^|\/)(en-gb-player|gb-player)\.html$/.test(location.pathname)){
+ var sp=(en?'en-gb-player-':'gb-player-')+id+'.html';
+ fetch(sp,{method:'HEAD'}).then(function(r){if(r&&r.ok)location.replace(sp)}).catch(function(){});
+}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function row(k,v){return v?'<div class="gprow"><div class="gpk">'+esc(k)+'</div><div class="gpv">'+esc(v)+'</div></div>':''}
 function setmeta(p,v){var m=document.querySelector('meta[property="'+p+'"]');if(m)m.setAttribute('content',v);var n=document.querySelector('meta[name="'+p+'"]');if(n)n.setAttribute('content',v)}
@@ -256,7 +260,7 @@ fetch('https://basket-egypt.pages.dev/api/play-public',{credentials:'omit',cache
   if(!r){box.innerHTML='<div class="gpprof"><h1 class="gpname">'+esc(T.miss)+'</h1><p class="gbmeta">'+esc(T.missp)+'</p></div>'
 ;return}
   var nm=((r.nick||'')+(r.surname?' '+r.surname:'')).replace(/\s+/g,' ').trim()||(en?'Player':'لاعب');
-  var url='https://egybasketball.com'+(en?'/en/p/en-gb-player.html?id='+encodeURIComponent(id):'/p/gb-player-'+id+'.html');
+  var url='https://egybasketball.com'+(en?'/en/p/en-gb-player-'+id+'.html':'/p/gb-player-'+id+'.html');
   var av=r.photo?'<img src="https://basket-egypt.pages.dev/api/photo?id='+encodeURIComponent(id)+'" alt="'+esc(nm)+'" loading="eager">':esc(nm.slice(0,1));
   var ven=(r.venues&&r.venues.length)?r.venues.join(en?', ':'، '):'';
   var lk=false;try{lk=localStorage.getItem('gblike:'+id)==='1'}catch(e){}

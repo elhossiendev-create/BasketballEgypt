@@ -251,9 +251,9 @@ fetch('https://basket-egypt.pages.dev/api/play-public'+(place?'?place='+encodeUR
    if(r.weight)t.push('<span class="gbtag">'+esc(r.weight)+'</span>');
    if(r.clubs)t.push('<span class="gbtag">'+esc(r.clubs)+'</span>');
    if(r.venues&&r.venues.length)r.venues.forEach(function(v){t.push('<span class="gbtag">'+esc(v)+'</span>')});
-   var pl=(document.documentElement.lang==='en'?'en-gb-player.html':'gb-player-'+r.id+'.html');
+   var pl=(document.documentElement.lang==='en'?'en-gb-player-'+r.id+'.html':'gb-player-'+r.id+'.html');
    var was=liked(r.id);
-   return '<div class="gbpl"><div class="gbav">'+ph+'</div><div><b><a class="gbplname" href="'+pl+(pl.indexOf('?')<0&&pl.slice(0,11)==='gb-player-'?'':'?id='+encodeURIComponent(r.id))+'">'+esc(r.nick)+(r.surname?' '+esc(r.surname):'')+'</a></b>'
+   return '<div class="gbpl"><div class="gbav">'+ph+'</div><div><b><a class="gbplname" href="'+pl+'">'+esc(r.nick)+(r.surname?' '+esc(r.surname):'')+'</a></b>'
      +'<div class="gbmeta">'+esc(r.place||'')+'</div><div style="margin-top:4px">'+t.join('')+'</div>'
      +'<button type="button" class="gplikebtn small'+(was?' on':'')+'" data-like="'+esc(r.id)+'" aria-pressed="'+(was?'true':'false')+'"><span class="gpheart">♥</span> <span class="gpliken">'+(Number(r.likes)||0)+'</span></button>'
      +'</div></div>';
