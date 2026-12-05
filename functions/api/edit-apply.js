@@ -1,7 +1,7 @@
 // Player submits his own edits after a one-time code. Nothing goes live here: the edit is stored
 // as a pending request (papp:<id>) with old -> new per field, and the section admin approves it.
 import { j, preflight, clean, sha256hex } from './_lib.js';
-import { applyFields, diffProf, loadRecord } from './_edit.js';
+import { applyFields, diffProf, loadRecord, persist } from './_edit.js';
 
 const ALLOWED = ['nick', 'surname', 'place', 'venues', 'level', 'position', 'years', 'days', 'looking_for', 'height', 'weight', 'clubs', 'consentPhoto'];
 
@@ -63,6 +63,10 @@ export async function onRequestPost({ request, env }) {
   for (const k of ALLOWED) if (Object.prototype.hasOwnProperty.call(d, k)) fields[k] = d[k];
   const changes = diffProf(prof, tmpProf);
   if (!changes.length && !photo) return j({ ok: false, error: 'مفيش أي تغيير في البيانات' }, 400);
+
+  // saving the edit form is the re-consent to the new notice, which covers the note
+  if (prof.note_ok !== true) { prof.note_ok = true; prof.note_ok_at = new Date().toISOString(); }
+  await persist(env, play, prof);
 
   const pending = { id, ts: Date.now(), fields, changes, photo, phone_last4: digits.slice(-4) };
   await env.REG.put('papp:' + id, JSON.stringify(pending));

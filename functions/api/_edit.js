@@ -9,13 +9,20 @@ export const POSITIONS = ['any', '1', '2', '3', '4', '5'];
 export const LOOKING = ['', 'group', 'friendly', 'training', 'zero'];
 export const STATUSES = ['approved', 'pending', 'hidden'];
 
+// The note is only published for a record whose owner agreed to it (the new consent text),
+// or for the section owner's own profile.
+export const NOTE_OWNER = '001796478298608-8i5u4z';
+export function noteAllowed(prof) {
+  return !!prof && (prof.id === NOTE_OWNER || prof.note_ok === true);
+}
+
 export function card(prof) {
   return {
     id: prof.id, ts: prof.ts, nick: prof.nick, surname: prof.surname || '', place: prof.place, level: prof.level,
     position: prof.position, years: prof.years, days: prof.days, looking_for: prof.looking_for,
     height: prof.height || '', weight: prof.weight || '', clubs: prof.clubs || '',
     venues: Array.isArray(prof.venues) ? prof.venues : [],
-    note: prof.note || '',
+    note: noteAllowed(prof) ? (prof.note || '') : '',
     photo: !!prof.photo
   };
 }

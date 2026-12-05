@@ -36,6 +36,10 @@ export async function onRequestPost({ request, env }) {
     if (d.status === 'approved' && !prof.published_at) prof.published_at = new Date().toISOString();
   }
 
+  // admin-recorded opt-in for showing the note
+  if (d.note_ok === true) { prof.note_ok = true; prof.note_ok_at = new Date().toISOString(); }
+  if (d.note_ok === false) { delete prof.note_ok; delete prof.note_ok_at; }
+
   await persist(env, play, prof);
   return j({ ok: true, id, status: prof.status, published: prof.status === 'approved', photo_pending: !!prof.photo_pending });
 }

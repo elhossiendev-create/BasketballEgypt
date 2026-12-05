@@ -1,5 +1,6 @@
 // Public read: approved player profiles only (pub:<id>, written by an admin approval). Never phones or ages.
 import { j, preflight, placeId, weightGroup, WEIGHT_AR } from './_lib.js';
+import { noteAllowed } from './_edit.js';
 
 const PLACE_AR = { helmeya: 'مركز شباب الحلمية', 'rawd-elfarag': 'مركز شباب روض الفرج', rodelfarag: 'مركز شباب روض الفرج' };
 const LEVEL_AR = { white: 'أبيض', beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم', world: 'عالمي' };
@@ -50,9 +51,14 @@ export async function onRequestGet({ request, env }) {
   // like counters live in their own keys so a tap writes one small value, never the profile
   const lk = await Promise.all(rows.map(r => env.REG.get('plike:player:' + r.id).catch(() => null)));
   rows.forEach((r, i) => { r.likes = Math.max(0, parseInt(lk[i] || '0', 10) || 0); });
-  // profiles published before the note field existed: read the note from the live record
-  const nb = await Promise.all(rows.map(r => r.note ? null : env.REG.get('play:' + r.id).catch(() => null)));
-  rows.forEach((r, i) => { if (!r.note && nb[i]) { try { r.note = JSON.parse(nb[i]).note || ''; } catch (e) {} } });
+  // The note is personal text: it is published only when that record's owner agreed to the new consent
+  // text (note_ok) or it is the section owner's own profile. Everything else is dropped here.
+  const nb = await Promise.all(rows.map(r => env.REG.get('play:' + r.id).catch(() => null)));
+  rows.forEach((r, i) => {
+    r.note = '';
+    if (!nb[i]) return;
+    try { const p = JSON.parse(nb[i]); if (noteAllowed(p)) r.note = p.note || ''; } catch (e) {}
+  });
   return new Response(JSON.stringify({ ok: true, count: rows.length, rows }), {
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' }
   });
