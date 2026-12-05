@@ -2613,5 +2613,6 @@ if(navigator.webdriver||/HeadlessChrome|bot|crawl|spider|preview/i.test(navigato
 var day=new Date().toISOString().slice(0,10),seen=false;try{seen=localStorage.getItem('bb_seen')===day}catch(e){}
 var act=(skip||seen)?'get':'hit';
 fetch(K+act+'/'+NS+'/'+KEY).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number'){el.innerHTML='👀 عدد زيارات الموقع: <b>'+d.value.toLocaleString('ar-EG')+'</b>';el.style.display='block';if(act==='hit'){try{localStorage.setItem('bb_seen',day)}catch(e){}}}}).catch(function(){})})();
-//]]></script></div><script src="../../js/mx.js" defer></script></body>
+//]]></script></div><script src="../../js/mx.js" defer></script><script src="/js/like.js" defer></script>
+</body>
 </html>
