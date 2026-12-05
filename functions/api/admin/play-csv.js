@@ -1,0 +1,41 @@
+import { j, preflight, isAdmin, CORS } from '../_lib.js';
+
+const PLACE_AR = { helmeya: 'مركز شباب الحلمية', rodelfarag: 'مركز شباب روض الفرج' };
+const LEVEL_AR = { beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم' };
+const AGE_AR = { '18-24': 'من 18 إلى 24', '25-34': 'من 25 إلى 34', '35-44': 'من 35 إلى 44', '45+': '45 فأكثر' };
+
+export async function onRequestOptions({ request }) {
+  return preflight(request);
+}
+
+export async function onRequestGet({ request, env }) {
+  const p = request.method === 'OPTIONS' ? new Response(null, { status: 204, headers: CORS }) : null;
+  if (p) return p;
+  if (!(await isAdmin(request, env))) return j({ ok: false, error: 'مفتاح غير صحيح' }, 401);
+  const rows = [];
+  let cursor;
+  do {
+    const r = await env.REG.list({ prefix: 'play:', limit: 1000, cursor });
+    for (const k of r.keys) {
+      const v = await env.REG.get(k.name);
+      if (v) { try { rows.push(JSON.parse(v)); } catch (e) {} }
+    }
+    cursor = r.list_complete ? null : r.cursor;
+  } while (cursor);
+  rows.sort((a, b) => b.ts - a.ts);
+  const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+  const head = ['التاريخ', 'المكان', 'الاسم', 'الموبايل', 'الفئة العمرية', 'المستوى', 'ملاحظة', 'الموافقة'];
+  const lines = [head.map(q).join(',')];
+  for (const r of rows) {
+    const dt = new Date(r.ts).toLocaleString('en-GB', { timeZone: 'Africa/Cairo' });
+    lines.push([dt, PLACE_AR[r.place] || r.place, r.name, r.phone, AGE_AR[r.age] || r.age, LEVEL_AR[r.level] || r.level, r.note, r.consent ? 'نعم' : 'لا'].map(q).join(','));
+  }
+  return new Response('\ufeff' + lines.join('\r\n'), {
+    headers: {
+      'content-type': 'text/csv; charset=utf-8',
+      'content-disposition': 'attachment; filename="play-signups.csv"',
+      'cache-control': 'no-store',
+      ...CORS
+    }
+  });
+}

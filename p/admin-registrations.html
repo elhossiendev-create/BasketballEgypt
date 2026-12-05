@@ -57,6 +57,7 @@ small{color:#6b7280}
     <button id="loginBtn">دخول</button>
     <button class="g hide" id="logoutBtn">خروج</button>
     <button class="g" id="csvBtn" disabled>تحميل CSV</button>
+    <button class="g" id="playCsvBtn" disabled>CSV تسجيلات اللعب</button>
     <button class="g" id="reloadBtn" disabled>تحديث</button>
     <button class="g" id="changeBtn">تغيير المفتاح</button>
   </div>
@@ -68,6 +69,10 @@ small{color:#6b7280}
   <div class="scroll"><table id="tbl"><thead><tr>
     <th>التاريخ</th><th>الاسم</th><th>النوع</th><th>المحافظة</th><th>التواصل</th><th>البريد</th><th>نبذة</th><th></th>
   </tr></thead><tbody></tbody></table></div>
+</div>
+<div class="card hide" id="playBox">
+<p id="pcount" style="margin:0 0 10px;font-weight:700"></p>
+<div class="scroll"><table id="ptbl"><thead><tr><th>التاريخ</th><th>المكان</th><th>الاسم</th><th>الموبايل</th><th>الفئة العمرية</th><th>المستوى</th><th>ملاحظة</th><th></th></tr></thead><tbody></tbody></table></div>
 </div>
 <p><small>البيانات محفوظة على Cloudflare KV. اللوحة دي مش مربوطة بأي لينك من الموقع.</small></p>
 </div>
@@ -139,6 +144,31 @@ small{color:#6b7280}
     $('listBox').classList.remove('hide');
   }
 
+  function renderPlay(rows){
+    var tb=$('ptbl').querySelector('tbody');tb.innerHTML='';
+    $('pcount').textContent='تسجيلات اللعب: '+rows.length;
+    rows.forEach(function(r){
+      var tr=document.createElement('tr');
+      function td(t,label,dir){var c=document.createElement('td');c.textContent=t==null?'':t;if(label)c.setAttribute('data-label',label);if(dir)c.dir=dir;tr.appendChild(c);return c;}
+      var d=new Date(r.ts);td(d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}),'التاريخ');
+      td(r.place_ar||r.place,'المكان');td(r.name,'الاسم');td(r.phone,'الموبايل','ltr');
+      td(r.age_ar||r.age,'الفئة العمرية');td(r.level_ar||r.level,'المستوى');td(r.note,'ملاحظة');
+      var a=td('');var b=document.createElement('button');b.className='s';b.textContent='مسح';
+      b.onclick=function(){
+        if(!confirm('مسح التسجيل ده؟'))return;
+        req('/play-delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id})})
+          .then(function(x){ if(x.j&&x.j.ok){tr.remove();msg('تم المسح.','#15803d');} else {msg(explain(x),'#b91c1c');} });
+      };
+      a.appendChild(b);tb.appendChild(tr);
+    });
+    $('playBox').classList.remove('hide');
+  }
+  function loadPlay(){
+    req('/play-list').then(function(r){
+      if(r.j&&r.j.ok){ $('playCsvBtn').disabled=false; renderPlay(r.j.rows); }
+      else { $('pcount').textContent='تعذر تحميل تسجيلات اللعب: '+explain(r); $('playBox').classList.remove('hide'); }
+    });
+  }
   function load(){
     msg('بنحمّل…');
     req('/list').then(function(r){
@@ -148,6 +178,7 @@ small{color:#6b7280}
         $('keyRow').classList.add('hide');$('loginBtn').classList.add('hide');$('logoutBtn').classList.remove('hide');
         msg('تم الدخول. عدد التسجيلات: '+r.j.count,'#15803d');
         render(r.j.rows);
+        loadPlay();
       }else{msg(explain(r),'#b91c1c');}
     });
   }
@@ -196,7 +227,12 @@ small{color:#6b7280}
     msg('اتسجلت خروج.','#15803d');
   };
   $('reloadBtn').onclick=load;
-  $('csvBtn').onclick=function(){
+    $('playCsvBtn').onclick=function(){
+    fetch(API+'/play-csv',{headers:{'x-admin-key':key}}).then(function(r){return r.blob();}).then(function(b){
+      var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='play-signups.csv';document.body.appendChild(a);a.click();a.remove();
+    }).catch(function(){msg('تعذر تحميل الملف.','#b91c1c');});
+  };
+$('csvBtn').onclick=function(){
     msg('بنحمّل الملف…');
     fetch(API+'/csv',{headers:{'x-admin-key':key}}).then(function(r){
       if(!r.ok){
