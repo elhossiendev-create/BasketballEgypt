@@ -5108,3 +5108,4 @@ Egy Basketball - كرة السلة في مصر
 document.querySelectorAll('.cp [data-f]').forEach(function(e){e.addEventListener(e.tagName==='SELECT'?'change':'click',function(){var k=e.dataset.f,v=e.tagName==='SELECT'?e.value:(e.classList.contains('on')?'':e.dataset.v);if(e.tagName!=='SELECT'){document.querySelectorAll('.cp [data-f="'+k+'"]').forEach(function(x){x.classList.remove('on')});if(v)e.classList.add('on')}f[k]=v;run()})});
 document.querySelectorAll('.cp [data-zc]').forEach(function(a){a.addEventListener('click',function(){f.z=a.dataset.zc;var sel=document.querySelector('.cp select[data-f=z]');if(sel)sel.value=f.z;run()})});
 document.getElementById('sb').addEventListener('input',function(){f.q=this.value.trim();run()})})()</script>><script src="../js/mx.js" defer></script>
+<script src="/js/like.js" defer></script>
