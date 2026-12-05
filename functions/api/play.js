@@ -45,6 +45,8 @@ export async function onRequestPost({ request, env }) {
   if (!AGES.includes(age)) return j({ ok: false, error: 'اختار الفئة العمرية' }, 400);
   if (!LEVELS.includes(level)) return j({ ok: false, error: 'اختار المستوى' }, 400);
   if (!consent) return j({ ok: false, error: 'لازم توافق على حفظ البيانات' }, 400);
+  // showing a profile in the section is part of registering (owner decision 5 Dec 2026)
+  if (!cProfile) return j({ ok: false, error: 'لازم توافق على ظهور بروفايلك في القسم' }, 400);
   if (!POSITIONS.includes(position)) return j({ ok: false, error: 'المركز غير صحيح' }, 400);
   if (!LOOKING.includes(looking)) return j({ ok: false, error: 'قيمة غير صحيحة' }, 400);
   if (height && (!/^[0-9]{2,3}$/.test(height) || +height < 120 || +height > 220)) return j({ ok: false, error: 'الطول لازم يكون بين 120 و220 سم' }, 400);
