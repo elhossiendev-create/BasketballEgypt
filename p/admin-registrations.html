@@ -72,7 +72,7 @@ small{color:#6b7280}
 </div>
 <div class="card hide" id="playBox">
 <p id="pcount" style="margin:0 0 10px;font-weight:700"></p>
-<div class="scroll"><table id="ptbl"><thead><tr><th>التاريخ</th><th>المكان</th><th>الاسم</th><th>الموبايل</th><th>الفئة العمرية</th><th>المستوى</th><th>ملاحظة</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="scroll"><table id="ptbl"><thead><tr><th>التاريخ</th><th>المكان</th><th>الاسم</th><th>الموبايل</th><th>الفئة العمرية</th><th>المستوى</th><th>ملاحظة</th><th>البروفايل</th><th></th></tr></thead><tbody></tbody></table></div>
 </div>
 <p><small>البيانات محفوظة على Cloudflare KV. اللوحة دي مش مربوطة بأي لينك من الموقع.</small></p>
 </div>
@@ -153,8 +153,9 @@ small{color:#6b7280}
       var d=new Date(r.ts);td(d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}),'التاريخ');
       td(r.place_ar||r.place,'المكان');td(r.name,'الاسم');td(r.phone,'الموبايل','ltr');
       td(r.age_ar||r.age,'الفئة العمرية');td(r.level_ar||r.level,'المستوى');td(r.note,'ملاحظة');
+      var ex=[r.height?('طول '+r.height):'',r.weight?('وزن '+r.weight):'',r.clubs||''].filter(Boolean).join(' · ');
       var st={pending:'مستني مراجعة',approved:'منشور',rejected:'مرفوض',hidden:'متشال'}[r.profile_status||'']||'مفيش بروفايل';
-      var pc=td(st+(r.profile_photo?' · بصورة':''),'البروفايل');
+      var pc=td(st+(r.profile_photo?' · بصورة':'')+(ex?' — '+ex:''),'البروفايل');
       if(r.profile_status==='approved')pc.style.color='#15803d';
       var a=td('');
       function btn(txt,fn,color){var x=document.createElement('button');x.className='s';x.textContent=txt;if(color){x.style.color=color;x.style.borderColor=color;}x.onclick=fn;a.appendChild(x);a.appendChild(document.createTextNode(' '));}

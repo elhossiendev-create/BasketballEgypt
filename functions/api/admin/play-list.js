@@ -33,7 +33,10 @@ export async function onRequestGet({ request, env }) {
       level_ar: LEVEL_AR[r.level] || r.level,
       nick: prof ? prof.nick : '',
       profile_status: prof ? prof.status : '',
-      profile_photo: prof ? !!prof.photo : false
+      profile_photo: prof ? !!prof.photo : false,
+      height: prof ? (prof.height || '') : '',
+      weight: prof ? (prof.weight || '') : '',
+      clubs: prof ? (prof.clubs || '') : ''
     });
   }
   return j({ ok: true, count: rows.length, rows });

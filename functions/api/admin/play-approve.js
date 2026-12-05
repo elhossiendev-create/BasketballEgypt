@@ -25,6 +25,7 @@ export async function onRequestPost({ request, env }) {
     const card = {
       id: prof.id, ts: prof.ts, nick: prof.nick, place: prof.place, level: prof.level,
       position: prof.position, years: prof.years, days: prof.days, looking_for: prof.looking_for,
+      height: prof.height || '', weight: prof.weight || '', clubs: prof.clubs || '',
       photo: !!prof.photo
     };
     await env.REG.put('pub:' + id, JSON.stringify(card));

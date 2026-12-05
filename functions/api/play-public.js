@@ -39,6 +39,9 @@ export async function onRequestGet({ request, env }) {
     years: o.years || '',
     days: o.days || '',
     looking_for: LOOK_AR[o.looking_for] || '',
+    height: o.height ? ('الطول ' + o.height + ' سم') : '',
+    weight: o.weight ? ('الوزن ' + o.weight + ' كجم') : '',
+    clubs: o.clubs || '',
     photo: !!o.photo
   }));
   return new Response(JSON.stringify({ ok: true, count: rows.length, rows }), {

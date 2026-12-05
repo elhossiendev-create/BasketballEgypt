@@ -28,6 +28,11 @@ export async function onRequestPost({ request, env }) {
   const years = clean(d.years, 30);
   const days = clean(d.days, 60);
   const looking = clean(d.looking_for, 12);
+  const heightRaw = clean(d.height, 3);
+  const weightRaw = clean(d.weight, 3);
+  const clubs = clean(d.clubs, 80);
+  const height = heightRaw === '' ? '' : String(parseInt(heightRaw, 10));
+  const weight = weightRaw === '' ? '' : String(parseInt(weightRaw, 10));
   const consent = d.consent === true;
   const cProfile = d.consentProfile === true;
   const cPhoto = d.consentPhoto === true;
@@ -40,6 +45,8 @@ export async function onRequestPost({ request, env }) {
   if (!consent) return j({ ok: false, error: 'لازم توافق على حفظ البيانات' }, 400);
   if (!POSITIONS.includes(position)) return j({ ok: false, error: 'المركز غير صحيح' }, 400);
   if (!LOOKING.includes(looking)) return j({ ok: false, error: 'قيمة غير صحيحة' }, 400);
+  if (height && (!/^[0-9]{2,3}$/.test(height) || +height < 120 || +height > 220)) return j({ ok: false, error: 'الطول لازم يكون بين 120 و220 سم' }, 400);
+  if (weight && (!/^[0-9]{2,3}$/.test(weight) || +weight < 40 || +weight > 200)) return j({ ok: false, error: 'الوزن لازم يكون بين 40 و200 كجم' }, 400);
 
   // Photo: optional, only with both consents, jpeg/png data URL, max ~400KB of base64.
   let photoB64 = '', photoType = '';
@@ -62,6 +69,7 @@ export async function onRequestPost({ request, env }) {
   const rec = {
     id, ts, place, name, phone, age, level, note, position, years, days, looking_for: looking,
     consent, consent_profile: cProfile, consent_photo: cPhoto, photo: !!photoB64,
+    height, weight, clubs,
     ip: ip.slice(0, 45)
   };
   await env.REG.put('play:' + id, JSON.stringify(rec));
@@ -70,6 +78,7 @@ export async function onRequestPost({ request, env }) {
     const nick = name.split(/\s+/)[0].slice(0, 30);
     const prof = {
       id, ts, nick, place, level, position, years, days, looking_for: looking,
+      height, weight, clubs,
       photo: !!photoB64, status: 'pending', consent_at: new Date(ts).toISOString()
     };
     await env.REG.put('prof:' + id, JSON.stringify(prof));
