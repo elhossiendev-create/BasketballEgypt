@@ -2,7 +2,7 @@
 # The WhatsApp / Google Calendar / .ics buttons are added to every .mc card by the shared js/mx.js. Every generator must call card().
 import html,datetime,os
 EN=(os.environ.get('MC_LANG')=='en')
-T_EN={'يُعلن لاحقاً':'TBA','الوقت يُعلن لاحقاً':'Time TBA','قادمة':'Upcoming','مؤجلة':'Postponed','مباشرة':'Live','انتهت':'Final',' (انسحاب)':' (walkover)'}
+T_EN={'يُعلن لاحقاً':'TBA','الوقت يُعلن لاحقاً':'Time TBA','قادمة':'Upcoming','بانتظار النتيجة':'Awaiting result','مؤجلة':'Postponed','مباشرة':'Live','انتهت':'Final',' (انسحاب)':' (walkover)'}
 def tr(x): return T_EN.get(x,x) if EN else x
 E=html.escape
 WD=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
@@ -55,6 +55,10 @@ def _rm():
         import sqlite3 as _s
         _c=_s.connect('/tmp/central/multi_v3.db'); _RM={r[0] for r in _c.execute("select id from matches where result_missing=1 and status='scheduled' and score_a is null")}; _c.close()
     return _RM
+import datetime as _dt
+def _today_iso():
+    return _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))).date().isoformat()
+
 def card(label,ds,tm,a,pa,b,pb,venue=None,map_url=None,postponed=False,pref='p/',href=None,score=None,mid=None,comp_href=None,tids=None):
     if score is None and mid and mid in _rm(): score=(None,None,False)
     if not href and mid: href='%sm-%d.html'%(pref if pref=='p/' else '',mid)
@@ -104,7 +108,7 @@ def row(label,ds,tm,a,b,venue=None,postponed=False,pref='p/',score=None,mid=None
         else:
             midc='<span class="sc">%s - %s</span><span class="mrs fin">%s%s</span>'%(sa,sb,tr('انتهت'),tr(' (انسحاب)') if wo else '')
         return '<div class="mc mcr done"%s%s%s>%s%s<div class="vs mvr">%s<span class="mrm">%s</span>%s</div><small>%s 📍 %s</small></div>'%(du,dc,at,rl,sm0,TA,midc,TB,(tt+' | ') if tm else '',v)
-    chip='<span class="mrs live">%s</span>'%tr('مباشرة') if live else ('<span class="mrs p">%s</span>'%tr('ملغاة' if postponed=='x' else 'مؤجلة') if postponed else '<span class="mrs">%s</span>'%tr('قادمة'))
+    chip='<span class="mrs live">%s</span>'%tr('مباشرة') if live else ('<span class="mrs p">%s</span>'%tr('ملغاة' if postponed=='x' else 'مؤجلة') if postponed else '<span class="mrs">%s</span>'%tr('بانتظار النتيجة' if (ds and ds < _today_iso()) else 'قادمة'))
     return '<div class="mc mcr"%s%s%s>%s%s<div class="vs mvr">%s<span class="mrm">%s%s</span>%s</div><small>%s | 📍 %s</small></div>'%(du,dc,at,rl,sm0,TA,tt,chip,TB,tt,v)
 ROWCSS='.ms .mcr{position:relative;cursor:pointer;padding:4px 9px;margin-bottom:6px}.ms .mcr small{line-height:1.25}.ms .mcr .mx{margin-top:3px}.ms .mrl{position:absolute;inset:0;z-index:1;border-radius:10px}.ms .mcr:hover{border-color:#E8590C;box-shadow:0 1px 4px rgba(232,89,12,.18)}.ms .mcr .mx{position:relative;z-index:2}.ms .mvr{display:flex;align-items:center;gap:6px;margin:0;font-size:13px}.ms .mvr .tl{flex:1 1 0;min-width:0;overflow-wrap:break-word;word-break:keep-all;line-height:1.3}.ms .mvr .tl:last-child{text-align:left}.ms .mvr a.tl{color:#1B2A41;text-decoration:underline dotted #E8590C;text-underline-offset:2px}.ms .mrm{flex:0 0 auto;text-align:center;font-weight:800;color:#1B2A41}.ms .mrs{display:block;font-size:11px;font-weight:700;color:#777;margin-top:0}.ms .mrs.fin{color:#1B2A41}.ms .mrs.p{color:#C24608}.ms .mrs.live{display:inline-block;background:#C22F2F;color:#fff;border-radius:8px;padding:0 7px}.ms .mgh{font-size:13px;color:#1B2A41;margin:8px 0 4px;padding:3px 8px;background:#FFE3CC;border-radius:8px;border-inline-start:4px solid #E8590C}@media(min-width:701px){.ms .mcr{display:block;width:auto;margin-inline-end:0}}'
 

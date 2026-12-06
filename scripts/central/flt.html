@@ -1,0 +1,245 @@
+<div class="mf" dir="rtl"></div>
+<script>
+/* matches-filters.js — فلاتر وبحث صفحة المباريات (بديل للسكربت المضمّن داخل الصفحة)
+   - يبني القوائم من كروت المباريات نفسها (لا قوائم ثابتة داخل الكود)
+   - بحث نصي بتطبيع عربي + فلاتر: المنطقة / الفئة / السن / البطولة / المرحلة
+   - لو الكرت عليه data-region / data-comp / data-stage / data-cat / data-age يستخدمها بدل التحليل من النص */
+(function () {
+  function init() {
+  'use strict';
+  var root = document.querySelector('.ms');
+  if (!root || root.getAttribute('data-mfv2')) return;
+  root.setAttribute('data-mfv2', '1');
+
+  /* ---------- أدوات ---------- */
+  function norm(s) {
+    s = String(s || '').toLowerCase()
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+      .replace(/[\u0660-\u0669]/g, function (d) { return d.charCodeAt(0) - 1632; })
+      .replace(/[().\-_\/،,:|×—–]/g, ' ').replace(/\s+/g, ' ').trim();
+    return s.replace(/(^| )م ش(?= |$)/g, '$1مش').replace(/مركز شباب/g, 'مش');
+  }
+  function tokens(q) { var t = norm(q); return t ? t.split(' ') : []; }
+  function matchQ(key, tk) {
+    if (!tk.length) return true;
+    var h = ' ' + key + ' ';
+    for (var i = 0; i < tk.length; i++) {
+      var t = tk[i];
+      if (t.length < 3) { if (h.indexOf(' ' + t + ' ') < 0) return false; }
+      else if (h.indexOf(t) < 0) return false;
+    }
+    return true;
+  }
+  var REG_ORDER = ['الاتحاد المصري', 'القاهرة', 'الإسكندرية', 'الجيزة', 'البحيرة', 'الشرقية', 'بورسعيد', 'الغربية'];
+  var CAT_ORDER = ['ناشئين', 'ناشئات', 'شباب', 'شابات', 'رجال', 'سيدات'];
+  function regionOf(h) {
+    var m = h.match(/منطقة\s+(\S+)/) || h.match(/^مباريات\s+(\S+)/) || h.match(/^بطولة\s+(\S+)/);
+    return m ? m[1] : 'الاتحاد المصري';
+  }
+  function catOf(h) {
+    if (/شابات/.test(h)) return 'شابات';
+    if (/ناشئات|بنات/.test(h)) return 'ناشئات';
+    if (/ناشئين|أولاد/.test(h)) return 'ناشئين';
+    if (/شباب/.test(h)) return 'شباب';
+    if (/سيدات/.test(h)) return 'سيدات';
+    if (/رجال/.test(h)) return 'رجال';
+    return '';
+  }
+  function ageOf(h) { var m = h.match(/تحت\s+(\d+)/); return m ? m[1] : ''; }
+  var TODAY = (function () {
+    try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); } catch (e) { return ''; }
+  })();
+
+  /* ---------- قراءة الكروت ---------- */
+  var cards = [].slice.call(root.querySelectorAll('.mc'));
+  var panels = [].slice.call(root.querySelectorAll('.pn'));
+  cards.forEach(function (m) {
+    var pn = m.closest('.pn'), date = pn ? pn.getAttribute('data-d') : '';
+    var sm = m.querySelector('small'), lab = sm ? sm.textContent : '';
+    var head = lab.split(' | ')[0].trim();
+    var parts = head.split(/\s+—\s+/);
+    var d = m.dataset || {};
+    var i = {
+      date: date,
+      region: d.region || regionOf(head),
+      comp: d.comp || parts[0],
+      stage: d.stage || parts.slice(1).join(' — '),
+      cat: d.catg || catOf(head),
+      age: d.age || ageOf(head),
+      done: m.classList.contains('done'),
+      key: norm(m.textContent.replace('الموقع على الخريطة', ''))
+    };
+    i.pend = !i.done && !!date && !!TODAY && date < TODAY;   // تاريخها عدّى وملهاش نتيجة
+    m._i = i;
+    if (i.pend) {
+      var sms = m.querySelectorAll('small'), last = sms[sms.length - 1];
+      if (last && last !== sm) last.insertAdjacentHTML('afterbegin', '<span class="pst">⏳ بانتظار النتيجة</span> | ');
+    }
+  });
+
+  /* ---------- الحالة ---------- */
+  var S = { q: '', region: '', cat: '', age: '', comp: '', stage: '', hide: false };
+  var pinned = /[?&]d=\d/.test(location.search);   // المستخدم اختار يوم بنفسه
+  try {
+    var P = new URLSearchParams(location.search);
+    S.q = P.get('q') || ''; S.region = P.get('region') || ''; S.cat = P.get('cat') || '';
+    S.age = P.get('age') || ''; S.comp = P.get('comp') || ''; S.stage = P.get('stage') || '';
+    S.hide = P.get('hide') === '1';
+  } catch (e) {}
+
+  function st(m, skip) {   // فلاتر "هيكلية" فقط (بدون بحث/إخفاء)
+    var i = m._i;
+    if (skip !== 'region' && S.region && i.region !== S.region) return false;
+    if (skip !== 'cat' && S.cat && i.cat !== S.cat) return false;
+    if (skip !== 'age' && S.age && i.age !== S.age) return false;
+    if (skip !== 'comp' && S.comp && i.comp !== S.comp) return false;
+    if (skip !== 'stage' && S.stage && i.stage !== S.stage) return false;
+    return true;
+  }
+
+  /* ---------- الواجهة ---------- */
+  var css = document.createElement('style');
+  css.textContent =
+    '.mf2{margin:6px 0 10px}' +
+    '.mf2 .mq{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:2px solid #E8590C;border-radius:12px;background:#fff;color:#1B2A41;margin-bottom:6px}' +
+    '.mf2 .mrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}' +
+    '@media(min-width:701px){.mf2 .mrow{grid-template-columns:repeat(5,minmax(0,1fr))}}' +
+    '.mf2 select,.mf2 button,.mf2 label{font:inherit;font-size:13px;padding:7px 10px;border-radius:10px;border:1px solid #E8590C;background:#fff;color:#1B2A41;max-width:100%;min-width:0;box-sizing:border-box}' +
+    '.mf2 select:disabled{opacity:.5}' +
+    '.mf2 button{background:#E8590C;color:#fff;font-weight:700;cursor:pointer}' +
+    '.mf2 .mbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}' +
+    '.mf2 label{display:inline-flex;gap:6px;align-items:center}' +
+    '.mf2 .mi{color:#555;font-size:13px}' +
+    '.mf2 .mnone{display:none;background:#FFF4E8;border-radius:10px;padding:12px;font-weight:700;color:#1B2A41;margin:8px 0}' +
+    '.ms .mc.mf-x{display:none!important}.ms .pn.mf-empty{display:none!important}.ms .mgrp.mf-empty{display:none!important}.ms.mf-all .pn{display:block}';
+  document.head.appendChild(css);
+
+  var bar = document.createElement('div');
+  bar.className = 'mf2'; bar.setAttribute('dir', 'rtl');
+  bar.innerHTML =
+    '<input type="search" class="mq" placeholder="ابحث باسم فريق أو نادي أو ملعب…" aria-label="بحث">' +
+    '<div class="mrow">' +
+    '<select data-k="region" aria-label="المنطقة"></select>' +
+    '<select data-k="cat" aria-label="الفئة"></select>' +
+    '<select data-k="age" aria-label="السن"></select>' +
+    '<select data-k="comp" aria-label="البطولة"></select>' +
+    '<select data-k="stage" aria-label="المرحلة"></select></div>' +
+    '<div class="mbar"><button type="button" class="mt">📅 اليوم</button>' +
+    '<button type="button" class="mc2" style="background:#1B2A41">مسح الفلاتر</button>' +
+    '<label><input type="checkbox" class="mh"> إخفاء المنتهية</label><span class="mi"></span></div>' +
+    '<div class="mnone">لا توجد مباريات بهذه الفلاتر — جرّب مسح بعضها.</div>';
+  var old = root.querySelector('.mf');
+  if (old && old.parentNode) old.parentNode.replaceChild(bar, old);
+  else { var strip = root.querySelector('.strip'); (strip ? strip.parentNode : root).insertBefore(bar, strip ? strip.nextSibling : null); }
+  var oldStyle = root.querySelector('.mf + style'); /* ستايل القديم غير ضار */
+
+  var selQ = bar.querySelector('.mq'), selH = bar.querySelector('.mh'),
+      info = bar.querySelector('.mi'), none = bar.querySelector('.mnone');
+  var sels = {};
+  [].forEach.call(bar.querySelectorAll('select'), function (s) { sels[s.getAttribute('data-k')] = s; });
+
+  function facet(key) {
+    var c = {}, o = [];
+    cards.forEach(function (m) {
+      if (!st(m, key)) return;
+      var v = m._i[key]; if (!v) return;
+      if (c[v] === undefined) { c[v] = 0; o.push(v); }
+      c[v]++;
+    });
+    return { c: c, o: o };
+  }
+  function sortBy(key, o) {
+    if (key === 'region') return o.sort(function (a, b) { var x = REG_ORDER.indexOf(a), y = REG_ORDER.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
+    if (key === 'cat') return o.sort(function (a, b) { return CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b); });
+    if (key === 'age') return o.sort(function (a, b) { return a - b; });
+    return o.sort(function (a, b) { return a.localeCompare(b, 'ar'); });
+  }
+  var FIRST = { region: 'كل المناطق', cat: 'كل الفئات', age: 'كل الأعمار', comp: 'كل البطولات', stage: 'كل المراحل' };
+  function labelOf(key, v) { return key === 'age' ? 'تحت ' + v : v; }
+  function build(key) {
+    var s = sels[key], f = facet(key);
+    s.innerHTML = '';
+    var o0 = document.createElement('option'); o0.value = ''; o0.textContent = FIRST[key]; s.appendChild(o0);
+    sortBy(key, f.o).forEach(function (v) {
+      var o = document.createElement('option'); o.value = v;
+      o.textContent = labelOf(key, v) + ' (' + f.c[v] + ')'; s.appendChild(o);
+    });
+    if (key === 'stage') s.disabled = !S.comp || f.o.length < 1;
+    s.value = S[key];
+    if (s.value !== S[key]) { S[key] = ''; s.value = ''; }
+  }
+
+  function render() {
+    /* تصحيح القيم اللي بقت غير صالحة بعد تغيير فلتر آخر */
+    if (S.comp && !cards.some(function (m) { return st(m, 'comp') && m._i.comp === S.comp; })) S.comp = '';
+    if (S.stage && !cards.some(function (m) { return st(m, 'stage') && m._i.stage === S.stage; })) S.stage = '';
+    ['region', 'cat', 'age', 'comp', 'stage'].forEach(build);
+    selQ.value = S.q; selH.checked = S.hide;
+
+    var filtering = !!(S.region || S.cat || S.age || S.comp || S.stage || S.q);
+    var allMode = filtering && !pinned, active = filtering || S.hide, tk = tokens(S.q), n = 0;
+    if (root.classList.toggle) { if (allMode) root.classList.add('mf-all'); else root.classList.remove('mf-all'); }
+    cards.forEach(function (m) {
+      var pn = m.closest('.pn');
+      var shown = allMode || (pn && pn.classList.contains('on'));
+      if (!shown) { m.classList.remove('mf-x'); return; }
+      var ok = st(m, '') && matchQ(m._i.key, tk) && !(S.hide && (m._i.done || m._i.pend));
+      if (ok) { n++; m.classList.remove('mf-x'); } else m.classList.add('mf-x');
+    });
+    panels.forEach(function (p) {
+      var has = !!p.querySelector('.mc:not(.mf-x)');
+      if (active && !has) p.classList.add('mf-empty'); else p.classList.remove('mf-empty');
+    });
+    root.querySelectorAll('.mgrp').forEach(function (g) {
+      var any = !!g.querySelector('.mc:not(.mf-x)');
+      if (any) g.classList.remove('mf-empty'); else g.classList.add('mf-empty');
+    });
+    info.textContent = active ? (n + ' مباراة' + (allMode ? ' (كل الأيام)' : '')) : '';
+    none.style.display = (active && n === 0) ? 'block' : 'none';
+    syncURL();
+  }
+
+  function syncURL() {
+    try {
+      var u = new URL(location.href), p = u.searchParams;
+      function setp(k, v) { if (v) p.set(k, v); else p.delete(k); }
+      setp('q', S.q); setp('region', S.region); setp('cat', S.cat); setp('age', S.age);
+      setp('comp', S.comp); setp('stage', S.stage); setp('hide', S.hide ? '1' : '');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+
+  /* ---------- أحداث ---------- */
+  ['region', 'cat', 'age', 'comp', 'stage'].forEach(function (k) {
+    sels[k].addEventListener('change', function () {
+      S[k] = sels[k].value;
+      if (k === 'comp') S.stage = '';
+      pinned = false; render();
+    });
+  });
+  var tmr;
+  selQ.addEventListener('input', function () {
+    clearTimeout(tmr); tmr = setTimeout(function () { S.q = selQ.value.trim(); pinned = false; render(); }, 150);
+  });
+  selH.addEventListener('change', function () { S.hide = selH.checked; render(); });
+  bar.querySelector('.mc2').addEventListener('click', function () {
+    S = { q: '', region: '', cat: '', age: '', comp: '', stage: '', hide: false }; pinned = false; render();
+  });
+  bar.querySelector('.mt').addEventListener('click', function () {
+    var b = root.querySelector('.dy[data-d="' + TODAY + '"]'); if (b) b.click();
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ms .dy');
+    if (!b) return;
+    pinned = b.getAttribute('data-d') !== 'all';
+    setTimeout(render, 0);
+  });
+
+  render();
+  }
+  if (document.readyState == 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
