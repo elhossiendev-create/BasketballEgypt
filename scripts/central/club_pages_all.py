@@ -22,6 +22,32 @@ B1=SHELL.index('<div class="nsh">')
 HEAD=SHELL[:B0]; TAIL=SHELL[B1:]
 SHARE=SHELL[B1:B1+4000]
 
+def _norm(x):
+    x=re.sub(r'[\u0623\u0625\u0622]','\u0627',x or '')
+    return re.sub(r'\s+','',x).replace('\u0649','\u064a').replace('\u0629','\u0647')
+
+CLUBNAME={}   # normalized variant -> official display name
+def build_name_map():
+    from collections import Counter,defaultdict
+    per=defaultdict(Counter); off={}
+    for cid_,nm in db.execute("select id,name_ar from clubs"):
+        off[cid_]=nm; CLUBNAME.setdefault(_norm(nm),nm)
+    for cid_,tn in db.execute("select club_id,name_ar from teams where club_id is not null"):
+        b=re.sub(r'\s*\((?:أ|ب|ج)\)\s*$','',tn or '')
+        if b: per[cid_][b]+=1
+    for cid_,cnt in per.items():
+        best=cnt.most_common(1)[0][0]; o=off.get(cid_) or best
+        # keep the clubs-table spelling unless the teams differ only by hamza/alef forms
+        canon = best if _norm(best)==_norm(o) else o
+        CLUBNAME[_norm(o)]=canon
+        for v in cnt: CLUBNAME[_norm(v)]=canon
+    global DIFF
+    DIFF={cid_:c for cid_,c in off.items() if CLUBNAME.get(_norm(c)) and CLUBNAME[_norm(c)]!=c}
+    return per
+TEAMPER=build_name_map()
+def official(nm):
+    return CLUBNAME.get(_norm(nm),nm)
+
 def region_link(rid, fallback_name):
     """region page href taken from an existing live club page of the same region (never guessed)"""
     row=db.execute("""select c.id from clubs c join teams t on t.club_id=c.id join tournament_teams tt on tt.team_id=t.id
@@ -35,6 +61,7 @@ def region_link(rid, fallback_name):
     return None
 
 def vlink(vid,vname):
+    vname=official(vname) if vname else vname
     if vid and os.path.exists(ROOT+'/p/v-%d.html'%vid):
         return '<a class="vl" href="v-%d.html" style="color:#E8590C!important;text-decoration:underline dotted">%s</a>'%(vid,E(vname or ''))
     return E(vname or '')
@@ -44,10 +71,7 @@ def build(cid):
     if not c: return None
     name=c['name_ar']; rid=c['region_id']
     # display name: the spelling the club's own teams use most often (e.g. مصر للتأمين vs مصر للتامين)
-    base=[re.sub(r'\s*\((أ|ب|ج)\)\s*$','',r[0]) for r in db.execute("select name_ar from teams where club_id=?",(cid,))]
-    if base:
-        from collections import Counter
-        name=Counter(base).most_common(1)[0][0]
+    name=official(c['name_ar'])
     reg=db.execute("select name_ar from regions where id=?",(rid,)).fetchone()
     rname=reg[0] if reg else ''
     rl=region_link(rid,rname)
@@ -81,7 +105,7 @@ def build(cid):
         def own(tn,raw):
             if not raw: return tn
             b=re.sub(r'\s*\((أ|ب|ج)\)\s*$','',raw); suf=raw[len(b):]
-            return (name+suf) if b==c['name_ar'] else tn
+            return official(b)+suf
         na=own(m['na'] or 'غير متاح',m['na']); nb=own(m['nb'] or 'غير متاح',m['nb'])
         wo=' <small>(انسحاب)</small>' if m['is_walkover'] else ''
         if m['status']=='finished' and m['score_a'] is not None and m['score_b'] is not None and not (m['score_a']==0 and m['score_b']==0):
@@ -130,3 +154,5 @@ for cid in ids:
     open(os.path.join(OUT,slug),'w',encoding='utf8').write(h); ok+=1
     print('%s teams=%d results=%d upcoming=%d'%(slug,nt,nr,nu))
 print('generated',ok,'of',len(ids),'->',OUT)
+print('display names differing from clubs.name_ar:',len(DIFF))
+for k,v in list(DIFF.items())[:10]: print('  c%d: %s -> %s'%(k,db.execute('select name_ar from clubs where id=?',(k,)).fetchone()[0],v))
