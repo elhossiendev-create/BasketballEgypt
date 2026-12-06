@@ -36,3 +36,7 @@
 ## 2026-12-07 — API backup replaced by DB-file backup
 - `backup_api.py` (nightly 00:40) fails with HTTP 401: the stored vault login "Basket directory admin (workers.dev)" no longer authenticates the admin API, and the user's passwords are never changed. Replaced by `scripts/central/backup_db.py`: sqlite hot backup of `multi_v3.db` -> gzip -> commit+push to the private backup repo (`/tmp/bk`), keeps last 14. Verified 2026-12-07: 1.6 MB gz, integrity_check ok, pushed.
 - Reminder owed to the user: the admin API needs its password saved in the vault before the API-based backup/restore can work again.
+
+## 2026-12-07 — verified_results_pages.py disabled
+- Nightly step crashed: `/tmp/central/verified_results.json` was missing after a /tmp wipe (data file only lived in the backup repo). Restored into `scripts/central/verified_results.json` so it survives hydration.
+- With the input present the script rebuilds `p/gharbia-u16-boys-results.html` and `p/beheira-u16-girls-results.html` worse than live: it drops the venue links, drops the share row, and rewrites title/og:title to the generic «الأخبار | Egy Basketball». Live pages kept as-is; the step is commented out in `daily.sh` until the generator matches the live template.

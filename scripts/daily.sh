@@ -174,7 +174,8 @@ $RUN2 && python3 $S/central/wbla_hub.py /tmp/gm >&2 || true
 # $RUN2 && python3 $S/central/menu_uni.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/ga_add.py >&2 || true
 $RUN2 && python3 $S/central/super_news_hub.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/verified_results_pages.py /tmp/gm >&2 || true
+# DISABLED 2026-12-07: output is behind live (drops venue links + share row, worse og:title) - see docs/build-steps-disabled.md
+# $RUN2 && python3 $S/central/verified_results_pages.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/super_home_poll.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/ga_add.py >&2 || true
 $RUN2 && git status --short | wc -l
