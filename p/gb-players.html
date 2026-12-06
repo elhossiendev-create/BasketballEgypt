@@ -254,7 +254,7 @@ fetch('https://basket-egypt.pages.dev/api/play-public'+(place?'?place='+encodeUR
    var pl=(document.documentElement.lang==='en'?'en-gb-player-'+r.id+'.html':'gb-player-'+r.id+'.html');
    var was=liked(r.id);
    return '<div class="gbpl"><div class="gbav">'+ph+'</div><div><b><a class="gbplname" href="'+pl+'">'+esc(r.nick)+(r.surname?' '+esc(r.surname):'')+'</a></b>'
-     +'<div class="gbmeta">'+esc(r.place||'')+'</div><div style="margin-top:4px">'+t.join('')+'</div>'
+     +'<div class="gbmeta">'+esc(r.place||'')+'</div><div style="margin-top:4px">'+t.join('')+'</div>'+'<div class="gbmeta gbsrc" style="font-size:12.5px;margin-top:4px">'+((document.documentElement.lang==='en')?'Source: the profile owner':'المصدر: صاحب البروفايل')+'</div>'
      +'<button type="button" class="gplikebtn small'+(was?' on':'')+'" data-like="'+esc(r.id)+'" aria-pressed="'+(was?'true':'false')+'"><span class="gpheart">♥</span> <span class="gpliken">'+(Number(r.likes)||0)+'</span></button>'
      +'</div></div>';
   }).join('');

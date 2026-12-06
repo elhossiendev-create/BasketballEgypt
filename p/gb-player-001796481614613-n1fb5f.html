@@ -277,7 +277,7 @@ fetch('https://basket-egypt.pages.dev/api/play-public',{credentials:'omit',cache
   box.innerHTML='<div class="gpprof"><div class="gphead"><div class="gpav">'+av+'</div><div><h1 class="gpname">'+esc(nm)+'</h1>'
    +(r.place?'<p class="gpplace">'+esc(r.place)+'</p>':'')+'</div></div>'
    +'<div class="gplike"><button type="button" class="gplikebtn'+(lk?' on':'')+'" id="gplikeb" aria-pressed="'+(lk?'true':'false')+'"><span class="gpheart">♥</span> <span id="gpliken">'+(Number(r.likes)||0)+'</span></button></div>'
-   +'<div class="gprows">'+rowshtml+'</div>'+sh+'</div>';
+   +'<div class="gprows">'+rowshtml+'</div><p class="gbmeta gbsrc" style="margin:10px 0 0">'+(en?'Source: details come from the profile owner, who agreed to show them.':'المصدر: بيانات من صاحب البروفايل، وهو اللي وافق على عرضها.')+'</p>'+sh+'</div>';
   document.title=nm+' | Egy Basketball';
   setmeta('og:title',nm+' | Egy Basketball');
   setmeta('og:description',(en?'Player profile: ':'بروفايل لاعب: ')+(r.place||'')+(r.level?' — '+r.level:''));
