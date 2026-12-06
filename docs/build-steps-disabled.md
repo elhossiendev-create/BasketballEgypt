@@ -32,3 +32,7 @@
 ## ملاحظات تشغيل
 - بعد إيقاف الخطوات دي، البيلد الكامل (هيد + تيل) بيطلع فرق عن اللايف مقداره: ختم «آخر تحديث» اليومي + إصلاح لينك 404، ومفيش أي تغيير في عنوان أو نافبار أو سايت ماب أو robots.
 - النشر (Pages) بيعمل rsync لكل الشجرة، فمفيش `git add -A`: أي ملف مش متتبَّع بيتنشر برضه. صفحات الأخبار الأوتوماتيك الإنجليزية (en-news-match-*, en-news-rd-*) بتتمسح من الشجرة عشان ما تتنشرش.
+
+## 2026-12-07 — API backup replaced by DB-file backup
+- `backup_api.py` (nightly 00:40) fails with HTTP 401: the stored vault login "Basket directory admin (workers.dev)" no longer authenticates the admin API, and the user's passwords are never changed. Replaced by `scripts/central/backup_db.py`: sqlite hot backup of `multi_v3.db` -> gzip -> commit+push to the private backup repo (`/tmp/bk`), keeps last 14. Verified 2026-12-07: 1.6 MB gz, integrity_check ok, pushed.
+- Reminder owed to the user: the admin API needs its password saved in the vault before the API-based backup/restore can work again.
