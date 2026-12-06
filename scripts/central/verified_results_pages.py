@@ -16,8 +16,13 @@ if not os.path.exists(DATA):
 src_news=open(R+'/p/news.html',encoding='utf8').read()
 sm=open(R+'/sitemap.xml',encoding='utf8').read() if os.path.exists(R+'/sitemap.xml') else ''
 add=''
+def _find(vn):
+    if vn in VMAP: return VMAP[vn]
+    for k,v in VMAP.items():            # containment match either way, longest key wins
+        if k and (k in vn or vn in k): return v
+    return None
 def vcell(vname):
-    vn=(vname or '').strip(); vid=VMAP.get(vn)
+    vn=(vname or '').strip(); vid=_find(vn)
     if vid and os.path.exists(R+'/p/v-%d.html'%vid):
         return '<a class="vl" href="v-%d.html" style="color:#E8590C!important;text-decoration:underline dotted">%s</a>'%(vid,E(vn))
     return E(vn)
