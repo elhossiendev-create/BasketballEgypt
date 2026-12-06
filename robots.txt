@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /_gen/
+Disallow: /scripts/
+Disallow: /docs/
 
 Sitemap: https://egybasketball.com/sitemap.xml
