@@ -1,0 +1,117 @@
+# ONE shared match card (the agreed design): competition | date, teams (linked when a team page exists), time | venue (+ map link when the DB has one).
+# The WhatsApp / Google Calendar / .ics buttons are added to every .mc card by the shared js/mx.js. Every generator must call card().
+import html,datetime,os
+EN=(os.environ.get('MC_LANG')=='en')
+T_EN={'يُعلن لاحقاً':'TBA','الوقت يُعلن لاحقاً':'Time TBA','قادمة':'Upcoming','مؤجلة':'Postponed','مباشرة':'Live','انتهت':'Final',' (انسحاب)':' (walkover)'}
+def tr(x): return T_EN.get(x,x) if EN else x
+E=html.escape
+WD=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
+MO={1:'يناير',2:'فبراير',3:'مارس',4:'أبريل',5:'مايو',6:'يونيو',7:'يوليو',8:'أغسطس',9:'سبتمبر',10:'أكتوبر',11:'نوفمبر',12:'ديسمبر'}
+CSS='<style>.mc{border:1px solid #f2d9bf;border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#FFF4E8;font-size:14px}.mc small{display:block;color:#555}.mc .vs{font-weight:800;color:#1B2A41;margin:2px 0}.mc .vs a{color:#1B2A41!important;text-decoration:underline dotted #E8590C;text-underline-offset:2px}.mc.done{background:#fff}.mc .sc{color:#E8590C}.mc .fin{font-weight:700}.mc .pst{color:#B03A2E;font-weight:700}.mc .co{display:block;margin:1px 0 2px;font-size:12px;color:#555}.mc .co a{color:#E8590C!important;font-weight:700;text-decoration:underline!important;text-underline-offset:2px}@media(min-width:701px){.mc{display:inline-block;width:49%;vertical-align:top;margin-inline-end:1%}}</style>'
+STG={}   # stage_id -> display label (display_ar override or name_ar)
+TNM={}   # tournament_id -> name_ar
+LABSID={}  # banner label -> stage id (for the stage hub link)
+MULTI=set()  # tournament_ids with more than one stage that has matches
+def load_stages(db_path='/tmp/central/multi_v3.db'):
+    import sqlite3 as _s
+    _c=_s.connect(db_path)
+    for sid,tid,nm,disp in _c.execute("select id,tournament_id,name_ar,display_ar from stages"):
+        STG[sid]=disp or nm
+    for tid,nm in _c.execute("select id,name_ar from tournaments"):
+        TNM[tid]=nm
+    for tid,n in _c.execute("select s.tournament_id,count(distinct s.id) from stages s join matches m on m.stage_id=s.id group by s.tournament_id"):
+        if n>1: MULTI.add(tid)
+    for tid,sid in _c.execute('select distinct tournament_id,stage_id from matches where stage_id is not null'):
+        LABSID.setdefault(label_for(tid,sid),sid)
+def label_for(tid,sid):
+    base=TNM.get(tid) or ''
+    if tid in MULTI and sid in STG: return (base+' — '+STG[sid]) if base else STG[sid]
+    return base or STG.get(sid,'')
+COACH={}  # team_id -> (display name with كابتن first, coach page slug)
+def load_coaches(db_path='/tmp/central/multi_v3.db'):
+    import sqlite3 as _s
+    _c=_s.connect(db_path)
+    for cid,tid,role in _c.execute("select coach_id,team_id,role from coach_assignments where is_current=1 and team_id is not null and (role like 'مدرب%' or role='المدير الفني')"):
+        r=_c.execute("select name,honorific,profile_slug from coaches where id=?",(cid,)).fetchone()
+        if r and tid not in COACH:
+            h=r[1] or 'كابتن'
+            nm=r[0] if r[0].startswith(h) else h+' '+r[0]
+            COACH[tid]=(('المدرب' if role=='مدرب' else role)+': '+nm,r[2])
+def longdate(ds):
+    d=datetime.date.fromisoformat(ds)
+    if EN: return d.strftime('%A %-d %B %Y')
+    return '%s %d %s %d'%(WD[d.weekday()],d.day,MO[d.month],d.year)
+def timetxt(tm):
+    if not tm: return tr('الوقت يُعلن لاحقاً')
+    if EN:
+        h,m=map(int,tm.split(':')[:2]); return '%d:%02d %s'%((h-1)%12+1,m,'PM' if h>=12 else 'AM')
+    h,m=map(int,tm.split(':')[:2]); return '%d:%02d %s'%((h-1)%12+1,m,'م' if h>=12 else 'ص')
+def team(name,page,pref):
+    return '<a class="tl" href="%s%s">%s</a>'%(pref,page,E(name)) if page else '<span class="tl">%s</span>'%E(name)
+_RM=None
+def _rm():
+    global _RM
+    if _RM is None:
+        import sqlite3 as _s
+        _c=_s.connect('/tmp/central/multi_v3.db'); _RM={r[0] for r in _c.execute("select id from matches where result_missing=1 and status='scheduled' and score_a is null")}; _c.close()
+    return _RM
+def card(label,ds,tm,a,pa,b,pb,venue=None,map_url=None,postponed=False,pref='p/',href=None,score=None,mid=None,comp_href=None,tids=None):
+    if score is None and mid and mid in _rm(): score=(None,None,False)
+    if not href and mid: href='%sm-%d.html'%(pref if pref=='p/' else '',mid)
+    du=(' data-mu="m-%d.html"'%mid) if mid else ''
+    lab=E(label)
+    if comp_href: lab='<a href="%s">%s</a>'%(comp_href,lab)
+    if ds:
+        dl=longdate(ds)
+        lab+=' | '+('<a href="%s">%s</a>'%(href,dl) if (href and comp_href) else dl)
+    if href and not comp_href: lab='<a href="%s">%s</a>'%(href,lab)
+    v=E(venue) if venue else 'يُعلن لاحقاً'
+    if venue and map_url: v+=' <a class="mp" href="%s" target="_blank" rel="noopener">الموقع على الخريطة</a>'%E(map_url,quote=True)
+    t=('<span class="pst">مؤجلة</span> | ' if postponed else '')+timetxt(tm)
+    co=''
+    if tids:
+        ca=COACH.get(tids[0]); cb=COACH.get(tids[1])
+        def cot(x): return ('<a href="%s%s">%s</a>'%(pref,x[1],E(x[0]))) if x and x[1] else (E(x[0]) if x else '')
+        parts=[p for p in (cot(ca),cot(cb)) if p]
+        if parts: co='<small class="co">'+' | '.join(parts)+'</small>'
+    if score is not None:
+        sa,sb,wo=score
+        vs=('%s × %s'%(team(a,pa,pref),team(b,pb,pref))) if sa is None else '%s <span class="sc">%s - %s</span> %s'%(team(a,pa,pref),sa,sb,team(b,pb,pref))
+        t='<span class="fin">انتهت</span>'+(' <span class="pst">(انسحاب)</span>' if wo else '')+' | '+timetxt(tm if tm else None).replace('الوقت يُعلن لاحقاً','')
+        t=t.rstrip(' |')
+        return '<div class="mc done"%s><small>%s</small><div class="vs">%s</div>%s<small>%s | 📍 %s</small></div>'%(du,lab,vs,co,t,v)
+    return '<div class="mc"%s><small>%s</small><div class="vs">%s × %s</div>%s<small>%s | 📍 %s</small></div>'%(du,lab,team(a,pa,pref),team(b,pb,pref),co,t,v)
+
+# Kooora-style row (phase 1, preview): whole row links to the match page (stretched link .mrl),
+# teams plain text, center time/score + status chip, venue line stays for mx.js (wa/cp buttons).
+# Filter/share text reads the competition label from data-cat (flt.html / mx.js fallback to <small>).
+def row(label,ds,tm,a,b,venue=None,postponed=False,pref='p/',score=None,mid=None,live=False,attrs=None,mu=None,pa=None,pb=None):
+    at=''.join(' data-%s="%s"'%(k,E(str(v),quote=True)) for k,v in (attrs or {}).items() if v)
+    du=(' data-mu="m-%d.html"'%mid) if mid else ''
+    dc=' data-cat="%s"'%E(label,quote=True)
+    rl=('<a class="mrl" href="%sm-%d.html" aria-label="%s × %s"></a>'%(pref,mid,E(a),E(b))) if mid else ''
+    sm0='<small>%s</small>'%longdate(ds)
+    v=E(venue) if venue else tr('يُعلن لاحقاً')
+    if venue and mu: v='<a href="%s" target="_blank" rel="noopener" style="position:relative;z-index:2">%s - الموقع على الخريطة</a>'%(E(mu,quote=True),v)
+    tt=timetxt(tm)
+    def _tl(nm,pg): return ('<a class="tl" title="%s" href="%s%s" style="position:relative;z-index:2">%s</a>'%(E(nm,quote=True),pref,pg,E(nm))) if pg else ('<span class="tl" title="%s">%s</span>'%(E(nm,quote=True),E(nm)))
+    TA=_tl(a,pa)
+    TB=_tl(b,pb)
+    if score is not None:
+        sa,sb,wo=score
+        if sa is None:
+            midc='<span class="mrs fin">%s</span>'%tr('انتهت')
+        else:
+            midc='<span class="sc">%s - %s</span><span class="mrs fin">%s%s</span>'%(sa,sb,tr('انتهت'),tr(' (انسحاب)') if wo else '')
+        return '<div class="mc mcr done"%s%s%s>%s%s<div class="vs mvr">%s<span class="mrm">%s</span>%s</div><small>%s 📍 %s</small></div>'%(du,dc,at,rl,sm0,TA,midc,TB,(tt+' | ') if tm else '',v)
+    chip='<span class="mrs live">%s</span>'%tr('مباشرة') if live else ('<span class="mrs p">%s</span>'%tr('ملغاة' if postponed=='x' else 'مؤجلة') if postponed else '<span class="mrs">%s</span>'%tr('قادمة'))
+    return '<div class="mc mcr"%s%s%s>%s%s<div class="vs mvr">%s<span class="mrm">%s%s</span>%s</div><small>%s | 📍 %s</small></div>'%(du,dc,at,rl,sm0,TA,tt,chip,TB,tt,v)
+ROWCSS='.ms .mcr{position:relative;cursor:pointer;padding:4px 9px;margin-bottom:6px}.ms .mcr small{line-height:1.25}.ms .mcr .mx{margin-top:3px}.ms .mrl{position:absolute;inset:0;z-index:1;border-radius:10px}.ms .mcr:hover{border-color:#E8590C;box-shadow:0 1px 4px rgba(232,89,12,.18)}.ms .mcr .mx{position:relative;z-index:2}.ms .mvr{display:flex;align-items:center;gap:6px;margin:0;font-size:13px}.ms .mvr .tl{flex:1 1 0;min-width:0;overflow-wrap:break-word;word-break:keep-all;line-height:1.3}.ms .mvr .tl:last-child{text-align:left}.ms .mvr a.tl{color:#1B2A41;text-decoration:underline dotted #E8590C;text-underline-offset:2px}.ms .mrm{flex:0 0 auto;text-align:center;font-weight:800;color:#1B2A41}.ms .mrs{display:block;font-size:11px;font-weight:700;color:#777;margin-top:0}.ms .mrs.fin{color:#1B2A41}.ms .mrs.p{color:#C24608}.ms .mrs.live{display:inline-block;background:#C22F2F;color:#fff;border-radius:8px;padding:0 7px}.ms .mgh{font-size:13px;color:#1B2A41;margin:8px 0 4px;padding:3px 8px;background:#FFE3CC;border-radius:8px;border-inline-start:4px solid #E8590C}@media(min-width:701px){.ms .mcr{display:block;width:auto;margin-inline-end:0}}'
+
+def banner_link(label,pref='',root='/tmp/gm'):
+    """Banner text, linked to the stage hub page when it exists."""
+    import html as _h,os as _o
+    t=_h.escape(label)
+    sid=LABSID.get(label)
+    if sid and _o.path.exists('%s/p/st-%d.html'%(root,sid)): return '<a href="%sst-%d.html" style="color:inherit;text-decoration:underline dotted">%s</a>'%(pref,sid,t)
+    return t

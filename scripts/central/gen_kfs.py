@@ -1,0 +1,62 @@
+# -*- coding: utf-8 -*-
+"""Kafr El Sheikh region pages (standings only, published tables). Clones z-ps-* shell. Run from daily.sh."""
+import sqlite3,re,sys,html,urllib.parse as up
+R=(sys.argv[1] if len(sys.argv)>1 else '/tmp/gm').rstrip('/')+'/'; E=html.escape
+db=sqlite3.connect('/tmp/central/multi_v3.db')
+rid=db.execute("select id from regions where name_ar='كفرالشيخ'").fetchone()[0]
+T=db.execute("select t.id,a.code,a.name_ar from tournaments t join age_groups a on a.id=t.age_group_id where t.region_id=? and t.season_id=1",(rid,)).fetchall()
+ORDER=['u14-boys','u14-girls','u16-boys','u16-girls','u18-boys','u18-girls','u20-boys','u20-girls']
+T=sorted(T,key=lambda x:ORDER.index(x[1]))
+tpl=open(R+'p/z-ps-u14-boys.html',encoding='utf8').read()
+hub=open(R+'p/z-portsaid.html',encoding='utf8').read()
+CS='border:1px solid #bbb;padding:4px'
+def sgn(d): return ('+%d'%d) if d>0 else str(d)
+def fname(code): return 'z-kfs-%s.html'%code
+def chips(cur):
+    return ''.join('<a class="chip" href="%s"%s>%s</a>'%(fname(c),' style="outline:3px solid #1B2A41"' if c==cur else '',E(n)) for _,c,n in T)
+def body_start(s): return s.find('<div dir="rtl" style="text-align:right">')
+def body_end(s): return s.find('</div></div></div>\n<!--SHR-->')
+def sub_common(s,old_file,new_file,old_ar,new_ar):
+    s=s.replace(old_file,new_file).replace(old_ar,new_ar)
+    s=s.replace('بورسعيد','كفرالشيخ')
+    s=re.sub(r'<link rel="alternate" hreflang="en"[^>]*>\n?','',s)
+    s=re.sub(r"<link[^>]*hreflang='en'[^>]*>\n?",'',s)
+    s=s.replace('/en/p/en-'+new_file,'/en/p/en-'+new_file)
+    return s
+rows_out=[]
+TLK={}
+for tn,sl in db.execute("select t.name_ar,l.page_slug from team_page_link l join teams t on t.id=l.team_id join clubs c on c.id=t.club_id where c.region_id=? and l.lang='ar' and l.page_slug is not null",(rid,)): TLK[tn]=sl
+def tcell(n): return '<a class="tl" href="%s">%s</a>'%(TLK[n],E(n)) if n in TLK else E(n)
+for tid,code,agn in T:
+    ttl='ترتيب منطقة كفرالشيخ '+agn
+    rows=db.execute('select rank,team_name,played,wins,losses,diff,pts from imported_standings where tournament_id=? order by rank',(tid,)).fetchall()
+    tb='<div class="tw"><table dir="rtl" style="width:100%%;border-collapse:collapse;font-size:14px"><thead><tr>'+''.join('<th style="%s;background:#eee">%s</th>'%(CS,h) for h in ['#','الفريق','لعب','فوز','خسارة','الفارق','النقاط'])+'</tr></thead><tbody>'
+    for r in rows:
+        tb+='<tr>'+''.join('<td style="%s;background:#FFF3EA">%s</td>'%(CS,v) for v in [r[0],tcell(r[1]),r[2],r[3],r[4],sgn(r[5]) if r[5] is not None else '-','<b>%s</b>'%r[6]])+'</tr>'
+    tb+='</tbody></table></div>'
+    body=('<div dir="rtl" style="text-align:right"><h2 class="pt">%s</h2><p>الفوز نقطتان والخسارة نقطة. البيانات على مستوى الفرق فقط.</p><p>%s</p><h2>%s</h2>%s'
+          '<p style="font-size:13px;color:#555">الجدول بحسب آخر ترتيب منشور للمنطقة. النقاط كما نُشرت رسمياً.</p></div>')%(E(ttl),chips(code),E(agn),tb)
+    s=tpl; a,b=body_start(s),body_end(s); s=s[:a]+body+s[b:]
+    s=s.replace('ترتيب منطقة بورسعيد ناشئين تحت 14 سنة',ttl).replace('z-ps-u14-boys.html',fname(code))
+    s=re.sub(r'<link rel="alternate" hreflang="en"[^>]*>\n?','',s)
+    s=s.replace('بورسعيد','كفرالشيخ')
+    # share links carry the old title url-encoded
+    s=s.replace(up.quote('ترتيب منطقة بورسعيد ناشئين تحت 14 سنة'),up.quote(ttl)).replace('z-ps-u14-boys',fname(code)[:-5])
+    open(R+'p/'+fname(code),'w',encoding='utf8').write(s); rows_out.append(code)
+# hub
+hb=body=('<div dir="rtl" style="text-align:right"><h2 class="pt">منطقة كفرالشيخ</h2><p>دوري منطقة كفرالشيخ لكرة السلة، موسم 2026/2027: ترتيب الفرق في كل فئة سنية.</p><p>%s</p>'%chips(''))
+for tid,code,agn in T:
+    rr=db.execute('select rank,team_name from imported_standings where tournament_id=? order by rank',(tid,)).fetchall()
+    hb+='<h3><a class="tl" href="%s">%s</a></h3><ol>%s</ol>'%(fname(code),E(agn),''.join('<li>%s</li>'%E(x[1]) for x in rr))
+hb+='</div>'
+s=hub; a,b=body_start(s),body_end(s); s=s[:a]+hb+s[b:]
+s=s.replace('z-portsaid','z-kfs').replace('بورسعيد','كفرالشيخ'); s=re.sub(r'<link rel="alternate" hreflang="en"[^>]*>\n?','',s)
+open(R+'p/z-kfs.html','w',encoding='utf8').write(s)
+# regions page block
+r=open(R+'p/regions.html',encoding='utf8').read()
+blk='<!--KFS--><h2><a class="tl" href="z-kfs.html">منطقة كفرالشيخ</a></h2><p>%s</p><!--/KFS-->'%' | '.join('<a class="tl" href="%s">%s</a>'%(fname(c),E(n)) for _,c,n in T)
+r=re.sub(r'<!--KFS-->.*?<!--/KFS-->','',r,flags=re.S)
+m=re.search(r'(<h2><a class="tl" href="z-portsaid.html">.*?</p>)',r,re.S)
+r=r[:m.end()]+blk+r[m.end():]
+open(R+'p/regions.html','w',encoding='utf8').write(r)
+print('kfs ok',len(rows_out))

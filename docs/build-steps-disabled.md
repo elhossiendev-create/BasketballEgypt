@@ -18,6 +18,12 @@
 | 10 | `match_coach.py` | `/tmp/central/match_coach.py` | بيحقن سطر مدرب (`.mco`) في صفحات المباريات — محتوى مش متأكد منه من مصدر | يتأكد مصدر أسماء المدربين |
 | 11 | `logo_apply.py` | `/tmp/central/logo_apply.py` | بيستبدل `<img>` اللوجو وينسى `alt="Egy Basketball"` | يتحفظ الـalt |
 | 12 | `uni_basketball.py` + `menu_uni.py` | `/tmp/central/uni_basketball.py`, `/tmp/central/menu_uni.py` | بيضيفوا بند «كرة السلة الجامعية» في النافبار لكل الصفحات + صفحة هب مش معتمدة | موافقة المالك على البند والصفحة |
+| 13 | توليد صفحات أوتوماتيك جديدة في `news_pages.py` | `/tmp/central/news_pages.py` (نسخة الريبو: `scripts/central/news_pages.py`) | كان بيولّد صفحة `news-match-*`/`news-preview-*` جديدة لكل ماتش ليه صف في جدول الأخبار (28 صفحة اتولدت ليلة 07/12) | **جارد متطبّق:** بيعيد بناء الصفحات الموجودة بس، وأي slug جديد بيبدأ بـ`match-` أو `preview-` بيتخطى |
+
+## نقل السكربتات للريبو (2026-12-07)
+- كل مولّدات البيلد بقت في الريبو: `scripts/*.py`، `scripts/central/`، `scripts/learn2/`، و`scripts/daily.sh` هو نقطة التشغيل.
+- `scripts/daily.sh` بيعمل هايدريت لـ`/tmp/central` و`/tmp/learn2` من الريبو في بداية كل تشغيل (ما عدا `multi_v3.db` اللي بيفضل في /tmp)، و`/tmp/daily.sh` بقى شيم بيستدعي نسخة الريبو.
+- ملاحظة أمان: 4 سكربتات فيها مسارات فولت (`/home/sandbox/.vault/...`) مش أسرار: `subcheck.sh`, `pages_deploy.sh`, `central/backup_api.py`, `central/team_links.py`.
 
 ## ملاحظات تشغيل
 - بعد إيقاف الخطوات دي، البيلد الكامل (هيد + تيل) بيطلع فرق عن اللايف مقداره: ختم «آخر تحديث» اليومي + إصلاح لينك 404، ومفيش أي تغيير في عنوان أو نافبار أو سايت ماب أو robots.

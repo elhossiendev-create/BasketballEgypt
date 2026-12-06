@@ -1,0 +1,20 @@
+# -*- coding: utf-8 -*-
+"""Daily backup of the test API database: login with the demo admin, download /api/backup, restore-test it, commit to the private repo. Never prints tokens/passwords."""
+import json,urllib.request,subprocess,sys,os,datetime,glob,base64
+U='https://basket-api-test-m3x9.basket-egypt.workers.dev'; H='/tmp/central'; BK='/tmp/bk'
+def call(m,p,tok=None,body=None):
+    r=urllib.request.Request(U+p,method=m,data=json.dumps(body).encode() if body is not None else None,headers={'content-type':'application/json','user-agent':'backup/1.0',**({'authorization':'Bearer '+tok} if tok else {})})
+    with urllib.request.urlopen(r,timeout=60) as x: return json.load(x)
+pw=open('/tmp/api/secrets/admin.pw').read().strip()
+tok=call('POST','/api/login',None,{'email':'admin@demo.invalid','password':pw})['token']
+b=call('GET','/api/backup',tok); day=datetime.date.today().isoformat()
+f='%s/central/backups/api-backup-%s.json'%(BK,day); os.makedirs(os.path.dirname(f),exist_ok=True)
+json.dump(b,open(f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+r=subprocess.run([sys.executable,H+'/restore_test.py',f,U],capture_output=True,text=True); print(r.stdout)
+if r.returncode!=0: print('RESTORE TEST FAILED'); sys.exit(2)
+for old in sorted(glob.glob(BK+'/central/backups/api-backup-*.json'))[:-14]: os.remove(old)
+tk=open('/home/sandbox/.vault/github-token-elhossiendev-create-a12348/password').read().strip(); ex='Authorization: Basic '+base64.b64encode(('x-access-token:'+tk).encode()).decode()
+def git(*a): return subprocess.run(['git','-C',BK,'-c','user.name=backup','-c','user.email=backup@users.noreply.github.com']+list(a),capture_output=True,text=True)
+git('add','central/backups'); c=git('commit','-qm','API backup %s (restore test passed)'%day); 
+p=git('-c','http.extraheader='+ex,'push','https://github.com/elhossiendev-create/BasketballEgypt-private-backup.git','HEAD:main')
+print('pushed' if p.returncode==0 else 'PUSH FAILED: '+p.stderr.replace(tk,'X')[-200:]); sys.exit(0 if p.returncode==0 else 3)

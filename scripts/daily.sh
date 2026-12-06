@@ -1,0 +1,181 @@
+#!/bin/bash
+# Nightly build. All generators live in the repo (scripts/, scripts/central/, scripts/learn2/).
+# /tmp is only a scratch working copy: hydrated from the repo at the start of every run.
+STAGE=${1:-all}
+S="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export S
+mkdir -p /tmp/central /tmp/learn2
+rsync -a --exclude 'multi_v3.db' --exclude '__pycache__' "$S/central/" /tmp/central/ 2>/dev/null
+rsync -a --exclude '__pycache__' "$S/learn2/" /tmp/learn2/ 2>/dev/null
+for f in "$S"/*.py; do ln -sf "$f" /tmp/"$(basename "$f")"; done
+RUN1=false; RUN2=false
+[ "$STAGE" = head ] && RUN1=true
+[ "$STAGE" = tail ] && RUN2=true
+[ "$STAGE" = all ] && RUN1=true && RUN2=true
+cd /tmp/gm || exit 1
+git checkout -q main && git pull -q --ff-only 2>/dev/null
+# keep the DB in step with the published match pages before any rebuild
+python3 $S/central/sync_from_pages.py /tmp/gm --apply 2>&1 | tail -3 >&2 || true
+$RUN1 && python3 $S/fixtures_seo.py | tail -2
+$RUN1 && python3 $S/home_mix.py | tail -2
+$RUN1 && [ -f p/z-sharqia.html ] && python3 $S/zone.py | tail -1
+$RUN1 && [ -f p/z-beheira.html ] && python3 $S/hubx.py | tail -1
+$RUN1 && python3 $S/central/gen_giza_u16.py >&2 || true
+$RUN1 && for r in 4 2 3 5 6 7; do python3 $S/central/gen_team_pages.py $r >&2 || true; done
+$RUN1 && python3 $S/central/extra_clubs.py >&2 || true
+$RUN1 && python3 $S/central/comp_team_pages.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/past_fixtures.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/relink_youth.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/nest_comp.py /tmp/gm --agesel --status >&2 || true
+$RUN1 && python3 $S/central/standings_auto.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/alex_standings.py >&2 || true
+$RUN1 && python3 $S/central/venues_batch2.py >&2 || true
+$RUN1 && python3 $S/central/venues_build.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/venues_facts.py >&2 || true
+$RUN1 && python3 $S/central/area_merge.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/gen_venue_pages_p1.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/link_venues.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/super_cup_page.py /tmp/gm >&2 || true
+# DISABLED 07/12: seo_m.py flattens sitemap.xml (9,811 urls incl. 4,833 match pages) and drops "Disallow: /_gen/" from robots.txt. Live sitemap is the 5-part sitemapindex. Fix before re-enabling.
+# $RUN1 && python3 $S/seo_m.py | tail -1; sed -i '/matches-u13-/d' sitemap.xml
+$RUN1 && python3 $S/central/venues_build.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/officials_pages.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/standings_assiut.py >&2 || true
+$RUN1 && python3 $S/central/gen_region_teams.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/qlr_standings.py >&2 || true
+$RUN1 && python3 $S/central/venue_map_sync.py >&2 || true
+$RUN1 && python3 $S/central/gh_u18b.py >&2 || true
+$RUN1 && python3 $S/central/alex_fd.py >&2 || true
+$RUN1 && python3 $S/central/alex_u18b_final.py >&2 || true
+$RUN1 && python3 $S/central/comp_page_gen.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/cairo_comp_gen.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/cairo_card_scores.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/gen_kfs.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/add_dakahlia.py >&2 || true
+$RUN1 && python3 $S/central/add_dakahlia2.py >&2 || true
+$RUN1 && python3 $S/central/add_dakahlia_results.py >&2 || true
+$RUN1 && python3 $S/central/comp_page_gen.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/gen_dakahlia.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/gen_zone_hubs.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/gen_assiut.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/zone_home.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/add_ebf_links.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/add_rent_venues.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/halftime_2900.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/banner_2900.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/champ_murtabit.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/home_champ_news.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/news_series.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/news_matches.py 8 >&2 || true
+$RUN1 && python3 $S/central/cairo_previews.py $(date +%F) $(date +%F) >&2 || true
+$RUN1 && python3 $S/central/cairo_previews.py rebuild >&2 || true
+$RUN1 && python3 $S/central/news_u20g_day1.py >&2 || true
+$RUN1 && python3 $S/central/news_stage_roundup.py 8 >&2 || true
+$RUN1 && python3 $S/central/club_venues.py >&2 || true
+$RUN1 && python3 $S/central/club_missing.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/news_ahly_zamalek.py >&2 || true
+$RUN1 && python3 $S/central/news_pages.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/news_en_champion.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/news_en_stars.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/news_en_nasr.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/news_en_anas.py /tmp/gm >&2 || true
+# DISABLED 07/12 (owner decision): no automatic news pages at all, AR or EN. Auto match/preview pages stay as-is, no new ones.
+# $RUN1 && python3 $S/central/news_en_auto.py /tmp/gm >&2 || true
+# DISABLED 07/12 (owner decision): no links to auto news-match/news-preview pages.
+# $RUN1 && python3 $S/central/news_link_on_match.py /tmp/gm >&2 || true
+# DISABLED 07/12: needs $S/central/academy_template.html (missing). Rebuild properly when the user asks for the academy page.
+# $RUN1 && python3 $S/central/academy_page.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/return_page.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/en_academy_pages.py /tmp/gm >&2 || true
+# DISABLED 07/12: adds a duplicate <link rel=stylesheet> on every run (not idempotent). Fix before re-enabling.
+# $RUN1 && python3 $S/central/slim_pages.py /tmp/gm | tail -1
+$RUN2 && python3 $S/central/no_noindex.py /tmp/gm >&2 || true
+# legends section stays hidden: re-apply noindex after the global strip
+$RUN2 && python3 $S/central/legends_hide.py /tmp/gm >&2 || true
+# $RUN2 && python3 $S/seo_m.py | tail -1; $RUN2 && sed -i "/matches-u13-/d" /tmp/gm/sitemap.xml
+# DISABLED 07/12 (owner rule): seo_pages.py rewrites page titles into long stuffed titles. Titles stay as live.
+# $RUN2 && POLL_LIVE=1 python3 $S/central/seo_pages.py /tmp/gm >&2 || true
+# DISABLED 07/12: produces malformed hrefs on root pages (href="p/news.html"' and href="p/results.html"#d-premier).
+# $RUN2 && python3 $S/central/link_fix.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/coaches_pages.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/club_coach_line.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/og_fill.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/clubs_dir.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/en_build.py >&2 || true
+$RUN2 && python3 $S/central/en_clubs_dir.py /tmp/gm >&2 || true
+# DISABLED 07/12: rewrites nav links to ../index.html on every page. Nav stays as live.
+# $RUN2 && SITE_ROOT=/tmp/gm python3 $S/nav4.py | tail -1
+$RUN2 && python3 $S/wo_label.py >/dev/null
+$RUN2 && bash $S/post.sh >/dev/null
+# DISABLED 07/12: seo_p1.py rewrites every page title into a long stuffed title that drops the score (e.g. "موعد ونتيجة ومكان مباراة ... - بطل المباراة: ..."). Live titles stay.
+# $RUN2 && python3 $S/seo_p1.py /tmp/gm | tail -2 >&2
+$RUN2 && python3 $S/central/seo_noindex.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/seo_dedupe.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/comp_cards.py /tmp/gm >&2 || true
+# DISABLED 07/12: injects a coach line (.mco) into match pages; content change not verified against sources.
+# $RUN2 && python3 $S/central/match_coach.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/card_scores.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/score_dom.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/news_score_check.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/dir_ssr.py /tmp/gm >&2 || true
+# DISABLED 07/12: replaces the logo <img> and drops alt="Egy Basketball".
+# $RUN2 && python3 $S/central/logo_apply.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/hero_rm.py /tmp/gm >&2
+$RUN2 && python3 $S/central/matches_strip.py /tmp/gm >&2
+$RUN2 && python3 $S/central/cairo_amend_note.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/cairo_finals_note.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/cat_standings_link.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/alex_legacy_pages.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/stage_final.py /tmp/gm c-u14-boys.html 1 >&2 || true
+$RUN2 && python3 $S/central/stage_final.py /tmp/gm c-u14-girls.html 3 >&2 || true
+$RUN2 && python3 $S/central/stage_standings.py /tmp/gm 1 >&2 || true
+$RUN2 && python3 $S/central/matches_en.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/minis_en.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/menu_minis.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/menu_return.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/promo_banner.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/comp_stage_labels.py /tmp/gm >&2
+$RUN2 && python3 $S/central/base_wordwrap.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/news_grid.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/home_latest_news.py /tmp/gm >&2 || true  # RULE: latest news always on homepage
+$RUN2 && python3 $S/central/home_layout.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/home_tourn.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/honor_temp.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/news_feat.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/share_all.py /tmp/gm >&2 || true
+# owner rule 2026-12-06: every news article must link the teams it talks about
+$RUN2 && python3 $S/central/ensure_internal_links.py /tmp/gm --apply --only-empty >&2 || true
+$RUN2 && python3 $S/central/home_poll.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/social_clean.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/social_footer.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/social_footer2.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/vc_footer.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/home_hide_murtabit_table.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/club_missing_en.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/fix_note_cairo.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/team_links.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/stage_links.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/rm_fb_soon.py >&2 || true
+$RUN2 && python3 $S/learn2/fix_base.py >&2 || true
+$RUN2 && python3 $S/learn2/fix.py >&2 || true
+$RUN2 && python3 $S/wo_check.py | tail -3 >&2
+$RUN2 && python3 $S/central/audit_check.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/patch_matches_filter.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/byline_contact.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/ld_event_fix.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/fix_c_pages.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/wbla_seo.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/wbla_hub.py /tmp/gm >&2 || true
+# university basketball hub page (documented results only)
+# DISABLED 07/12: builds the university basketball hub page; not approved yet.
+# $RUN2 && python3 $S/central/uni_basketball.py /tmp/gm >&2 || true
+# DISABLED 07/12: adds a «كرة السلة الجامعية» item to the main nav on every page; nav stays as live until approved.
+# $RUN2 && python3 $S/central/menu_uni.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/ga_add.py >&2 || true
+$RUN2 && python3 $S/central/super_news_hub.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/verified_results_pages.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/super_home_poll.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/ga_add.py >&2 || true
+$RUN2 && git status --short | wc -l
+$RUN2 && bash $S/subcheck.sh
