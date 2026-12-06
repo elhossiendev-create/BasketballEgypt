@@ -1,4 +1,4 @@
-// Public read: approved player profiles only (pub:<id>, written by an admin approval). Never phones or ages.
+// Public read: approved player profiles only (pub:<id>, written by an admin approval). Never phones or ages (only a u18 flag so the card can say under 18).
 import { j, preflight, placeId, weightGroup, WEIGHT_AR } from './_lib.js';
 import { noteAllowed } from './_edit.js';
 
@@ -57,7 +57,7 @@ export async function onRequestGet({ request, env }) {
   rows.forEach((r, i) => {
     r.note = '';
     if (!nb[i]) return;
-    try { const p = JSON.parse(nb[i]); if (noteAllowed(p)) r.note = p.note || ''; } catch (e) {}
+    try { const p = JSON.parse(nb[i]); r.u18 = p.age === 'under-18'; if (noteAllowed(p)) r.note = p.note || ''; } catch (e) {}
   });
   return new Response(JSON.stringify({ ok: true, count: rows.length, rows }), {
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' }

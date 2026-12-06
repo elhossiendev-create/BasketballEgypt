@@ -5,7 +5,7 @@
 import { j, preflight, clean, sha256hex, placeId, weightGroup } from './_lib.js';
 
 const VENUES = ['helmeya', 'rawd-elfarag'];   // places a player says they play at (optional, multi-select)
-const AGES = ['18-24', '25-34', '35-44', '45+'];
+const AGES = ['under-18', '18-24', '25-34', '35-44', '45+'];
 const LEVELS = ['white', 'beginner', 'intermediate', 'advanced', 'world'];
 const POSITIONS = ['any', '1', '2', '3', '4', '5'];
 const LOOKING = ['', 'group', 'friendly', 'training', 'zero'];

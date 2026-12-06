@@ -2,7 +2,7 @@ import { j, preflight, isAdmin, weightGroup, WEIGHT_AR } from '../_lib.js';
 
 const PLACE_AR = { helmeya: 'مركز شباب الحلمية', 'rawd-elfarag': 'مركز شباب روض الفرج', rodelfarag: 'مركز شباب روض الفرج' };
 const LEVEL_AR = { white: 'أبيض', beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم', world: 'عالمي' };
-const AGE_AR = { '18-24': 'من 18 إلى 24', '25-34': 'من 25 إلى 34', '35-44': 'من 35 إلى 44', '45+': 'كبار السن +45' };
+const AGE_AR = { 'under-18': 'تحت 18', '18-24': 'من 18 إلى 24', '25-34': 'من 25 إلى 34', '35-44': 'من 35 إلى 44', '45+': 'كبار السن +45' };
 
 export async function onRequestOptions({ request }) {
   return preflight(request);

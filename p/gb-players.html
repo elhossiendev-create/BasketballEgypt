@@ -242,7 +242,7 @@ fetch('https://basket-egypt.pages.dev/api/play-public'+(place?'?place='+encodeUR
   if(!j||!j.rows||!j.rows.length)return;
   box.innerHTML=j.rows.map(function(r){
    var ph=r.photo?'<img src="https://basket-egypt.pages.dev/api/photo?id='+encodeURIComponent(r.id)+'" alt="" loading="lazy">':esc((r.nick||'?').slice(0,1));
-   var t=[];if(r.level)t.push('<span class="gbtag">'+esc(r.level)+'</span>');
+   var t=[];if(r.u18)t.push('<span class="gbtag" style="background:#1B2A41;color:#fff">تحت 18</span>');if(r.level)t.push('<span class="gbtag">'+esc(r.level)+'</span>');
    if(r.position)t.push('<span class="gbtag">'+esc(r.position)+'</span>');
    if(r.years)t.push('<span class="gbtag">'+esc(r.years)+'</span>');
    if(r.days)t.push('<span class="gbtag">'+esc(r.days)+'</span>');
