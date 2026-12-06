@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url><loc>https://egybasketball.com/</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://egybasketball.com/alex/index.html</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://egybasketball.com/alex-en/index.html</loc><lastmod>2026-11-29</lastmod></url>
@@ -1772,7 +1772,7 @@
 <url><loc>https://egybasketball.com/p/s-beheira-u16.html</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://egybasketball.com/p/s-beheira-u18.html</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://egybasketball.com/p/s-beheira-u20.html</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://egybasketball.com/p/s-cairo-u14.html</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://egybasketball.com/p/s-cairo-u14.html</loc><lastmod>2026-11-30</lastmod><video:video><video:thumbnail_loc>https://egybasketball.com/img/cairo-u14-standings-2026-12-06-poster.jpg</video:thumbnail_loc><video:title>ترتيب مرحلة تحديد المراكز - بطولة القاهرة تحت 14 سنة أولاد 2026</video:title><video:description>جداول ترتيب مجموعتي المراكز 1-4 و5-8 وأهم نتائج 6 ديسمبر.</video:description><video:content_loc>https://egybasketball.com/video/cairo-u14-standings-2026-12-06.mp4</video:content_loc><video:duration>24</video:duration></video:video></url>
 <url><loc>https://egybasketball.com/p/s-cairo-u16.html</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://egybasketball.com/p/s-cairo-u18.html</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://egybasketball.com/p/s-cairo-u20.html</loc><lastmod>2026-11-30</lastmod></url>
