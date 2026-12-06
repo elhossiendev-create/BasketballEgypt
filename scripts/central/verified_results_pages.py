@@ -7,8 +7,19 @@ R=(sys.argv[1] if len(sys.argv)>1 else '/tmp/gm').rstrip('/'); E=html.escape
 DB=os.environ.get('CENTRAL_DB','/tmp/central/multi_v3.db')
 db=sqlite3.connect(DB)
 VMAP={}
-for vid,vn in db.execute("select id,name_ar from venues where name_ar is not null"):
-    VMAP.setdefault(vn.strip(),vid)
+def _n(x):
+    x=re.sub(r'^ملعب\s+','',(x or '').strip())
+    return re.sub(r'\s+',' ',x)
+# map from the real venue pages (title carries the venue name) - exact match only, never a guess
+import glob
+for f in glob.glob(R+'/p/v-*.html'):
+    m=re.search(r'v-(\d+)\.html$',f)
+    if not m: continue
+    t=re.search(r'<title>(.*?)</title>',open(f,encoding='utf8').read(6000),re.S)
+    if not t: continue
+    nm=_n(re.split(r'[:|]',t.group(1))[0])
+    nm=re.sub(r'\s+لكرة السلة$','',nm).strip()
+    if nm: VMAP.setdefault(nm,int(m.group(1)))
 DATA=os.environ.get('VERIFIED_RESULTS_JSON','/tmp/central/verified_results.json')
 if not os.path.exists(DATA):
     alt=os.path.join(os.path.dirname(os.path.abspath(__file__)),'verified_results.json')
@@ -17,10 +28,7 @@ src_news=open(R+'/p/news.html',encoding='utf8').read()
 sm=open(R+'/sitemap.xml',encoding='utf8').read() if os.path.exists(R+'/sitemap.xml') else ''
 add=''
 def _find(vn):
-    if vn in VMAP: return VMAP[vn]
-    for k,v in VMAP.items():            # containment match either way, longest key wins
-        if k and (k in vn or vn in k): return v
-    return None
+    return VMAP.get(_n(vn))   # exact only
 def vcell(vname):
     vn=(vname or '').strip(); vid=_find(vn)
     if vid and os.path.exists(R+'/p/v-%d.html'%vid):

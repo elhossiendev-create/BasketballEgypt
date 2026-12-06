@@ -40,3 +40,8 @@
 ## 2026-12-07 — verified_results_pages.py disabled
 - Nightly step crashed: `/tmp/central/verified_results.json` was missing after a /tmp wipe (data file only lived in the backup repo). Restored into `scripts/central/verified_results.json` so it survives hydration.
 - With the input present the script rebuilds `p/gharbia-u16-boys-results.html` and `p/beheira-u16-girls-results.html` worse than live: it drops the venue links, drops the share row, and rewrites title/og:title to the generic «الأخبار | Egy Basketball». Live pages kept as-is; the step is commented out in `daily.sh` until the generator matches the live template.
+
+## 2026-12-07 (later) — verified_results_pages.py re-enabled
+- Rebuilt to match the live template: keeps the page's own shell (head + share row) and only rewrites the results table; keeps an existing specific title and only replaces generic «الأخبار» ones.
+- Venue links now come from the real venue pages (`p/v-*.html` titles, exact match after stripping «ملعب » and « لكرة السلة»), never a guess. Verified: gharbia page links v-201/v-202 exactly like live.
+- Step un-commented in `daily.sh`. Input data `scripts/central/verified_results.json` lives in the repo so a /tmp wipe can't break it again.
