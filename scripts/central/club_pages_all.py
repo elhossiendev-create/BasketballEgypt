@@ -43,6 +43,11 @@ def build(cid):
     c=db.execute("select id,name_ar,name_en,region_id,lat,lon from clubs where id=?",(cid,)).fetchone()
     if not c: return None
     name=c['name_ar']; rid=c['region_id']
+    # display name: the spelling the club's own teams use most often (e.g. مصر للتأمين vs مصر للتامين)
+    base=[re.sub(r'\s*\((أ|ب|ج)\)\s*$','',r[0]) for r in db.execute("select name_ar from teams where club_id=?",(cid,))]
+    if base:
+        from collections import Counter
+        name=Counter(base).most_common(1)[0][0]
     reg=db.execute("select name_ar from regions where id=?",(rid,)).fetchone()
     rname=reg[0] if reg else ''
     rl=region_link(rid,rname)
@@ -65,19 +70,25 @@ def build(cid):
     teams='<h2>الفرق والبطولات</h2><ul>'+li+'</ul>' if li else ''
     # matches: finished results + upcoming
     ms=db.execute("""select m.id,m.match_date,m.match_time,m.status,m.score_a,m.score_b,m.team_a_id,m.team_b_id,
-                            m.slot_a,m.slot_b,m.venue_id,v.name_ar vn,ta.name_ar na,tb.name_ar nb
+                            m.slot_a,m.slot_b,m.is_walkover,m.venue_id,v.name_ar vn,ta.name_ar na,tb.name_ar nb
                      from matches m join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id
                      left join venues v on v.id=m.venue_id
                      where (ta.club_id=? or tb.club_id=?) and m.match_date is not null
                      order by m.match_date desc, m.id desc""",(cid,cid)).fetchall()
     res=[];upc=[]
     for m in ms:
-        d=m['match_date']; na=m['na'] or m['slot_a'] or 'غير متاح'; nb=m['nb'] or m['slot_b'] or 'غير متاح'
+        d=m['match_date']
+        def own(tn,raw):
+            if not raw: return tn
+            b=re.sub(r'\s*\((أ|ب|ج)\)\s*$','',raw); suf=raw[len(b):]
+            return (name+suf) if b==c['name_ar'] else tn
+        na=own(m['na'] or 'غير متاح',m['na']); nb=own(m['nb'] or 'غير متاح',m['nb'])
+        wo=' <small>(انسحاب)</small>' if m['is_walkover'] else ''
         if m['status']=='finished' and m['score_a'] is not None and m['score_b'] is not None and not (m['score_a']==0 and m['score_b']==0):
-            res.append('<li>%s: %s <b>\u200e%d-%d\u200e</b> %s%s</li>'%(E(d),E(na),m['score_a'],m['score_b'],E(nb),(' - '+vlink(m['venue_id'],m['vn'])) if m['venue_id'] else ''))
+            res.append('<li>%s: %s <b>\u200e%d-%d\u200e</b> %s%s%s</li>'%(E(d),E(na),m['score_a'],m['score_b'],E(nb),wo,(' · الملعب: '+vlink(m['venue_id'],m['vn'])) if m['venue_id'] else ''))
         elif m['status']=='scheduled' and d>=TODAY:
             t=(' '+m['match_time']) if m['match_time'] else ''
-            upc.append('<li>%s%s: %s أمام %s%s</li>'%(E(d),E(t),E(na),E(nb),(' - '+vlink(m['venue_id'],m['vn'])) if m['venue_id'] else ''))
+            upc.append('<li>%s%s: %s أمام %s%s</li>'%(E(d),E(t),E(na),E(nb),(' · الملعب: '+vlink(m['venue_id'],m['vn'])) if m['venue_id'] else ''))
     resb=('<h2>آخر النتائج</h2><ul>'+''.join(res[:12])+'</ul>') if res else ''
     upb=('<h2>المباريات القادمة</h2><ul>'+''.join(upc[:12])+'</ul>') if upc else ''
     geo=''
