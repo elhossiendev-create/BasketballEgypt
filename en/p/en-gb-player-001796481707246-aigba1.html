@@ -2619,10 +2619,10 @@ var T=en?{miss:'This profile is not available.',missp:'It may have been removed,
  back:'All players',loading:'Loading the profile...',place:'Place',level:'Level',pos:'Position',
  since:'Playing since',days:'Days available',look:'Looking for',height:'Height',weight:'Weight',note:'Note',
  clubs:'Previous clubs',venues:'Plays at',cm:'cm',copy:'Copy link',copied:'Link copied',share:'Share'}
- :{miss:'البروفايل ده مش متاح.',missp:'ممكن يكون اتشال، أو اللينك غلط.',
- back:'كل اللاعبين',loading:'بنجيب البروفايل…',place:'المكان',level:'المستوى',pos:'المركز',
- since:'بيلعب من',days:'الأيام المتاحة',look:'بيدور على',height:'الطول',weight:'الوزن',note:'ملاحظة',
- clubs:'أندية سابقة',venues:'بيلعب في',cm:'سم',copy:'انسخ اللينك',copied:'تم نسخ اللينك',share:'شارك البروفايل'};
+ :{miss:'This profile is not available.',missp:'It may have been removed, or the link is wrong.',
+ back:'All players',loading:'Loading the profile…',place:'Place',level:'Level',pos:'Position',
+ since:'Playing since',days:'Available days',look:'Looking for',height:'Height',weight:'Weight',note:'Note',
+ clubs:'Previous clubs',venues:'Plays at',cm:'cm',copy:'Copy link',copied:'Link copied',share:'Share the profile'};
 var id='001796481707246-aigba1';
 if(id&&/(^|\/)(en-gb-player|gb-player)\.html$/.test(location.pathname)){
  var sp=(en?'en-gb-player-':'gb-player-')+id+'.html';
@@ -2659,7 +2659,7 @@ fetch('https://basket-egypt.pages.dev/api/play-public',{credentials:'omit',cache
    +'<div class="gprows">'+rowshtml+'</div>'+sh+'</div>';
   document.title=nm+' | Egy Basketball';
   setmeta('og:title',nm+' | Egy Basketball');
-  setmeta('og:description',(en?'Player profile: ':'بروفايل لاعب: ')+(r.place||'')+(r.level?' — '+r.level:''));
+  setmeta('og:description',(en?'Player profile: ':'Player profile: ')+(r.place||'')+(r.level?' — '+r.level:''));
   var cb=document.getElementById('gpcopy');
   if(cb)cb.addEventListener('click',function(){
    var done=function(){cb.textContent=T.copied;setTimeout(function(){cb.textContent=T.copy},1800)};

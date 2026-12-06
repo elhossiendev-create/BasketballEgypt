@@ -2635,7 +2635,7 @@ Egy Basketball - Basketball in Egypt
       cat: d.catg || catOf(head),
       age: d.age || ageOf(head),
       done: m.classList.contains('done'),
-      key: norm(m.textContent.replace('الموقع على الخريطة', ''))
+      key: norm(m.textContent.replace('Location on map', ''))
     };
     i.pend = !i.done && !!date && !!TODAY && date < TODAY;   // تاريخها عدّى وملهاش نتيجة
     m._i = i;
