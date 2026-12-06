@@ -3,7 +3,7 @@
 # On any failure: exit 1 (the wake prompt tells the agent to report to Main; GitHub is unaffected).
 set -e
 rsync -a --delete --exclude='.git/' /tmp/gm/ /tmp/pages-site/
-export CLOUDFLARE_API_TOKEN=$(cat /home/sandbox/.vault/cloudflare-api-token-basket-egypt-directory-ac90cc/password)
+export CLOUDFLARE_API_TOKEN=$(cat ${VAULT:-$HOME/.vault}/cloudflare-api-token-basket-egypt-directory-ac90cc/password)
 export CLOUDFLARE_ACCOUNT_ID=abbaf8b8a64822be51b9d7f961efe48a
 cd /tmp/pages-site
 OUT=$(timeout 105 npx --yes wrangler pages deploy . --project-name=basket-egypt --branch=main --commit-dirty=true 2>&1) || { echo "$OUT" | tail -5; exit 1; }

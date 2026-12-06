@@ -1,4 +1,4 @@
-A=$(cat /home/sandbox/.vault/basket-directory-admin-workers-dev-59f982/password)
+A=$(cat ${VAULT:-$HOME/.vault}/basket-directory-admin-workers-dev-59f982/password)
 curl -s -H "Authorization: Bearer $A" https://basket-dir.basket-egypt.workers.dev/api/admin/list | python3 -c '
 import sys,json
 seen=set(open("/tmp/sub_seen.txt").read().split()) if __import__("os").path.exists("/tmp/sub_seen.txt") else {"189c7a71-3753-4377-b23a-aa629a410f3d"}
