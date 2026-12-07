@@ -55,6 +55,10 @@ def table(headers, rows):
 
 
 CH, MV, SC = D['champions'], D['mvp'], D['scoring_leaders']
+TAR = D['meta'].get('team_names_ar', {})
+TA = lambda x: TAR.get(x, x)
+LRM = '\u200e'
+SCORE = lambda x: (LRM + str(x) + LRM) if x and x != '\u2014' else '\u2014'
 made = []
 if WHAT in ('all', 'champions'):
     made.append(page('p/nba-champions.html', 'p/nba-champions.html',
@@ -63,7 +67,7 @@ if WHAT in ('all', 'champions'):
                      'أبطال الدوري الأمريكي سنة بسنة',
                      ['<p>الجدول ده بيجمع كل سلاسل النهائي من أول موسم 1947 لحد 2026. البطل هو اللي كسب السلسلة، والنتيجة مكتوبة دايمًا لصالح البطل الأول.</p>',
                       table(['السنة', 'البطل', 'النتيجة', 'الوصيف', 'أفضل لاعب في النهائيات'],
-                            [(c['year'], c['winner'], c['score'], c['runner_up'], c['finals_mvp'] or '—') for c in CH])]))
+                            [(c['year'], TA(c['winner']), SCORE(c['score']), TA(c['runner_up']), c['finals_mvp'] or '—') for c in CH])]))
     made.append(page('en/p/nba-champions.html', 'p/nba-champions.html',
                      'NBA champions year by year, 1947-2026 | Egy Basketball',
                      'Every NBA Finals series from 1947 to 2026: the champion, the runner-up, the series score and the Finals MVP, built year by year from public records.',
@@ -79,11 +83,11 @@ if WHAT in ('all', 'main'):
                      ['<p>القسم ده بيحكي تاريخ الدوري الأمريكي بالأرقام: مين كسب كل موسم، مين خد جوايز أفضل لاعب، ومين على قمة المسجلين في التاريخ.</p>',
                       '<h2>أبطال كل موسم</h2>',
                       table(['السنة', 'البطل', 'النتيجة', 'الوصيف'],
-                            [(c['year'], c['winner'], c['score'], c['runner_up']) for c in CH[-20:]]),
+                            [(c['year'], TA(c['winner']), SCORE(c['score']), TA(c['runner_up'])) for c in CH[-20:]]),
                       '<p><a href="/p/nba-champions.html">جدول الأبطال الكامل من 1947</a></p>',
                       '<h2>أفضل لاعب في الموسم</h2>',
                       table(['الموسم', 'اللاعب', 'الفريق'],
-                            [(m['season'], m['player'], m['team']) for m in MV[-15:]]),
+                            [(m['season'], m['player'], TA(m['team'])) for m in MV[-15:]]),
                       '<h2>أعلى المسجلين في التاريخ</h2>',
                       table(['#', 'اللاعب', 'النقاط', 'المباريات', 'المتوسط'],
                             [(s['rank'], s['player'], s['points'], s['games'], s['ppg']) for s in SC[:10]])]))
