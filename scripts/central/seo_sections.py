@@ -109,8 +109,13 @@ CRUMB_AR, CRUMB_EN = 'الرئيسية', 'Home'
 
 def fit_title(core, lang):
     brand = BRAND_AR
-    has_year = '2026' in core
-    cands = [core + brand, core, core + ' 2026' + brand, core + ' 2026', 'Egy Basketball | ' + core, core + ': full list' + brand]
+    has_year = bool(re.search(r'\d{4}', core))
+    cands = [core + brand, core, 'Egy Basketball | ' + core]
+    if has_year:
+        extra = ' — كل النهائيات' if lang == 'ar' else ' — every final'
+        cands += [core + extra + brand, core + extra]
+    else:
+        cands += [core + ' 2026' + brand, core + ' 2026', core + ': full list' + brand]
     for c in cands:
         if 50 <= len(c) <= 60:
             return c
