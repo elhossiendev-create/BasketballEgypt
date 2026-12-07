@@ -184,6 +184,6 @@ print('match pages',nm,'group pages',ng,'champions',len(champ))
 c.commit()
 # real 404 page (GitHub Pages serves /404.html with HTTP 404 for unknown URLs); links are absolute through <base>
 b404=('<div class="nw"><h1>الصفحة غير موجودة</h1><p>الرابط ده مش موجود أو اتنقل. ممكن تكمل من هنا:</p><p><a href="https://egybasketball.com/">الرئيسية</a> | <a href="https://egybasketball.com/p/matches.html">المباريات</a> | <a href="https://egybasketball.com/p/news.html">الأخبار</a></p></div>')
-h4=mk('404.html','الصفحة غير موجودة','الصفحة غير موجودة | Egy Basketball','الصفحة غير موجودة على Egy Basketball.',b404,('الرئيسية',''),None,'index')
+h4=mk('404.html','الصفحة غير موجودة','الصفحة غير موجودة | Egy Basketball','الصفحة غير موجودة على Egy Basketball.',b404,('الرئيسية',''),None,'noindex')
 h4=h4.replace('<head>','<head><base href="https://egybasketball.com/p/">',1)
 open(ROOT+'/404.html','w',encoding='utf8').write(h4)
