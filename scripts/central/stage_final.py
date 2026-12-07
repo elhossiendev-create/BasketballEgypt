@@ -32,7 +32,8 @@ LNKS='<p style="margin:0 0 8px"><a href="s-cairo-u14g.html">ترتيب المر�
 blk=('<!--FINALSTAGE--><details class="grp stg" id="st-final"><summary>مرحلة تحديد المراكز (السوبر) (%d)</summary><div class="gin">'
  '<p style="margin:6px 8px">هذه مباريات تحديد المراكز وليست مباريات على اللقب مباشرة. المصدر: بوستر نهائيات منطقة القاهرة. نتيجة مباراة تحديد المركز الثالث والرابع من صفحة Cairo Basketball الرسمية على فيسبوك (7 ديسمبر 2026).</p>'+LNKS+
  '<details class="grp" id="st-final-14"><summary>تحديد المراكز من 1 إلى 4 (%d)</summary><div class="gin">%s</div></details>'
- '<details class="grp" id="st-final-58"><summary>تحديد المراكز من 5 إلى 8 (%d)</summary><div class="gin">%s</div></details>'
+ '<hr style="border:none;border-top:1px solid #1B2A41;opacity:.18;margin:20px 10px">'
+ '<details class="grp" id="st-final-58" style="margin-top:18px"><summary style="color:#E8590C">تحديد المراكز من 5 إلى 8 (%d)</summary><div class="gin">%s</div></details>'
  '</div></details><!--/FINALSTAGE-->')%(len(rows),n1,block('1'),n5,block('5'))
 s=re.sub(r'<!--FINALSTAGE-->.*?<!--/FINALSTAGE-->','',s,flags=re.S)
 # insert after the last top-level stage block (balanced <details>)

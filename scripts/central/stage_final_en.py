@@ -33,17 +33,21 @@ def rows_html(bp):
             sc = '%d-%d' % (r['score_a'], r['score_b'])
         else:
             sc = 'not played yet'
-        out += '<tr><td>%s</td><td>%s</td><td>%s v %s</td><td>%s</td></tr>' % (ds, t, a, b, sc)
+        out += ('<tr><td style="padding:7px 6px;border-top:1px solid #f2d9bf">%s</td>'
+                '<td style="padding:7px 6px;border-top:1px solid #f2d9bf">%s</td>'
+                '<td style="padding:7px 6px;border-top:1px solid #f2d9bf">%s v %s</td>'
+                '<td style="padding:7px 6px;border-top:1px solid #f2d9bf">%s</td></tr>') % (ds, t, a, b, sc)
     return out
 blk = ('<!--FINALSTAGEEN--><h2 id="st-final">Cairo region finals: placement matches</h2>'
  '<p>These are placement matches, not the title match. Source: the Cairo region finals poster. '
  'The third-place result is from Cairo Basketball\'s official Facebook page (7 December 2026). '
  'The title match result is not published here until it is confirmed. '
  '<a href="../../p/s-cairo-u14g.html">Standings for places 1-4 and 5-8 (Arabic)</a>.</p>'
- '<h3>Places 1-4</h3>'
- '<table class="fin"><thead><tr><th>Date</th><th>Time</th><th>Match</th><th>Score</th></tr></thead><tbody>%s</tbody></table>'
- '<h3>Places 5-8</h3>'
- '<table class="fin"><thead><tr><th>Date</th><th>Time</th><th>Match</th><th>Score</th></tr></thead><tbody>%s</tbody></table>'
+ '<h3 style="margin:22px 0 6px;color:#1B2A41">Places 1-4</h3>'
+ '<table class="fin" style="width:100%%;border-collapse:collapse;margin:6px 0 10px"><thead><tr><th style="padding:8px 6px;text-align:left;background:#1B2A41!important;color:#fff!important">Date</th><th style="padding:8px 6px;text-align:left;background:inherit!important;color:inherit!important">Time</th><th style="padding:8px 6px;text-align:left;background:inherit!important;color:inherit!important">Match</th><th style="padding:8px 6px;text-align:left;background:inherit!important;color:inherit!important">Score</th></tr></thead><tbody>%s</tbody></table>'
+ '<hr style="border:none;border-top:1px solid #1B2A41;opacity:.18;margin:26px 0 0">'
+ '<h3 style="margin:22px 0 6px;color:#E8590C">Places 5-8</h3>'
+ '<table class="fin" style="width:100%%;border-collapse:collapse;margin:6px 0 10px"><thead><tr><th style="padding:8px 6px;text-align:left;background:#E8590C!important;color:#fff!important">Date</th><th style="padding:8px 6px;text-align:left;background:inherit!important;color:inherit!important">Time</th><th style="padding:8px 6px;text-align:left;background:inherit!important;color:inherit!important">Match</th><th style="padding:8px 6px;text-align:left;background:inherit!important;color:inherit!important">Score</th></tr></thead><tbody>%s</tbody></table>'
  '<!--/FINALSTAGEEN-->') % (rows_html('1-4'), rows_html('5-8'))
 s = open(PAGE, encoding='utf-8').read()
 s = re.sub(r'<!--FINALSTAGEEN-->.*?<!--/FINALSTAGEEN-->', '', s, flags=re.S)

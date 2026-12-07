@@ -102,12 +102,13 @@ def fmt_time(t):
     return '%d:%s %s' % (h12, m, suffix)
 
 
-def render_table(bp, title):
+def render_table(bp, title, second=False):
     lst = table(bp)
     if not lst:
         return ''
-    h = ['<h2 style="margin:18px 0 6px;color:#1B2A41">%s</h2>' % E(title),
-         '<div style="overflow-x:auto"><table class="stt"><thead><tr>'
+    div = ('<hr style="border:none;border-top:1px solid #1B2A41;opacity:.18;margin:24px 0 0">' if second else '')
+    h = [div + '<h2 style="margin:%d 0 6px;color:%s">%s</h2>' % (26 if second else 18, '#E8590C' if second else '#1B2A41', E(title)),
+         '<div style="overflow-x:auto"><table class="stt%s"><thead><tr>' % (' stt-b' if second else ''),
          '<th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>له</th><th>عليه</th><th>الفرق</th><th>النقاط</th>'
          '</tr></thead><tbody>']
     for i, v in enumerate(lst, 1):
@@ -247,7 +248,7 @@ def ld_video():
 
 def main():
     t1 = render_table('1-4', 'تحديد المراكز من 1 إلى 4')
-    t2 = render_table('5-8', 'تحديد المراكز من 5 إلى 8')
+    t2 = render_table('5-8', 'تحديد المراكز من 5 إلى 8', second=True)
     if not t1 and not t2:
         raise SystemExit('no standings rows for tournament %d' % TID)
     _upd = fmt_date(max((r['match_date'] for r in rows if played(r)), default=''))
@@ -280,6 +281,7 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#FAF6F1;color:#1B
 .wrap{max-width:900px;margin:0 auto;padding:22px 16px 56px}
 .stt{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px;direction:rtl;table-layout:fixed}
 .stt th{background:#1B2A41;color:#fff;padding:8px 6px;text-align:center;font-size:14px}
+.stt-b th{background:#E8590C}
 .stt td{padding:8px 6px;border-top:1px solid #f2d9bf;text-align:center;background:#fff}
 .stt tr:nth-child(even) td{background:#FFF4E8}
 .stt td.t{text-align:right;font-weight:700}
