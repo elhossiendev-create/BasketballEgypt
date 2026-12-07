@@ -19,6 +19,8 @@ export async function onRequestPost({ request, env }) {
   let prof; try { prof = JSON.parse(raw); } catch (e) { return j({ ok: false }, 400); }
 
   if (action === 'approve') {
+    if (prof.minor === true && prof.guardian_ok !== true)
+      return j({ ok: false, error: 'اللاعب أقل من 18 — سجّل موافقة ولي الأمر الأول' }, 400);
     prof.status = 'approved';
     prof.published_at = new Date().toISOString();
     await env.REG.put('prof:' + id, JSON.stringify(prof));

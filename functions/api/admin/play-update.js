@@ -36,6 +36,12 @@ export async function onRequestPost({ request, env }) {
     if (d.status === 'approved' && !prof.published_at) prof.published_at = new Date().toISOString();
   }
 
+  // admin-recorded guardian consent for a record under 18
+  if (Object.prototype.hasOwnProperty.call(d, 'guardian_ok')) {
+    if (d.guardian_ok === true) { prof.guardian_ok = true; prof.guardian_ok_at = new Date().toISOString(); }
+    else { delete prof.guardian_ok; delete prof.guardian_ok_at; }
+  }
+
   // admin-recorded opt-in for showing the note
   if (d.note_ok === true) { prof.note_ok = true; prof.note_ok_at = new Date().toISOString(); }
   if (d.note_ok === false) { delete prof.note_ok; delete prof.note_ok_at; }

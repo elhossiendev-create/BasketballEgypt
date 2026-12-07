@@ -2,7 +2,7 @@
 // Stores one KV record per sign-up under play:<id>. Optional profile goes to prof:<id> (pending review),
 // the photo to photo:<id>, and only an admin-approved card is copied to pub:<id> (what /api/play-public serves).
 // Free Cloudflare Pages Function, same REG namespace as /api/register.
-import { j, preflight, clean, sha256hex, placeId, weightGroup } from './_lib.js';
+import { j, preflight, clean, sha256hex, placeId, weightGroup, ageFromDob, ageBand, MINOR_AGE } from './_lib.js';
 
 const VENUES = ['helmeya', 'rawd-elfarag'];   // places a player says they play at (optional, multi-select)
 const AGES = ['under-18', '18-24', '25-34', '35-44', '45+'];
@@ -32,6 +32,9 @@ export async function onRequestPost({ request, env }) {
   const weightRaw = clean(d.weight, 8);
   const clubs = clean(d.clubs, 80);
   const surname = clean(d.surname, 20);
+  const dob = clean(d.dob, 10);
+  const ageYears = dob ? ageFromDob(dob) : null;
+  const minorAck = d.minor_ack === true;
   const venuesIn = Array.isArray(d.venues) ? d.venues : [];
   const venues = VENUES.filter(v => venuesIn.includes(v));
   const height = heightRaw === '' ? '' : String(parseInt(heightRaw, 10));
@@ -43,7 +46,10 @@ export async function onRequestPost({ request, env }) {
   if (!place) return j({ ok: false, error: 'اختار المكان' }, 400);
   if (name.length < 3) return j({ ok: false, error: 'الاسم مطلوب (3 حروف على الأقل)' }, 400);
   if (!/^[0-9+\-\s()]{8,20}$/.test(phone)) return j({ ok: false, error: 'رقم الموبايل غير صحيح' }, 400);
-  if (!AGES.includes(age)) return j({ ok: false, error: 'اختار الفئة العمرية' }, 400);
+  if (dob && ageYears === null) return j({ ok: false, error: 'تاريخ الميلاد غير صحيح (يوم/شهر/سنة)' }, 400);
+  if (!ageYears && !AGES.includes(age)) return j({ ok: false, error: 'اختار الفئة العمرية' }, 400);
+  if (ageYears !== null && ageYears < MINOR_AGE && !minorAck)
+    return j({ ok: false, error: 'أقل من 18 سنة: لازم تأكد إنك جاي معاك ولي أمرك' }, 400);
   if (!LEVELS.includes(level)) return j({ ok: false, error: 'اختار المستوى' }, 400);
   if (!consent) return j({ ok: false, error: 'لازم توافق على حفظ البيانات' }, 400);
   // showing a profile in the section is part of registering (owner decision 5 Dec 2026)
@@ -72,22 +78,63 @@ export async function onRequestPost({ request, env }) {
   const ts = Date.now();
   const id = String(ts).padStart(15, '0') + '-' + Math.random().toString(36).slice(2, 8);
   const rec = {
-    id, ts, place, name, phone, age, level, note, position, years, days, looking_for: looking,
+    id, ts, place, name, phone, dob, age_years: ageYears, minor: ageYears !== null && ageYears < MINOR_AGE,
+    minor_ack: ageYears !== null && ageYears < MINOR_AGE ? minorAck : undefined,
+    age: ageYears !== null ? ageBand(ageYears) : age, level, note, position, years, days, looking_for: looking,
     consent, consent_profile: cProfile, consent_photo: cPhoto, photo: !!photoB64,
     height, weight, clubs, venues, surname,
     ip: ip.slice(0, 45)
   };
+  // Duplicate guard (owner decision 7 Dec 2026): the same phone number, or the same name + date of
+  // birth, updates the record that already exists instead of adding a second one.
+  const digits = phone.replace(/[^0-9]/g, '');
+  const phKey = digits.length >= 8 ? 'byphone:' + (await sha256hex(digits)) : '';
+  const nameKey = dob ? 'byname:' + (await sha256hex(name.toLowerCase().replace(/\s+/g, ' ') + '|' + dob)) : '';
+  let dupId = '';
+  if (phKey) dupId = (await env.REG.get(phKey)) || '';
+  if (!dupId && nameKey) dupId = (await env.REG.get(nameKey)) || '';
+  if (dupId) {
+    const prevRaw = await env.REG.get('play:' + dupId);
+    if (prevRaw) {
+      let prev = null; try { prev = JSON.parse(prevRaw); } catch (e) {}
+      if (prev) {
+        const merged = Object.assign({}, prev, rec, {
+          id: dupId, ts: prev.ts, first_ts: prev.first_ts || prev.ts,
+          updated_at: new Date().toISOString(), dup_updates: (prev.dup_updates || 0) + 1
+        });
+        await env.REG.put('play:' + dupId, JSON.stringify(merged));
+        const prevProfRaw = await env.REG.get('prof:' + dupId);
+        if (prevProfRaw) {
+          let pp = null; try { pp = JSON.parse(prevProfRaw); } catch (e) {}
+          if (pp) {
+            const nick = name.split(/\s+/)[0].slice(0, 30);
+            Object.assign(pp, {
+              nick, surname, place, level, position, years, days, looking_for: looking,
+              height, weight, clubs, venues, photo: !!photoB64 || !!pp.photo,
+              dob, age_years: ageYears, minor: merged.minor === true, guardian_ok: pp.guardian_ok === true,
+              consent_at: pp.consent_at || new Date(ts).toISOString(), updated_at: new Date().toISOString()
+            });
+            await env.REG.put('prof:' + dupId, JSON.stringify(pp));
+          }
+        }
+        if (nameKey) await env.REG.put(nameKey, dupId);
+        return j({ ok: true, id: dupId, updated: true, profile: cProfile });
+      }
+    }
+  }
+
   await env.REG.put('play:' + id, JSON.stringify(rec));
   // phone index for weekly RSVP (hashed; the raw number is never used as a key)
-  const digits = phone.replace(/[^0-9]/g, '');
-  if (digits.length >= 8) await env.REG.put('byphone:' + (await sha256hex(digits)), id);
+  if (phKey) await env.REG.put(phKey, id);
+  if (nameKey) await env.REG.put(nameKey, id);
 
   if (cProfile) {
     const nick = name.split(/\s+/)[0].slice(0, 30);
     const prof = {
       id, ts, nick, surname, place, level, position, years, days, looking_for: looking,
       height, weight, clubs, venues,
-      photo: !!photoB64, status: 'pending', consent_at: new Date(ts).toISOString()
+      photo: !!photoB64, status: 'pending', consent_at: new Date(ts).toISOString(),
+      dob, age_years: ageYears, minor: rec.minor === true, guardian_ok: false
     };
     await env.REG.put('prof:' + id, JSON.stringify(prof));
     if (photoB64) await env.REG.put('photo:' + id, photoB64, { metadata: { type: photoType } });

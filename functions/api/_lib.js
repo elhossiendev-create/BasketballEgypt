@@ -49,3 +49,23 @@ export function weightGroup(v) {
 export function clean(v, max) {
   return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 }
+
+// Age in whole years from a YYYY-MM-DD date of birth. Returns null when the date is not usable.
+export function ageFromDob(dob) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dob == null ? '' : dob).trim());
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  const probe = new Date(Date.UTC(y, mo - 1, d));
+  if (probe.getUTCFullYear() !== y || probe.getUTCMonth() !== mo - 1 || probe.getUTCDate() !== d) return null;
+  const now = new Date();
+  let a = now.getUTCFullYear() - y;
+  const bm = now.getUTCMonth() + 1, bd = now.getUTCDate();
+  if (bm < mo || (bm === mo && bd < d)) a--;
+  if (a < 4 || a > 100) return null;
+  return a;
+}
+export function ageBand(n) {
+  if (n == null) return '';
+  return n < 18 ? 'under-18' : n < 25 ? '18-24' : n < 35 ? '25-34' : n < 45 ? '35-44' : '45+';
+}
+export const MINOR_AGE = 18;

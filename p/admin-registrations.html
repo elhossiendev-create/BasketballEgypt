@@ -199,10 +199,12 @@ small{color:#6b7280}
       function td(t,label,dir){var c=document.createElement('td');c.textContent=t==null?'':t;if(label)c.setAttribute('data-label',label);if(dir)c.dir=dir;tr.appendChild(c);return c;}
       var d=new Date(r.ts);td(d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}),'التاريخ');
       td(r.place_ar||r.place,'المكان');td(r.name+(r.surname?' — '+r.surname:''),'الاسم');td(r.phone,'الموبايل','ltr');
-      td(r.age_ar||r.age,'الفئة العمرية');td(r.level_ar||r.level,'المستوى');td(r.note,'ملاحظة');
+      td((r.age_years!=null?('السن: '+r.age_years+' سنة'):(r.age_ar||r.age))+(r.dob?' · '+r.dob:''),'السن');td(r.level_ar||r.level,'المستوى');td(r.note,'ملاحظة');
       var wt=r.weight_ar||r.weight||'';
       var ex=[r.height?('طول '+r.height):'',wt,r.clubs||'',(r.venues&&r.venues.length?('أماكن: '+r.venues.join('، ')):'')].filter(Boolean).join(' · ');
+      var minor=r.minor===true, gok=r.guardian_ok===true;
       var st={pending:'مستني مراجعة',approved:'منشور',rejected:'مرفوض',hidden:'متشال'}[r.profile_status||'']||'مسجل من غير بروفايل — مفيش حاجة تتنشر';
+      if(minor)st=(gok?'أقل من 18 — موافقة ولي الأمر مسجّلة':'أقل من 18 — بانتظار موافقة ولي الأمر')+(r.profile_status==='approved'?' · منشور':' · مش منشور');
       var pc=td(st+(r.profile_photo?' · بصورة':'')+(ex?' — '+ex:''),'البروفايل');
       if(r.profile_status==='approved')pc.style.color='#15803d';
       var a=td('');
@@ -213,6 +215,12 @@ small{color:#6b7280}
         req('/play-update',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,note_ok:on})})
           .then(function(x){if(x.j&&x.j.ok){loadPlay();msg(on?'الملاحظة بقت ظاهرة على الموقع.':'الملاحظة اتخفت من الموقع.','#15803d');}else msg(explain(x),'#b91c1c');});
       }, r.note_ok===true?'#b45309':'#15803d');
+      if(minor)btn(gok?'إلغاء موافقة ولي الأمر':'موافقة ولي الأمر',function(){
+        var on=!gok;
+        if(on&&!confirm('تسجيل إن ولي أمر '+r.nick+' وافق على ظهور البروفايل؟'))return;
+        req('/play-update',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,guardian_ok:on})})
+          .then(function(x){if(x.j&&x.j.ok){loadPlay();msg(on?'موافقة ولي الأمر اتسجلت. تقدر تنشر البروفايل دلوقتي.':'موافقة ولي الأمر اتلغت — البروفايل اتشال من الموقع.','#15803d');}else msg(explain(x),'#b91c1c');});
+      }, gok?'#b45309':'#15803d');
       btn('تعديل',function(){openEdit(r);},'#1B2A41');
       if(r.photo_pending)btn('اعتمد الصورة',function(){
         req('/play-update',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:r.id,approvePhoto:true})})

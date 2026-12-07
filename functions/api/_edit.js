@@ -21,6 +21,7 @@ export function card(prof) {
     id: prof.id, ts: prof.ts, nick: prof.nick, surname: prof.surname || '', place: prof.place, level: prof.level,
     position: prof.position, years: prof.years, days: prof.days, looking_for: prof.looking_for,
     height: prof.height || '', weight: prof.weight || '', clubs: prof.clubs || '',
+    age_years: prof.age_years == null ? null : prof.age_years,
     venues: Array.isArray(prof.venues) ? prof.venues : [],
     note: noteAllowed(prof) ? (prof.note || '') : '',
     photo: !!prof.photo
@@ -123,13 +124,19 @@ export async function approvePendingPhoto(env, prof, play) {
   return { ok: true };
 }
 
+// A record under 18 is only published once a guardian's consent is recorded (owner decision 7 Dec 2026).
+export function guardianBlocked(prof) {
+  return !!prof && prof.minor === true && prof.guardian_ok !== true;
+}
+
 export async function persist(env, play, prof) {
   play.nick = prof.nick;
   if (prof.note_ok === true) play.note_ok = true; else delete play.note_ok;
   play.updated_at = new Date().toISOString();
+  if (guardianBlocked(prof) && prof.status === 'approved') prof.status = 'pending';
   await env.REG.put('play:' + prof.id, JSON.stringify(play));
   await env.REG.put('prof:' + prof.id, JSON.stringify(prof));
-  if (prof.status === 'approved') await env.REG.put('pub:' + prof.id, JSON.stringify(card(prof)));
+  if (prof.status === 'approved' && !guardianBlocked(prof)) await env.REG.put('pub:' + prof.id, JSON.stringify(card(prof)));
   else await env.REG.delete('pub:' + prof.id);
 }
 
