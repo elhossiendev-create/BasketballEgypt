@@ -71,7 +71,8 @@ AR_BODY = (
     '<figcaption style="text-align:center;font-size:13px;color:#555;margin-top:6px">'
     'لعب على أرضية الصالة والجمهور في الاستاندات</figcaption></figure>'
     '<p class="src">فيديو: الحسين محمود محمد</p>'
-    '<p>النتيجة مش منشورة هنا لحد ما نتأكد منها من مصدر رسمي.</p>'
+    '<p>النتيجة الرسمية: <a href="news-ahly-cairo-u14g-champion-2026-12-07.html">الأهلي بطل منطقة القاهرة '
+    'لكرة السلة تحت ١٤ سنة بنات</a>.</p>'
     '<p><a href="c-u14-girls.html">ناشئات تحت 14 سنة: كل المباريات والترتيب</a> · '
     '<a href="news.html">كل الأخبار</a></p>'
 ) % (POSTER, VID, VID, POSTER2, VID2, VID2, POSTER3, VID3, VID3)
@@ -115,7 +116,8 @@ EN_BODY = (
     '<figcaption style="text-align:center;font-size:13px;color:#555;margin-top:6px">'
     'Play on the green floor and the crowd in the stands</figcaption></figure>'
     '<p class="src">Video: Elhossien Mohamed</p>'
-    '<p>The result is not published here until it is confirmed by an official source.</p>'
+    '<p>The official result: <a href="../en-news-ahly-cairo-u14g-champion-2026-12-07.html">Al Ahly win the '
+    'Cairo Region U14 girls basketball championship</a>.</p>'
     '<p><a href="../../p/c-u14-girls.html">U14 girls: fixtures and standings (Arabic)</a> · '
     '<a href="news.html">All news</a></p>'
 ) % (POSTER, VID, VID, POSTER2, VID2, VID2, POSTER3, VID3, VID3)

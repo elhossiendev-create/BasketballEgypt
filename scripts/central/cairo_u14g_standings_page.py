@@ -102,6 +102,9 @@ def fmt_time(t):
     return '%d:%s %s' % (h12, m, suffix)
 
 
+CHAMP = None  # team name of the champion (top of the 1-4 table)
+
+
 def render_table(bp, title, second=False):
     lst = table(bp)
     if not lst:
@@ -112,9 +115,14 @@ def render_table(bp, title, second=False):
          '<th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>له</th><th>عليه</th><th>الفرق</th><th>النقاط</th>'
          '</tr></thead><tbody>']
     for i, v in enumerate(lst, 1):
-        h.append('<tr><td>%d</td><td class="t">%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td>'
+        badge = ''
+        if bp == '1-4' and i == 1 and CHAMP:
+            badge = (' <span style="display:inline-block;background:#E8590C;color:#fff;font-size:12px;'
+                     'font-weight:700;padding:2px 8px;border-radius:10px;vertical-align:middle">البطل</span>')
+        h.append('<tr%s><td>%d</td><td class="t">%s%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td>'
                  '<td>\u200e%+d\u200e</td><td class="pt">%d</td></tr>'
-                 % (i, E(v['name']), v['p'], v['w'], v['l'], v['pf'], v['pa'], v['diff'], v['pts']))
+                 % (' style="background:#FFF1E4"' if badge else '', i, E(v['name']), badge,
+                    v['p'], v['w'], v['l'], v['pf'], v['pa'], v['diff'], v['pts']))
     h.append('</tbody></table></div>')
     pend = pending(bp)
     if pend:
@@ -247,6 +255,9 @@ def ld_video():
 
 
 def main():
+    global CHAMP
+    _g14 = table('1-4')
+    CHAMP = _g14[0]['name'] if (_g14 and not pending('1-4')) else None
     t1 = render_table('1-4', 'تحديد المراكز من 1 إلى 4')
     t2 = render_table('5-8', 'تحديد المراكز من 5 إلى 8', second=True)
     if not t1 and not t2:
@@ -254,7 +265,13 @@ def main():
     _upd = fmt_date(max((r['match_date'] for r in rows if played(r)), default=''))
     make_og(os.path.join(ROOT, 'img', SLUG + '-og.jpg'), table('1-4'), table('5-8'), _upd)
     lead = table('1-4')
-    headline = ('%s في الصدارة' % lead[0]['name']) if lead else ''
+    champ_line = ''
+    if CHAMP and lead:
+        _c = lead[0]
+        champ_line = ('<p class="champ"><b>بطل الدورة المجمعة:</b> %s — %d نقطة من %d مباريات '
+                      '(%d فوز، %d خسارة)، فارق \u200e%+d\u200e.</p>'
+                      % (E(_c['name']), _c['pts'], _c['p'], _c['w'], _c['l'], _c['diff']))
+    headline = ('بطل الدورة المجمعة: %s' % lead[0]['name']) if (lead and CHAMP) else (('%s في الصدارة' % lead[0]['name']) if lead else '')
     upd = fmt_date(LAST) if LAST else ''
     if NEXT and LAST and NEXT[0]['match_date'] == LAST:
         nxt = 'الترتيب بعد نتائج %s · باقي ماتشات اليوم نفسه لم تُسجل بعد' % fmt_date(LAST)
@@ -298,6 +315,7 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#FAF6F1;color:#1B
 .fx .tm{display:inline-block;min-width:66px;font-weight:800;color:var(--or)}
 .fx a{color:var(--nv);text-decoration:none;font-weight:700}
 .fx .br{float:left;color:#8A6A4F;font-size:13px}
+.champ{background:#FFF1E4;border-right:6px solid var(--or);border-radius:10px;padding:10px 14px;margin:6px 0 14px;font-size:16px}
 .note{background:var(--cr);border:2px solid var(--or);border-radius:14px;padding:12px 16px;margin:18px 0;font-size:15px}
 .note a{color:var(--or);font-weight:800;text-decoration:none}
 .foot{background:var(--nv);color:#FFE8D6;text-align:center;padding:18px;font-size:14px}
@@ -358,7 +376,7 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#FAF6F1;color:#1B
               '<a href="c-u14-girls.html">ناشئات تحت 14 سنة</a> ← <span>الترتيب</span></nav>' % SITE
             + '<p class="upd">آخر تحديث للترتيب: %s · محسوب من نتائج الماتشات المسجلة في قاعدة بيانات الموقع (فوز 2 نقطة، خسارة 1، والترتيب بالنقاط ثم الفارق ثم النقاط المسجلة).</p>' % E(upd)
             + render_video()
-            + t1 + t2
+            + champ_line + t1 + t2
             + '<div class="note">صفحة البطولة بكل المراحل والمجموعات: '
               '<a href="c-u14-girls.html#st-final">مرحلة تحديد المراكز (السوبر) — ناشئات تحت 14 سنة</a></div>'
             + render_fixtures()
