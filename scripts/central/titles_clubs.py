@@ -19,6 +19,11 @@ def set_head(path,title,desc):
     h=re.sub(r'(<meta[^>]*(?:property|name)=["\'](?:og|twitter):description["\'][^>]*content=["\'])[^"\']*(["\'])',lambda m:m.group(1)+html.escape(desc,quote=True)+m.group(2),h)
     if h!=o: open(path,'w',encoding='utf-8').write(h); return 1
     return 0
+def counts(cid):
+    tids=[r[0] for r in db.execute("select id from teams where club_id=?",(cid,))]
+    if not tids: return 0,0
+    q="select count(distinct tournament_id) from tournament_teams where team_id in (%s)"%','.join('?'*len(tids))
+    return len(tids),db.execute(q,tids).fetchone()[0]
 def pick_title(cands,limit=60):
     for c in cands:
         if len(c)<=limit: return c
@@ -60,25 +65,32 @@ EN_D=[['%s in the Egyptian basketball clubs directory:','%s in the Egyptian bask
 n=0;miss=[]
 for cid,nm_ar,reg in db.execute("select id,name_ar,region_id from clubs").fetchall():
     fa=ROOT+'/p/club-c%d.html'%cid; fe=ROOT+'/en/p/club-c%d.html'%cid
+    nt,ntr=counts(cid)
     if os.path.exists(fa):
         t=pick_title([c%(nm_ar,BR) for c in AR_T]) or ((nm_ar[:40].rstrip()+'…'+BR)[:60])
         d=None
-        for mid in (' كل الفرق والفئات السنية، والنتائج والترتيب، والمباريات القادمة',' كل الفرق والنتائج والترتيب والمباريات القادمة',' الفرق والنتائج والترتيب'):
-            for tail in (' موسم 2026/2027، محدّث من بيانات الاتحاد على Egy Basketball.',' في موسم 2026/2027 على Egy Basketball.',' موسم 2026/2027.'):
-                cand='%s في دليل أندية كرة السلة المصرية:%s%s'%(nm_ar,mid,tail)
-                if 140<=len(cand)<=155: d=cand; break
-            if d: break
+        cands=[]
+        if nt and ntr:
+            cands += ['%s في دليل أندية كرة السلة المصرية: %d فريقًا في الفئات السنية، و%d بطولة، مع النتائج والترتيب ومباريات موسم 2026/2027.'%(nm_ar,nt,ntr),
+                      '%s في دليل أندية كرة السلة المصرية: %d فريقًا في %d بطولة، مع النتائج والترتيب ومباريات 2026/2027.'%(nm_ar,nt,ntr)]
+        cands += ['%s في دليل أندية كرة السلة المصرية: كل الفرق والفئات السنية، والنتائج والترتيب، والمباريات القادمة موسم 2026/2027 على Egy Basketball.'%nm_ar,
+                  '%s في دليل أندية كرة السلة المصرية: كل الفرق والنتائج والترتيب والمباريات القادمة في موسم 2026/2027.'%nm_ar]
+        for c in cands:
+            if 140<=len(c)<=155: d=c; break
         if t and d: n+=set_head(fa,t,d)
         else: miss.append(('ar',cid,len(d or ''),t and len(t)))
     if os.path.exists(fe):
         en=NE.get(('club',cid)) or nm_ar
         t=pick_title_name(en)
         d=None
-        for mid in (': every team and age group, results and standings, upcoming fixtures',': every team, result, standing and upcoming fixture',': results, standings and fixtures'):
-            for tail in (' for the 2026/2027 season, updated from the league data on Egy Basketball.',' for the 2026/2027 season on Egy Basketball.',' in 2026/2027.'):
-                cand='%s in the Egyptian basketball clubs directory%s%s'%(en,mid,tail)
-                if 140<=len(cand)<=155: d=cand; break
-            if d: break
+        cands=[]
+        if nt and ntr:
+            cands += ['%s in the Egyptian basketball clubs directory: %d teams across the age groups and %d competitions, with results and standings for 2026/2027.'%(en,nt,ntr),
+                      '%s in the Egyptian basketball clubs directory: %d teams in %d competitions, with results and fixtures for 2026/2027.'%(en,nt,ntr)]
+        cands += ['%s in the Egyptian basketball clubs directory: every team and age group, results and standings, upcoming fixtures for the 2026/2027 season.'%en,
+                  '%s in the Egyptian basketball clubs directory: every team, result, standing and fixture in 2026/2027.'%en]
+        for c in cands:
+            if 140<=len(c)<=155: d=c; break
         if t and d: n+=set_head(fe,t,d)
         else: miss.append(('en',cid,len(d or ''),t and len(t)))
 print('pages updated',n,'not fitting',len(miss),miss[:3])
