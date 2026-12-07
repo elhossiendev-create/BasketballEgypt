@@ -10,13 +10,12 @@
   "alt": "Tanta University student basketball league concludes"
  },
  "blocks": [
-  "<p>🏆🏀 The Tanta University student basketball league (students) has come to a close 🔥</p>",
+  "<p> The Tanta University student basketball league (students) has come to a close </p>",
   "<p>In a lively sporting atmosphere, with strong competition marked by excitement, closeness and sportsmanship, the Tanta University student basketball league concluded with a distinguished turnout from the university's faculties.</p>",
   "<p>The competition produced the following top three places:</p>",
-  "<ul><li>🥇 First place: Faculty of Commerce.</li><li>🥈 Second place: Faculty of Computers and Information.</li><li>🥉 Third place: Faculty of Science.</li></ul>",
-  "<p>👏 Congratulations to the winning teams and the participating students, in appreciation of the distinguished sporting performance and honourable competition they produced.</p>",
-  "<p>With the best wishes for more success and excellence for Tanta University's champions in all sporting competitions.</p>",
-  "<p class=\"ht\" dir=\"rtl\" style=\"text-align:right\">#جامعة_طنطا #الإدارة_العامة_لرعاية_الطلاب #إدارة_النشاط_الرياضي #دوري_الجامعة</p>"
+  "<ul><li> First place: Faculty of Commerce.</li><li> Second place: Faculty of Computers and Information.</li><li> Third place: Faculty of Science.</li></ul>",
+  "<p> Congratulations to the winning teams and the participating students, in appreciation of the distinguished sporting performance and honourable competition they produced.</p>",
+  "<p>With the best wishes for more success and excellence for Tanta University's champions in all sporting competitions.</p>"
  ],
  "source": "Source: the article text as received."
 }
