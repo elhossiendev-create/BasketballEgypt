@@ -28,18 +28,23 @@ EN_SLUG = 'en-news-' + SLUG
 PUB = '2026-12-07'
 VID = '/video/%s.mp4' % SLUG
 POSTER = '/img/%s-poster.jpg' % SLUG
+VID2 = '/video/%s-2.mp4' % SLUG
+POSTER2 = '/img/%s-2-poster.jpg' % SLUG
 E = lambda s: html.escape(str(s), quote=False)
 
 AR_TITLE = 'أجواء التشجيع في نهائي ناشئات 14 سنة بين الأهلي والجزيرة'
-AR_DESC = ('فيديو من مدرجات نهائي ناشئات تحت 14 سنة بين الأهلي والجزيرة: جمهور وعلم أحمر '
+AR_DESC = ('مقطعا فيديو من مدرجات نهائي ناشئات تحت 14 سنة بين الأهلي والجزيرة: جمهور وعلم أحمر '
            'وأجواء تشجيع داخل الصالة.')
 AR_BODY = (
     '<p class="by" style="margin:2px 0 10px;font-size:14px;color:#1B2A41;font-weight:700">إعداد: الحسين محمود محمد</p>'
     '<p class="byc" style="margin:0 0 10px;font-size:13px;color:#6b7280">للتواصل: '
     '<a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;font-weight:700">'
     'egyptbasketballhub@gmail.com</a></p>'
-    '<p>فيديو من داخل صالة نهائي ناشئات تحت 14 سنة بين الأهلي والجزيرة: مدرجات الصالة فيها جمهور، '
-    'وعدد من المشجعين واقفين على جانب الملعب، وعلم أحمر كبير بيترفع في الهوا، ولاعبات على أرضية الملعب.</p>'
+    '<p>مقطعين فيديو من داخل صالة نهائي ناشئات تحت 14 سنة بين الأهلي والجزيرة.</p>'
+    '<p>المقطع الأول من المدرجات: جمهور في الاستاندات، وعدد من المشجعين واقفين على جانب الملعب، '
+    'وعلم أحمر كبير بيترفع في الهوا، ولاعبات على أرضية الملعب.</p>'
+    '<p>المقطع التاني من ورا سور الصالة: المدرجات ورا السور، وأرضية الصالة خضراء، ولاعبات باللبس الأحمر '
+    'في صف على أرضية الملعب، والجمهور في المدرجات، وفي آخر اللقطة كراسي صفراء في الاستاندات.</p>'
     '<figure class="vidfig" style="margin:16px 0 10px;text-align:center">'
     '<video controls playsinline preload="metadata" poster="%s" '
     'style="width:100%%;max-width:380px;border-radius:14px;display:block;margin:0 auto;background:#1B2A41">'
@@ -47,14 +52,21 @@ AR_BODY = (
     '<a href="%s">تحميل الفيديو</a></video>'
     '<figcaption style="text-align:center;font-size:13px;color:#555;margin-top:6px">'
     'أجواء المدرجات في نهائي ناشئات تحت 14 سنة بين الأهلي والجزيرة</figcaption></figure>'
+    '<figure class="vidfig" style="margin:10px 0 10px;text-align:center">'
+    '<video controls playsinline preload="metadata" poster="%s" '
+    'style="width:100%%;max-width:380px;border-radius:14px;display:block;margin:0 auto;background:#1B2A41">'
+    '<source src="%s" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو. '
+    '<a href="%s">تحميل الفيديو</a></video>'
+    '<figcaption style="text-align:center;font-size:13px;color:#555;margin-top:6px">'
+    'من ورا سور الصالة: اللاعبات بالأحمر على أرضية الملعب والجمهور في الاستاندات</figcaption></figure>'
     '<p class="src">فيديو: الحسين محمود محمد</p>'
     '<p>النتيجة مش منشورة هنا لحد ما نتأكد منها من مصدر رسمي.</p>'
     '<p><a href="c-u14-girls.html">ناشئات تحت 14 سنة: كل المباريات والترتيب</a> · '
     '<a href="news.html">كل الأخبار</a></p>'
-) % (POSTER, VID, VID)
+) % (POSTER, VID, VID, POSTER2, VID2, VID2)
 
 EN_TITLE = 'Crowd atmosphere at the U14 girls final between Al Ahly and Gezira'
-EN_DESC = ('Video from the stands at the Egyptian U14 girls final between Al Ahly and Gezira: '
+EN_DESC = ('Two clips from the stands at the Egyptian U14 girls final between Al Ahly and Gezira: '
            'spectators, a large red flag and the atmosphere inside the hall.')
 EN_BODY = (
     '<h1 class="post-title entry-title" style="display:block!important;float:none;clear:both;width:100%;font-size:1.5em;line-height:1.4;margin:8px 0 14px;color:#1B2A41">' + EN_TITLE + '</h1>'
@@ -62,8 +74,12 @@ EN_BODY = (
     '<p style="margin:0 0 10px;font-size:13px;color:#6b7280">Contact: '
     '<a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;font-weight:700">'
     'egyptbasketballhub@gmail.com</a></p>'
-    '<p>A clip from inside the hall at the Egyptian U14 girls final between Al Ahly and Gezira: spectators in the '
-    'stands, a group of fans standing along the sideline, a large red flag being waved, and players on the floor.</p>'
+    '<p>Two clips from inside the hall at the Egyptian U14 girls final between Al Ahly and Gezira.</p>'
+    '<p>The first is from the stands: spectators in the stands, a group of fans standing along the sideline, '
+    'a large red flag being waved, and players on the floor.</p>'
+    '<p>The second is from behind the barrier at the side of the hall: the stands behind the fence, the hall\'s '
+    'green floor, players in red lined up on the floor, the crowd in the stands, and a closing shot of yellow '
+    'seats in the stands.</p>'
     '<figure class="vidfig" style="margin:16px 0 10px;text-align:center">'
     '<video controls playsinline preload="metadata" poster="%s" '
     'style="width:100%%;max-width:380px;border-radius:14px;display:block;margin:0 auto;background:#1B2A41">'
@@ -71,11 +87,18 @@ EN_BODY = (
     '<a href="%s">Download the video</a></video>'
     '<figcaption style="text-align:center;font-size:13px;color:#555;margin-top:6px">'
     'Crowd atmosphere at the U14 girls final between Al Ahly and Gezira</figcaption></figure>'
+    '<figure class="vidfig" style="margin:10px 0 10px;text-align:center">'
+    '<video controls playsinline preload="metadata" poster="%s" '
+    'style="width:100%%;max-width:380px;border-radius:14px;display:block;margin:0 auto;background:#1B2A41">'
+    '<source src="%s" type="video/mp4">Your browser does not support the video tag. '
+    '<a href="%s">Download the video</a></video>'
+    '<figcaption style="text-align:center;font-size:13px;color:#555;margin-top:6px">'
+    'Behind the barrier: players in red on the green floor and the crowd in the stands</figcaption></figure>'
     '<p class="src">Video: Elhossien Mohamed</p>'
     '<p>The result is not published here until it is confirmed by an official source.</p>'
     '<p><a href="../../p/c-u14-girls.html">U14 girls: fixtures and standings (Arabic)</a> · '
     '<a href="news.html">All news</a></p>'
-) % (POSTER, VID, VID)
+) % (POSTER, VID, VID, POSTER2, VID2, VID2)
 
 
 def build(shell_path, old_title, old_desc, old_url, new_title, new_desc, new_url, body, lang):
@@ -96,9 +119,12 @@ def build(shell_path, old_title, old_desc, old_url, new_title, new_desc, new_url
                      "headline": new_title[:110], "description": new_desc,
                      "datePublished": PUB + "T20:00:00+02:00",
                      "dateModified": PUB + "T20:00:00+02:00", "inLanguage": lang,
-                     "video": {"@type": "VideoObject", "name": new_title,
-                               "thumbnailUrl": SITE + POSTER, "contentUrl": SITE + VID,
-                               "uploadDate": PUB + "T20:00:00+02:00"},
+                     "video": [{"@type": "VideoObject", "name": new_title,
+                                "thumbnailUrl": SITE + POSTER, "contentUrl": SITE + VID,
+                                "uploadDate": PUB + "T20:00:00+02:00"},
+                               {"@type": "VideoObject", "name": new_title + ' (2)',
+                                "thumbnailUrl": SITE + POSTER2, "contentUrl": SITE + VID2,
+                                "uploadDate": PUB + "T21:05:00+02:00"}],
                      "author": {"@type": "Person", "name": "Elhossien Mohamed"},
                      "publisher": {"@type": "Organization", "name": "Egy Basketball", "url": SITE + "/"}},
                     ensure_ascii=False)
