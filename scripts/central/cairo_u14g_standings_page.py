@@ -200,6 +200,7 @@ def make_og(path, g14, g58, upd):
     print('wrote', path, os.path.getsize(path), 'bytes')
 
 
+VID_DATE = '2026-12-05'
 VID = 'video/cairo-u14g-standings-2026-12-05.mp4'
 VID_POSTER = '/img/cairo-u14g-standings-2026-12-05-poster.jpg'
 
@@ -215,7 +216,7 @@ def render_video():
             '<a href="/%s">تحميل الفيديو</a></video>'
             '<figcaption style="text-align:center;font-size:13px;color:#555;margin-top:6px">'
             'فيديو: ترتيب مرحلة تحديد المراكز لبطولة القاهرة تحت 14 سنة ناشئات، %s</figcaption></figure>'
-            % (VID_POSTER, VID, VID, fmt_date(max((r['match_date'] for r in rows if played(r)), default=''))))
+            % (VID_POSTER, VID, VID, fmt_date(VID_DATE)))
 
 
 def ld_items(lst, name):
@@ -254,7 +255,12 @@ def main():
     lead = table('1-4')
     headline = ('%s في الصدارة' % lead[0]['name']) if lead else ''
     upd = fmt_date(LAST) if LAST else ''
-    nxt = ('الترتيب قبل ماتشات %s' % fmt_date(NEXT[0]['match_date'])) if NEXT else 'الترتيب بعد آخر النتائج المسجلة'
+    if NEXT and LAST and NEXT[0]['match_date'] == LAST:
+        nxt = 'الترتيب بعد نتائج %s · باقي ماتشات اليوم نفسه لم تُسجل بعد' % fmt_date(LAST)
+    elif NEXT:
+        nxt = 'الترتيب قبل ماتشات %s' % fmt_date(NEXT[0]['match_date'])
+    else:
+        nxt = 'الترتيب بعد آخر النتائج المسجلة'
     TITLE = 'ترتيب ناشئات تحت 14 سنة منطقة القاهرة 2026-2027: المراكز 1-4 و5-8 | Egy Basketball'
     DESC = ('ترتيب نهائيات دوري السوبر ناشئات تحت 14 سنة بمنطقة القاهرة بعد نتائج %s: '
             'مجموعة المراكز 1-4 ومجموعة 5-8 بكل الأرقام، محسوب آليًا من نتائج الماتشات المسجلة على الموقع.' % upd)
