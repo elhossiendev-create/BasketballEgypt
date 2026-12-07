@@ -1,0 +1,1017 @@
+{
+ "meta": {
+  "sources": [
+   "https://en.wikipedia.org/wiki/EuroLeague_Finals",
+   "https://en.wikipedia.org/wiki/EuroLeague_MVP",
+   "https://en.wikipedia.org/wiki/EuroLeague_Final_Four_MVP",
+   "https://en.wikipedia.org/wiki/EuroLeague"
+  ],
+  "built": "2026-12-07"
+ },
+ "champions": [
+  {
+   "season": "1958",
+   "host": "Riga & Sofia",
+   "champion": "Rīgas ASK",
+   "champion_country": "Soviet Union",
+   "runner_up": "Academic",
+   "runner_up_country": "Bulgaria",
+   "score": "86–81, 84–71"
+  },
+  {
+   "season": "1958–59",
+   "host": "Riga & Sofia",
+   "champion": "Rīgas ASK",
+   "champion_country": "Soviet Union",
+   "runner_up": "Academic",
+   "runner_up_country": "Bulgaria",
+   "score": "79–58, 69–67"
+  },
+  {
+   "season": "1959–60",
+   "host": "Tbilisi & Riga",
+   "champion": "Rīgas ASK",
+   "champion_country": "Soviet Union",
+   "runner_up": "Dinamo Tbilisi",
+   "runner_up_country": "Soviet Union",
+   "score": "61–51, 69–62"
+  },
+  {
+   "season": "1960–61",
+   "host": "Moscow & Riga",
+   "champion": "CSKA Moscow",
+   "champion_country": "Soviet Union",
+   "runner_up": "Rīgas ASK",
+   "runner_up_country": "Soviet Union",
+   "score": "61–66, 87–62"
+  },
+  {
+   "season": "1961–62",
+   "host": "Geneva",
+   "champion": "Dinamo Tbilisi",
+   "champion_country": "Soviet Union",
+   "runner_up": "Real Madrid",
+   "runner_up_country": "Spain",
+   "score": "90–83"
+  },
+  {
+   "season": "1962–63",
+   "host": "Madrid & Moscow",
+   "champion": "CSKA Moscow",
+   "champion_country": "Soviet Union",
+   "runner_up": "Real Madrid",
+   "runner_up_country": "Spain",
+   "score": "69–86, 91–74, 99–80"
+  },
+  {
+   "season": "1963–64",
+   "host": "Brno & Madrid",
+   "champion": "Real Madrid",
+   "champion_country": "Spain",
+   "runner_up": "Spartak ZJŠ Brno",
+   "runner_up_country": "Czechoslovakia",
+   "score": "99–110, 84–64"
+  },
+  {
+   "season": "1964–65",
+   "host": "Moscow & Madrid",
+   "champion": "Real Madrid",
+   "champion_country": "Spain",
+   "runner_up": "CSKA Moscow",
+   "runner_up_country": "Soviet Union",
+   "score": "81–88, 76–62"
+  },
+  {
+   "season": "1965–66",
+   "host": "Bologna",
+   "champion": "Simmenthal Milano",
+   "champion_country": "Italy",
+   "runner_up": "Slavia VŠ Praha",
+   "runner_up_country": "Czechoslovakia",
+   "score": "77–72"
+  },
+  {
+   "season": "1966–67",
+   "host": "Madrid",
+   "champion": "Real Madrid",
+   "champion_country": "Spain",
+   "runner_up": "Simmenthal Milano",
+   "runner_up_country": "Italy",
+   "score": "91–83"
+  },
+  {
+   "season": "1967–68",
+   "host": "Lyon",
+   "champion": "Real Madrid",
+   "champion_country": "Spain",
+   "runner_up": "Spartak ZJŠ Brno",
+   "runner_up_country": "Czechoslovakia",
+   "score": "98–95"
+  },
+  {
+   "season": "1968–69",
+   "host": "Barcelona",
+   "champion": "CSKA Moscow",
+   "champion_country": "Soviet Union",
+   "runner_up": "Real Madrid",
+   "runner_up_country": "Spain",
+   "score": "103–99 (2OT)"
+  },
+  {
+   "season": "1969–70",
+   "host": "Sarajevo",
+   "champion": "Ignis Varese",
+   "champion_country": "Italy",
+   "runner_up": "CSKA Moscow",
+   "runner_up_country": "Soviet Union",
+   "score": "79–74"
+  },
+  {
+   "season": "1970–71",
+   "host": "Antwerp",
+   "champion": "CSKA Moscow",
+   "champion_country": "Soviet Union",
+   "runner_up": "Ignis Varese",
+   "runner_up_country": "Italy",
+   "score": "67–53"
+  },
+  {
+   "season": "1971–72",
+   "host": "Tel Aviv",
+   "champion": "Ignis Varese",
+   "champion_country": "Italy",
+   "runner_up": "Jugoplastika",
+   "runner_up_country": "Socialist Federal Republic of Yugoslavia",
+   "score": "70–69"
+  },
+  {
+   "season": "1972–73",
+   "host": "Liège",
+   "champion": "Ignis Varese",
+   "champion_country": "Italy",
+   "runner_up": "CSKA Moscow",
+   "runner_up_country": "Soviet Union",
+   "score": "71–66"
+  },
+  {
+   "season": "1973–74",
+   "host": "Nantes",
+   "champion": "Real Madrid",
+   "champion_country": "Spain",
+   "runner_up": "Ignis Varese",
+   "runner_up_country": "Italy",
+   "score": "84–82"
+  },
+  {
+   "season": "1974–75",
+   "host": "Antwerp",
+   "champion": "Ignis Varese",
+   "champion_country": "Italy",
+   "runner_up": "Real Madrid",
+   "runner_up_country": "Spain",
+   "score": "79–66"
+  },
+  {
+   "season": "1975–76",
+   "host": "Geneva",
+   "champion": "Mobilgirgi Varese",
+   "champion_country": "Italy",
+   "runner_up": "Real Madrid",
+   "runner_up_country": "Spain",
+   "score": "81–74"
+  },
+  {
+   "season": "1976–77",
+   "host": "Belgrade",
+   "champion": "Maccabi Elite Tel Aviv",
+   "champion_country": "Israel",
+   "runner_up": "Mobilgirgi Varese",
+   "runner_up_country": "Italy",
+   "score": "78–77"
+  },
+  {
+   "season": "1977–78",
+   "host": "Munich",
+   "champion": "Real Madrid",
+   "champion_country": "Spain",
+   "runner_up": "Mobilgirgi Varese",
+   "runner_up_country": "Italy",
+   "score": "75–67"
+  },
+  {
+   "season": "1978–79",
+   "host": "Grenoble",
+   "champion": "Bosna",
+   "champion_country": "Socialist Federal Republic of Yugoslavia",
+   "runner_up": "Emerson Varese",
+   "runner_up_country": "Italy",
+   "score": "96–93"
+  },
+  {
+   "season": "1979–80",
+   "host": "West Berlin",
+   "champion": "Real Madrid",
+   "champion_country": "Spain",
+   "runner_up": "Maccabi Elite Tel Aviv",
+   "runner_up_country": "Israel",
+   "score": "89–85"
+  },
+  {
+   "season": "1980–81",
+   "host": "Strasbourg",
+   "champion": "Maccabi Elite Tel Aviv",
+   "champion_country": "Israel",
+   "runner_up": "Sinudyne Bologna",
+   "runner_up_country": "Italy",
+   "score": "80–79"
+  },
+  {
+   "season": "1981–82",
+   "host": "Cologne",
+   "champion": "Squibb Cantù",
+   "champion_country": "Italy",
+   "runner_up": "Maccabi Elite Tel Aviv",
+   "runner_up_country": "Israel",
+   "score": "86–80"
+  },
+  {
+   "season": "1982–83",
+   "host": "Grenoble",
+   "champion": "Ford Cantù",
+   "champion_country": "Italy",
+   "runner_up": "Billy Milano",
+   "runner_up_country": "Italy",
+   "score": "69–68"
+  },
+  {
+   "season": "1983–84",
+   "host": "Geneva",
+   "champion": "Banco di Roma",
+   "champion_country": "Italy",
+   "runner_up": "FC Barcelona",
+   "runner_up_country": "Spain",
+   "score": "79–73"
+  },
+  {
+   "season": "1984–85",
+   "host": "Piraeus",
+   "champion": "Cibona",
+   "champion_country": "Socialist Federal Republic of Yugoslavia",
+   "runner_up": "Real Madrid",
+   "runner_up_country": "Spain",
+   "score": "87–78"
+  },
+  {
+   "season": "1985–86",
+   "host": "Budapest",
+   "champion": "Cibona",
+   "champion_country": "Socialist Federal Republic of Yugoslavia",
+   "runner_up": "Žalgiris",
+   "runner_up_country": "Soviet Union",
+   "score": "94–82"
+  },
+  {
+   "season": "1986–87",
+   "host": "Lausanne",
+   "champion": "Tracer Milano",
+   "champion_country": "Italy",
+   "runner_up": "Maccabi Elite Tel Aviv",
+   "runner_up_country": "Israel",
+   "score": "71–69"
+  },
+  {
+   "season": "1987–88",
+   "host": "Ghent",
+   "champion": "Tracer Milano",
+   "champion_country": "Italy",
+   "runner_up": "Maccabi Elite Tel Aviv",
+   "runner_up_country": "Israel",
+   "score": "90–84"
+  },
+  {
+   "season": "1988–89",
+   "host": "Munich",
+   "champion": "Jugoplastika",
+   "champion_country": "Socialist Federal Republic of Yugoslavia",
+   "runner_up": "Maccabi Elite Tel Aviv",
+   "runner_up_country": "Israel",
+   "score": "75–69"
+  },
+  {
+   "season": "1989–90",
+   "host": "Zaragoza",
+   "champion": "Jugoplastika",
+   "champion_country": "Socialist Federal Republic of Yugoslavia",
+   "runner_up": "FC Barcelona Banca Catalana",
+   "runner_up_country": "Spain",
+   "score": "72–67"
+  },
+  {
+   "season": "1990–91",
+   "host": "Paris",
+   "champion": "POP 84",
+   "champion_country": "Socialist Federal Republic of Yugoslavia",
+   "runner_up": "FC Barcelona Banca Catalana",
+   "runner_up_country": "Spain",
+   "score": "70–65"
+  },
+  {
+   "season": "1991–92",
+   "host": "Istanbul",
+   "champion": "Partizan",
+   "champion_country": "Socialist Federal Republic of Yugoslavia",
+   "runner_up": "Montigalà Joventut",
+   "runner_up_country": "Spain",
+   "score": "71–70"
+  },
+  {
+   "season": "1992–93",
+   "host": "Piraeus",
+   "champion": "Limoges CSP",
+   "champion_country": "France",
+   "runner_up": "Benetton Treviso",
+   "runner_up_country": "Italy",
+   "score": "59–55"
+  },
+  {
+   "season": "1993–94",
+   "host": "Tel Aviv",
+   "champion": "7up Joventut",
+   "champion_country": "Spain",
+   "runner_up": "Olympiacos",
+   "runner_up_country": "Greece",
+   "score": "59–57"
+  },
+  {
+   "season": "1994–95",
+   "host": "Zaragoza",
+   "champion": "Real Madrid Teka",
+   "champion_country": "Spain",
+   "runner_up": "Olympiacos",
+   "runner_up_country": "Greece",
+   "score": "73–61"
+  },
+  {
+   "season": "1995–96",
+   "host": "Paris",
+   "champion": "Panathinaikos",
+   "champion_country": "Greece",
+   "runner_up": "FC Barcelona Banca Catalana",
+   "runner_up_country": "Spain",
+   "score": "67–66"
+  },
+  {
+   "season": "1996–97",
+   "host": "Rome",
+   "champion": "Olympiacos",
+   "champion_country": "Greece",
+   "runner_up": "FC Barcelona Banca Catalana",
+   "runner_up_country": "Spain",
+   "score": "73–58"
+  },
+  {
+   "season": "1997–98",
+   "host": "Barcelona",
+   "champion": "Kinder Bologna",
+   "champion_country": "Italy",
+   "runner_up": "AEK",
+   "runner_up_country": "Greece",
+   "score": "58–44"
+  },
+  {
+   "season": "1998–99",
+   "host": "Munich",
+   "champion": "Žalgiris",
+   "champion_country": "Lithuania",
+   "runner_up": "Kinder Bologna",
+   "runner_up_country": "Italy",
+   "score": "82–74"
+  },
+  {
+   "season": "1999–00",
+   "host": "Thessaloniki",
+   "champion": "Panathinaikos",
+   "champion_country": "Greece",
+   "runner_up": "Maccabi Elite Tel Aviv",
+   "runner_up_country": "Israel",
+   "score": "73–67"
+  },
+  {
+   "season": "2000–01 Details 2000–01",
+   "host": "Paris",
+   "champion": "Maccabi Elite Tel Aviv",
+   "champion_country": "Israel",
+   "runner_up": "Panathinaikos",
+   "runner_up_country": "Greece",
+   "score": "81–67"
+  },
+  {
+   "season": "",
+   "host": "Bologna & Vitoria",
+   "champion": "Kinder Bologna",
+   "champion_country": "Italy",
+   "runner_up": "Tau Cerámica",
+   "runner_up_country": "Spain",
+   "score": "68– 85, 94–73, 80–60, 79–96, 82–74"
+  },
+  {
+   "season": "2001–02",
+   "host": "Bologna",
+   "champion": "Panathinaikos",
+   "champion_country": "Greece",
+   "runner_up": "Kinder Bologna",
+   "runner_up_country": "Italy",
+   "score": "89–83"
+  },
+  {
+   "season": "2002–03",
+   "host": "Barcelona",
+   "champion": "FC Barcelona",
+   "champion_country": "Spain",
+   "runner_up": "Benetton Treviso",
+   "runner_up_country": "Italy",
+   "score": "76–65"
+  },
+  {
+   "season": "2003–04",
+   "host": "Tel Aviv",
+   "champion": "Maccabi Elite Tel Aviv",
+   "champion_country": "Israel",
+   "runner_up": "Skipper Bologna",
+   "runner_up_country": "Italy",
+   "score": "118–74"
+  },
+  {
+   "season": "2004–05",
+   "host": "Moscow",
+   "champion": "Maccabi Elite Tel Aviv",
+   "champion_country": "Israel",
+   "runner_up": "Tau Cerámica",
+   "runner_up_country": "Spain",
+   "score": "90–78"
+  },
+  {
+   "season": "2005–06",
+   "host": "Prague",
+   "champion": "CSKA Moscow",
+   "champion_country": "Russia",
+   "runner_up": "Maccabi Elite Tel Aviv",
+   "runner_up_country": "Israel",
+   "score": "73–69"
+  },
+  {
+   "season": "2006–07",
+   "host": "Athens",
+   "champion": "Panathinaikos",
+   "champion_country": "Greece",
+   "runner_up": "CSKA Moscow",
+   "runner_up_country": "Russia",
+   "score": "93–91"
+  },
+  {
+   "season": "2007–08",
+   "host": "Madrid",
+   "champion": "CSKA Moscow",
+   "champion_country": "Russia",
+   "runner_up": "Maccabi Elite Tel Aviv",
+   "runner_up_country": "Israel",
+   "score": "91–77"
+  },
+  {
+   "season": "2008–09",
+   "host": "Berlin",
+   "champion": "Panathinaikos",
+   "champion_country": "Greece",
+   "runner_up": "CSKA Moscow",
+   "runner_up_country": "Russia",
+   "score": "73–71"
+  },
+  {
+   "season": "2009–10",
+   "host": "Paris",
+   "champion": "Regal FC Barcelona",
+   "champion_country": "Spain",
+   "runner_up": "Olympiacos",
+   "runner_up_country": "Greece",
+   "score": "86–68"
+  },
+  {
+   "season": "2010–11",
+   "host": "Barcelona",
+   "champion": "Panathinaikos",
+   "champion_country": "Greece",
+   "runner_up": "Maccabi Electra Tel Aviv",
+   "runner_up_country": "Israel",
+   "score": "78–70"
+  },
+  {
+   "season": "2011–12",
+   "host": "Istanbul",
+   "champion": "Olympiacos",
+   "champion_country": "Greece",
+   "runner_up": "CSKA Moscow",
+   "runner_up_country": "Russia",
+   "score": "62–61"
+  },
+  {
+   "season": "2012–13",
+   "host": "London",
+   "champion": "Olympiacos",
+   "champion_country": "Greece",
+   "runner_up": "Real Madrid",
+   "runner_up_country": "Spain",
+   "score": "100–88"
+  },
+  {
+   "season": "2013–14",
+   "host": "Milan",
+   "champion": "Maccabi Electra Tel Aviv",
+   "champion_country": "Israel",
+   "runner_up": "Real Madrid",
+   "runner_up_country": "Spain",
+   "score": "98–86 (OT)"
+  },
+  {
+   "season": "2014–15",
+   "host": "Madrid",
+   "champion": "Real Madrid",
+   "champion_country": "Spain",
+   "runner_up": "Olympiacos",
+   "runner_up_country": "Greece",
+   "score": "78–59"
+  },
+  {
+   "season": "2015–16",
+   "host": "Berlin",
+   "champion": "CSKA Moscow",
+   "champion_country": "Russia",
+   "runner_up": "Fenerbahçe",
+   "runner_up_country": "Turkey",
+   "score": "101–96 (OT)"
+  },
+  {
+   "season": "2016–17",
+   "host": "Istanbul",
+   "champion": "Fenerbahçe",
+   "champion_country": "Turkey",
+   "runner_up": "Olympiacos",
+   "runner_up_country": "Greece",
+   "score": "80–64"
+  },
+  {
+   "season": "2017–18",
+   "host": "Belgrade",
+   "champion": "Real Madrid",
+   "champion_country": "Spain",
+   "runner_up": "Fenerbahçe",
+   "runner_up_country": "Turkey",
+   "score": "85–80"
+  },
+  {
+   "season": "2018–19",
+   "host": "Vitoria-Gasteiz",
+   "champion": "CSKA Moscow",
+   "champion_country": "Russia",
+   "runner_up": "Anadolu Efes",
+   "runner_up_country": "Turkey",
+   "score": "91–83"
+  },
+  {
+   "season": "2019–20",
+   "host": "Cologne",
+   "champion": "Cancelled due to COVID-19 pandemic",
+   "champion_country": "",
+   "runner_up": "",
+   "runner_up_country": "",
+   "score": ""
+  },
+  {
+   "season": "2020–21",
+   "host": "Cologne",
+   "champion": "Anadolu Efes",
+   "champion_country": "Turkey",
+   "runner_up": "FC Barcelona",
+   "runner_up_country": "Spain",
+   "score": "86–81"
+  },
+  {
+   "season": "2021–22",
+   "host": "Belgrade",
+   "champion": "Anadolu Efes",
+   "champion_country": "Turkey",
+   "runner_up": "Real Madrid",
+   "runner_up_country": "Spain",
+   "score": "58–57"
+  },
+  {
+   "season": "2022–23",
+   "host": "Kaunas",
+   "champion": "Real Madrid",
+   "champion_country": "Spain",
+   "runner_up": "Olympiacos",
+   "runner_up_country": "Greece",
+   "score": "79–78"
+  },
+  {
+   "season": "2023–24",
+   "host": "Berlin",
+   "champion": "Panathinaikos",
+   "champion_country": "Greece",
+   "runner_up": "Real Madrid",
+   "runner_up_country": "Spain",
+   "score": "95–80"
+  },
+  {
+   "season": "2024–25",
+   "host": "Abu Dhabi",
+   "champion": "Fenerbahçe",
+   "champion_country": "Turkey",
+   "runner_up": "Monaco",
+   "runner_up_country": "France",
+   "score": "81–70"
+  },
+  {
+   "season": "2025–26",
+   "host": "Athens",
+   "champion": "Olympiacos",
+   "champion_country": "Greece",
+   "runner_up": "Real Madrid",
+   "runner_up_country": "Spain",
+   "score": "92–85"
+  }
+ ],
+ "mvp": [
+  {
+   "season": "2004–05",
+   "player": "Anthony Parker",
+   "pos": "SF",
+   "country": "United States",
+   "club": "Maccabi Elite Tel Aviv"
+  },
+  {
+   "season": "2005–06",
+   "player": "Anthony Parker (2)",
+   "pos": "SF",
+   "country": "United States",
+   "club": "Maccabi Elite Tel Aviv"
+  },
+  {
+   "season": "2006–07",
+   "player": "Theo Papaloukas",
+   "pos": "PG",
+   "country": "Greece",
+   "club": "CSKA Moscow"
+  },
+  {
+   "season": "2007–08",
+   "player": "Ramūnas Šiškauskas",
+   "pos": "SF",
+   "country": "Lithuania",
+   "club": "CSKA Moscow"
+  },
+  {
+   "season": "2008–09",
+   "player": "Juan Carlos Navarro",
+   "pos": "SG",
+   "country": "Spain",
+   "club": "Regal FC Barcelona"
+  },
+  {
+   "season": "2009–10",
+   "player": "Miloš Teodosić^",
+   "pos": "G",
+   "country": "Serbia",
+   "club": "Olympiacos"
+  },
+  {
+   "season": "2010–11",
+   "player": "Dimitris Diamantidis",
+   "pos": "PG",
+   "country": "Greece",
+   "club": "Panathinaikos"
+  },
+  {
+   "season": "2011–12",
+   "player": "Andrei Kirilenko",
+   "pos": "SF",
+   "country": "Russia",
+   "club": "CSKA Moscow"
+  },
+  {
+   "season": "2012–13",
+   "player": "Vassilis Spanoulis",
+   "pos": "G",
+   "country": "Greece",
+   "club": "Olympiacos"
+  },
+  {
+   "season": "2013–14",
+   "player": "Sergio Rodríguez^",
+   "pos": "PG",
+   "country": "Spain",
+   "club": "Real Madrid"
+  },
+  {
+   "season": "2014–15",
+   "player": "Nemanja Bjelica",
+   "pos": "PF",
+   "country": "Serbia",
+   "club": "Fenerbahçe Ülker"
+  },
+  {
+   "season": "2015–16",
+   "player": "Nando de Colo",
+   "pos": "SG",
+   "country": "France",
+   "club": "CSKA Moscow"
+  },
+  {
+   "season": "2016–17",
+   "player": "Sergio Llull^",
+   "pos": "G",
+   "country": "Spain",
+   "club": "Real Madrid"
+  },
+  {
+   "season": "2017–18",
+   "player": "Luka Dončić",
+   "pos": "SG",
+   "country": "Slovenia",
+   "club": "Real Madrid"
+  },
+  {
+   "season": "2018–19",
+   "player": "Jan Veselý",
+   "pos": "PF",
+   "country": "Czech Republic",
+   "club": "Fenerbahçe Beko"
+  },
+  {
+   "season": "2019–20",
+   "player": "Not awarded 1",
+   "pos": "",
+   "country": "",
+   "club": ""
+  },
+  {
+   "season": "2020–21",
+   "player": "Vasilije Micić",
+   "pos": "G",
+   "country": "Serbia",
+   "club": "Anadolu Efes"
+  },
+  {
+   "season": "2021–22",
+   "player": "Nikola Mirotić^",
+   "pos": "PF",
+   "country": "Spain",
+   "club": "FC Barcelona"
+  },
+  {
+   "season": "2022–23",
+   "player": "Sasha Vezenkov^",
+   "pos": "PF",
+   "country": "Bulgaria",
+   "club": "Olympiacos"
+  },
+  {
+   "season": "2023–24",
+   "player": "Mike James^",
+   "pos": "G",
+   "country": "United States",
+   "club": "AS Monaco"
+  },
+  {
+   "season": "2024–25",
+   "player": "Kendrick Nunn^",
+   "pos": "SG",
+   "country": "United States",
+   "club": "Panathinaikos"
+  },
+  {
+   "season": "2025–26",
+   "player": "Sasha Vezenkov (2)",
+   "pos": "PF",
+   "country": "Bulgaria",
+   "club": "Olympiacos"
+  }
+ ],
+ "final_four_mvp": [
+  {
+   "season": "1987–88",
+   "player": "Bob McAdoo",
+   "club": "Tracer Milano"
+  },
+  {
+   "season": "1988–89",
+   "player": "Dino Rađja",
+   "club": "Jugoplastika"
+  },
+  {
+   "season": "1989–90",
+   "player": "Toni Kukoč",
+   "club": "Jugoplastika"
+  },
+  {
+   "season": "1990–91",
+   "player": "Toni Kukoč (2)",
+   "club": "POP 84"
+  },
+  {
+   "season": "1991–92",
+   "player": "Predrag Danilović",
+   "club": "Partizan"
+  },
+  {
+   "season": "1992–93",
+   "player": "Toni Kukoč (3)",
+   "club": "Benetton Treviso"
+  },
+  {
+   "season": "1993–94",
+   "player": "Žarko Paspalj",
+   "club": "Olympiacos"
+  },
+  {
+   "season": "1994–95",
+   "player": "Arvydas Sabonis",
+   "club": "Real Madrid Teka"
+  },
+  {
+   "season": "1995–96",
+   "player": "Dominique Wilkins",
+   "club": "Panathinaikos"
+  },
+  {
+   "season": "1996–97",
+   "player": "David Rivers",
+   "club": "Olympiacos"
+  },
+  {
+   "season": "1997–98",
+   "player": "Zoran Savić",
+   "club": "Kinder Bologna"
+  },
+  {
+   "season": "1998–99",
+   "player": "Tyus Edney",
+   "club": "Žalgiris"
+  },
+  {
+   "season": "1999–00",
+   "player": "Željko Rebrača",
+   "club": "Panathinaikos"
+  },
+  {
+   "season": "2000–01 (SuproLeague)",
+   "player": "Ariel McDonald",
+   "club": "Maccabi Elite Tel Aviv"
+  },
+  {
+   "season": "2000–01 (EuroLeague)",
+   "player": "Manu Ginóbili",
+   "club": "Kinder Bologna"
+  },
+  {
+   "season": "2001–02",
+   "player": "Dejan Bodiroga",
+   "club": "Panathinaikos"
+  },
+  {
+   "season": "2002–03",
+   "player": "Dejan Bodiroga (2)",
+   "club": "FC Barcelona"
+  },
+  {
+   "season": "2003–04",
+   "player": "Anthony Parker",
+   "club": "Maccabi Elite Tel Aviv"
+  },
+  {
+   "season": "2004–05",
+   "player": "Šarūnas Jasikevičius",
+   "club": "Maccabi Elite Tel Aviv"
+  },
+  {
+   "season": "2005–06",
+   "player": "Theo Papaloukas",
+   "club": "CSKA Moscow"
+  },
+  {
+   "season": "2006–07",
+   "player": "Dimitris Diamantidis",
+   "club": "Panathinaikos"
+  },
+  {
+   "season": "2007–08",
+   "player": "Trajan Langdon",
+   "club": "CSKA Moscow"
+  },
+  {
+   "season": "2008–09",
+   "player": "Vassilis Spanoulis",
+   "club": "Panathinaikos"
+  },
+  {
+   "season": "2009–10",
+   "player": "Juan Carlos Navarro",
+   "club": "Regal FC Barcelona"
+  },
+  {
+   "season": "2010–11",
+   "player": "Dimitris Diamantidis (2)",
+   "club": "Panathinaikos"
+  },
+  {
+   "season": "2011–12",
+   "player": "Vassilis Spanoulis (2)",
+   "club": "Olympiacos"
+  },
+  {
+   "season": "2012–13",
+   "player": "Vassilis Spanoulis (3)",
+   "club": "Olympiacos"
+  },
+  {
+   "season": "2013–14",
+   "player": "Tyrese Rice",
+   "club": "Maccabi Electra Tel Aviv"
+  },
+  {
+   "season": "2014–15",
+   "player": "Andrés Nocioni",
+   "club": "Real Madrid"
+  },
+  {
+   "season": "2015–16",
+   "player": "Nando de Colo",
+   "club": "CSKA Moscow"
+  },
+  {
+   "season": "2016–17",
+   "player": "Ekpe Udoh",
+   "club": "Fenerbahçe"
+  },
+  {
+   "season": "2017–18",
+   "player": "Luka Dončić",
+   "club": "Real Madrid"
+  },
+  {
+   "season": "2018–19",
+   "player": "Will Clyburn",
+   "club": "CSKA Moscow"
+  },
+  {
+   "season": "2019–20",
+   "player": "Not awarded 1",
+   "club": ""
+  },
+  {
+   "season": "2020–21",
+   "player": "Vasilije Micić",
+   "club": "Anadolu Efes"
+  },
+  {
+   "season": "2021–22",
+   "player": "Vasilije Micić (2)",
+   "club": "Anadolu Efes"
+  },
+  {
+   "season": "2022–23",
+   "player": "Edy Tavares",
+   "club": "Real Madrid"
+  },
+  {
+   "season": "2023–24",
+   "player": "Kostas Sloukas",
+   "club": "Panathinaikos"
+  },
+  {
+   "season": "2024–25",
+   "player": "Nigel Hayes-Davis",
+   "club": "Fenerbahçe Beko"
+  },
+  {
+   "season": "2025–26",
+   "player": "Evan Fournier",
+   "club": "Olympiacos"
+  }
+ ],
+ "titles_by_club": [
+  {
+   "rank": "1",
+   "club": "Real Madrid",
+   "titles": "11",
+   "runner_up": "11",
+   "years": "1963–64, 1964–65, 1966–67, 1967–68, 1973–74, 1977–78, 1979–80, 1994–95, 2014–15, 2017–18, 2022–23"
+  },
+  {
+   "rank": "2",
+   "club": "CSKA Moscow",
+   "titles": "8",
+   "runner_up": "6",
+   "years": "1960–61, 1962–63, 1968–69, 1970–71, 2005–06, 2007–08, 2015–16, 2018–19"
+  }
+ ]
+}
