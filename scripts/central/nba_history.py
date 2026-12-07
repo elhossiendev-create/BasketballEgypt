@@ -45,7 +45,7 @@ def page(out, ar_path, title, desc, h1, blocks, lang='ar', subtitle=''):
     h = re.sub(r'(<meta[^>]*(?:property|name)=["\'](?:og|twitter):url["\'][^>]*content=["\'])[^"\']*(["\'])',
                lambda m: m.group(1) + canon + m.group(2), h)
     body = ["<main class='centered-bottom' id='main' role='main' tabindex='-1'>",
-            "<h1 class='post-title entry-title'>%s</h1>" % E(h1),
+            "<h1 class='post-title entry-title' style='color:#1B2A41;font-size:26px;line-height:1.4;margin:6px 0 10px'>%s</h1>" % E(h1),
             "<div class='post-body entry-content float-container'><div class='nw'>"]
     body += blocks
     body.append("<p class='src'>%s</p>" % (

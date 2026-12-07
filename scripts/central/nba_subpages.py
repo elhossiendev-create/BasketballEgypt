@@ -50,7 +50,7 @@ def page(out, ar_path, title, desc, h1, blocks, lang='ar', subtitle=''):
     h = re.sub(r'(<meta[^>]*(?:property|name)=["\'](?:og|twitter):url["\'][^>]*content=["\'])[^"\']*(["\'])',
                lambda m: m.group(1) + canon + m.group(2), h)
     body = ["<main class='centered-bottom' id='main' role='main' tabindex='-1'>",
-            "<h1 class='post-title entry-title'>%s</h1>" % E(h1),
+            "<h1 class='post-title entry-title' style='color:#1B2A41;font-size:26px;line-height:1.4;margin:6px 0 10px'>%s</h1>" % E(h1),
             "<div class='post-body entry-content float-container'><div class='nw'>"]
     body += blocks
     body.append("<p class='src'>%s</p>" % (
@@ -72,6 +72,18 @@ def table(headers, rows):
 
 def era(y0, y1):
     return [c for c in CH if y0 <= int(c['year']) <= y1]
+
+
+def mvp_cnt(rows, en=False):
+    d = {}
+    for c in rows:
+        if c.get('finals_mvp'):
+            d[c['finals_mvp']] = d.get(c['finals_mvp'], 0) + 1
+    if not d:
+        return 'no award was handed out in this span' if en else 'مكانش فيه جايزة في الفترة دي'
+    top = sorted(d.items(), key=lambda kv: -kv[1])[:3]
+    sep = ', ' if en else '، '
+    return sep.join('%s (%d)' % (k, v) for k, v in top)
 
 
 def top_titles(rows, n=3):
@@ -116,6 +128,7 @@ if WHAT in ('all', 'pages'):
                          ar_name,
                          ['<p>%s</p>' % E(ar_lead),
                           '<p>عدد السلاسل في الفترة: %d. أكثر الفرق تويجًا: %s.</p>' % (len(rows), E(ar_cnt)),
+                          '<p>أكثر لاعب فاز بجايزة أفضل لاعب في النهائيات في الفترة: %s.</p>' % E(mvp_cnt(rows)),
                           table(['السنة', 'البطل', 'النتيجة', 'الوصيف'],
                                 [(c['year'], TA(c['winner']), SCORE(c['score']), TA(c['runner_up'])) for c in rows]),
                           '<p><a href="%s">قسم تاريخ الـNBA كامل</a> — <a href="/p/nba-champions.html">جدول الأبطال من 1947</a></p>' % HUB_AR]))
@@ -125,6 +138,7 @@ if WHAT in ('all', 'pages'):
                          en_name,
                          ['<p>%s</p>' % E(en_lead),
                           '<p>Series in this span: %d. Most titles: %s.</p>' % (len(rows), E(en_cnt)),
+                          '<p>Most Finals MVP awards in this span: %s.</p>' % E(mvp_cnt(rows, en=True)),
                           table(['Year', 'Champion', 'Score', 'Runner-up'],
                                 [(c['year'], c['winner'], SCORE(c['score']), c['runner_up']) for c in rows]),
                           '<p><a href="%s">The full NBA history section</a> - <a href="/en/p/nba-champions.html">champions since 1947</a></p>' % HUB_EN], 'en'))
@@ -199,7 +213,7 @@ if WHAT in ('all', 'nav'):
                 continue
             p = os.path.join(base, f)
             s = open(p, encoding='utf-8', errors='ignore').read()
-            if 'nba-history' in s or "<div class='nav'" not in s:
+            if link in s or "<div class='nav'" not in s:
                 continue
             m = re.search(r"<div class='u1'><a class='lgx'", s)
             if not m:
