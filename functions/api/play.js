@@ -9,6 +9,10 @@ const AGES = ['under-18', '18-24', '25-34', '35-44', '45+'];
 const LEVELS = ['white', 'beginner', 'intermediate', 'advanced', 'world'];
 const POSITIONS = ['any', '1', '2', '3', '4', '5'];
 const LOOKING = ['', 'group', 'friendly', 'training', 'zero'];
+const OPPS = ['group', 'friendly', 'training', 'zero', 'team', 'academy'];
+const GENDERS = ['male', 'female'];
+const SKILLS = ['shooting', 'passing', 'dribbling', 'defense', 'rebounding', 'fitness', 'offball', 'teamplay'];
+const SKILL_LEVELS = ['beginner', 'intermediate', 'advanced', 'excellent'];
 
 export async function onRequestOptions({ request }) {
   return preflight(request);
@@ -35,10 +39,26 @@ export async function onRequestPost({ request, env }) {
   const dob = clean(d.dob, 10);
   const ageYears = dob ? ageFromDob(dob) : null;
   const minorAck = d.minor_ack === true;
+  const gender = clean(d.gender, 10);
+  const gov = clean(d.gov, 40);
+  const city = clean(d.city, 60);
+  const opportunity = clean(d.opportunity || looking, 12);
+  const areasIn = Array.isArray(d.areas) ? d.areas.map(x => clean(x, 40)).filter(Boolean).slice(0, 6) : [];
+  const weightKgRaw = clean(d.weight_kg != null ? d.weight_kg : (d.weight || ''), 4);
+  const prevIn = Array.isArray(d.prev_clubs) ? d.prev_clubs.slice(0, 5) : [];
   const venuesIn = Array.isArray(d.venues) ? d.venues : [];
   const venues = VENUES.filter(v => venuesIn.includes(v));
   const height = heightRaw === '' ? '' : String(parseInt(heightRaw, 10));
-  const weight = weightGroup(weightRaw);
+  const weight = weightGroup(weightKgRaw);
+  const skills = (function (v) {
+    if (!v || typeof v !== 'object') return null;
+    const out = {};
+    for (const k of SKILLS) if (SKILL_LEVELS.includes(v[k])) out[k] = v[k];
+    return Object.keys(out).length ? out : null;
+  })(d.skills);
+  const prevClubs = prevIn.map(x => ({
+    club: clean(x && x.club, 60), tournament: clean(x && x.tournament, 60), level: clean(x && x.level, 60)
+  })).filter(x => x.club || x.tournament);
   const consent = d.consent === true;
   const cProfile = d.consentProfile === true;
   const cPhoto = d.consentPhoto === true;
@@ -57,7 +77,14 @@ export async function onRequestPost({ request, env }) {
   if (!POSITIONS.includes(position)) return j({ ok: false, error: 'المركز غير صحيح' }, 400);
   if (!LOOKING.includes(looking)) return j({ ok: false, error: 'قيمة غير صحيحة' }, 400);
   if (height && (!/^[0-9]{2,3}$/.test(height) || +height < 120 || +height > 220)) return j({ ok: false, error: 'الطول لازم يكون بين 120 و220 سم' }, 400);
-  if (weightRaw && !weight) return j({ ok: false, error: 'اختار الوزن من القائمة' }, 400);
+  if (!GENDERS.includes(gender)) return j({ ok: false, error: 'اختار النوع (رجال/سيدات)' }, 400);
+  if (!gov) return j({ ok: false, error: 'اختار المحافظة' }, 400);
+  if (city.length < 2) return j({ ok: false, error: 'اكتب المدينة أو المنطقة' }, 400);
+  if (!height) return j({ ok: false, error: 'الطول مطلوب' }, 400);
+  if (!/^[0-9]{2,3}$/.test(weightKgRaw) || +weightKgRaw < 20 || +weightKgRaw > 200)
+    return j({ ok: false, error: 'الوزن مطلوب بالكيلو بين 20 و200' }, 400);
+  if (!OPPS.includes(opportunity)) return j({ ok: false, error: 'اختار نوع الفرصة المطلوبة' }, 400);
+  if (!areasIn.length) return j({ ok: false, error: 'اختار منطقة واحدة على الأقل عايز تلعب فيها' }, 400);
 
   // Photo: optional, only with both consents, jpeg/png data URL, max ~400KB of base64.
   let photoB64 = '', photoType = '';
@@ -81,6 +108,7 @@ export async function onRequestPost({ request, env }) {
     id, ts, place, name, phone, dob, age_years: ageYears, minor: ageYears !== null && ageYears < MINOR_AGE,
     minor_ack: ageYears !== null && ageYears < MINOR_AGE ? minorAck : undefined,
     age: ageYears !== null ? ageBand(ageYears) : age, level, note, position, years, days, looking_for: looking,
+    gender, gov, city, areas: areasIn, opportunity, weight_kg: weightKgRaw, skills, prev_clubs: prevClubs,
     consent, consent_profile: cProfile, consent_photo: cPhoto, photo: !!photoB64,
     height, weight, clubs, venues, surname,
     ip: ip.slice(0, 45)
@@ -134,7 +162,8 @@ export async function onRequestPost({ request, env }) {
       id, ts, nick, surname, place, level, position, years, days, looking_for: looking,
       height, weight, clubs, venues,
       photo: !!photoB64, status: 'pending', consent_at: new Date(ts).toISOString(),
-      dob, age_years: ageYears, minor: rec.minor === true, guardian_ok: false
+      dob, age_years: ageYears, minor: rec.minor === true, guardian_ok: false,
+      gender, gov, city, areas: areasIn, opportunity, weight_kg: weightKgRaw, skills, prev_clubs: prevClubs
     };
     await env.REG.put('prof:' + id, JSON.stringify(prof));
     if (photoB64) await env.REG.put('photo:' + id, photoB64, { metadata: { type: photoType } });

@@ -34,7 +34,16 @@ export async function onRequestGet({ request, env }) {
   const rows = out.slice(0, 200).map(o => ({
     id: o.id,
     nick: o.nick,
-    surname: o.surname || '',
+    // first name only: no family name, no phone, no email, no full date of birth (owner decision 7 Dec 2026)
+    gender: o.gender || '',
+    age_years: o.age_years == null ? null : o.age_years,
+    gov: o.gov || '',
+    city: o.city || '',
+    areas: Array.isArray(o.areas) ? o.areas : [],
+    opportunity: o.opportunity || o.looking_for || '',
+    skills: o.skills && typeof o.skills === 'object' ? o.skills : null,
+    prev_clubs: Array.isArray(o.prev_clubs) ? o.prev_clubs : [],
+    weight_kg: o.weight_kg || '',
     place: PLACE_AR[o.place] || '',
     level: LEVEL_AR[o.level] || '',
     position: POS_AR[o.position] || '',

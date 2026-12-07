@@ -18,7 +18,13 @@ export function noteAllowed(prof) {
 
 export function card(prof) {
   return {
-    id: prof.id, ts: prof.ts, nick: prof.nick, surname: prof.surname || '', place: prof.place, level: prof.level,
+    id: prof.id, ts: prof.ts, nick: prof.nick, place: prof.place, level: prof.level,
+    gender: prof.gender || '', age_years: prof.age_years == null ? null : prof.age_years,
+    gov: prof.gov || '', city: prof.city || '', areas: Array.isArray(prof.areas) ? prof.areas : [],
+    opportunity: prof.opportunity || prof.looking_for || '',
+    skills: prof.skills && typeof prof.skills === 'object' ? prof.skills : null,
+    prev_clubs: Array.isArray(prof.prev_clubs) ? prof.prev_clubs : [],
+    weight_kg: prof.weight_kg || '',
     position: prof.position, years: prof.years, days: prof.days, looking_for: prof.looking_for,
     height: prof.height || '', weight: prof.weight || '', clubs: prof.clubs || '',
     age_years: prof.age_years == null ? null : prof.age_years,
