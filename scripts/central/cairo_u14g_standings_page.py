@@ -218,6 +218,32 @@ def render_video():
             % (VID_POSTER, VID, VID, fmt_date(max((r['match_date'] for r in rows if played(r)), default=''))))
 
 
+def ld_items(lst, name):
+    """schema.org ItemList for one placement group. No team-page URLs: only names and the numbers
+    that are in the table, so nothing points at a page that may not exist."""
+    if not lst:
+        return ''
+    d = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': name,
+         'itemListOrder': 'https://schema.org/ItemListOrderAscending',
+         'numberOfItems': len(lst),
+         'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': v['name'],
+                              'description': '%d نقاط، %d فوز، %d خسارة، فارق %+d' % (v['pts'], v['w'], v['l'], v['diff'])}
+                             for i, v in enumerate(lst, 1)]}
+    return '<script type="application/ld+json">%s</script>\n' % json.dumps(d, ensure_ascii=False)
+
+
+def ld_video():
+    if not os.path.exists(os.path.join(ROOT, VID)):
+        return ''
+    d = {'@context': 'https://schema.org', '@type': 'VideoObject',
+         'name': 'ترتيب ناشئات تحت 14 سنة بمنطقة القاهرة: المراكز 1-4 و5-8',
+         'description': 'ترتيب نهائيات دوري السوبر ناشئات تحت 14 سنة بمنطقة القاهرة بعد نتائج 5 ديسمبر 2026.',
+         'thumbnailUrl': SITE + VID_POSTER,
+         'uploadDate': datetime.date.today().isoformat() + 'T00:00:00+02:00',
+         'contentUrl': SITE + '/' + VID}
+    return '<script type="application/ld+json">%s</script>\n' % json.dumps(d, ensure_ascii=False)
+
+
 def main():
     t1 = render_table('1-4', 'تحديد المراكز من 1 إلى 4')
     t2 = render_table('5-8', 'تحديد المراكز من 5 إلى 8')
@@ -332,6 +358,8 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#FAF6F1;color:#1B
             + '</div>\n'
             + '<div class="foot">ترتيب على <a href="%s">Egy Basketball</a> · كل أخبار كرة السلة المصرية</div>\n</body>\n</html>\n' % SITE)
 
+    extra = ld_items(table('1-4'), 'تحديد المراكز من 1 إلى 4') + ld_items(table('5-8'), 'تحديد المراكز من 5 إلى 8') + ld_video()
+    head = head.replace('</head>', extra + '</head>')
     page = head + body
     # owner rule: no technical spec wording in the VISIBLE text. Tags, attributes and JSON-LD are
     # not visible text, so strip them before checking (type="video/mp4" must not trip the guard).
