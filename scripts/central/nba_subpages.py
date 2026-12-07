@@ -86,6 +86,17 @@ def mvp_cnt(rows, en=False):
     return sep.join('%s (%d)' % (k, v) for k, v in top)
 
 
+def streak(rows):
+    best, cur, who = 0, 0, None
+    for c in rows:
+        if c['winner'] == who:
+            cur += 1
+        else:
+            who, cur = c['winner'], 1
+        best = max(best, cur)
+    return who, best
+
+
 def top_titles(rows, n=3):
     d = {}
     for c in rows:
@@ -95,22 +106,28 @@ def top_titles(rows, n=3):
 
 HUB_AR, HUB_EN = '/p/nba-history.html', '/en/p/nba-history.html'
 ERAS = [
-    (1946, 1959, 'البدايات 1946-1959', 'The beginnings, 1946-1959', 'nba-eras-1946-1959',
+    (1946, 1959, 'البدايات 1946–1959', 'The beginnings, 1946–1959', 'nba-eras-1946-1959',
      'أول 13 موسم في الدوري، من 1947 لحد 1959، لما كانت الفرق قليلة واللقب بيتحسم في سلسلة قصيرة.',
      'The first 13 seasons, 1947 to 1959, when the league had few teams and the title was decided in a short series.'),
-    (1960, 1969, 'عصر راسل وتشيمبرلين 1960-1969', 'The Russell and Chamberlain era, 1960-1969', 'nba-eras-1960-1969',
+    (1960, 1969, 'عصر راسل وتشيمبرلين 1960–1969', 'The Russell and Chamberlain era, 1960–1969', 'nba-eras-1960-1969',
      'عشر سنوات سيطرت فيها بوسطن على اللقب، وظهرت فيها أرقام فردية غير مسبوقة.',
      'Ten seasons in which Boston dominated the title and individual numbers reached new heights.'),
-    (1970, 1979, 'السبعينات والاندماج 1970-1979', 'The seventies and the merger, 1970-1979', 'nba-eras-1970-1979',
+    (1970, 1979, 'السبعينات والاندماج 1970–1979', 'The seventies and the merger, 1970–1979', 'nba-eras-1970-1979',
      'عقد اتسعت فيه الخريطة: أندية جديدة، ولقب واحد فقط تكرر فيه فريق.',
      'A decade in which the map widened: new clubs, and only one team won the title twice.'),
-    (1980, 1989, 'الثمانينات 1980-1989', 'The eighties, 1980-1989', 'nba-eras-1980-1989',
+    (1980, 1989, 'الثمانينات 1980–1989', 'The eighties, 1980–1989', 'nba-eras-1980-1989',
      'عقد التنافس بين ليكرز وسلتيكس، وثلاثة ألقاب في نفس المدينة.',
      'The decade of the Lakers-Celtics rivalry, with three titles in the same city.'),
-    (1990, 1999, 'التسعينيات 1990-1999', 'The nineties, 1990-1999', 'nba-eras-1990-1999',
+    (1990, 1999, 'التسعينيات 1990–1999', 'The nineties, 1990–1999', 'nba-eras-1990-1999',
      'عقد شهد سلسلتين متتاليتين من ثلاثية واحدة، وأول لقب لمدينة خارج الساحل الشرقي والغربي في سنوات.',
      'A decade with two straight three-peats and titles spread across both conferences.'),
-    (2000, 2009, 'الألفية 2000-2009', 'The 2000s', 'nba-eras-2000-2009',
+    (2010, 2019, 'عقد وارييرز وليبرون في NBA 2010–2019', 'The Warriors and LeBron decade, 2010–2019', 'nba-eras-2010-2019',
+     'عقد شهد عودة ليكرز للقب، وأول لقب لكليفلاند، وسيطرة واريورز في آخره.',
+     'A decade that brought the Lakers back, gave Cleveland its first title and ended with the Warriors on top.'),
+    (2020, 2026, 'NBA في العشرينات: 2020–2026', 'The NBA in the 2020s, 2020–2026', 'nba-eras-2020-2026',
+     'أحدث سبع سلاسل نهائي في الدوري، من موسم 2020 لحد 2026.',
+     'The seven most recent Finals series, from the 2020 season through 2026.'),
+    (2000, 2009, 'الألفية 2000–2009', 'The 2000s', 'nba-eras-2000-2009',
      'عقد بدأ بثلاثية ليكرز، ومر بلقب ديترويت وسان أنطونيو وميامي.',
      'A decade that opened with a Lakers three-peat and passed through Detroit, San Antonio and Miami.'),
 ]
@@ -121,23 +138,38 @@ if WHAT in ('all', 'pages'):
         rows = era(y0, y1)
         t = top_titles(rows)
         ar_cnt = '، '.join('%s (%d)' % (TA(k), v) for k, v in t)
+        st_who, st_n = streak(rows)
+        ar_lbl = 'لقب' if (t and t[0][1] == 1) else 'ألقاب'
+        ar_st = 'موسم واحد' if st_n == 1 else '%d مواسم' % st_n
+        if t and t[0][1] > 1:
+            ar_desc = 'أبطال NBA من %d لـ%d: %d سلسلة نهائي بجدول كامل، وأكثر فريق تويجًا %s (%d %s)، وأطول سلسلة ألقاب متتالية %s.' % (
+                y0, y1, len(rows), TA(t[0][0]), t[0][1], ar_lbl, ar_st)
+            en_desc = 'Every NBA champion from %d to %d: %d Finals series in a full table, the most successful club (%s, %d titles) and the longest title run.' % (
+                y0, y1, len(rows), t[0][0], t[0][1])
+        else:
+            ar_desc = 'أبطال NBA من %d لـ%d: %d سلسلة نهائي بجدول كامل، ومفيش فريق كسب اللقب أكتر من مرة في الفترة، وأطول سلسلة ألقاب متتالية %s.' % (
+                y0, y1, len(rows), ar_st)
+            en_desc = 'Every NBA champion from %d to %d: %d Finals series in a full table, no club won it twice in the span, and the longest title run is listed.' % (
+                y0, y1, len(rows))
         en_cnt = ', '.join('%s (%d)' % (k, v) for k, v in t)
         made.append(page('p/%s.html' % slug, 'p/%s.html' % slug,
                          '%s | Egy Basketball' % ar_name,
-                         'أبطال الدوري الأمريكي لكرة السلة من %d لـ%d: %d سلسلة نهائي في جدول كامل بالبطل والنتيجة والوصيف، وأكثر فريق تويجًا في الفترة. البيانات موثقة سنة بسنة.' % (y0, y1, len(rows)),
+                         ar_desc,
                          ar_name,
                          ['<p>%s</p>' % E(ar_lead),
                           '<p>عدد السلاسل في الفترة: %d. أكثر الفرق تويجًا: %s.</p>' % (len(rows), E(ar_cnt)),
+                          '<p>أطول سلسلة ألقاب متتالية في الفترة: %s، %s ورا بعض.</p>' % (E(TA(st_who)), E(ar_st)),
                           '<p>أكثر لاعب فاز بجايزة أفضل لاعب في النهائيات في الفترة: %s.</p>' % E(mvp_cnt(rows)),
                           table(['السنة', 'البطل', 'النتيجة', 'الوصيف'],
                                 [(c['year'], TA(c['winner']), SCORE(c['score']), TA(c['runner_up'])) for c in rows]),
                           '<p><a href="%s">قسم تاريخ الـNBA كامل</a> — <a href="/p/nba-champions.html">جدول الأبطال من 1947</a></p>' % HUB_AR]))
         made.append(page('en/p/%s.html' % slug, 'p/%s.html' % slug,
                          '%s | Egy Basketball' % en_name,
-                         'Every NBA champion from %d to %d: %d Finals series in a full table with the score and the runner-up, plus the most successful club of the span.' % (y0, y1, len(rows)),
+                         en_desc,
                          en_name,
                          ['<p>%s</p>' % E(en_lead),
                           '<p>Series in this span: %d. Most titles: %s.</p>' % (len(rows), E(en_cnt)),
+                          '<p>Longest title run in this span: %s, %d seasons in a row.</p>' % (E(streak(rows)[0]), streak(rows)[1]),
                           '<p>Most Finals MVP awards in this span: %s.</p>' % E(mvp_cnt(rows, en=True)),
                           table(['Year', 'Champion', 'Score', 'Runner-up'],
                                 [(c['year'], c['winner'], SCORE(c['score']), c['runner_up']) for c in rows]),
