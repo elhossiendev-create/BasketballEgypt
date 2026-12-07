@@ -11,6 +11,18 @@ B0=re.search(r"<div dir=\"rtl\" style=\"text-align:right\"><p><a href=\"match-ve
 B1=SHELL.find('<div class="nsh">')
 if not B0 or B1<0: raise SystemExit('shell markers not found')
 HEAD=SHELL[:B0.start()]; TAIL=SHELL[B1:]
+
+AR_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+def ar_date(v):
+    """2026-12-07 -> 7 ديسمبر 2026 (Arabic month name, no leading zero)."""
+    m=re.match(r'^(\d{4})-(\d{2})-(\d{2})$',str(v or '').strip())
+    if not m: return str(v or 'غير متاح')
+    return '%d %s %s'%(int(m.group(3)),AR_MONTHS[int(m.group(2))-1],m.group(1))
+def clean_src(v):
+    """Flatten a source note so it reads as one clause instead of nested brackets."""
+    t=re.sub(r'\(([^()]*)\)','، \\1',str(v or '').strip())
+    return re.sub(r'\s*،\s*','، ',t).strip(' ،')
+
 def page(vid):
     v=db.execute("select v.id,v.name_ar,r.name_ar region from venues v left join regions r on r.id=v.region_id where v.id=?",(vid,)).fetchone()
     if not v: return None
@@ -19,8 +31,8 @@ def page(vid):
     if a:
         rows+= [('العنوان',a['address_ar']),('التليفون','<a href="tel:%s">%s</a>'%(a['phone'],a['phone'])),
                 ('المميزات',a['features_ar']),('الحجز',a['booking_ar']),('متاح لـ',a['audience_ar']),
-                ('إمكانية الإيجار','<span class="vst verified">%s</span> (بحسب %s)'%(a['rent_status'],a['source'])),
-                ('آخر تحقق من الإيجار',a['added_on'])]
+                ('إمكانية الإيجار','<span class="vst verified">%s</span><span class="vsrc" style="color:#555;font-size:14px"> — المصدر: %s</span>'%(a['rent_status'],clean_src(a['source']))),
+                ('آخر تحقق من الإيجار',ar_date(a['added_on']))]
     else:
         rows+= [('المنطقة','غير متاح'),('العنوان','غير متاح'),('إمكانية الإيجار','<span class="vst unverified">لم يتم التحقق</span>')]
     body='<div dir="rtl" style="text-align:right"><p><a href="match-venues.html">← كل ملاعب المباريات</a></p>'
