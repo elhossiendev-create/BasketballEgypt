@@ -29,16 +29,15 @@ def first_name(n):
     return str(n).strip().split()[0]
 
 
-def areas(s, n=2):
+def areas(s, n=2, en_areas=False):
     parts = [p.strip() for p in re.split(r'[،,]', str(s or '')) if p.strip()]
     if not parts or parts[0] in ('كل المناطق',):
-        return ''
-    return '، '.join(parts[:n]) + ('…' if len(parts) > n else '')
+        return 'كل المناطق' if not en_areas else 'All areas'
+    return '، '.join(parts[:n])
 
 
-def clip(s, n=90):
-    s = re.sub(r'\s+', ' ', str(s or '')).strip()
-    return (s[:n].rstrip() + '…') if len(s) > n else s
+def clip(s, n=400):
+    return re.sub(r'\s+', ' ', str(s or '')).strip()
 
 
 def block(rows, en):
@@ -55,20 +54,14 @@ def block(rows, en):
              ".prs .pl{list-style:none;padding:0;margin:0;display:grid;gap:10px}"
              ".prs .pl li{background:#FFF4E8;border:1px solid #E8590C;border-radius:14px;padding:12px 14px}"
              ".prs .pn{font-weight:800;color:#1B2A41;font-size:17px}"
-             ".prs .pm{color:#333;font-size:14px;margin-top:4px;line-height:1.7}"
+             ".prs .pm{color:#333;font-size:14px;margin-top:4px;line-height:1.7;overflow-wrap:anywhere;word-break:normal}"
              ".prs .pm b{color:#8a4a17;font-weight:700}</style>")
     h.append('<h2>%s</h2><p class="ps">%s</p><ul class="pl">' % (E(t), E(sub)))
     for r in rows:
-        bits = []
-        a = areas(r.get('court_location'))
-        if a:
-            bits.append('<b>%s:</b> %s' % (la, E(a)))
-        d = clip(r.get('days'), 60)
-        if d:
-            bits.append('<b>%s:</b> %s' % (ld, E(d)))
+        a = areas(r.get('court_location'), 2, en)
+        d = clip(r.get('days'), 60) or ('Not set' if en else 'لم يحدد')
+        bits = ['<b>%s:</b> %s' % (la, E(a)), '<b>%s:</b> %s' % (ld, E(d))]
         note = clip(r.get('notes'))
-        if not bits and not note:
-            bits = ['(طلب عام — من غير تحديد منطقة أو أيام)' if not en else '(general request — no area or days given)']
         h.append('<li><div class="pn">%s</div><div class="pm">%s%s</div></li>' % (
             E(first_name(r['name'])), ' · '.join(bits), ('<br>' + E(note)) if note else ''))
     h.append('</ul></section><!--/PRS-->')
