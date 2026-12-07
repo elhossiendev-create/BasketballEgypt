@@ -92,7 +92,9 @@ tr { page-break-inside: avoid; }
 <div class="pagebreak"></div>
 {{EURO}}
 </body></html>"""
-vals = {'N': str(len(rows)), 'TC': '37', 'DC': '7', 'TMIN': str(tmin), 'TMAX': str(tmax),
+import json as _j
+cnt = _j.load(open('/tmp/seo_counts.json'))
+vals = {'N': str(len(rows)), 'TC': str(cnt['titles']), 'DC': str(cnt['descs']), 'TMIN': str(tmin), 'TMAX': str(tmax),
         'DMIN': str(dmin), 'DMAX': str(dmax), 'H1': str(len([r for r in rows if r['h1']])),
         'IL': str(len([r for r in rows if 'ItemList' in r['ld']])),
         'FQ': str(len([r for r in rows if 'FAQPage' in r['ld']])),

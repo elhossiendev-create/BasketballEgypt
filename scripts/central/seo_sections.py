@@ -33,24 +33,24 @@ PAGES = {
                            'The beginnings of the NBA, 1946 to 1959',
                            'بدايات الدوري الأمريكي، أول موسم، أبطال الخمسينات',
                            'NBA beginnings, first season, 1950s champions'),
-    'nba-eras-1960-1969': ('nba', 'عصر راسل وتشيمبرلين في الدوري الأمريكي 1960-1969',
-                           'The Russell and Chamberlain era, 1960 to 1969',
+    'nba-eras-1960-1969': ('nba', 'عصر راسل وتشيمبرلين في الدوري 1960-1969',
+                           'The Russell and Chamberlain era, 1960-69',
                            'عصر راسل، تشيمبرلين، سلتيكس الستينات، أبطال الستينات',
                            'Bill Russell, Wilt Chamberlain, Celtics dynasty, 1960s champions'),
-    'nba-eras-1970-1979': ('nba', 'السبعينات والاندماج في الدوري الأمريكي 1970-1979',
-                           'The seventies and the merger, 1970 to 1979',
+    'nba-eras-1970-1979': ('nba', 'السبعينات والاندماج في الدوري 1970-1979',
+                           'The seventies and the merger, 1970-79',
                            'السبعينات، اندماج ABA، أبطال السبعينات، فرق جديدة',
                            '1970s NBA, ABA merger, 1970s champions'),
-    'nba-eras-1980-1989': ('nba', 'الثمانينات في الدوري الأمريكي: ليكرز وسلتيكس 1980-1989',
-                           'The eighties: Lakers and Celtics, 1980 to 1989',
+    'nba-eras-1980-1989': ('nba', 'الثمانينات في الدوري: ليكرز وسلتيكس 1980-1989',
+                           'The eighties: Lakers and Celtics, 1980-89',
                            'الثمانينات، ليكرز، سلتيكس، ماجيك جونسون، لاري بيرد',
                            '1980s NBA, Lakers, Celtics, Magic Johnson, Larry Bird'),
-    'nba-eras-1990-1999': ('nba', 'التسعينيات في الدوري الأمريكي: ثلاثيات وألقاب 1990-1999',
-                           'The nineties in the NBA, 1990 to 1999',
+    'nba-eras-1990-1999': ('nba', 'التسعينيات في الدوري: ثلاثيات وألقاب 1990-1999',
+                           'The nineties in the NBA, 1990-99',
                            'التسعينيات، بولز، ثلاثية، أبطال التسعينات',
                            '1990s NBA, Chicago Bulls, three-peat, 1990s champions'),
     'nba-eras-2000-2009': ('nba', 'الألفية في الدوري الأمريكي: أبطال 2000-2009',
-                           'The 2000s in the NBA: champions, 2000 to 2009',
+                           'The 2000s in the NBA: champions, 2000-09',
                            'الألفية، أبطال 2000، ليكرز، سان أنطونيو، ديترويت',
                            '2000s NBA, NBA champions, Lakers, Spurs, Pistons'),
     'nba-mvp': ('nba', 'أفضل لاعب في الموسم في الدوري الأمريكي: كل الفائزين',
@@ -86,19 +86,19 @@ PAGES = {
                            'أرقام اليوروباليج، الأكثر تويجًا، النهائيات، جوايز MVP',
                            'EuroLeague records, most titles, finals reached, MVP awards'),
     'euroleague-eras-1958-1969': ('euro', 'بدايات بطولة أوروبا للأندية 1958-1969',
-                                  'The beginnings of the European Cup, 1958 to 1969',
+                                  'Early years of the European Cup, 1958-1969',
                                   'بدايات البطولة، كأس أوروبا، ريغاس أسك، تسسكا موسكو',
                                   'European Cup beginnings, Riga ASK, CSKA Moscow'),
     'euroleague-eras-1970-1987': ('euro', 'عصر الكأس الأوروبية في كرة السلة 1970-1987',
-                                  'The European Champions Cup years, 1970 to 1987',
+                                  'The European Champions Cup years, 1970-87',
                                   'الكأس الأوروبية، السبعينات، الثمانينات، فاريزي، سبليت',
                                   'European Champions Cup, 1970s, 1980s, Varese, Split'),
     'euroleague-eras-1988-2000': ('euro', 'عصر الفاينال فور في اليوروباليج 1988-2000',
-                                  'The Final Four years in the EuroLeague, 1988 to 2000',
+                                  'The Final Four years in the EuroLeague, 1988-2000',
                                   'الفاينال فور، التسعينات، أبطال أوروبا، يوجوبلاستيكا',
                                   'Final Four, 1990s, European champions, Jugoplastika'),
     'euroleague-eras-2001-2026': ('euro', 'اليوروباليج بالصيغة الحديثة 2001-2026',
-                                  'The modern EuroLeague format, 2001 to 2026',
+                                  'The modern EuroLeague format, 2001-2026',
                                   'اليوروباليج الحديث، رخص الأندية، فاينال فور، أبطال 2020',
                                   'modern EuroLeague, club licences, Final Four, recent champions'),
 }
@@ -218,6 +218,12 @@ FAQ_EN = {
 RELATED = {'nba': ['nba-champions', 'nba-mvp', 'nba-records', 'nba-arabs-africans'],
            'euro': ['euroleague-champions', 'euroleague-titles', 'euroleague-mvp', 'euroleague-records']}
 
+TITLE_FIX = {
+    ('nba-eras-1980-1989', 'ar'): 'الثمانينات في الدوري: ليكرز وسلتيكس 1980-89 | Egy Basketball',
+    ('nba-eras-1990-1999', 'ar'): 'التسعينيات في الدوري الأمريكي 1990-99 | Egy Basketball',
+    ('nba-eras-1990-1999', 'en'): 'The 1990s in the NBA: three-peats, 1990-99 | Egy Basketball',
+    ('euroleague-eras-1988-2000', 'en'): 'The Final Four era in Europe, 1988-2000 | Egy Basketball',
+}
 rows_report = []
 changed_t = changed_d = 0
 seen_t, seen_d = {}, {}
@@ -226,7 +232,7 @@ for slug, (section, ar_core, en_core, ar_kw, en_kw) in PAGES.items():
     for lang, out in (('ar', 'p/%s.html' % slug), ('en', 'en/p/%s.html' % slug)):
         path = os.path.join(ROOT, out)
         h = open(path, encoding='utf-8').read()
-        title = fit_title(ar_core if lang == 'ar' else en_core, lang)
+        title = TITLE_FIX.get((slug, lang)) or fit_title(ar_core if lang == 'ar' else en_core, lang)
         cur_t = re.search(r'<title>([^<]*)</title>', h).group(1)
         cur_d = re.search(r'name="description" content="([^"]*)"', h).group(1)
         desc = fit_desc(cur_d, lang)
