@@ -69,7 +69,8 @@ def block(rows, en):
 
 
 rows = sorted(items(), key=lambda x: -x.get('ts', 0))
-for rel, en in [('p/return-to-basket.html', False), ('en/p/en-return-to-basket.html', True)]:
+for rel, en in [('p/return-to-basket.html', False), ('en/p/en-return-to-basket.html', True),
+                   ('p/gb-players.html', False), ('en/p/en-gb-players.html', True)]:
     p = os.path.join(ROOT, rel)
     s = open(p, encoding='utf8').read()
     new = block(rows, en)
