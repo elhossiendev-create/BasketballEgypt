@@ -45,3 +45,11 @@
 - Rebuilt to match the live template: keeps the page's own shell (head + share row) and only rewrites the results table; keeps an existing specific title and only replaces generic «الأخبار» ones.
 - Venue links now come from the real venue pages (`p/v-*.html` titles, exact match after stripping «ملعب » and « لكرة السلة»), never a guess. Verified: gharbia page links v-201/v-202 exactly like live.
 - Step un-commented in `daily.sh`. Input data `scripts/central/verified_results.json` lives in the repo so a /tmp wipe can't break it again.
+
+## Box scores (added 2026-12-07)
+
+Not part of the nightly build on purpose. The two pages are generated from the DB by
+`scripts/central/box_score_pages.py` after `scripts/central/box_score_import.py` has loaded a
+transcribed sheet (`data/box-scores/<date>-<slug>.json`). Both scripts are idempotent: re-running
+the import replaces only the rows of the matches it owns, and the page script rewrites only the
+`p/box-<match_id>.html` pages of matches that have box rows. Nothing else on the site is touched.
