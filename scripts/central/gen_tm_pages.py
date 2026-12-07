@@ -101,13 +101,30 @@ def build(tid):
     parts.append('<p><a href="teams.html">← كل الفرق</a></p>')
     parts.append('</div>')
     content=''.join(parts)
-    title='%s: نتائج ومباريات كرة السلة 2026/2027 | Egy Basketball'%name
+    # --- SEO: title <=60 chars, description 140-155, numbers straight from this team's rows ---
+    played_rows=[m for m in matches if m['score_a'] is not None]
+    wins=sum(1 for m in played_rows if (m['team_a_id']==tid and m['score_a']>m['score_b']) or (m['team_b_id']==tid and m['score_b']>m['score_a']))
+    losses=len(played_rows)-wins
+    trn_short=sorted({(m['trn'] or '') for m in matches})[0] if matches else ''
+    def _fit(nm, mid, suf=' | Egy Basketball', lim=60):
+        base='%s %s'%(nm,mid)
+        if len(base)+len(suf)<=lim: return base+suf
+        if len(base)<=lim: return base
+        return base[:lim]
+    title=_fit(name, '2026/2027: النتائج والترتيب')
+    last_txt=('آخر نتيجة مسجلة %d/%d/%d'%tuple(reversed([int(x) for x in last_played.split('-')]))) if last_played else 'لسه مفيش نتايج مسجلة'
+    draws=len(played_rows)-wins-losses
+    rec=('%d فوز و%d خسارة'%(wins,losses))+(' و%d تعادل'%draws if draws>0 else '')
+    desc=('%s في %s موسم 2026/2027: %d ماتش مسجل، %s، %s. النتائج والمواعيد كاملة على Egy Basketball.'%(name, trn_short or 'البطولات المصرية', len(played_rows), rec, last_txt))
+    if len(desc)<140: desc=desc.replace('كاملة على','كاملة ومحدّثة آليًا على')
+    if len(desc)>155: desc=desc[:152].rsplit(' ',1)[0]+'.'
+    METAD='<meta name="description" content="%s"/>'%desc.replace('"','&quot;')
     url='https://egybasketball.com/p/%s'%fn
     sh=TPL
     i0=sh.index(PB)+len(PB); i1=sh.index('<!--SHR-->')
     sh=sh[:i0]+content+'</div></div>\n'+sh[i1:]
     sh=sh.replace(OLD_URL,url).replace(urllib.parse.quote(OLD_URL,safe=''),urllib.parse.quote(url,safe=''))
-    sh=re.sub(r'<title>[^<]*</title>','<title>%s</title>'%title,sh,count=1)
+    sh=re.sub(r'<title>[^<]*</title>',lambda m:'<title>%s</title>\n%s'%(title,METAD),sh,count=1)
     sh=sh.replace(OLD_TITLE,'%s: نتائج ومباريات كرة السلة 2026/2027'%name)
     sh=sh.replace(urllib.parse.quote(OLD_TITLE),urllib.parse.quote('%s: نتائج ومباريات كرة السلة 2026/2027'%name))
     open(R+'/p/'+fn,'w',encoding='utf8').write(sh)
