@@ -22,7 +22,8 @@ ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 DB = '/tmp/central/multi_v3.db'
 WORK = '/tmp/reel'
 OUT = os.path.join(ROOT, 'video', 'u14g-champion-reel-2026-12-07.mp4')
-MUSIC = os.path.join(ROOT, 'video', 'music', 'take-the-lead-km.mp3')
+MUSIC = os.path.join(ROOT, 'video', 'music', 'hiphop-beat-klaudux-cc0.mp3')
+MUSIC_START = 55.0  # the loudest 27 s window of the track (measured), so the bed is audible throughout
 CLIPS = ['video/u14g-final-crowd-2026-12-07.mp4',
          'video/u14g-final-crowd-2026-12-07-2.mp4',
          'video/u14g-final-crowd-2026-12-07-3.mp4']
@@ -158,8 +159,8 @@ subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i
 total = sum(d for _, d in SEGS)
 # music only: the clips are stripped of their own audio (-an) above, so the track is the only sound.
 # loudnorm brings it to a normal social level so it is clearly audible, not buried.
-af = ('-stream_loop -1 -i "%s" -t %.2f -af "loudnorm=I=-14:TP=-1.5:LRA=11,'
-      'afade=t=in:st=0:d=0.6,afade=t=out:st=%.2f:d=1.6"' % (MUSIC, total, total - 1.6))
+af = ('-ss %.2f -i "%s" -t %.2f -af "loudnorm=I=-14:TP=-1.5:LRA=11,'
+      'afade=t=in:st=0:d=0.6,afade=t=out:st=%.2f:d=1.6"' % (MUSIC_START, MUSIC, total, total - 1.6))
 subprocess.run('ffmpeg -y -v error -i "%s" %s -t %.2f -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 '
                '-movflags +faststart "%s"' % (silent, af, total, OUT), shell=True, check=True)
 print('wrote', OUT, os.path.getsize(OUT), 'bytes, %.1fs' % total)

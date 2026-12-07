@@ -1,0 +1,8 @@
+Music used in the site reels.
+
+hiphop-beat-klaudux-cc0.mp3
+  Title:  "Hip Hop beat Chill , calm, music"
+  Author: klaudux (Freesound)
+  Source: https://freesound.org/people/klaudux/sounds/264081/
+  License: Creative Commons 0 (CC0 1.0) — public domain dedication.
+           No attribution required; credit given here for the record only.
