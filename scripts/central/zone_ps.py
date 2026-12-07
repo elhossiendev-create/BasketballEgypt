@@ -49,7 +49,7 @@ def body(c,ar):
     for i,r in enumerate(c['rows'],1):
         diff=r['pf']-r['pa']
         ds=('+%d'%diff) if diff>0 else ('0' if diff==0 else '\u200e%d\u200e'%diff)
-        rows+='<tr>'+td(i)+td(cell(r,ar,k))+''.join(td(x) for x in (r['p'],r['w'],r['l'],r['pf'],r['pa']))+td(ds)+td('<b>%d</b>'%(2*r['w']+r['l']))+'</tr>'
+        rows+='<tr>'+td(i)+td(cell(r,ar,k))+''.join(td(x) for x in (r['p'],r['w'],r['l'],r['pf'],r['pa']))+td(ds)+td('<b>%d</b>'%r.get('pts',2*r['w']+r['l']))+'</tr>'
     inner=head+chips(ar,k)+sub+table(ar,cols,rows)
     return '<div dir="%s" style="text-align:%s">'%('rtl' if ar else 'ltr','right' if ar else 'left')+inner+'</div></div>\n'
 def setbody(s,new):
