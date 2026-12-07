@@ -24,6 +24,8 @@ import sys
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm'
 DB = '/tmp/central/multi_v3.db'
 SITE = 'https://egybasketball.com'
+_LINKS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'box-scores', 'links.json')
+BOX_LINKS = json.load(open(_LINKS_PATH, encoding='utf-8')) if os.path.exists(_LINKS_PATH) else {}
 E = html.escape
 
 MO = {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل', 5: 'مايو', 6: 'يونيو', 7: 'يوليو',
@@ -338,6 +340,10 @@ def render(g, siblings=None):
     body.append('<p class="note">الأرقام منقولة كما وردت في ورقة الإحصاء الرسمية للاتحاد المصري لكرة السلة، '
                 'بما فيها سطر المجموع. الأسماء المنقولة بالحروف اللاتينية مكتوبة زي ما هي في الورقة. '
                 '★ أساسي · (ك) كابتن.</p>')
+    rel = BOX_LINKS.get(str(mid)) or []
+    if rel:
+        body.append('<p class="note"><b>صفحات مرتبطة:</b> ' +
+                    ' · '.join('<a href="%s">%s</a>' % (h, E(t)) for h, t in rel) + '</p>')
     body.append('<p class="note"><a href="/p/matches.html">كل المباريات</a> · '
                 '<a href="/p/results.html">النتائج</a> · <a href="/p/tournaments.html">البطولات</a></p>')
     body.append('</div>')
