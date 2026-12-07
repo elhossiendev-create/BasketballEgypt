@@ -67,6 +67,8 @@ def block(rows, en):
         if d:
             bits.append('<b>%s:</b> %s' % (ld, E(d)))
         note = clip(r.get('notes'))
+        if not bits and not note:
+            bits = ['(طلب عام — من غير تحديد منطقة أو أيام)' if not en else '(general request — no area or days given)']
         h.append('<li><div class="pn">%s</div><div class="pm">%s%s</div></li>' % (
             E(first_name(r['name'])), ' · '.join(bits), ('<br>' + E(note)) if note else ''))
     h.append('</ul></section><!--/PRS-->')
