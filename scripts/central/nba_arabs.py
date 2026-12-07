@@ -39,7 +39,7 @@ made.append(page('p/nba-arabs-africans.html', 'p/nba-arabs-africans.html',
                   '<p><a href="%s">قسم تاريخ الـNBA كامل</a> — <a href="/p/nba-records.html">الأرقام القياسية</a></p>' % HUB_AR]))
 made.append(page('en/p/nba-arabs-africans.html', 'p/nba-arabs-africans.html',
                  'Arabs and Africans in the NBA | Egy Basketball',
-                 'How many NBA players each African country has produced, and the Arab players who have played in the league, with the sources listed and the 2024-25 figures.',
+                 'How many NBA players each African country has produced, and the Arab players who have played in the league, with the sources listed and 2024-25 figures.',
                  'Arabs and Africans in the NBA',
                  ['<p>This page puts two things side by side: how many players each African country has sent to the NBA, and which Arab players have played in it.</p>',
                   '<h2>Players from Africa, by country</h2>',
