@@ -75,10 +75,11 @@ $RUN1 && python3 $S/central/club_venues.py >&2 || true
 $RUN1 && python3 $S/central/club_missing.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/news_ahly_zamalek.py >&2 || true
 $RUN1 && python3 $S/central/news_pages.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/news_en_champion.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/news_en_stars.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/news_en_nasr.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/news_en_anas.py /tmp/gm >&2 || true
+# DISABLED 08/12: needs /tmp/central/u_fil.txt, u_yk.txt, u_y7.txt (source links used when the articles were built); those files were never committed and are gone. The four EN pages are live and unchanged; rebuild one only when the owner asks for a change to it.
+# $RUN1 && python3 $S/central/news_en_champion.py /tmp/gm >&2 || true
+# $RUN1 && python3 $S/central/news_en_stars.py /tmp/gm >&2 || true
+# $RUN1 && python3 $S/central/news_en_nasr.py /tmp/gm >&2 || true
+# $RUN1 && python3 $S/central/news_en_anas.py /tmp/gm >&2 || true
 # DISABLED 07/12 (owner decision): no automatic news pages at all, AR or EN. Auto match/preview pages stay as-is, no new ones.
 # $RUN1 && python3 $S/central/news_en_auto.py /tmp/gm >&2 || true
 # DISABLED 07/12 (owner decision): no links to auto news-match/news-preview pages.

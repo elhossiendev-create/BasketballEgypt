@@ -53,3 +53,13 @@ Not part of the nightly build on purpose. The two pages are generated from the D
 transcribed sheet (`data/box-scores/<date>-<slug>.json`). Both scripts are idempotent: re-running
 the import replaces only the rows of the matches it owns, and the page script rewrites only the
 `p/box-<match_id>.html` pages of matches that have box rows. Nothing else on the site is touched.
+
+## 2026-12-08 — أربع مولّدات إنجليزي متعطلة (ملفات مصادر ناقصة)
+- الخطوات المتعطلة في `scripts/daily.sh` (اتعلّقوا في 08/12): `central/news_en_champion.py`, `central/news_en_stars.py`, `central/news_en_nasr.py`, `central/news_en_anas.py`.
+- السبب: الأربعة بيفتحوا `/tmp/central/u_fil.txt` و`u_yk.txt` و`u_y7.txt` (روابط المصادر اللي اتكتبت وقت بناء المقالات) والملفات دي كانت في /tmp وضاعت، وعمرها ما اتكومّتت في الريبو ولا في النسخة الاحتياطية. فالنتيجة `FileNotFoundError` كل ليلة من غير أي تأثير على الموقع.
+- الصفحات الأربع موجودة وبتشتغل (كلها 200) ومش بتتعاد بناء كل ليلة:
+  - `https://egybasketball.com/en/p/en-news-ittihad-alex-murtabit-champion-2026.html`
+  - `https://egybasketball.com/en/p/en-news-stars-anas-osama-ehab-amin-murtabit-final-2026.html`
+  - `https://egybasketball.com/en/p/en-news-nasr-city-zohour-murtabit-women-9-12-2026.html`
+  - `https://egybasketball.com/en/p/en-news-anas-osama-role-ittihad-title-murtabit-final-2026.html`
+- لو المستخدم طلب تعديل في أي واحدة منهم: نصلّحها وقتها (نجيب روابط المصادر أو نعيد بناء الصفحة من بيانات الموقع)، وبعدها ترجع الخطوة في `daily.sh`.
