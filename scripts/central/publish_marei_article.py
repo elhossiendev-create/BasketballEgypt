@@ -87,8 +87,8 @@ def ar_body():
 
 
 def en_body():
-    h = ['<h1 class="post-title entry-title" style="display:block;font-size:1.5em;line-height:1.4;margin:8px 0 12px;color:#1B2A41">%s</h1>' % html.escape(EN_TITLE, quote=False),
-         '<p style="margin:2px 0 10px;font-size:14px;color:#1B2A41;font-weight:700">Prepared by: Elhossien Mohamed</p>',
+    h = ['<h1 class="post-title entry-title" style="display:block!important;float:none;clear:both;width:100%;font-size:1.5em;line-height:1.4;margin:8px 0 14px;color:#1B2A41">%s</h1>' % html.escape(EN_TITLE, quote=False),
+         '<p style="display:block;float:none;clear:both;width:100%;margin:2px 0 10px;font-size:14px;color:#1B2A41;font-weight:700">Prepared by: Elhossien Mohamed</p>',
          '<p style="margin:0 0 10px;font-size:13px;color:#6b7280">Contact: '
          '<a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;font-weight:700">'
          'egyptbasketballhub@gmail.com</a></p>']
