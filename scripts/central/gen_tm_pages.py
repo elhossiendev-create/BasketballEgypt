@@ -125,6 +125,11 @@ def build(tid):
     sh=sh[:i0]+content+'</div></div>\n'+sh[i1:]
     sh=sh.replace(OLD_URL,url).replace(urllib.parse.quote(OLD_URL,safe=''),urllib.parse.quote(url,safe=''))
     sh=re.sub(r'<title>[^<]*</title>',lambda m:'<title>%s</title>\n%s'%(title,METAD),sh,count=1)
+    # og/twitter must carry the same title and description as the page
+    for pat in (r'(property=[\"\']og:title[\"\'] content=[\"\'])[^\"\']*', r'(name=[\"\']twitter:title[\"\'] content=[\"\'])[^\"\']*'):
+        sh=re.sub(pat, lambda m: m.group(1)+title, sh)
+    for pat in (r'(property=[\"\']og:description[\"\'] content=[\"\'])[^\"\']*', r'(name=[\"\']twitter:description[\"\'] content=[\"\'])[^\"\']*'):
+        sh=re.sub(pat, lambda m: m.group(1)+desc.replace('"','&quot;'), sh)
     sh=sh.replace(OLD_TITLE,'%s: نتائج ومباريات كرة السلة 2026/2027'%name)
     sh=sh.replace(urllib.parse.quote(OLD_TITLE),urllib.parse.quote('%s: نتائج ومباريات كرة السلة 2026/2027'%name))
     open(R+'/p/'+fn,'w',encoding='utf8').write(sh)
