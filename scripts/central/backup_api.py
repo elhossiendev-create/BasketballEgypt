@@ -5,7 +5,7 @@ U='https://basket-api-test-m3x9.basket-egypt.workers.dev'; H='/tmp/central'; BK=
 def call(m,p,tok=None,body=None):
     r=urllib.request.Request(U+p,method=m,data=json.dumps(body).encode() if body is not None else None,headers={'content-type':'application/json','user-agent':'backup/1.0',**({'authorization':'Bearer '+tok} if tok else {})})
     with urllib.request.urlopen(r,timeout=60) as x: return json.load(x)
-_pwf=os.environ.get('ADMIN_PW_FILE') or '/home/sandbox/.vault/basket-directory-admin-workers-dev-59f982/password'
+_pwf=os.environ.get('ADMIN_PW_FILE') or '/home/sandbox/.vault/egy-basketball-admin-api-egybasketball-com-e4a00f/password'
 if not os.path.exists(_pwf):
     _pwf='/tmp/api/secrets/admin.pw'
 pw=open(_pwf).read().strip()
