@@ -80,6 +80,7 @@ small{color:#6b7280}
 <div class="card hide" id="rsvpBox"><p id="rsvpTitle" style="margin:0 0 10px;font-weight:700">حضور الأسبوع</p><div id="rsvpBody" style="font-size:14px;line-height:1.9"></div></div>
 <div class="card hide" id="playBox">
 <p id="pcount" style="margin:0 0 10px;font-weight:700"></p>
+<div id="missNote" style="display:none;margin:0 0 10px;padding:10px 12px;border:1px solid #E8590C;background:#FFF4E8;border-radius:10px;font-size:13.5px;font-weight:700;line-height:1.8"></div>
 <div class="scroll"><table id="ptbl"><thead><tr><th>التاريخ</th><th>المكان</th><th>الاسم</th><th>الموبايل</th><th>الفئة العمرية</th><th>المستوى</th><th>ملاحظة</th><th>البروفايل</th><th></th></tr></thead><tbody></tbody></table></div>
 </div>
 <div class="card hide" id="pendBox">
@@ -193,6 +194,12 @@ small{color:#6b7280}
 
   function renderPlay(rows){
     var tb=$('ptbl').querySelector('tbody');tb.innerHTML='';
+    var miss=rows.filter(function(r){return (!r.gender||!r.gov||!r.city||!r.weight_kg||!r.height||!(r.areas&&r.areas.length)||!r.opportunity);});
+    var mn=document.getElementById('missNote');
+    if(mn){
+      if(miss.length){mn.style.display='block';mn.textContent='تنبيه: '+miss.length+' سجل قديم من أصل '+rows.length+' ناقصه الحقول الجديدة ('+miss.map(function(r){return r.name;}).join('، ')+'). السجلات دي اتسجلت قبل ما الحقول تبقى إلزامية، ومفيش حاجة اتشالت منها. أي حد منهم لو عدّل بياناته هيطلب استكمال الحقول الناقصة.';}
+      else{mn.style.display='none';}
+    }
     $('pcount').textContent='تسجيلات اللعب: '+rows.length;
     rows.forEach(function(r){
       var tr=document.createElement('tr');
@@ -205,7 +212,9 @@ small{color:#6b7280}
       var minor=r.minor===true, gok=r.guardian_ok===true;
       var st={pending:'مستني مراجعة',approved:'منشور',rejected:'مرفوض',hidden:'متشال'}[r.profile_status||'']||'مسجل من غير بروفايل — مفيش حاجة تتنشر';
       if(minor)st=(gok?'أقل من 18 — موافقة ولي الأمر مسجّلة':'أقل من 18 — بانتظار موافقة ولي الأمر')+(r.profile_status==='approved'?' · منشور':' · مش منشور');
-      var pc=td(st+(r.profile_photo?' · بصورة':'')+(ex?' — '+ex:''),'البروفايل');
+      var lack=[];if(!r.gender)lack.push('الجنس');if(!r.gov)lack.push('المحافظة');if(!r.city)lack.push('المدينة');if(!r.weight_kg)lack.push('الوزن');if(!r.height)lack.push('الطول');if(!(r.areas&&r.areas.length))lack.push('المناطق');if(!r.opportunity)lack.push('نوع الفرصة');
+      var pc=td(st+(r.profile_photo?' · بصورة':'')+(ex?' — '+ex:'')+(lack.length?' — ناقص حقول جديدة: '+lack.join('، '):''),'البروفايل');
+      if(lack.length){pc.style.background='#FFF4E8';}
       if(r.profile_status==='approved')pc.style.color='#15803d';
       var a=td('');
       if(r.note){var sp=document.createElement('span');sp.textContent=(r.note_ok===true?'الملاحظة ظاهرة':'الملاحظة مخفية');sp.style.cssText='display:block;margin:0 0 4px;font-size:12px;font-weight:800;color:'+(r.note_ok===true?'#15803d':'#b45309');a.appendChild(sp);}
