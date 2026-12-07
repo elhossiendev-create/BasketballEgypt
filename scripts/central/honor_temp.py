@@ -36,8 +36,8 @@ for f,tag in (('index.html','ar'),('en/index.html','en')):
     open(p,'w',encoding='utf8').write(s); print(f,'honor row hidden (fragment saved)')
 
 # keep the honor pages reachable: المجتمع/Community menu links on every page
-ADD={'ar':[('coach-of-the-month.html','مدرب الشهر'),('player-of-the-month.html','لاعب الشهر')],
-     'en':[('en-coach-of-the-month.html','Coach of the Month'),('en-player-of-the-month.html','Player of the Month')]}
+ADD={'ar':[('coach-of-the-month.html','مدرب الشهر')],
+     'en':[('en-coach-of-the-month.html','Coach of the Month')]}
 SUM={'ar':'<summary>المجتمع</summary>','en':'<summary>Community</summary>'}
 files=glob.glob(R+'/*.html')+glob.glob(R+'/p/*.html')+glob.glob(R+'/en/*.html')+glob.glob(R+'/en/p/*.html')
 done=0
