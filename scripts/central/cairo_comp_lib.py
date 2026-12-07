@@ -94,6 +94,76 @@ def compute_standings(c, page, sid):
             '<tbody>%s</tbody></table></div></div></details>') % (hdr, body)
 
 
+_GS_CACHE = {}
+
+
+def _GROUPED_STAGES():
+    """Stage ids whose standings render as one table per group (data/grouped-stages.json)."""
+    if 'v' in _GS_CACHE:
+        return _GS_CACHE['v']
+    v = set()
+    try:
+        import json
+        v = set(json.load(open('/tmp/gm/data/grouped-stages.json', encoding='utf-8')).get('stages', []))
+    except Exception:
+        v = set()
+    _GS_CACHE['v'] = v
+    return v
+
+
+def _tlinks(page):
+    d = {}
+    for href, name in re.findall(r'<a class="tl" href="([^"]+)">([^<]+)</a>', page):
+        d.setdefault(html.unescape(name).strip(), href)
+    for href, name in re.findall(r'<a href="(t-[^"]+)">([^<]+)</a>', page):
+        d.setdefault(html.unescape(name).strip(), href)
+    return d
+
+
+def group_tables(c, page, sid):
+    """One separate standings table per group when the stage has groups in the DB."""
+    if sid not in _GROUPED_STAGES():
+        return ''
+    gs = c.execute('select id,name_ar,ordinal from groups where stage_id=? order by ifnull(ordinal,id)', (sid,)).fetchall()
+    if not gs:
+        return ''
+    tl = _tlinks(page)
+    hdr = ''.join('<th style="%s;background:#eee">%s</th>' % (CS, h) for h in ['#', 'الفريق', 'لعب', 'فوز', 'خسارة', 'له', 'عليه', 'الفارق', 'النقاط'])
+    out = '<p style="font-weight:800;color:#1B2A41;margin:8px 0 4px">أول وتاني كل مجموعة بيصعدوا للدور قبل النهائي</p>'
+    for gid, gname, _o in gs:
+        names = [r[0] for r in c.execute('select t.name_ar from group_teams gt join teams t on t.id=gt.team_id where gt.group_id=? order by t.name_ar', (gid,))]
+        agg = dict((nm, {'p': 0, 'w': 0, 'l': 0, 'f': 0, 'a': 0}) for nm in names)
+        for na, nb, sa, sb in c.execute("""select ta.name_ar,tb.name_ar,score_a,score_b from matches m
+                left join teams ta on ta.id=m.team_a_id left join teams tb on tb.id=m.team_b_id
+                where m.stage_id=? and m.group_id=?""", (sid, gid)).fetchall():
+            if not na or not nb:
+                continue
+            agg.setdefault(na, {'p': 0, 'w': 0, 'l': 0, 'f': 0, 'a': 0})
+            agg.setdefault(nb, {'p': 0, 'w': 0, 'l': 0, 'f': 0, 'a': 0})
+            if sa is None or sb is None:
+                continue
+            A, B = agg[na], agg[nb]
+            A['p'] += 1; B['p'] += 1
+            A['f'] += sa; A['a'] += sb; B['f'] += sb; B['a'] += sa
+            if sa > sb:
+                A['w'] += 1; B['l'] += 1
+            else:
+                B['w'] += 1; A['l'] += 1
+        rows = sorted(agg.items(), key=lambda kv: (-(kv[1]['w'] * 2 + kv[1]['l']), -(kv[1]['f'] - kv[1]['a'])))
+        body = ''
+        for i, (nm, st) in enumerate(rows, 1):
+            nmh = '<a href="%s">%s</a>' % (tl[nm], E(nm)) if nm in tl else E(nm)
+            body += ('<tr><td style="%s">%d</td><td style="%s">%s</td><td style="%s">%d</td><td style="%s">%d</td>'
+                     '<td style="%s">%d</td><td style="%s">%d</td><td style="%s">%d</td><td style="%s">\u200e%+d\u200e</td>'
+                     '<td style="%s"><b>%d</b></td></tr>') % (
+                CS, i, CS, nmh, CS, st['p'], CS, st['w'], CS, st['l'], CS, st['f'], CS, st['a'],
+                CS, st['f'] - st['a'], CS, st['w'] * 2 + st['l'])
+        out += ('<details class="grp" open><summary>%s</summary><div class="gin"><div class="tw">'
+                '<table dir="rtl" style="width:100%%;border-collapse:collapse;font-size:14px"><thead><tr>%s</tr></thead>'
+                '<tbody>%s</tbody></table></div></div></details>') % (E(gname), hdr, body)
+    return out
+
+
 def build_block(c, page, sid):
     st = c.execute('select s.id,s.name_ar,s.has_standings,t.name_ar from stages s join tournaments t on t.id=s.tournament_id where s.id=?', (sid,)).fetchone()
     if not st:
@@ -138,6 +208,9 @@ def build_block(c, page, sid):
             std_block = old[ds:block_end(old, ds)]
     if not std_block and has_std:
         std_block = compute_standings(c, page, sid)
+    gt = group_tables(c, page, sid)
+    if gt:
+        std_block = gt
     block = ('<details class="grp stg" id="st%d" open><summary><a class="shl" href="#st%d">%s (%d)</a></summary>'
              '<div class="gin">%s%s</div></details>') % (sid, sid, E(sname), len(ms), std_block, matches_block)
     return block, len(ms), 'ok'
