@@ -62,6 +62,44 @@ def table(rows):
         o += '<tr><td>%d</td><td>%s</td><td>%s</td><td>غير متاح</td><td>%s</td></tr>' % (i, E(n), E(pos) or 'غير متاح', srch)
     return o + '</tbody></table>'
 
+PROF = {
+ 'ahly': [{'name': 'جاستن رايت فورمان', 'status': 'تقرير غير مؤكد رسميًا',
+           'age': '29 سنة', 'height': '183 سم',
+           'season': 'الدوري الإسباني 2025–2026 مع كاساديمونت ساراجوزا: 11.6 نقطة و1.5 تمريرة حاسمة في 14 مباراة',
+           'nba': '4 مباريات مع يوتا جاز في 2019–2020',
+           'src': [('https://acb.com/es/liga/jugadores/justin-wright-foreman-30005316', 'ACB (الدوري الإسباني)'),
+                   ('https://www.basketball-reference.com/players/w/wrighju02.html', 'Basketball-Reference')]}],
+ 'zamalek': [{'name': 'بيير جاكسون', 'status': 'تقرير غير مؤكد رسميًا',
+              'age': '35 سنة', 'height': '178 سم',
+              'season': 'الدوري المصري 2025–2026 مع الاتحاد السكندري: 17.6 نقطة و6.0 تمريرة حاسمة و3.8 متابعة ونسبة تسديد 45.5%',
+              'nba': '8 مباريات مع دالاس مافريكس في 2016–2017',
+              'src': [('https://basketplayer.com/players/pierre-jackson-1', 'BasketPlayer'),
+                      ('https://www.basketball-reference.com/players/j/jackspi01.html', 'Basketball-Reference')]}],
+ 'ittihad': [{'name': 'فرانك ماسون', 'status': '',
+              'age': '32 سنة', 'height': '180 سم',
+              'season': 'الدوري الفرنسي 2025–2026 مع ليموج: 11.9 نقطة و4.4 تمريرة حاسمة في 25 مباراة',
+              'nba': '103 مباريات في NBA: ساكرامنتو 90، ميلووكي 9، أورلاندو 4',
+              'src': [('https://www.basketball-reference.com/players/m/masonfr01.html', 'Basketball-Reference'),
+                      ('https://www.basketball-reference.com/international/france-lnb-pro-a/2026_per_game.html', 'بيانات الدوري الفرنسي 2025–2026')]}],
+}
+
+def prof_block(team):
+    rows = PROF.get(team) or []
+    if not rows:
+        return ''
+    o = '<h2>أرقام المحترفين</h2><table class="sup"><thead><tr><th>اللاعب</th><th>السن</th><th>الطول</th><th>آخر موسم</th><th>NBA</th></tr></thead><tbody>'
+    srcs = []
+    for r in rows:
+        nm = E(r['name']) + ((' <small>(%s)</small>' % E(r['status'])) if r['status'] else '')
+        o += '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (nm, E(r['age']), E(r['height']), E(r['season']), E(r['nba']))
+        for u, lab in r['src']:
+            a = '<a href="%s" rel="noopener" target="_blank">%s</a>' % (html.escape(u), E(lab))
+            if a not in srcs:
+                srcs.append(a)
+    o += '</tbody></table>'
+    o += '<p class="src">المصادر: ' + ' | '.join(srcs) + '. أرقام الموسم حسب المصدر، والسن محسوب حتى 7 ديسمبر 2026.</p>'
+    return o
+
 LINK_A = '<a href="ahly-basketball-roster.html">قائمة لاعبي الأهلي لكرة السلة</a>'
 LINK_Z = '<a href="zamalek-basketball-roster.html">قائمة لاعبي الزمالك لكرة السلة</a>'
 LINK_I = '<a href="ittihad-basketball-roster.html">قائمة لاعبي الاتحاد السكندري لكرة السلة</a>'
@@ -85,7 +123,7 @@ def build(team):
         rep = ''.join('<li><b>%s</b>: %s المصدر: %s</li>' % (E(n), E(t), L(k, s, d)) for n, t, k, s, d in Z_REPORTED)
         intro = 'قائمة لاعبي الزمالك لكرة السلة (رجال) موسم 2026-2027: نعرض فقط اللاعبين الذين ورد اسمهم في مصدر منشور مع الفريق الأول. لم ينشر النادي ولا الاتحاد قائمة كاملة وجدناها، فالقائمة هنا جزئية.'
         n_ok = len(Z_PLAYERS)
-        missing = 'لم نجد قائمة رسمية كاملة للفريق الأول ولا أرقام القمصان. باقي اللاعبين والمحترفون الأجانب غير متاحين حتى نجد مصدرًا.'
+        missing = 'لم نجد قائمة رسمية كاملة للفريق الأول ولا أرقام القمصان. المحترف الأجنبي الوحيد المذكور في التقارير هو بيير جاكسون، ولم يعلن النادي تعاقده رسميًا.'
         links = '<a href="al-ahly-vs-zamalek-basketball.html">مباراة الأهلي والزمالك في كأس السوبر</a> | <a href="ahly-zamalek-basketball-head-to-head.html">مواجهات الأهلي والزمالك في كرة السلة</a> | <a href="club-c127.html">صفحة الزمالك</a> | ' + LINK_A + ' | ' + LINK_I
         note = ''
     else:
@@ -101,7 +139,7 @@ def build(team):
     b = '<style>.sup td,.sup th{border:1px solid #bbb;padding:4px}.sup{width:100%;border-collapse:collapse;font-size:14px}</style><div class="nw">'
     b += '<p>' + E(intro) + '</p>'
     b += '<p>عدد اللاعبين المؤكدين بمصدر: <b>%d</b>. آخر تحديث: %s.</p>' % (n_ok, UPDATED)
-    b += '<h2>لاعبو %s (رجال)</h2>' % nm + table(rows) + note
+    b += '<h2>لاعبو %s (رجال)</h2>' % nm + table(rows) + note + prof_block(team)
     b += '<h2>الجهاز الفني</h2><ul>' + staff + '</ul>'
     b += '<h2>تقارير لم تؤكد رسميًا</h2><ul>' + rep + '</ul>'
     b += '<h2>غير متاح حاليًا</h2><p>' + E(missing) + ' لا ننشر أسماء لاعبين تحت 18 سنة. سنضيف أي اسم عند ظهور مصدر منشور له.</p>'

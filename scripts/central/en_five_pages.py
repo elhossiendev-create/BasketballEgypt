@@ -112,6 +112,23 @@ def table(headers,rows):
     return ''.join(s)
 
 made=[]
+# Verified professional numbers (same sources as the Arabic roster pages). Age as of 7 December 2026.
+EN_STATS={
+ 'en/p/ahly-basketball-roster.html':[('Justin Wright-Foreman','29','183 cm',
+   'Spanish Liga ACB 2025/2026 with Casademont Zaragoza: 11.6 points and 1.5 assists in 14 games',
+   '4 NBA games with the Utah Jazz in 2019/2020','Unconfirmed report: Cairo24, 17 September 2026',
+   [('https://acb.com/es/liga/jugadores/justin-wright-foreman-30005316','ACB'),
+    ('https://www.basketball-reference.com/players/w/wrighju02.html','Basketball-Reference')])],
+ 'en/p/zamalek-basketball-roster.html':[('Pierre Jackson','35','178 cm',
+   'Egyptian league 2025/2026 with Al Ittihad Alexandria: 17.6 points, 6.0 assists and 3.8 rebounds, 45.5% shooting',
+   '8 NBA games with the Dallas Mavericks in 2016/2017','Unconfirmed report: btolat.com, 5 December 2026',
+   [('https://basketplayer.com/players/pierre-jackson-1','BasketPlayer'),
+    ('https://www.basketball-reference.com/players/j/jackspi01.html','Basketball-Reference')])],
+ 'en/p/ittihad-basketball-roster.html':[('Frank Mason III','32','180 cm',
+   'French Betclic ELITE 2025/2026 with Limoges: 11.9 points and 4.4 assists in 25 games',
+   '103 NBA games: Sacramento 90, Milwaukee 9, Orlando 4','',
+   [('https://www.basketball-reference.com/players/m/masonfr01.html','Basketball-Reference'),
+    ('https://www.basketball-reference.com/international/france-lnb-pro-a/2026_per_game.html','French league 2025/2026')])]}
 # ---------- rosters ----------
 ROST=[('p/ahly-basketball-roster.html','en/p/ahly-basketball-roster.html','Al Ahly basketball roster (men) 2026/2027',
        'Al Ahly men roster for 2026/2027 as published by the club from its pre-season camp in Serbia on 4 and 8 September 2026.'),
@@ -135,6 +152,16 @@ for ar,en,title,desc in ROST:
     intro=["%d players are listed on this roster. Names are given in English as the club published them in Arabic; positions and jersey numbers are marked \"n/a\" where the club did not publish them."%len(data),
            "This is a pre-season/camp list, not necessarily the final registered squad."]
     sec=["<h2>Roster</h2>",table(['#','Player','Position','Jersey'],[(a,b,c or 'n/a',d or 'n/a') for a,b,c,d in data])]
+    st=EN_STATS.get(en) or []
+    if st:
+        sec.append("<h2>Professional numbers</h2>")
+        sec.append(table(['Player','Age','Height','Last season','NBA'],[(r[0]+(' ('+r[5]+')' if r[5] else ''),r[1],r[2],r[3],r[4]) for r in st]))
+        links=[]
+        for r in st:
+            for u,lab in r[6]:
+                a='<a href="%s" rel="noopener" target="_blank">%s</a>'%(u,html.escape(lab))
+                if a not in links: links.append(a)
+        sec.append("<p>Sources: "+' | '.join(links)+". Season figures as published by the source; ages as of 7 December 2026.</p>")
     made.append(build(en,ar,title,desc,title,intro,sec))
 
 # ---------- competitions ----------
