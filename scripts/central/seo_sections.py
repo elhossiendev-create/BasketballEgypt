@@ -13,9 +13,9 @@ E = lambda x: html.escape(str(x), quote=True)
 NBA = json.load(open(ROOT + '/data/nba-history.json', encoding='utf-8'))
 EL = json.load(open(ROOT + '/data/euroleague-history.json', encoding='utf-8'))
 
-TAIL_AR = [' البيانات موثقة موسم بموسم.', ' كل الأرقام محسوبة من المصدر مباشرة.',
+TAIL_AR = [' الجداول كاملة.', ' البيانات موثقة موسم بموسم.', ' كل الأرقام محسوبة من المصدر مباشرة.',
            ' الجداول كاملة وتقدر ترجع لها في أي وقت.', ' الصفحة جزء من قسم تاريخ البطولة.', ' موثقة.', ' كاملة.']
-TAIL_EN = [' Every figure is taken from the sourced records.', ' All tables are complete and stay online.',
+TAIL_EN = [' All figures are sourced.', ' Every figure is taken from the sourced records.', ' All tables are complete and stay online.',
            ' The page is part of the competition history section.', ' Every season is listed in order.', ' Sourced.', ' Complete.']
 BRAND_AR, BRAND_EN = ' | Egy Basketball', ' | Egy Basketball'
 
@@ -136,7 +136,15 @@ def fit_title(core, lang):
 
 def fit_desc(desc, lang):
     tails = TAIL_AR if lang == 'ar' else TAIL_EN
+    junk = [' Sourced.', ' Complete.', ' موثقة.', ' كاملة.', ' كل الأرقام محسوبة من المصدر مباشرة.']
     out = desc.strip()
+    changed = True
+    while changed:
+        changed = False
+        for j in junk:
+            if out.endswith(j):
+                out = out[:-len(j)].rstrip()
+                changed = True
     if len(out) > 160:
         cut = out[:160]
         cut = cut[:cut.rfind(' ')] if ' ' in cut else cut
@@ -144,6 +152,8 @@ def fit_desc(desc, lang):
     for t in tails:
         if len(out) >= 140:
             break
+        if t.strip() in out:
+            continue
         if len(out + t) <= 160:
             out = out + t
     return out
@@ -235,6 +245,12 @@ for slug, (section, ar_core, en_core, ar_kw, en_kw) in PAGES.items():
         title = TITLE_FIX.get((slug, lang)) or fit_title(ar_core if lang == 'ar' else en_core, lang)
         cur_t = re.search(r'<title>([^<]*)</title>', h).group(1)
         cur_d = re.search(r'name="description" content="([^"]*)"', h).group(1)
+        for _ in range(10):
+            nd = html.unescape(cur_d)
+            if nd == cur_d:
+                break
+            cur_d = nd
+        cur_d = cur_d.replace("'", '').replace('\u2019', '')
         desc = fit_desc(cur_d, lang)
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S).group(1)
         url = B + '/' + out
@@ -253,7 +269,8 @@ for slug, (section, ar_core, en_core, ar_kw, en_kw) in PAGES.items():
                 bc, items = crumb_html(lang, section, re.sub(r'<[^>]+>', '', h1))
                 h = re.sub(r'(</h1>)', r'\1\n' + bc, h, count=1)
             # internal links block before the sources paragraph
-            if "class='rel'" not in h:
+            h = re.sub(r"<div class='rel'.*?</div>\s*", '', h, count=1, flags=re.S)
+            if True:
                 links = []
                 for s in RELATED[section]:
                     if s == slug:
@@ -265,9 +282,10 @@ for slug, (section, ar_core, en_core, ar_kw, en_kw) in PAGES.items():
                     links.append('<li><a href="%s">%s</a></li>' % (
                         '/p/clubs.html' if lang == 'ar' else '/en/p/en-clubs.html',
                         'أندية مصر' if lang == 'ar' else 'Egyptian clubs'))
-                    links.append('<li><a href="%s">%s</a></li>' % (
-                        '/p/player-abd-el-fadil-ebrahim.html' if lang == 'ar' else '/en/p/en-clubs.html',
-                        'صفحات اللاعبين' if lang == 'ar' else 'Players'))
+                    if lang == 'ar':
+                        links.append('<li><a href="/p/player-abd-el-fadil-ebrahim.html">صفحات اللاعبين</a></li>')
+                    else:
+                        links.append('<li><a href="%s">%s</a></li>' % (HUBS[section][1], 'NBA history section'))
                 else:
                     links.append('<li><a href="%s">%s</a></li>' % (
                         '/p/clubs.html' if lang == 'ar' else '/en/p/en-clubs.html',
