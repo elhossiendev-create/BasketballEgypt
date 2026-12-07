@@ -88,16 +88,21 @@ td{padding:20px 12px;border-bottom:2px solid rgba(255,244,232,.18)}
 td.n{font-weight:900;color:#E8590C}
 td.t{text-align:right;font-weight:700}
 .url{font-size:74px;font-weight:900;color:#E8590C;letter-spacing:1px}
+body.end{background:#FFF4E8;color:#1B2A41}
+body.end .url{color:#E8590C}
+body.end .sub{color:#1B2A41}
+body.end .court{color:#8A6A4F}
+.kicker{font-size:36px;color:#FFC9A8;margin-bottom:26px;letter-spacing:.5px}
 """
 
 
-def card(name, inner):
+def card(name, inner, body_class=''):
     p = os.path.join(WORK, name + '.html')
     with open(p, 'w', encoding='utf8') as f:
         f.write('<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">'
-                '<style>%s</style></head><body><div class="bar"></div>'
+                '<style>%s</style></head><body class="%s"><div class="bar"></div>'
                 '<div class="brand">Egy Basketball</div>%s'
-                '<div class="court">egybasketball.com</div></body></html>' % (CSS, inner))
+                '<div class="court">egybasketball.com</div></body></html>' % (CSS, body_class, inner))
     png = os.path.join(WORK, name + '.png')
     subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
                     '--force-device-scale-factor=1', '--window-size=1080,1920',
@@ -106,8 +111,8 @@ def card(name, inner):
     return png
 
 
-card1 = card('c1', '<h1>الأهلي <em>بطل</em> منطقة القاهرة<br>لكرة السلة تحت 14 سنة بنات</h1>'
-                   '<div class="sub">دوري السوبر · <bdi dir="ltr">2026–2027</bdi></div>')
+card1 = card('c1', '<h1>الأهلي <em>بطل</em> منطقة القاهرة<br>— ناشئات تحت 14 سنة</h1>'
+                   '<div class="sub">موسم <bdi dir="ltr">2026–2027</bdi></div>')
 card2 = card('c2', '<div class="tag">النتيجة</div>'
                    '<div class="names">%s</div><div class="score" dir="ltr">%d <b>–</b> %d</div>'
                    '<div class="names">%s</div><div class="sub">الصالة رقم 3 — استاد القاهرة</div>'
@@ -115,13 +120,14 @@ card2 = card('c2', '<div class="tag">النتيجة</div>'
 tbl_rows = ''.join('<tr><td class="n">%d</td><td class="t">%s</td><td>%d</td></tr>' % (i, v['name'], v['pts'])
                    for i, v in enumerate(tbl, 1))
 card3 = card('c3', '<div class="tag">المراكز الأولى</div>'
+                   '<div class="kicker">أول 4 مراكز — ناشئات تحت 14 سنة</div>'
                    '<table><tr><th>#</th><th>الفريق</th><th>النقاط</th></tr>%s</table>' % tbl_rows)
 card4 = card('c4', '<div class="url">egybasketball.com</div>'
-                   '<div class="sub">كل نتائج وأخبار كرة السلة المصرية</div>')
+                   '<div class="sub">كل نتائج وأخبار كرة السلة المصرية</div>', body_class='end')
 
 # ---------------------------------------------------------------- segments
 SEGS = [(card1, 3.0), ('clip0', 4.0), (card2, 3.5), ('clip1', 4.0),
-        (card3, 5.0), ('clip2', 5.0), (card4, 2.5)]
+        (card3, 5.0), ('clip2', 5.0), (card4, 2.0)]
 CLIP_SS = {'clip0': 2.0, 'clip1': 1.0, 'clip2': 8.0}
 
 parts = []
@@ -152,7 +158,7 @@ subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i
 total = sum(d for _, d in SEGS)
 af = ('-stream_loop -1 -i "%s" -t %.2f -af "afade=t=in:st=0:d=0.8,afade=t=out:st=%.2f:d=1.5,'
       'volume=0.85"' % (MUSIC, total, total - 1.5))
-subprocess.run('ffmpeg -y -v error -i "%s" %s -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 '
-               '-movflags +faststart "%s"' % (silent, af, OUT), shell=True, check=True)
+subprocess.run('ffmpeg -y -v error -i "%s" %s -t %.2f -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 '
+               '-movflags +faststart "%s"' % (silent, af, total, OUT), shell=True, check=True)
 print('wrote', OUT, os.path.getsize(OUT), 'bytes, %.1fs' % total)
 print('card1 table:', [(v['name'], v['pts']) for v in tbl])
