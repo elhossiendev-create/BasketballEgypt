@@ -8,14 +8,25 @@ WHAT = sys.argv[2] if len(sys.argv) > 2 else 'all'
 B = 'https://egybasketball.com'
 D = json.load(open(ROOT + '/data/nba-history.json', encoding='utf-8'))
 E = lambda x: html.escape(str(x), quote=True)
-SHELL = open(ROOT + '/en/p/en-premier-men.html', encoding='utf-8').read()
-HEAD = SHELL[:SHELL.find('<main')]
-TAIL = SHELL[SHELL.find('</main>') + len('</main>'):]
+SHELLS = {'ar': ROOT + '/p/c-premier-men.html', 'en': ROOT + '/en/index.html'}
+SH = {k: open(v, encoding='utf-8').read() for k, v in SHELLS.items()}
+HD = {k: v[:v.find('<main')] for k, v in SH.items()}
+TL = {k: v[v.find('</main>') + len('</main>'):] for k, v in SH.items()}
 
 
-def page(out, ar_path, title, desc, h1, blocks, lang='ar'):
+def head_for(lang, subtitle):
+    h = HD[lang]
+    i = h.find("<div class='hdr'>")
+    if i < 0:
+        return h
+    seg = h[i:i + 1500]
+    new = re.sub(r'<p>[^<]*</p>', '<p>%s</p>' % E(subtitle), seg, count=1)
+    return h[:i] + new + h[i + 1500:]
+
+
+def page(out, ar_path, title, desc, h1, blocks, lang='ar', subtitle=''):
     canon = B + '/' + out
-    h = HEAD
+    h = head_for(lang, subtitle or h1)
     h = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % E(title), h, count=1)
     h = re.sub(r'(<meta[^>]*name=["\']description["\'][^>]*content=["\'])[^"\']*(["\'])',
                lambda m: m.group(1) + E(desc) + m.group(2), h, count=1)
@@ -42,7 +53,7 @@ def page(out, ar_path, title, desc, h1, blocks, lang='ar'):
         if lang == 'ar' else
         'Sources: NBA.com, Basketball Reference and Wikipedia. Every table is built year by year; last updated 7 December 2026.'))
     body.append('</div></div></main>')
-    open(os.path.join(ROOT, out), 'w', encoding='utf-8').write(h + '\n'.join(body) + TAIL)
+    open(os.path.join(ROOT, out), 'w', encoding='utf-8').write(h + '\n'.join(body) + TL[lang])
     return out
 
 
