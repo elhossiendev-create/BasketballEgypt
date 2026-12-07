@@ -2,7 +2,12 @@
 # -*- coding: utf-8 -*-
 """Scoreboard video page (owner request 2026-12-07).
 Writes p/v-scoreboard.html from scratch: video/v-scoreboard mp4 + poster + og card.
-Usage: v_scoreboard.py [ROOT]"""
+Usage: v_scoreboard.py [ROOT]
+
+RULE (owner, 2026-12-07): video pages carry no technical spec lines in the visible text.
+No resolution (1080x1920), no file format (mp4), no player wording, no duration in the caption.
+The reader wants the video and what it says, not how it is encoded. The guard below fails the
+build if such a line creeps back in."""
 import html, json, os, sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm'
@@ -114,9 +119,8 @@ body = (NAV + '\n'
         '<video controls playsinline preload="metadata" poster="' + POSTER + '">'
         '<source src="' + MP4 + '" type="video/mp4">'
         'متصفحك لا يدعم تشغيل الفيديو. <a href="' + MP4 + '">تحميل الفيديو</a></video>'
-        '<figcaption>فيديو: بلاش تبص للسكور بورد كل دقيقة · 17 ثانية</figcaption></figure>'
+        '<figcaption>فيديو: بلاش تبص للسكور بورد كل دقيقة</figcaption></figure>'
         '<p>اللي بيبص على السكور بورد كل دقيقة بينسى يلعب. اللوحة بتتحرك طول الماتش، لكن اللي بيصنع النتيجة هو المجهود اللي في الملعب.</p>'
-        '<p>الفيديو 17 ثانية، بجودة 1080×1920، ومرفوع على الموقع بصيغة mp4 مع مشغل زي باقي فيديوهات الموقع.</p>'
         '<h2>تكملة على الموقع</h2>'
         '<div class="refbox">'
         '<a href="/p/matches.html">مباريات اليوم ومواعيد الماتشات</a>'
@@ -126,7 +130,22 @@ body = (NAV + '\n'
         '<div class="foot">فيديو على <a href="' + SITE + '">Egy Basketball</a> · كل أخبار كرة السلة المصرية</div>\n'
         '</body>\n</html>\n')
 
+
+FORBIDDEN = ['بجودة', 'صيغة', 'المشغل', 'mp4', '1080×', '1920×']
+
+def assert_no_spec_lines(page_html):
+    """Owner rule: no technical spec prose on video pages (see module docstring)."""
+    import re
+    clean = re.sub(r'<script.*?</script>', ' ', page_html, flags=re.S)
+    clean = re.sub(r'<style.*?</style>', ' ', clean, flags=re.S)
+    text = re.sub(r'<[^>]+>', ' ', clean)
+    bad = [w for w in FORBIDDEN if w in text]
+    if bad:
+        raise SystemExit('refusing to write: technical spec wording in visible text: %s' % ', '.join(bad))
+
 out = os.path.join(ROOT, 'p', SLUG + '.html')
+page = head + body
+assert_no_spec_lines(page)
 with open(out, 'w', encoding='utf-8') as f:
-    f.write(head + body)
+    f.write(page)
 print('wrote', out, os.path.getsize(out), 'bytes')
