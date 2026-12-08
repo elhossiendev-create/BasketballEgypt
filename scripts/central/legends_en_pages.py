@@ -136,9 +136,95 @@ TR = {
    cat_en='U16, U17 and U19, then senior — 2015 FIBA U16 AfroBasket, 2016 U17 World Cup (17.0 points) and 2017 U19 World Cup (FIBA)',
    facts=['Averaged 17.0 points and 14.0 rebounds at the 2016 U17 World Cup, and played four AfroBasket editions with the senior national team. Born in 1999.'],
    extra=[]),
+ 'amr-zahran': dict(
+   name_en='Amr Zahran', name_ar='عمرو زهران',
+   cat_en='Senior and 3x3 — 2023 3x3 World Cup and 2023 FIBA 3x3 Africa Cup (FIBA)',
+   facts=['An African 3x3 champion in 2023 with Egypt, he played the 2023 3x3 World Cup and won the 2023 Basketball Africa League with Al Ahly. Born in 2001.',
+          'Born on 6 October 2001 in Cairo, a guard, he plays for Al Ahly and the Egyptian national team.',
+          'He was in the Al Ahly squad at the 2023 Basketball Africa League.'],
+   extra=[]),
+ 'laila-khalifa': dict(
+   name_en='Laila Khalifa', name_ar='ليلى خليفة',
+   cat_en="Senior (women) — 2022 FIBA U18 Women's AfroBasket and 2025 Women's AfroBasket (FIBA)",
+   facts=['Averaged 7.3 points at the 2022 U18 Women\'s AfroBasket. Born in 2004.',
+          'Born on 12 July 2004, 170 cm, a shooting guard, she plays for El Zohour.',
+          'She played three games at the 2025 Women\'s AfroBasket, averaging 6.5 minutes and 2.0 points.'],
+   extra=[]),
+ 'ismail-selim-mohamed': dict(
+   name_en='Ismail Selim Mohamed', name_ar='إسماعيل محمد سليم',
+   cat_en='Senior (men) — 1972 and 1976 Olympics (FIBA)',
+   facts=['Averaged 5.9 points at the 1972 Olympics. Born in 1944.',
+          'His full name is Ali Ismail Selim Mohamed; Olympic and FIBA records list him as Ismail Selim.',
+          'Born on 8 October 1944, 178 cm and 70 kg, he played for Zamalek.',
+          'He represented Egypt at the 1972 Munich Olympics (16th) and the 1976 Montreal Olympics (12th).'],
+   extra=[]),
+ 'farida-abdelnabi': dict(
+   name_en='Farida Abdelnabi', name_ar='فريدة عبد النبي',
+   cat_en='Senior (women) — 2011 U16 and 2014 U18 AfroBasket, 2015 U19 World Cup and the senior national team (FIBA)',
+   facts=['Averaged 11.4 points at the 2011 U16 AfroBasket and 10.7 at the 2025 Women\'s AfroBasket. Born in 1996.',
+          'Born on 23 July 1996, 179 cm, a forward, she plays for Al Ahly.',
+          'In the 2025-26 season she played four games, averaging 17.3 minutes, 3.8 points and 4.0 rebounds.'],
+   extra=[]),
+ 'mohamed-ismail': dict(
+   name_en='Mohamed Ismail', name_ar='محمد إسماعيل',
+   cat_en='Senior (men) — 1988 Olympics and 1999 AfroBasket (FIBA)',
+   facts=['Averaged 6.4 points at the 1988 Olympics, then came back 11 years later to average 12.0 at the 1999 AfroBasket. Born in 1958, 202 cm.',
+          'At the 1988 Seoul Olympics he played seven games, averaging 6.4 points and 4.9 efficiency.',
+          'He returned for the 1999 AfroBasket at almost 40: six games, 12.0 points and 18.7 efficiency, one of the longest international careers in Egyptian basketball.'],
+   extra=[]),
+ 'youssef-aboushousha': dict(
+   name_en='Youssef Aboushousha', name_ar='يوسف شوشة',
+   cat_en='U16, U17 and U19, then senior — 2009 U16 AfroBasket, 2010 U17 World Cup and 2011 U19 World Cup (FIBA)',
+   facts=['Averaged 9.9 points at the 2010 U17 World Cup, and played the 2014 and 2023 World Cups with the senior team. Born in 1993.',
+          'Born on 9 June 1993 in Alexandria, 1.9 m, a wing, he plays for Ittihad of Alexandria.',
+          'He renewed with Ittihad for three seasons in January 2025.'],
+   extra=[]),
+ 'amr-el-gendy': dict(
+   name_en='Amr El Gendy', name_ar='عمرو الجندي',
+   cat_en='U18 and U19, then senior — 2008 U18 AfroBasket and 2009 U19 World Cup (FIBA)',
+   facts=['Averaged 21.8 points at the 2008 U18 AfroBasket and 19.0 at the 2009 U19 World Cup, and was a fixture in the senior national team from 2011 to 2027. Born in 1991.',
+          'Born on 14 June 1991 in Cairo, 6 ft 4 in, number 5, he played for Gezira.',
+          'He played for Al Ahly and captained the Egyptian national team, and announced his international retirement in 2021.'],
+   extra=[]),
+ 'patrick-gardner': dict(
+   name_en='Patrick Gardner', name_ar='باتريك جاردنر',
+   cat_en='Senior (men) — 2023 World Cup and 2025 AfroBasket (FIBA)',
+   facts=['Egyptian-American, 211 cm, he averaged 8.8 points at the 2023 World Cup and 8.5 at the 2025 AfroBasket. Born in 1999.',
+          'Born on 16 June 1999 in Merrick, New York, American-Egyptian, he played at Marist College.',
+          'He played for Egypt at the 2023 World Cup and in the 2024 Olympic qualifying tournaments.',
+          'FIBA wrote a profile of him under the headline "Egypt\'s New Yorker dreaming of an NBA future".'],
+   extra=[]),
+ 'tamer-moustafa': dict(
+   name_en='Tamer Moustafa', name_ar='تامر مصطفى',
+   cat_en='Senior (men) — 2009 AfroBasket (FIBA)',
+   facts=['Averaged 7.3 points over 12 games at the 2009 AfroBasket. Born in 1982.',
+          'Born on 5 July 1982, 185 cm, a point guard, he plays for Talaea El Gaish.',
+          'At the 2009 AfroBasket he played 12 games, averaging 7.3 points, 2.1 rebounds and 1.7 assists, with Egypt finishing tenth.',
+          'In African club competitions he played four games for Gezira in 2015 (3.0 points) and five for Smouha in 2019 (2.8 points).'],
+   extra=[]),
+ 'omar-samhan': dict(
+   name_en='Omar Samhan', name_ar='عمر سمحان',
+   cat_en='Senior (men) — joined the national team in 2011 (Wikipedia)',
+   facts=['Egyptian-American and a Saint Mary\'s standout, he joined the Egyptian national team in 2011. Born in 1988.',
+          'Born on 3 November 1988 in Oakland, California, American-Egyptian, he played at Saint Mary\'s College.',
+          'In his final college season he scored 61 points across two NCAA tournament games, including 32 against Villanova, and was the WCC Defensive Player of the Year in 2010.',
+          'He played for Egypt, won the Egyptian league title in 2015, and won the Lithuanian and Baltic leagues in 2011.'],
+   extra=[]),
 }
 
 LEDE = {'abdel-meguid-amir': 'Abdel Meguid Amir was one of the leading scorers for Egypt at the 1984 and 1988 Olympics.', 'mohamed-hamdi-osman': 'Mohamed Hamdi Osman played for Zamalek and for Egypt at the 1976 Montreal Olympics.', 'sayed-tewfik-el-sayed': 'Sayed Tewfik El-Sayed played for Gezira and for Egypt at the 1972 Munich Olympics.', 'mohamed-essam-khaled': 'Mohamed Essam Khaled played for Sporting and for Egypt at the 1972 Munich Olympics.', 'rami-ibrahim': 'Rami Ibrahim was an El Ittihad of Alexandria forward who played for Egypt at the 2014 World Championship.', 'essameldin-abou-el-nein': 'Essameldin Abou El-Nein played for El Ittihad of Alexandria and for Egypt at the 1984 Los Angeles Olympics.', 'awad-abdel-nabi': 'Awad Abdel Nabi played for Sporting and for Egypt at the 1972 and 1976 Olympics.', 'hany-moussa': 'Hany Moussa was an Al Ahly forward who played for Egypt at the 1988 Olympics and the 1994 World Championship.', 'raymond-sabounghi': 'Raymond Sabounghi played for Egypt at the 1952 Olympics and averaged 9.6 points at EuroBasket 1953.', 'ahmed-khalaf': 'Ahmed Khalaf, known as Bibo, averaged 17.0 points and 14.0 rebounds at the 2016 U17 World Cup.'}
+LEDE.update({
+ 'amr-zahran': 'Amr Zahran is a guard who won the 2023 FIBA 3x3 Africa Cup with Egypt and the 2023 Basketball Africa League with Al Ahly.',
+ 'laila-khalifa': "Laila Khalifa is a shooting guard from El Zohour who came through Egypt's youth teams to the senior Women's AfroBasket.",
+ 'ismail-selim-mohamed': 'Ismail Selim Mohamed played for Zamalek and for Egypt at the 1972 and 1976 Olympics.',
+ 'farida-abdelnabi': "Farida Abdelnabi is an Al Ahly forward who has played for Egypt from under-16 level to the senior Women's AfroBasket.",
+ 'mohamed-ismail': 'Mohamed Ismail played at the 1988 Olympics and came back to the national team 11 years later for the 1999 AfroBasket.',
+ 'youssef-aboushousha': "Youssef Aboushousha came through Egypt's youth teams to play at two senior World Cups, and plays his club basketball for Ittihad of Alexandria.",
+ 'amr-el-gendy': "Amr El Gendy was one of Egypt's leading scorers at youth level before captaining the senior national team.",
+ 'patrick-gardner': 'Patrick Gardner is a 211 cm Egyptian-American centre who played for Egypt at the 2023 World Cup and the 2025 AfroBasket.',
+ 'tamer-moustafa': 'Tamer Moustafa is a point guard who played 12 games for Egypt at the 2009 AfroBasket.',
+ 'omar-samhan': "Omar Samhan is an Egyptian-American centre who starred at Saint Mary's and joined the Egyptian national team in 2011.",
+})
 LEDE_OLD = {'sami-mansour': 'Sami Mansour played for Egypt at the 1952 Helsinki Olympics and at EuroBasket 1953.', 'george-chalhoub': 'George Chalhoub represented Egypt at the 1952 Olympics, the 1959 World Championship and EuroBasket 1953.', 'ashraf-rabie': 'Ashraf Rabie was a Smouha forward who played for Egypt at the 2014 World Championship.', 'ashraf-sedky': 'Ashraf Sedky played for Egypt at the 1988 Seoul Olympics and the 1990 World Championship.', 'fahti-mohamed-kamel': 'Fahti Mohamed Kamel played for Zamalek and for Egypt at the 1972 and 1976 Olympics.', 'hussain-montassir': "Hussain Montassir was part of the Egypt generation that won the country's first continental title, at EuroBasket 1949.", 'sherif-genedy': 'Sherif Genedy was a Gezira guard who played for Egypt at the 2014 World Championship.', 'zaki-harari': 'Zaki Harari, known as Zouzi, captained Egypt to bronze at EuroBasket 1947.', 'kamal-kamel-mohammed': "Kamal Kamel Mohammed played for Sporting and carried Egypt's flag at the 1972 Munich Olympics.", 'robert-makzoumi': 'Robert Makzoumi played for Egypt at the 1948 London Olympics.'}
 
 sh = open(SHELL, encoding='utf-8').read()
