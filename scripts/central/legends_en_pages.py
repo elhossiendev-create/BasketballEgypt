@@ -558,6 +558,8 @@ def sources_of(ar_path):
                'اليوم السابع': 'Youm7', 'مصراوي': 'Masrawy', 'الوطن': 'El Watan', 'كورة بلس': 'Kora Plus',
                'يلاكورة': 'Yallakora', 'المصري اليوم': 'Al-Masry Al-Youm', 'الشروق': 'Al-Shorouk'}
         t = LBL.get(t, t)
+        if re.search(r'[\u0600-\u06FF]', t):
+            t = re.sub(r'^www\.', '', u.split('/')[2])
         if t not in [x[1] for x in out]:
             out.append([u, t])
     return out[:8]
