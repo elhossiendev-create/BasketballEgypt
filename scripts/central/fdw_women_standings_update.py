@@ -45,7 +45,8 @@ def link_map(s):
 
 
 def fmt_diff(v):
-    return ('+%d' % v) if v > 0 else ('%d' % v)
+    # LRM on both sides so RTL does not flip the sign to the far side of the number
+    return ('\u200e+%d\u200e' % v) if v > 0 else ('\u200e%d\u200e' % v)
 
 
 def tbody(rows, links):
