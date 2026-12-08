@@ -4923,3 +4923,433 @@
 - `en/p/en-v-9.html` (77→54)
   - old: El Tayaran: basketball venue in Egypt — matches and location | Egy Basketball
   - new: El Tayaran: basketball venue in Egypt | Egy Basketball
+
+- `en/p/t-alex-anfoushi.html` (71→60)
+  - old: Anfoushi (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Anfoushi (Alexandria): results and fixtures | Egy Basketball
+- `en/p/t-alex-el-fath.html` (70→60)
+  - old: El Fath (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: El Fath (Alexandria): results and standings | Egy Basketball
+- `en/p/t-alex-el-gaish.html` (71→60)
+  - old: El Gaish (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: El Gaish (Alexandria): results and fixtures | Egy Basketball
+- `en/p/t-alex-el-gehad.html` (71→60)
+  - old: El Gehad (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: El Gehad (Alexandria): results and fixtures | Egy Basketball
+- `en/p/t-alex-el-giyad.html` (71→60)
+  - old: El Giyad (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: El Giyad (Alexandria): results and fixtures | Egy Basketball
+- `en/p/t-alex-el-maseehiya.html` (75→51)
+  - old: El Maseehiya (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: El Maseehiya (Alexandria): results | Egy Basketball
+- `en/p/t-alex-el-montasser.html` (75→51)
+  - old: El Montasser (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: El Montasser (Alexandria): results | Egy Basketball
+- `en/p/t-alex-el-muslimeen.html` (75→51)
+  - old: El Muslimeen (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: El Muslimeen (Alexandria): results | Egy Basketball
+- `en/p/t-alex-el-nubi-el-aam.html` (77→53)
+  - old: El Nubi El Aam (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: El Nubi El Aam (Alexandria): results | Egy Basketball
+- `en/p/t-alex-el-seid.html` (70→60)
+  - old: El Seid (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: El Seid (Alexandria): results and standings | Egy Basketball
+- `en/p/t-alex-el-yakhet.html` (72→48)
+  - old: El Yakhet (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: El Yakhet (Alexandria): results | Egy Basketball
+- `en/p/t-alex-ittihad.html` (70→60)
+  - old: Ittihad (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Ittihad (Alexandria): results and standings | Egy Basketball
+- `en/p/t-alex-m-sh-anfoushi.html` (77→53)
+  - old: M.Sh. Anfoushi (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: M.Sh. Anfoushi (Alexandria): results | Egy Basketball
+- `en/p/t-alex-m-sh-el-haramein.html` (80→56)
+  - old: M.Sh. El Haramein (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: M.Sh. El Haramein (Alexandria): results | Egy Basketball
+- `en/p/t-alex-m-sh-el-maamoura.html` (80→56)
+  - old: M.Sh. El Maamoura (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: M.Sh. El Maamoura (Alexandria): results | Egy Basketball
+- `en/p/t-alex-m-sh-el-obour.html` (77→53)
+  - old: M.Sh. El Obour (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: M.Sh. El Obour (Alexandria): results | Egy Basketball
+- `en/p/t-alex-m-sh-el-shalalat.html` (80→56)
+  - old: M.Sh. El Shalalat (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: M.Sh. El Shalalat (Alexandria): results | Egy Basketball
+- `en/p/t-alex-m-sh-smouha.html` (75→51)
+  - old: M.Sh. Smouha (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: M.Sh. Smouha (Alexandria): results | Egy Basketball
+- `en/p/t-alex-nogoum-el-nasr-a.html` (66→56)
+  - old: Nogoum El Nasr A: results, fixtures and standings | Egy Basketball
+  - new: Nogoum El Nasr A: results and standings | Egy Basketball
+- `en/p/t-alex-nogoum-el-nasr-b.html` (66→56)
+  - old: Nogoum El Nasr B: results, fixtures and standings | Egy Basketball
+  - new: Nogoum El Nasr B: results and standings | Egy Basketball
+- `en/p/t-alex-nogoum-el-nasr.html` (77→53)
+  - old: Nogoum El Nasr (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Nogoum El Nasr (Alexandria): results | Egy Basketball
+- `en/p/t-alex-olympi.html` (69→59)
+  - old: Olympi (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Olympi (Alexandria): results and standings | Egy Basketball
+- `en/p/t-alex-raya.html` (67→57)
+  - old: Raya (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Raya (Alexandria): results and standings | Egy Basketball
+- `en/p/t-alex-rio.html` (66→56)
+  - old: Rio (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Rio (Alexandria): results and standings | Egy Basketball
+- `en/p/t-alex-saint-mark.html` (73→49)
+  - old: Saint Mark (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Saint Mark (Alexandria): results | Egy Basketball
+- `en/p/t-alex-shubban-muslimeen.html` (80→56)
+  - old: Shubban Muslimeen (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Shubban Muslimeen (Alexandria): results | Egy Basketball
+- `en/p/t-alex-smouha.html` (69→59)
+  - old: Smouha (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Smouha (Alexandria): results and standings | Egy Basketball
+- `en/p/t-alex-sporting.html` (71→60)
+  - old: Sporting (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Sporting (Alexandria): results and fixtures | Egy Basketball
+- `en/p/t-alex-tarbeya-riyadia.html` (78→54)
+  - old: Tarbeya Riyadia (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Tarbeya Riyadia (Alexandria): results | Egy Basketball
+- `en/p/t-alex-thomas-el-nubi.html` (77→53)
+  - old: Thomas El Nubi (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Thomas El Nubi (Alexandria): results | Egy Basketball
+- `en/p/t-alex-tram.html` (67→57)
+  - old: Tram (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Tram (Alexandria): results and standings | Egy Basketball
+- `en/p/t-alex-wadi-degla.html` (73→49)
+  - old: Wadi Degla (Alexandria): results, fixtures and standings | Egy Basketball
+  - new: Wadi Degla (Alexandria): results | Egy Basketball
+- `en/p/t-arab-contractors-a.html` (70→60)
+  - old: Arab Contractors (A): results, fixtures and standings | Egy Basketball
+  - new: Arab Contractors (A): results and standings | Egy Basketball
+- `en/p/t-arab-contractors-b.html` (70→60)
+  - old: Arab Contractors (B): results, fixtures and standings | Egy Basketball
+  - new: Arab Contractors (B): results and standings | Egy Basketball
+- `en/p/t-arab-contractors.html` (66→56)
+  - old: Arab Contractors: results, fixtures and standings | Egy Basketball
+  - new: Arab Contractors: results and standings | Egy Basketball
+- `en/p/t-assiut-sporting-2.html` (69→59)
+  - old: Assiut Sporting (2): results, fixtures and standings | Egy Basketball
+  - new: Assiut Sporting (2): results and standings | Egy Basketball
+- `en/p/t-baladeyet-el-mahalla.html` (70→60)
+  - old: Baladeyet El Mahalla: results, fixtures and standings | Egy Basketball
+  - new: Baladeyet El Mahalla: results and standings | Egy Basketball
+- `en/p/t-bhr-dam.html` (82→58)
+  - old: Damanhour Games - Beheira Region: results, fixtures and standings | Egy Basketball
+  - new: Damanhour Games - Beheira Region: results | Egy Basketball
+- `en/p/t-bhr-hommos.html` (83→59)
+  - old: M.Sh. Abu Hommos - Beheira Region: results, fixtures and standings | Egy Basketball
+  - new: M.Sh. Abu Hommos - Beheira Region: results | Egy Basketball
+- `en/p/t-bhr-horreya.html` (80→56)
+  - old: M.Sh. Horreya - Beheira Region: results, fixtures and standings | Egy Basketball
+  - new: M.Sh. Horreya - Beheira Region: results | Egy Basketball
+- `en/p/t-bhr-nasr.html` (77→53)
+  - old: M.Sh. Nasr - Beheira Region: results, fixtures and standings | Egy Basketball
+  - new: M.Sh. Nasr - Beheira Region: results | Egy Basketball
+- `en/p/t-bhr-rashid.html` (79→55)
+  - old: M.Sh. Rashid - Beheira Region: results, fixtures and standings | Egy Basketball
+  - new: M.Sh. Rashid - Beheira Region: results | Egy Basketball
+- `en/p/t-bhr-raya.html` (71→60)
+  - old: Raya - Beheira Region: results, fixtures and standings | Egy Basketball
+  - new: Raya - Beheira Region: results and fixtures | Egy Basketball
+- `en/p/t-city-club-beni-suef.html` (69→59)
+  - old: City Club Beni Suef: results, fixtures and standings | Egy Basketball
+  - new: City Club Beni Suef: results and standings | Egy Basketball
+- `en/p/t-city-club-shorouk.html` (67→57)
+  - old: City Club Shorouk: results, fixtures and standings | Egy Basketball
+  - new: City Club Shorouk: results and standings | Egy Basketball
+- `en/p/t-desouk-youth-center.html` (69→59)
+  - old: Desouk Youth Center: results, fixtures and standings | Egy Basketball
+  - new: Desouk Youth Center: results and standings | Egy Basketball
+- `en/p/t-el-entag-el-harby-a.html` (71→60)
+  - old: El Entag El Harby (A): results, fixtures and standings | Egy Basketball
+  - new: El Entag El Harby (A): results and fixtures | Egy Basketball
+- `en/p/t-el-entag-el-harby-b.html` (71→60)
+  - old: El Entag El Harby (B): results, fixtures and standings | Egy Basketball
+  - new: El Entag El Harby (B): results and fixtures | Egy Basketball
+- `en/p/t-el-entag-el-harby.html` (67→57)
+  - old: El Entag El Harby: results, fixtures and standings | Egy Basketball
+  - new: El Entag El Harby: results and standings | Egy Basketball
+- `en/p/t-el-qahera-el-gedida-a.html` (73→49)
+  - old: El Qahera El Gedida (A): results, fixtures and standings | Egy Basketball
+  - new: El Qahera El Gedida (A): results | Egy Basketball
+- `en/p/t-el-qahera-el-gedida-b.html` (73→49)
+  - old: El Qahera El Gedida (B): results, fixtures and standings | Egy Basketball
+  - new: El Qahera El Gedida (B): results | Egy Basketball
+- `en/p/t-el-qahera-el-gedida.html` (69→59)
+  - old: El Qahera El Gedida: results, fixtures and standings | Egy Basketball
+  - new: El Qahera El Gedida: results and standings | Egy Basketball
+- `en/p/t-el-sekka-el-hadid-a.html` (71→60)
+  - old: El Sekka El Hadid (A): results, fixtures and standings | Egy Basketball
+  - new: El Sekka El Hadid (A): results and fixtures | Egy Basketball
+- `en/p/t-el-sekka-el-hadid-el-sekka-el-hadid.html` (67→57)
+  - old: El Sekka El Hadid: results, fixtures and standings | Egy Basketball
+  - new: El Sekka El Hadid: results and standings | Egy Basketball
+- `en/p/t-ghazl-el-mahalla.html` (66→56)
+  - old: Ghazl El Mahalla: results, fixtures and standings | Egy Basketball
+  - new: Ghazl El Mahalla: results and standings | Egy Basketball
+- `en/p/t-gz-6-october.html` (76→52)
+  - old: 6th of October - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: 6th of October - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-abu-el-hol.html` (72→48)
+  - old: Abu El Hol - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Abu El Hol - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-ahly-bank.html` (74→50)
+  - old: Al Ahly Bank - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Al Ahly Bank - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-elamiyeen.html` (74→50)
+  - old: Al Elamiyeen - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Al Elamiyeen - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-gezira-yc.html` (81→57)
+  - old: Gezira Youth Center - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Gezira Youth Center - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-hadayek-ahram.html` (78→54)
+  - old: Hadayek El Ahram - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Hadayek El Ahram - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-hawamdia-sugar.html` (76→52)
+  - old: Hawamdia Sugar - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Hawamdia Sugar - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-mina-sporting.html` (75→51)
+  - old: Mina Sporting - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Mina Sporting - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-misr-insurance.html` (76→52)
+  - old: Misr Insurance - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Misr Insurance - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-nadi-nadi.html` (74→50)
+  - old: Nadi El Nadi - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Nadi El Nadi - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-new-giza.html` (70→60)
+  - old: New Giza - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: New Giza - Giza Zone: results and standings | Egy Basketball
+- `en/p/t-gz-olympic-champion.html` (78→54)
+  - old: Olympic Champion - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Olympic Champion - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-pegasus.html` (69→59)
+  - old: Pegasus - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Pegasus - Giza Zone: results and standings | Egy Basketball
+- `en/p/t-gz-remo.html` (66→56)
+  - old: Remo - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Remo - Giza Zone: results and standings | Egy Basketball
+- `en/p/t-gz-sayd-dokki.html` (75→51)
+  - old: Sayd El Dokki - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Sayd El Dokki - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-sayd-october.html` (74→50)
+  - old: Sayd October - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Sayd October - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-sharqia-tobacco.html` (81→57)
+  - old: Sharqia for Tobacco - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Sharqia for Tobacco - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-sheikh-zayed.html` (74→50)
+  - old: Sheikh Zayed - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Sheikh Zayed - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-sodic.html` (67→57)
+  - old: Sodic - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Sodic - Giza Zone: results and standings | Egy Basketball
+- `en/p/t-gz-tawfiqiya.html` (74→50)
+  - old: El Tawfiqiya - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: El Tawfiqiya - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-tersana.html` (72→48)
+  - old: El Tersana - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: El Tersana - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-wadi-degla.html` (79→55)
+  - old: Wadi Degla (Giza) - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Wadi Degla (Giza) - Giza Zone: results | Egy Basketball
+- `en/p/t-gz-zamalek.html` (69→59)
+  - old: Zamalek - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Zamalek - Giza Zone: results and standings | Egy Basketball
+- `en/p/t-gz-zayed-united.html` (74→50)
+  - old: Zayed United - Giza Zone: results, fixtures and standings | Egy Basketball
+  - new: Zayed United - Giza Zone: results | Egy Basketball
+- `en/p/t-hadayek-el-ahram.html` (66→56)
+  - old: Hadayek El Ahram: results, fixtures and standings | Egy Basketball
+  - new: Hadayek El Ahram: results and standings | Egy Basketball
+- `en/p/t-haramain-youth-center.html` (71→60)
+  - old: Haramain Youth Center: results, fixtures and standings | Egy Basketball
+  - new: Haramain Youth Center: results and fixtures | Egy Basketball
+- `en/p/t-hay-qebly-youth-center.html` (72→48)
+  - old: Hay Qebly Youth Center: results, fixtures and standings | Egy Basketball
+  - new: Hay Qebly Youth Center: results | Egy Basketball
+- `en/p/t-heliopolis-a-2.html` (68→58)
+  - old: Heliopolis (A) (2): results, fixtures and standings | Egy Basketball
+  - new: Heliopolis (A) (2): results and standings | Egy Basketball
+- `en/p/t-heliopolis-b-2.html` (68→58)
+  - old: Heliopolis (B) (2): results, fixtures and standings | Egy Basketball
+  - new: Heliopolis (B) (2): results and standings | Egy Basketball
+- `en/p/t-heliopolis-shorouk-a-2.html` (76→52)
+  - old: Heliopolis Shorouk (A) (2): results, fixtures and standings | Egy Basketball
+  - new: Heliopolis Shorouk (A) (2): results | Egy Basketball
+- `en/p/t-heliopolis-shorouk-a.html` (72→48)
+  - old: Heliopolis Shorouk (A): results, fixtures and standings | Egy Basketball
+  - new: Heliopolis Shorouk (A): results | Egy Basketball
+- `en/p/t-heliopolis-shorouk-b-2.html` (76→52)
+  - old: Heliopolis Shorouk (B) (2): results, fixtures and standings | Egy Basketball
+  - new: Heliopolis Shorouk (B) (2): results | Egy Basketball
+- `en/p/t-heliopolis-shorouk-b.html` (72→48)
+  - old: Heliopolis Shorouk (B): results, fixtures and standings | Egy Basketball
+  - new: Heliopolis Shorouk (B): results | Egy Basketball
+- `en/p/t-heliopolis-shorouk.html` (70→60)
+  - old: Heliopolis (Shorouk): results, fixtures and standings | Egy Basketball
+  - new: Heliopolis (Shorouk): results and standings | Egy Basketball
+- `en/p/t-horreya-youth-center.html` (70→60)
+  - old: Horreya Youth Center: results, fixtures and standings | Egy Basketball
+  - new: Horreya Youth Center: results and standings | Egy Basketball
+- `en/p/t-ittihad-alexandria.html` (68→58)
+  - old: Ittihad Alexandria: results, fixtures and standings | Egy Basketball
+  - new: Ittihad Alexandria: results and standings | Egy Basketball
+- `en/p/t-ittihad-el-shorta.html` (67→57)
+  - old: Ittihad El Shorta: results, fixtures and standings | Egy Basketball
+  - new: Ittihad El Shorta: results and standings | Egy Basketball
+- `en/p/t-kafr-el-sheikh-2.html` (68→58)
+  - old: Kafr El Sheikh (2): results, fixtures and standings | Egy Basketball
+  - new: Kafr El Sheikh (2): results and standings | Egy Basketball
+- `en/p/t-katameya-petrosport.html` (69→59)
+  - old: Katameya Petrosport: results, fixtures and standings | Egy Basketball
+  - new: Katameya Petrosport: results and standings | Egy Basketball
+- `en/p/t-madinet-nasr-b.html` (66→56)
+  - old: Madinet Nasr (B): results, fixtures and standings | Egy Basketball
+  - new: Madinet Nasr (B): results and standings | Egy Basketball
+- `en/p/t-markaz-shabab-al-haramain.html` (75→51)
+  - old: Markaz Shabab Al Haramain: results, fixtures and standings | Egy Basketball
+  - new: Markaz Shabab Al Haramain: results | Egy Basketball
+- `en/p/t-markaz-shabab-el-gezira.html` (73→49)
+  - old: Markaz Shabab El Gezira: results, fixtures and standings | Egy Basketball
+  - new: Markaz Shabab El Gezira: results | Egy Basketball
+- `en/p/t-markaz-shabab-el-qahera-el-gedida.html` (83→59)
+  - old: Markaz Shabab El Qahera El Gedida: results, fixtures and standings | Egy Basketball
+  - new: Markaz Shabab El Qahera El Gedida: results | Egy Basketball
+- `en/p/t-markaz-shabab-el-shamarka.html` (75→51)
+  - old: Markaz Shabab El Shamarka: results, fixtures and standings | Egy Basketball
+  - new: Markaz Shabab El Shamarka: results | Egy Basketball
+- `en/p/t-markaz-shabab-el-tagamoa-el-awal-2.html` (86→53)
+  - old: Markaz Shabab El Tagamoa El Awal (2): results, fixtures and standings | Egy Basketball
+  - new: Markaz Shabab El Tagamoa El Awal (2) | Egy Basketball
+- `en/p/t-markaz-shabab-el-tagamoa-el-awal-a.html` (86→53)
+  - old: Markaz Shabab El Tagamoa El Awal (A): results, fixtures and standings | Egy Basketball
+  - new: Markaz Shabab El Tagamoa El Awal (A) | Egy Basketball
+- `en/p/t-markaz-shabab-el-tagamoa-el-awal-b.html` (86→53)
+  - old: Markaz Shabab El Tagamoa El Awal (B): results, fixtures and standings | Egy Basketball
+  - new: Markaz Shabab El Tagamoa El Awal (B) | Egy Basketball
+- `en/p/t-markaz-shabab-el-tagamoa-el-awal.html` (82→58)
+  - old: Markaz Shabab El Tagamoa El Awal: results, fixtures and standings | Egy Basketball
+  - new: Markaz Shabab El Tagamoa El Awal: results | Egy Basketball
+- `en/p/t-markaz-shabab-manshiet-el-tahrir.html` (82→58)
+  - old: Markaz Shabab Manshiet El Tahrir: results, fixtures and standings | Egy Basketball
+  - new: Markaz Shabab Manshiet El Tahrir: results | Egy Basketball
+- `en/p/t-markaz-shabab-saqr-quraish.html` (76→52)
+  - old: Markaz Shabab Saqr Quraish: results, fixtures and standings | Egy Basketball
+  - new: Markaz Shabab Saqr Quraish: results | Egy Basketball
+- `en/p/t-nasr-youth-center.html` (67→57)
+  - old: Nasr Youth Center: results, fixtures and standings | Egy Basketball
+  - new: Nasr Youth Center: results and standings | Egy Basketball
+- `en/p/t-obour-youth-center.html` (68→58)
+  - old: Obour Youth Center: results, fixtures and standings | Egy Basketball
+  - new: Obour Youth Center: results and standings | Egy Basketball
+- `en/p/t-olympic-champion.html` (66→56)
+  - old: Olympic Champion: results, fixtures and standings | Egy Basketball
+  - new: Olympic Champion: results and standings | Egy Basketball
+- `en/p/t-ps-kabsy.html` (72→48)
+  - old: Kabsy - Port Said Zone: results, fixtures and standings | Egy Basketball
+  - new: Kabsy - Port Said Zone: results | Egy Basketball
+- `en/p/t-ps-mashrou.html` (77→53)
+  - old: Al Mashrou - Port Said Zone: results, fixtures and standings | Egy Basketball
+  - new: Al Mashrou - Port Said Zone: results | Egy Basketball
+- `en/p/t-ps-merreikh.html` (78→54)
+  - old: Al Merreikh - Port Said Zone: results, fixtures and standings | Egy Basketball
+  - new: Al Merreikh - Port Said Zone: results | Egy Basketball
+- `en/p/t-ps-mostaqbal.html` (79→55)
+  - old: Al Mostaqbal - Port Said Zone: results, fixtures and standings | Egy Basketball
+  - new: Al Mostaqbal - Port Said Zone: results | Egy Basketball
+- `en/p/t-ps-ramses.html` (73→49)
+  - old: Ramses - Port Said Zone: results, fixtures and standings | Egy Basketball
+  - new: Ramses - Port Said Zone: results | Egy Basketball
+- `en/p/t-ps-shabaan.html` (77→53)
+  - old: Al Shabaan - Port Said Zone: results, fixtures and standings | Egy Basketball
+  - new: Al Shabaan - Port Said Zone: results | Egy Basketball
+- `en/p/t-ps-tagdeef.html` (77→53)
+  - old: Al Tagdeef - Port Said Zone: results, fixtures and standings | Egy Basketball
+  - new: Al Tagdeef - Port Said Zone: results | Egy Basketball
+- `en/p/t-sayd-el-katameya-2.html` (70→60)
+  - old: Sayd El Katameya (2): results, fixtures and standings | Egy Basketball
+  - new: Sayd El Katameya (2): results and standings | Egy Basketball
+- `en/p/t-sayd-el-katameya.html` (66→56)
+  - old: Sayd El Katameya: results, fixtures and standings | Egy Basketball
+  - new: Sayd El Katameya: results and standings | Egy Basketball
+- `en/p/t-shq-abukebir.html` (74→50)
+  - old: Abu Kebir - Sharqia Zone: results, fixtures and standings | Egy Basketball
+  - new: Abu Kebir - Sharqia Zone: results | Egy Basketball
+- `en/p/t-shq-bahary.html` (77→53)
+  - old: M.Sh. Bahary - Sharqia Zone: results, fixtures and standings | Egy Basketball
+  - new: M.Sh. Bahary - Sharqia Zone: results | Egy Basketball
+- `en/p/t-shq-belbeis.html` (72→48)
+  - old: Belbeis - Sharqia Zone: results, fixtures and standings | Egy Basketball
+  - new: Belbeis - Sharqia Zone: results | Egy Basketball
+- `en/p/t-shq-fakous.html` (79→55)
+  - old: M.Sh.T. Fakous - Sharqia Zone: results, fixtures and standings | Egy Basketball
+  - new: M.Sh.T. Fakous - Sharqia Zone: results | Egy Basketball
+- `en/p/t-shq-ghar-hira.html` (74→50)
+  - old: Ghar Hira - Sharqia Zone: results, fixtures and standings | Egy Basketball
+  - new: Ghar Hira - Sharqia Zone: results | Egy Basketball
+- `en/p/t-shq-ibrahimia.html` (77→53)
+  - old: Al Ibrahimia - Sharqia Zone: results, fixtures and standings | Egy Basketball
+  - new: Al Ibrahimia - Sharqia Zone: results | Egy Basketball
+- `en/p/t-shq-m-abukebir.html` (80→56)
+  - old: M.Sh. Abu Kebir - Sharqia Zone: results, fixtures and standings | Egy Basketball
+  - new: M.Sh. Abu Kebir - Sharqia Zone: results | Egy Basketball
+- `en/p/t-shq-nasser.html` (79→55)
+  - old: M.Sh.T. Nasser - Sharqia Zone: results, fixtures and standings | Egy Basketball
+  - new: M.Sh.T. Nasser - Sharqia Zone: results | Egy Basketball
+- `en/p/t-shq-rowad.html` (73→49)
+  - old: Al Rowad - Sharqia Zone: results, fixtures and standings | Egy Basketball
+  - new: Al Rowad - Sharqia Zone: results | Egy Basketball
+- `en/p/t-shq-safwa.html` (83→59)
+  - old: Al Safwa (Sharqia) - Sharqia Zone: results, fixtures and standings | Egy Basketball
+  - new: Al Safwa (Sharqia) - Sharqia Zone: results | Egy Basketball
+- `en/p/t-shq-sharqia.html` (75→51)
+  - old: Al Sharqia - Sharqia Zone: results, fixtures and standings | Egy Basketball
+  - new: Al Sharqia - Sharqia Zone: results | Egy Basketball
+- `en/p/t-shq-zagazig-univ.html` (86→53)
+  - old: A. Zagazig University - Sharqia Zone: results, fixtures and standings | Egy Basketball
+  - new: A. Zagazig University - Sharqia Zone | Egy Basketball
+- `en/p/t-sidi-abdel-rahim.html` (66→56)
+  - old: Sidi Abdel Rahim: results, fixtures and standings | Egy Basketball
+  - new: Sidi Abdel Rahim: results and standings | Egy Basketball
+- `en/p/t-tagamoa-heights-a.html` (69→59)
+  - old: Tagamoa Heights (A): results, fixtures and standings | Egy Basketball
+  - new: Tagamoa Heights (A): results and standings | Egy Basketball
+- `en/p/t-tagamoa-heights-b.html` (69→59)
+  - old: Tagamoa Heights (B): results, fixtures and standings | Egy Basketball
+  - new: Tagamoa Heights (B): results and standings | Egy Basketball
+- `en/p/t-talaea-el-gaish-b.html` (69→59)
+  - old: Talaea El Gaish (B): results, fixtures and standings | Egy Basketball
+  - new: Talaea El Gaish (B): results and standings | Egy Basketball
+- `en/p/t-telecom-egypt-b.html` (67→57)
+  - old: Telecom Egypt (B): results, fixtures and standings | Egy Basketball
+  - new: Telecom Egypt (B): results and standings | Egy Basketball
+- `en/p/t-wadi-degla-el-nakheel.html` (73→49)
+  - old: Wadi Degla (El Nakheel): results, fixtures and standings | Egy Basketball
+  - new: Wadi Degla (El Nakheel): results | Egy Basketball
+- `en/p/t-wadi-degla-lotus-2.html` (72→48)
+  - old: Wadi Degla (Lotus) (2): results, fixtures and standings | Egy Basketball
+  - new: Wadi Degla (Lotus) (2): results | Egy Basketball
+- `en/p/t-wadi-degla-lotus-3.html` (72→48)
+  - old: Wadi Degla (Lotus) (3): results, fixtures and standings | Egy Basketball
+  - new: Wadi Degla (Lotus) (3): results | Egy Basketball
+- `en/p/t-wadi-degla-lotus.html` (68→58)
+  - old: Wadi Degla (Lotus): results, fixtures and standings | Egy Basketball
+  - new: Wadi Degla (Lotus): results and standings | Egy Basketball
+- `en/p/t-wadi-degla-maadi.html` (68→58)
+  - old: Wadi Degla (Maadi): results, fixtures and standings | Egy Basketball
+  - new: Wadi Degla (Maadi): results and standings | Egy Basketball
+- `en/p/t-wadi-degla-sheraton.html` (71→60)
+  - old: Wadi Degla (Sheraton): results, fixtures and standings | Egy Basketball
+  - new: Wadi Degla (Sheraton): results and fixtures | Egy Basketball
+- `en/p/t-zohour-el-tagamoa-2.html` (73→49)
+  - old: Zohour (El Tagamoa) (2): results, fixtures and standings | Egy Basketball
+  - new: Zohour (El Tagamoa) (2): results | Egy Basketball
+- `en/p/t-zohour-el-tagamoa.html` (69→59)
+  - old: Zohour (El Tagamoa): results, fixtures and standings | Egy Basketball
+  - new: Zohour (El Tagamoa): results and standings | Egy Basketball
+- `en/p/t-zohour-tagamoa.html` (66→56)
+  - old: Zohour (Tagamoa): results, fixtures and standings | Egy Basketball
+  - new: Zohour (Tagamoa): results and standings | Egy Basketball
