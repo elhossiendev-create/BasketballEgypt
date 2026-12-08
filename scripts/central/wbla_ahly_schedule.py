@@ -1,0 +1,114 @@
+# -*- coding: utf-8 -*-
+"""WBLA 2026: Al Ahly match-schedule page.
+/p/wbla-2026-ahly-women-basketball-schedule.html — metadata supplied by the owner (8 Dec 2026).
+The official timetable is not published: every date/time slot says «يُعلن قريبًا», nothing invented.
+Idempotent. Usage: wbla_ahly_schedule.py ROOT
+"""
+import sys, re, html, json, datetime
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm'
+sys.argv = [sys.argv[0], ROOT]
+src = open('/tmp/central/news_pages.py', encoding='utf8').read()
+exec(src[:src.index("items=c.execute")])
+E = html.escape
+
+SLUG = 'wbla-2026-ahly-women-basketball-schedule.html'
+U = 'https://egybasketball.com/p/' + SLUG
+HUB = 'wbla-2026.html'
+IMG = 'ahly-wbla-2026-schedule.jpg'
+T = 'جدول مباريات الأهلي في بطولة إفريقيا لكرة السلة سيدات 2026 | WBLA'
+H1 = 'جدول مباريات الأهلي في بطولة إفريقيا لكرة السلة سيدات 2026'
+D = ('جدول مباريات الأهلي في بطولة إفريقيا للأندية لكرة السلة سيدات 2026 WBLA، التي يستضيفها النادي الأهلي '
+     'في صالة الجزيرة بالقاهرة، بمشاركة الأهلي حامل اللقب وممثل مصر الوحيد في البطولة.')
+KW = ('بطولة إفريقيا لكرة السلة سيدات 2026, جدول مباريات الأهلي, جدول WBLA 2026, مباريات الأهلي سيدات, '
+      'مواعيد مباريات الأهلي في إفريقيا, بطولة إفريقيا للأندية, كرة السلة المصرية, صالة الجزيرة, '
+      'الأهلي حامل اللقب, WBLA 2026 schedule')
+ALT = 'جدول مباريات الأهلي في بطولة إفريقيا لكرة السلة سيدات 2026'
+CAP = 'جدول مباريات الأهلي في بطولة إفريقيا للأندية لكرة السلة سيدات 2026'
+SC = 'color:#E8590C;font-weight:700'
+A = lambda u, t: '<a href="%s" style="%s">%s</a>' % (u, SC, t)
+
+TBD = '<span style="color:#8a6d3b;background:#FFF4E8;border:1px solid #f2d9bf;border-radius:6px;padding:1px 6px">يُعلن قريبًا</span>'
+
+grp = c.execute("""select g.name_ar, t.name_ar, coalesce(cl.governorate,'')
+from groups g join stages s on s.id=g.stage_id join tournaments tr on tr.id=s.tournament_id
+join group_teams gt on gt.group_id=g.id join teams t on t.id=gt.team_id
+left join clubs cl on cl.id=t.club_id
+where tr.name_ar like '%WBLA%' order by g.ordinal, gt.rowid""").fetchall()
+ahly_group = [g for g, n, k in grp if 'الأهلي' in n]
+ahly_group = ahly_group[0] if ahly_group else ''
+opps = [n for g, n, k in grp if g == ahly_group and 'الأهلي' not in n]
+
+sched = ('<table style="width:100%%;border-collapse:collapse;margin:8px 0">'
+         '<thead><tr><th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">المباراة</th>'
+         '<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">التاريخ</th>'
+         '<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">التوقيت</th>'
+         '<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">الملعب</th></tr></thead><tbody>%s</tbody></table>') % ''.join(
+    '<tr><td style="padding:6px;border-bottom:1px solid #eee">الأهلي × %s</td>'
+    '<td style="padding:6px;border-bottom:1px solid #eee">%s</td>'
+    '<td style="padding:6px;border-bottom:1px solid #eee">%s</td>'
+    '<td style="padding:6px;border-bottom:1px solid #eee">%s</td></tr>' % (E(n), TBD, TBD, TBD) for n in opps)
+
+gtb = ('<table style="width:100%%;border-collapse:collapse;margin:8px 0">'
+       '<thead><tr><th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">الفريق</th>'
+       '<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">البلد</th></tr></thead><tbody>%s</tbody></table>') % ''.join(
+    '<tr><td style="padding:6px;border-bottom:1px solid #eee">%s</td>'
+    '<td style="padding:6px;border-bottom:1px solid #eee">%s</td></tr>' % (E(n), E(k)) for g, n, k in grp if g == ahly_group)
+
+EMPTY = lambda t: '<p style="background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px">%s</p>' % t
+
+imgh = ('<img src="../img/%s" width="1200" height="630" alt="%s">' % (IMG, E(ALT)))
+body = ('<p class="cap" style="font-size:.9em;color:#555;margin:4px 0 12px">%s</p>' % E(CAP) +
+        '<p>الأهلي هو مستضيف بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) وحامل اللقب وممثل مصر الوحيد فيها، '
+        'ويلعب في %s. البطولة تُقام في صالة الأهلي بالجزيرة بالقاهرة في الفترة من 11 إلى 20 ديسمبر 2026، '
+        'والمجموعات أُعلنت في قرعة أبيدجان ونشرتها كورة بلس في 8 ديسمبر 2026. '
+        'الصفحة المركزية للبطولة: %s.</p>' % (E(ahly_group or 'المجموعة الأولى'), A(HUB, 'WBLA 2026 على الموقع')) +
+        '<h2>جدول مباريات الأهلي في البطولة</h2>' + sched +
+        EMPTY('الاتحاد الدولي لكرة السلة (فيبا) لسه ما نشرش مواعيد مباريات البطولة، وصفحة البطولة الرسمية عنده ما فيهاش جدول. '
+              'أول ما يُعلن الجدول رسميًا نكتب هنا التاريخ والتوقيت والملعب لكل مباراة، من غير أي تخمين.') +
+        '<h2>مجموعة الأهلي</h2>' + gtb +
+        '<p class="src" style="font-size:.85em;color:#555">نتائج قرعة 8 ديسمبر 2026 في أبيدجان (كورة بلس). '
+        'نظام البطولة: 3 مجموعات من 4 فرق، دوري من دور واحد، وأول وثاني كل مجموعة وأفضل فريقين من أصحاب المركز الثالث إلى ربع النهائي (فيبا).</p>'
+        '<h2>الأهلي في البطولة</h2><p>الأهلي بيلعب على أرضه في صالته بالجزيرة، ووصل للبطولة بصفته المستضيف وحامل اللقب. '
+        'كل أخبار البطولة ونتائجها وترتيب المجموعات بتتحدث أول بأول على %s.</p>' % A(HUB, 'صفحة البطولة المركزية') +
+        '<h2>روابط سريعة</h2><p>' + '، '.join([A(HUB, 'بطولة إفريقيا للأندية لكرة السلة سيدات 2026'),
+                                              A('news-wbla-2026-draw-groups.html', 'قرعة البطولة ومجموعاتها'),
+                                              A('news-wbla-2026-cairo-ahly-host.html', 'القاهرة تستضيف البطولة'),
+                                              A('club-al-ahly-club.html', 'النادي الأهلي'),
+                                              A('news.html', 'الأخبار')]) + '.</p>' +
+        '<p class="dt">إعداد: الحسين محمود محمد</p>'
+        '<p class="src">المصادر: <a href="https://koraplus.com/article/140347" rel="noopener nofollow">كورة بلس — القرعة والمجموعات (8 ديسمبر 2026)</a>، '
+        '<a href="https://koraplus.com/article/139752/" rel="noopener nofollow">كورة بلس — الفرق المشاركة</a>، '
+        '<a href="https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/competition-system" rel="noopener nofollow">فيبا — نظام البطولة والمواعيد</a>.</p>')
+
+today = datetime.date.today().isoformat()
+jl = json.dumps([{"@context": "https://schema.org", "@type": "WebPage", "name": T, "description": D, "url": U,
+                  "inLanguage": "ar-EG", "dateModified": today,
+                  "publisher": {"@type": "Organization", "name": "Egy Basketball", "url": "https://egybasketball.com/"}},
+                 {"@context": "https://schema.org", "@type": "SportsEvent", "name": "بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA 2026)",
+                  "sport": "Basketball", "startDate": "2026-12-11", "endDate": "2026-12-20",
+                  "location": {"@type": "Place", "name": "صالة الأهلي بالجزيرة", "address": {"@type": "PostalAddress", "addressLocality": "القاهرة", "addressCountry": "EG"}},
+                  "competitor": [{"@type": "SportsTeam", "name": "الأهلي"}]}], ensure_ascii=False)
+
+pg = mk(SLUG, T, D, '<div class="nw">%s</div>' % (imgh + body), IMG, 1200, 630, None, jl, today)
+pg = re.sub(r'<title>.*?</title>', '<title>%s</title>' % E(T), pg, count=1, flags=re.S)
+crumbs = ('<nav class="crumbs" aria-label="مسار التنقل"><a href="https://egybasketball.com/index.html">الرئيسية</a> ← '
+          '<a href="https://egybasketball.com/p/tournaments.html">البطولات</a> ← '
+          '<a href="%s">WBLA 2026</a> ← <span>جدول مباريات الأهلي</span></nav>' % HUB)
+pg = pg.replace("<h1 class='post-title entry-title'>", crumbs + "<h1 class='post-title entry-title'>", 1)
+pg = re.sub(r"(<h1 class='post-title entry-title'>)(.*?)(</h1>)", lambda m: m.group(1) + E(H1) + m.group(3), pg, count=1, flags=re.S)
+pg = re.sub(r'<meta data-seo="1"[^>]*>|<link data-seo="1"[^>]*>', '', pg).replace('<!--seo-custom-->', '')
+pg = re.sub(r"<meta[^>]*(?:property=['\"]og:(?:title|description|type|url|locale)['\"]|name=['\"]twitter:(?:title|description)['\"]|name=['\"]description['\"])[^>]*>", '', pg)
+tag = ('<!--seo-custom--><link data-seo="1" rel="canonical" href="%s">'
+       '<meta data-seo="1" name="description" content="%s">'
+       '<meta data-seo="1" name="keywords" content="%s">'
+       '<meta data-seo="1" property="og:title" content="%s"><meta data-seo="1" property="og:description" content="%s">'
+       '<meta data-seo="1" property="og:type" content="article"><meta data-seo="1" property="og:url" content="%s">'
+       '<meta data-seo="1" property="og:locale" content="ar_EG">'
+       '<meta data-seo="1" property="og:image" content="https://egybasketball.com/img/%s">'
+       '<meta data-seo="1" name="twitter:title" content="%s"><meta data-seo="1" name="twitter:description" content="%s">'
+       '<meta data-seo="1" name="twitter:image" content="https://egybasketball.com/img/%s">') % (
+    U, E(D, True), E(KW, True), E(T, True), E(D, True), U, IMG, E(T, True), E(D, True), IMG)
+pg = pg.replace('</head>', tag + '</head>', 1)
+open(ROOT + '/p/' + SLUG, 'w', encoding='utf8').write(pg)
+print('ahly schedule page ok', len(pg), 'bytes; opponents:', '، '.join(opps))
