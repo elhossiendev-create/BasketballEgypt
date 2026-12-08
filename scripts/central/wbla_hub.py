@@ -63,6 +63,22 @@ sched = ('<table style="width:100%%;border-collapse:collapse;margin:8px 0"><thea
 
 imgh = '<img src="../img/%s" width="1200" height="675" alt="بطولة إفريقيا للأندية لكرة السلة سيدات 2026 والأهلي المصري المستضيف">' % IMG
 
+
+CLUBS = json.load(open('/tmp/gm/scripts/central/wbla_clubs_i18n.json', encoding='utf8'))['clubs']
+_official = ('<h2>الفرق الـ12 — الأسماء الرسمية والروابط</h2>'
+             '<p style="font-size:.9em;color:#555">الاسم الرسمي زي ما فيبا بتكتبه، والكود، والبلد والمدينة. اضغط على اسم الفريق لصفحته.</p>'
+             '<table style="width:100%;border-collapse:collapse"><thead><tr>'
+             + ''.join('<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">%s</th>' % h for h in ('الفريق', 'الاسم الرسمي (فيبا)', 'الكود', 'البلد', 'المدينة')) +
+             '</tr></thead><tbody>')
+for _c in CLUBS:
+    _official += ('<tr><td style="padding:6px;border-bottom:1px solid #eee"><a href="wbla-club-%s.html">%s</a></td>'
+                  '<td style="padding:6px;border-bottom:1px solid #eee" dir="ltr">%s</td>'
+                  '<td style="padding:6px;border-bottom:1px solid #eee">%s</td>'
+                  '<td style="padding:6px;border-bottom:1px solid #eee">%s</td>'
+                  '<td style="padding:6px;border-bottom:1px solid #eee">%s</td></tr>') % (
+        _c['slug'], E(_c['ar']), E(_c['en']), E(_c['code']), E(_c['country_ar']), E(_c['city_ar']))
+_official += '</tbody></table>'
+
 body = ('<p class="cap" style="font-size:.9em;color:#555;margin:4px 0 12px">الأهلي يستضيف بطولة إفريقيا للأندية لكرة السلة سيدات 2026 بمشاركة 12 فريقًا (بطاقة تصميم من الموقع)</p>'
  '<p>تستضيف القاهرة بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA 2026) من 11 إلى 20 ديسمبر 2026، بحسب كورة بلس. الأهلي هو المستضيف وحامل اللقب. '
  'هذه الصفحة هي المركز الوحيد للبطولة على الموقع: المواعيد والجدول والنتائج وترتيب المجموعات والفرق ومشوار الأهلي والأخبار والصور، وكل خبر أو نتيجة أو فيديو عن البطولة بيرجع هنا. '
@@ -77,7 +93,7 @@ body = ('<p class="cap" style="font-size:.9em;color:#555;margin:4px 0 12px">ال
  '<h2>النتائج</h2>' + EMPTY('لا توجد نتائج بعد. تبدأ المباريات في 11 ديسمبر، ويُضاف هنا كل نتيجة موثقة أولًا بأول، وكل نتيجة ليها صفحة مباراة على الموقع.') +
  '<h2>ترتيب المجموعات</h2>' + gsec +
  EMPTY('ترتيب المجموعات بيبدأ يظهر بعد أول جولة من المباريات.') +
- '<h2>الفرق الـ12 المشاركة في WBLA 2026</h2>' + tt +
+ '<h2>الفرق الـ12 المشاركة في WBLA 2026</h2>' + tt + _official +
  '<h2>نظام البطولة</h2><p>بحسب فيبا: 3 مجموعات من 4 فرق، وكل مجموعة دوري من دور واحد. يتأهل أول وثاني كل مجموعة وأفضل فريقين من أصحاب المركز الثالث إلى ربع النهائي، ثم نصف النهائي والنهائي، مع مباريات لتحديد المراكز من الثالث إلى الثاني عشر.</p>'
  '<h2>مشوار الأهلي في البطولة</h2><p>الأهلي في ' + E(ahly_group or 'المجموعة الأولى') + ' مع ' + '، '.join(E(n) for n in opps) +
  '. مبارياته الثلاثة في دور المجموعات، ومواعيدها، هنا: ' + A(AH, 'جدول مباريات الأهلي في بطولة إفريقيا لكرة السلة سيدات 2026') + '.</p>'
@@ -98,7 +114,8 @@ body = ('<p class="cap" style="font-size:.9em;color:#555;margin:4px 0 12px">ال
 
 page_body = '<div class="nw">%s%s</div>' % (imgh, body)
 today = datetime.date.today().isoformat()
-kw = ("بطولة إفريقيا للأندية لكرة السلة سيدات 2026, WBLA 2026, Women's Basketball League Africa 2026, FIBA WBLA 2026, الأهلي كرة سلة سيدات, الفرق المشاركة, قرعة البطولة, WBLA Cairo 2026, African Women's Club Championship")
+kw = ("بطولة إفريقيا للأندية لكرة السلة سيدات 2026, WBLA 2026, Women's Basketball League Africa 2026, FIBA WBLA 2026, الأهلي كرة سلة سيدات, الفرق المشاركة, قرعة البطولة, WBLA Cairo 2026, African Women's Club Championship, "
+      + ', '.join(x for _c in CLUBS for x in ([_c['en'], _c['code']] + _c['alt_en'] + _c['alt_ar'])))
 jl = json.dumps([{"@context": "https://schema.org", "@type": "WebPage", "name": T, "description": D, "url": U, "inLanguage": "ar-EG",
                   "dateModified": today, "publisher": {"@type": "Organization", "name": "Egy Basketball", "url": "https://egybasketball.com/"},
                   "about": {"@id": U + "#event"}},
