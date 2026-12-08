@@ -172,7 +172,7 @@ for _f,(_tid,_title) in FXPAGES.items():
     M.clear()
     for d,tm,ct,tn,ia,na,sla,ib,nb,slb,vn,st,vid,vmu,sca,scb,wo,agid,tname,mid,trn,sid,mno in c.execute("""select m.match_date,m.match_time,m.court,t.name_ar,m.team_a_id,ta.name_ar,m.slot_a,m.team_b_id,tb.name_ar,m.slot_b,v.name_ar,m.status,m.venue_id,v.map_url,m.score_a,m.score_b,m.is_walkover,t.age_group_id,t.name_ar,m.id,m.tournament_id,m.stage_id,m.notes
  from matches m join tournaments t on t.id=m.tournament_id left join teams ta on ta.id=m.team_a_id left join teams tb on tb.id=m.team_b_id left join venues v on v.id=m.venue_id where m.status!='cancelled' and m.tournament_id=? and (m.tournament_id!=10 or m.stage_id in (select id from stages where tournament_id=10 and name_ar like 'الدور النهائي%')) """,(_tid,)).fetchall():
-        add(d,tm,label_for(trn,sid),na or sla or 'غير متاح',TL.get(ROOT,trn,ia,slug.get(ia)),nb or slb or 'غير متاح',TL.get(ROOT,trn,ib,slug.get(ib)),(vn+(' - ملعب '+ct if ct else '')) if vn else vn,('x' if st=='cancelled' else st=='postponed'),vmu or PLACE.get(vid),None,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,(ia,ib),{'hl':('1' if mno=='hl' else None)},po=PO.get(mid))
+        add(d,tm,label_for(trn,sid),na or sla or 'غير متاح',TL.get(ROOT,trn,ia,slug.get(ia)),nb or slb or 'غير متاح',TL.get(ROOT,trn,ib,slug.get(ib)),(vn+(' - '+(ct if ct.startswith('ملعب') else 'ملعب '+ct) if ct else '')) if vn else vn,('x' if st=='cancelled' else st=='postponed'),vmu or PLACE.get(vid),None,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,(ia,ib),{'hl':('1' if mno=='hl' else None)},po=PO.get(mid))
     if not M: continue
     _days=sorted(M)
     _t0=TODAY
@@ -234,7 +234,7 @@ def build_minis(rid):
     ids=[t[0] for t in tl]
     for d,tm,ct,ia,na,sla,ib,nb,slb,vn,st,vid,vmu,mid,trn,sid in c.execute("select m.match_date,m.match_time,m.court,m.team_a_id,ta.name_ar,m.slot_a,m.team_b_id,tb.name_ar,m.slot_b,v.name_ar,m.status,m.venue_id,v.map_url,m.id,m.tournament_id,m.stage_id from matches m left join teams ta on ta.id=m.team_a_id left join teams tb on tb.id=m.team_b_id left join venues v on v.id=m.venue_id where m.status!='cancelled' and m.tournament_id in (%s) and m.match_date is not null"%','.join('?'*len(ids)),ids).fetchall():
         sc=(None,None,False) if st=='finished' else None
-        add(d,tm,label_for(trn,sid),na or sla or 'غير متاح',TL.get(ROOT,trn,ia,slug.get(ia)),nb or slb or 'غير متاح',TL.get(ROOT,trn,ib,slug.get(ib)),(vn+(' - ملعب '+ct if ct else '')) if vn else vn,('x' if st=='cancelled' else st=='postponed'),vmu or PLACE.get(vid),sc,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,(ia,ib),po=PO.get(mid))
+        add(d,tm,label_for(trn,sid),na or sla or 'غير متاح',TL.get(ROOT,trn,ia,slug.get(ia)),nb or slb or 'غير متاح',TL.get(ROOT,trn,ib,slug.get(ib)),(vn+(' - '+(ct if ct.startswith('ملعب') else 'ملعب '+ct) if ct else '')) if vn else vn,('x' if st=='cancelled' else st=='postponed'),vmu or PLACE.get(vid),sc,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,(ia,ib),po=PO.get(mid))
     global KR,ON
     if not M: return
     days=sorted(M);KR=[(datetime.date.fromisoformat(x)-TODAY).days for x in days];ON=next((k for k in KR if k>=0),KR[-1])
