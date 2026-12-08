@@ -37,6 +37,18 @@ def load_coaches(db_path='/tmp/central/multi_v3.db'):
             h=r[1] or 'كابتن'
             nm=r[0] if r[0].startswith(h) else h+' '+r[0]
             COACH[tid]=(('المدرب' if role=='مدرب' else role)+': '+nm,r[2])
+VENMAP={}  # venue name_ar -> map_url (venue_places through venue_alias; falls back to venues.map_url)
+def load_venue_maps(db_path='/tmp/central/multi_v3.db'):
+    import sqlite3 as _s
+    if VENMAP: return VENMAP
+    _c=_s.connect(db_path)
+    for name,url in _c.execute("""select v.name_ar, vp.map_url from venues v
+        join venue_alias va on va.venue_id=v.id join venue_places vp on vp.id=va.place_id
+        where coalesce(vp.map_url,'')<>''"""):
+        VENMAP.setdefault((name or '').strip(),url)
+    for name,url in _c.execute("select name_ar,map_url from venues where coalesce(map_url,'')<>''"):
+        VENMAP.setdefault((name or '').strip(),url)
+    return VENMAP
 def longdate(ds):
     d=datetime.date.fromisoformat(ds)
     if EN: return d.strftime('%A %-d %B %Y')
@@ -70,6 +82,9 @@ def card(label,ds,tm,a,pa,b,pb,venue=None,map_url=None,postponed=False,pref='p/'
         lab+=' | '+('<a href="%s">%s</a>'%(href,dl) if (href and comp_href) else dl)
     if href and not comp_href: lab='<a href="%s">%s</a>'%(href,lab)
     v=E(venue) if venue else 'يُعلن لاحقاً'
+    if venue and not map_url:
+        if not VENMAP: load_venue_maps()
+        map_url=VENMAP.get(venue.strip())
     if venue and map_url: v+=' <a class="mp" href="%s" target="_blank" rel="noopener">الموقع على الخريطة</a>'%E(map_url,quote=True)
     t=('<span class="pst">مؤجلة</span> | ' if postponed else '')+timetxt(tm)
     co=''
