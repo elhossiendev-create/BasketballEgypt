@@ -26,9 +26,10 @@ def results(ms):
             h+='<tr><td colspan="3" style="%s;padding:5px 8px;background:%s;color:#1B2A41;font-weight:800">%s</td></tr>'%(TD,PAL[k%3][0],lab)
         bg=PAL[k%3][1]
         if m['status']=='finished' and m['score_a'] is not None:
-            sc='<a class="tl" href="../../p/m-%d.html">%d - %d</a>'%(m['id'],m['score_a'],m['score_b'])+(' (انسحاب)' if m['is_walkover'] else '')
+            lbl='%d - %d'%(m['score_a'],m['score_b'])+(' (انسحاب)' if m['is_walkover'] else '')
+            sc='<a class="tl" href="../../p/m-%d.html">%s</a>'%(m['id'],lbl) if os.path.exists(ROOT+'/p/m-%d.html'%m['id']) else lbl
         elif m['status']=='postponed': sc='مؤجلة'
-        else: sc='<a class="tl" href="../../p/m-%d.html">لم تُلعب بعد</a>'%m['id']
+        else: sc=('<a class="tl" href="../../p/m-%d.html">لم تُلعب بعد</a>'%m['id']) if os.path.exists(ROOT+'/p/m-%d.html'%m['id']) else 'لم تُلعب بعد'
         h+='<tr><td style="%s;background:%s">%s</td><td style="%s;background:%s;text-align:center">%s</td><td style="%s;background:%s">%s</td></tr>'%(TD,bg,tl(m['team_a_id'],m['an']),TD,bg,sc,TD,bg,tl(m['team_b_id'],m['bn']))
     return h+'</tbody></table></div>'
 def standing(gid):
