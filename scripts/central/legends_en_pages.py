@@ -385,7 +385,8 @@ TR = {
    extra=[]),
 }
 
-TITLE = {'el-sayed-abdel-hamid-mobarak': 'El-Sayed Mobarak — Egypt basketball legend'}
+TITLE = {'el-sayed-abdel-hamid-mobarak': 'El-Sayed Mobarak — Egypt basketball legend',
+         'abdel-rahman-hafez-ismail': "Abdel Rahman Hafez Ismail: Egypt's 1949 top scorer"}
 
 LEDE = {'abdel-meguid-amir': 'Abdel Meguid Amir was one of the leading scorers for Egypt at the 1984 and 1988 Olympics.', 'mohamed-hamdi-osman': 'Mohamed Hamdi Osman played for Zamalek and for Egypt at the 1976 Montreal Olympics.', 'sayed-tewfik-el-sayed': 'Sayed Tewfik El-Sayed played for Gezira and for Egypt at the 1972 Munich Olympics.', 'mohamed-essam-khaled': 'Mohamed Essam Khaled played for Sporting and for Egypt at the 1972 Munich Olympics.', 'rami-ibrahim': 'Rami Ibrahim was an El Ittihad of Alexandria forward who played for Egypt at the 2014 World Championship.', 'essameldin-abou-el-nein': 'Essameldin Abou El-Nein played for El Ittihad of Alexandria and for Egypt at the 1984 Los Angeles Olympics.', 'awad-abdel-nabi': 'Awad Abdel Nabi played for Sporting and for Egypt at the 1972 and 1976 Olympics.', 'hany-moussa': 'Hany Moussa was an Al Ahly forward who played for Egypt at the 1988 Olympics and the 1994 World Championship.', 'raymond-sabounghi': 'Raymond Sabounghi played for Egypt at the 1952 Olympics and averaged 9.6 points at EuroBasket 1953.', 'ahmed-khalaf': 'Ahmed Khalaf, known as Bibo, averaged 17.0 points and 14.0 rebounds at the 2016 U17 World Cup.'}
 LEDE.update({
