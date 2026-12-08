@@ -589,7 +589,7 @@ def page(slug, d):
     hd = re.sub(r'(<meta[^>]*property=["\']og:url["\'][^>]*content=["\'])[^"\']*(["\'])', lambda m: m.group(1) + url + m.group(2), hd)
     hd = re.sub(r'(<meta[^>]*property=["\']og:locale["\'][^>]*content=["\'])[^"\']*(["\'])', lambda m: m.group(1) + 'en_US' + m.group(2), hd)
     hd = re.sub(r"<style>\.post-title\{[^}]*\}</style>\n?", "", hd)
-    hd = hd.replace('</head>', "<style>.post-title{display:block!important;float:none!important;clear:both!important;width:100%!important;font-size:1.45em;margin:0 0 14px;font-weight:700;line-height:1.5}</style>\n</head>", 1)
+    hd = hd.replace('</head>', "<style>.post-title{display:block!important;float:none!important;clear:both!important;width:100%!important;font-size:1.45em;margin:0 0 14px;font-weight:700;line-height:1.5}table.sup th,table.sup td{padding:7px 14px!important;vertical-align:top;text-align:left}table.sup th:first-child,table.sup td:first-child{white-space:nowrap;width:1%}</style>\n</head>", 1)
 
     rows = [('Name (English)', name), ('Name (Arabic)', d['name_ar']), ('Category and evidence', d['cat_en'])]
     tbl = "<table class='sup'><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody>" + ''.join(
