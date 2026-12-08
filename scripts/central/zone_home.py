@@ -103,7 +103,8 @@ for rid in only:
             for c in cols:
                 cell=[]
                 for t in mx[g].get(c,[]):
-                    f=CL.get(R,t['id']); cell.append('<a class="l" href="%s" title="%s">عرض</a>'%(f,E(t['name_ar'])) if f else '<span title="%s">-</span>'%E(t['name_ar']))
+                    f=CL.get(R,t['id']) or (('z-kfs-%s.html'%t['code']) if (rid==10 and os.path.exists(R+'/p/z-kfs-%s.html'%t['code'])) else None)
+                    cell.append('<a class="l" href="%s" title="%s">عرض</a>'%(f,E(t['name_ar'])) if f else '<span title="%s">-</span>'%E(t['name_ar']))
                 ch+='<td style="text-align:center">%s</td>'%(' '.join(cell) or '')
             ch+='</tr>'
         ch+='</table></div>'
