@@ -210,6 +210,90 @@ TR = {
           'In his final college season he scored 61 points across two NCAA tournament games, including 32 against Villanova, and was the WCC Defensive Player of the Year in 2010.',
           'He played for Egypt, won the Egyptian league title in 2015, and won the Lithuanian and Baltic leagues in 2011.'],
    extra=[]),
+ 'mohab-yasser': dict(
+   name_en='Mohab Yasser', name_ar='مهاب ياسر',
+   cat_en='U18 then senior — 2020 FIBA U18 AfroBasket (27.6 points) (FIBA)',
+   facts=['Averaged 27.6 points at the 2020 U18 AfroBasket, then moved up to the senior national team with Zamalek. Born in 2002.',
+          'Born on 7 June 2002 in Cairo, a shooting guard.',
+          "He joined Zamalek's first team in 2018, helped win the club's first BAL title in 2021, and played the 2019 World Cup qualifiers and the 2021 AfroBasket.",
+          'His teammate Mostafa Meshaal said in 2021 that he was the future of basketball in Egypt.'],
+   extra=[]),
+ 'mido-taha': dict(
+   name_en='Mido Taha', name_ar='ميدو طه',
+   cat_en="Men's 3x3 — 2022 3x3 World Cup and 2023 3x3 Africa Cup gold (FIBA 3x3)",
+   facts=['Part of the 3x3 generation that played the 2022 World Cup in Antwerp and won 2023 Africa Cup gold, scoring 6 points in the final.',
+          'Born on 7 June 1998 in Alexandria; his full name is Mohamed Taha Ibrahim Abdel Rahman Mohamed, and he plays for Ittihad.',
+          'He represented Egypt at the 2014 U18 AfroBasket and the U19 World Cup.',
+          'His time at Ittihad ended with a back injury, as he said in an interview with FilGoal in June 2025.'],
+   extra=[]),
+ 'abdel-nader': dict(
+   name_en='Abdel Nader', name_ar='عبد الرحمن نادر',
+   cat_en='Senior (men) — 2016 NBA draftee (FIBA records a card with no national-team games)',
+   facts=['Egyptian-American, drafted by Boston in 2016 and a former Oklahoma City player, one of only two Egyptians to play in the NBA. Born in 1993.',
+          'Born on 25 September 1993 in Alexandria, 1.96 m, American-Egyptian.',
+          'Taken 58th overall in the 2016 draft by the Boston Celtics; he played for the Celtics in 2017-18, Oklahoma City 2018-20 and Phoenix 2020-22, then South East Melbourne in 2023-24, and was the 2017 NBA G League Rookie of the Year.',
+          'His paperwork to join the Egyptian national team was completed in 2022.'],
+   extra=[]),
+ 'aya-elfiky': dict(
+   name_en='Aya Elfiky', name_ar='آية الفقي',
+   cat_en="Senior (women) — 2019 U16 and 2020 U18 AfroBasket, 2021 U19 World Cup (FIBA)",
+   facts=["Averaged 8.4 points at the 2019 U16 AfroBasket and played the 2023 Women's AfroBasket. Born in 2003.",
+          'Born on 29 March 2003, she plays for Al Ahly as a forward.',
+          'Her youth numbers: 8.4 points and 12.2 rebounds at the 2019 U16 AfroBasket, 5.4 points and 8.0 rebounds at the 2020 U18 AfroBasket, 1.9 points and 4.4 rebounds at the 2021 U19 World Cup, and two games with the senior team at the 2023 AfroBasket.'],
+   extra=[]),
+ 'anas-mahmoud': dict(
+   name_en='Anas Mahmoud', name_ar='أنس محمود',
+   cat_en='U16 and U17 then senior — 2011 U16 AfroBasket, 2012 U17 World Cup and 2023 World Cup (FIBA)',
+   facts=['Averaged 12.8 points at the 2023 World Cup; 214 cm, and he played at the University of Louisville. Born in 1995.',
+          'Born on 9 May 1995 in Giza, he played college basketball at Louisville.',
+          "A 2021 BAL champion with Zamalek and the competition's best defender, in the All-BAL team, Egyptian league MVP in 2021 with three Egyptian league titles.",
+          'He moved to Ittihad of Alexandria in October 2022.',
+          'At college he made the ACC All-Defensive team in 2018.'],
+   extra=[]),
+ 'armand-catafago': dict(
+   name_en='Armand Catafago', name_ar='أرماند كاتافاجو',
+   cat_en='Senior (men) — 1948 and 1952 Olympics, 1950 World Cup and EuroBasket 1949 (FIBA)',
+   facts=['Averaged 10.2 points at EuroBasket 1949 and played six major tournaments. Lived 1926-2010.',
+          'His full name was Gabriel Armand Philippe Catafago, nicknamed "Gaby"; he is the same player listed as «غبريال أرماند كاتافاجو» in the 1949 roster.',
+          'Egypt finished fifth at the 1950 World Cup.',
+          'His record with Egypt: bronze at EuroBasket 1947, gold at EuroBasket 1949, gold at the 1951 Mediterranean Games, and the 1948 and 1952 Olympics.'],
+   extra=[]),
+ 'mostafa-meshaal': dict(
+   name_en='Mostafa Meshaal', name_ar='مصطفى مشعل',
+   cat_en='Senior (men) — 2009 AfroBasket (FIBA)',
+   facts=['Played 12 games for Egypt at the 2009 AfroBasket. Born in 1986.',
+          '1.96 m, a small forward.',
+          'His clubs in order: Gezira, then Misr Insurance, then Al Ahly in 2018 on a two-season deal, then Zamalek in 2019 on a two-season deal, then Misr Insurance in 2022-23, then Heliopolis from 2023.',
+          'He was in the Zamalek squad that won the first Basketball Africa League in 2021, playing three games at 3.7 points in 6.3 minutes.',
+          'He won the 2021 Super League with Zamalek against Ittihad of Alexandria.'],
+   extra=[]),
+ 'el-sayed-abdel-hamid-mobarak': dict(
+   name_en='El-Sayed Abdel Hamid Mobarak', name_ar='السيد عبد الحميد مبارك',
+   cat_en='Senior (men) — 1972 Olympics (Wikipedia)',
+   facts=['An Egypt international at the 1972 Olympics. Born in 1947.',
+          "Born on 17 April 1947 in Alexandria, 189 cm, he was one of Zamalek's stars in the early 1970s and represented Egypt at the 1972 Munich Olympics.",
+          "After retiring he was more successful as a coach and administrator, with notable spells at Al Masry and Ittihad of Alexandria; he was Ittihad's head coach in the years they won the Egyptian league in the late 1980s and early 1990s, and outside sport worked as a finance and administration manager at a contracting company.",
+          'He died on 23 January 2020.'],
+   extra=[]),
+ 'ahmed-yasser-abdelwahab': dict(
+   name_en='Ahmed Yasser Abdelwahab', name_ar='أحمد ياسر عبد الوهاب',
+   cat_en="Men's 3x3 — 2022 3x3 World Cup (FIBA 3x3)",
+   facts=["He was in Egypt's squad at the 2022 3x3 World Cup and also played the 2023 Africa Cup, scoring 7 points in the final.",
+          'His full name in FIBA records is Ahmed Yasser Abdel Rahim Abdel Wahab Mohamed, and he is the son of Captain Yasser Abdelwahab.',
+          'He appears in 3x3 and 2022 World Cup lists as Ahmed Yasser Mohamed.',
+          'Born on 18 June 2001, a small forward, and he played for Zamalek.',
+          'He announced his departure from Zamalek basketball in May 2026 in a statement.'],
+   extra=[]),
+ 'hala-elshaarawy': dict(
+   name_en='Hala Elshaarawy', name_ar='هالة الشعراوي',
+   cat_en='Senior (women) — 2009 U16 AfroBasket, 2011 U19 World Cup and the senior national team 2017-2025 (FIBA)',
+   facts=["Averaged 10.1 points at the 2017 Women's AfroBasket, and played in Mozambique and Portugal. Born in 1993.",
+          'Born on 18 January 1993 in Giza, 184 cm, a forward.',
+          "She played at Saint Peter's University in the United States from 2013 to 2016.",
+          'With Egypt: 2009 U16 AfroBasket runners-up, then the 2017 and 2019 AfroBasket (seventh), 2021 (sixth) and 2025 (ninth).',
+          'She won bronze in 3x3 at the 2025 Islamic Solidarity Games.',
+          'She played for Al Ahly then Sporting, and at the 2025 AfroBasket averaged 3.0 points and 3.7 rebounds a game.'],
+   extra=[]),
 }
 
 LEDE = {'abdel-meguid-amir': 'Abdel Meguid Amir was one of the leading scorers for Egypt at the 1984 and 1988 Olympics.', 'mohamed-hamdi-osman': 'Mohamed Hamdi Osman played for Zamalek and for Egypt at the 1976 Montreal Olympics.', 'sayed-tewfik-el-sayed': 'Sayed Tewfik El-Sayed played for Gezira and for Egypt at the 1972 Munich Olympics.', 'mohamed-essam-khaled': 'Mohamed Essam Khaled played for Sporting and for Egypt at the 1972 Munich Olympics.', 'rami-ibrahim': 'Rami Ibrahim was an El Ittihad of Alexandria forward who played for Egypt at the 2014 World Championship.', 'essameldin-abou-el-nein': 'Essameldin Abou El-Nein played for El Ittihad of Alexandria and for Egypt at the 1984 Los Angeles Olympics.', 'awad-abdel-nabi': 'Awad Abdel Nabi played for Sporting and for Egypt at the 1972 and 1976 Olympics.', 'hany-moussa': 'Hany Moussa was an Al Ahly forward who played for Egypt at the 1988 Olympics and the 1994 World Championship.', 'raymond-sabounghi': 'Raymond Sabounghi played for Egypt at the 1952 Olympics and averaged 9.6 points at EuroBasket 1953.', 'ahmed-khalaf': 'Ahmed Khalaf, known as Bibo, averaged 17.0 points and 14.0 rebounds at the 2016 U17 World Cup.'}
@@ -225,6 +309,20 @@ LEDE.update({
  'tamer-moustafa': 'Tamer Moustafa is a point guard who played 12 games for Egypt at the 2009 AfroBasket.',
  'omar-samhan': "Omar Samhan is an Egyptian-American centre who starred at Saint Mary's and joined the Egyptian national team in 2011.",
 })
+
+LEDE.update({
+ 'mohab-yasser': "Mohab Yasser averaged 27.6 points at the 2020 U18 AfroBasket and went on to Zamalek's first team and the senior national side.",
+ 'mido-taha': 'Mido Taha is a 3x3 international who played the 2022 World Cup and won gold with Egypt at the 2023 Africa Cup.',
+ 'abdel-nader': 'Abdel Nader is an Egyptian-American forward drafted into the NBA in 2016 who later joined the Egyptian national team.',
+ 'aya-elfiky': 'Aya Elfiky is an Al Ahly forward who came through every Egyptian youth team before the senior Women\'s AfroBasket.',
+ 'anas-mahmoud': 'Anas Mahmoud is a 214 cm centre who played college basketball at Louisville and was a 2021 BAL champion with Zamalek.',
+ 'armand-catafago': 'Armand Catafago played six major tournaments for Egypt in the 1940s and 1950s, including two Olympics.',
+ 'mostafa-meshaal': 'Mostafa Meshaal is a small forward who played 12 games for Egypt at the 2009 AfroBasket and won the 2021 BAL with Zamalek.',
+ 'el-sayed-abdel-hamid-mobarak': 'El-Sayed Abdel Hamid Mobarak played at the 1972 Munich Olympics and later coached Ittihad of Alexandria to Egyptian league titles.',
+ 'ahmed-yasser-abdelwahab': "Ahmed Yasser Abdelwahab was part of Egypt's 3x3 squad at the 2022 World Cup and the 2023 Africa Cup.",
+ 'hala-elshaarawy': "Hala Elshaarawy is a 184 cm forward who has played for Egypt from the 2009 U16 AfroBasket to the 2025 senior Women's AfroBasket.",
+})
+
 LEDE_OLD = {'sami-mansour': 'Sami Mansour played for Egypt at the 1952 Helsinki Olympics and at EuroBasket 1953.', 'george-chalhoub': 'George Chalhoub represented Egypt at the 1952 Olympics, the 1959 World Championship and EuroBasket 1953.', 'ashraf-rabie': 'Ashraf Rabie was a Smouha forward who played for Egypt at the 2014 World Championship.', 'ashraf-sedky': 'Ashraf Sedky played for Egypt at the 1988 Seoul Olympics and the 1990 World Championship.', 'fahti-mohamed-kamel': 'Fahti Mohamed Kamel played for Zamalek and for Egypt at the 1972 and 1976 Olympics.', 'hussain-montassir': "Hussain Montassir was part of the Egypt generation that won the country's first continental title, at EuroBasket 1949.", 'sherif-genedy': 'Sherif Genedy was a Gezira guard who played for Egypt at the 2014 World Championship.', 'zaki-harari': 'Zaki Harari, known as Zouzi, captained Egypt to bronze at EuroBasket 1947.', 'kamal-kamel-mohammed': "Kamal Kamel Mohammed played for Sporting and carried Egypt's flag at the 1972 Munich Olympics.", 'robert-makzoumi': 'Robert Makzoumi played for Egypt at the 1948 London Olympics.'}
 
 sh = open(SHELL, encoding='utf-8').read()
