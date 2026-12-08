@@ -2362,3 +2362,5 @@ margin-left:40px
 }
 /*deskfix*/@media screen and (min-width:1000px){.centered{max-width:1100px!important}.post-body{font-size:16.5px;line-height:1.8}.post-body table td,.post-body table th{font-size:15.5px}.post-body .wp-block-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:22px 0}.post-body .wp-block-button__link{display:inline-block;padding:13px 28px;font-size:17px;font-weight:700;text-decoration:none}}
 
+
+.mc .sc{direction:ltr;unicode-bidi:isolate;display:inline-block}

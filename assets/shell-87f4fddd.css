@@ -18,3 +18,5 @@ h3.post-title{display:none}
 .post-outer,.post{background:#fff;border-radius:14px}
 h3.post-title,.post-title,.date-header,.post-footer,.blog-pager,.post-share-buttons{display:none!important}
 .ftr{margin-top:10px}
+
+.mc .sc{direction:ltr;unicode-bidi:isolate;display:inline-block}
