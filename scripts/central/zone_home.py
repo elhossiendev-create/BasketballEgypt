@@ -9,7 +9,7 @@ R=(sys.argv[1] if len(sys.argv)>1 else '/tmp/gm').rstrip('/'); E=html.escape
 # region_id: (file, zone name, standings verified against official source?)
 ZONES={14:('z-dakahlia.html','الدقهلية ودمياط',True),9:('z-gharbia.html','الغربية',False),11:('z-assiut.html','أسيوط',False),12:('z-qlr.html','قنا والأقصر والبحر الأحمر',False),
        6:('z-sharqia.html','الشرقية',False),5:('z-beheira.html','البحيرة',False),4:('z-giza.html','الجيزة',False),7:('z-portsaid.html','بورسعيد',False),15:('z-suez-ismailia.html','السويس والإسماعيلية',False),10:('z-kfs.html','كفرالشيخ',False),2:('z-cairo.html','القاهرة',False),3:('z-alexandria.html','الإسكندرية',False)}
-EXTRA={15:['club-suez-select.html','t-suez-select.html'],2:['cairo.html'],3:['s-alexandria-first-men.html','s-alexandria-first-women.html','s-alexandria-u14.html','s-alexandria-u16.html','s-alexandria-u18.html','s-alexandria-u20.html','../alex/index.html']}
+EXTRA={15:['club-suez-select.html','t-suez-select.html'],2:['cairo.html'],3:['s-alexandria-first-men.html','s-alexandria-first-women.html','s-alexandria-u14.html','s-alexandria-u16.html','s-alexandria-u18.html','s-alexandria-u20.html','s-alexandria-final-u14-boys.html','s-alexandria-final-u18-boys.html','s-alexandria-final-u20-girls.html','../alex/index.html']}
 ZONE_RES={9:[('gharbia-u16-boys-results.html','جدول نتائج تحت 16 سنة أولاد')],5:[('beheira-u16-girls-results.html','جدول نتائج تحت 16 سنة بنات')]}  # verified-results table pages (verified_results_pages.py)
 ZONE_NEWS={12:('aluminium-u16g-qena-2026-12-02',),2:('cairo-u14-boys-2026-12-04',)}
 only=[int(x) for x in sys.argv[2:]] or list(ZONES)
