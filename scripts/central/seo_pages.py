@@ -124,9 +124,10 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
     _cands=[]
     for _c in ((' | '+' '.join(x for x in (_comp,_ag,_reg) if x)+' '+_dm),
                 (' | '+_age_reg+' '+_dm) if _age_reg else None,
-                (' | '+_age_reg) if _age_reg else None,
                 (' | '+_ag+' '+_dm) if _ag else None,
+                (' | '+_reg+' '+_dm) if _reg else None,
                 (' '+_dm),
+                (' | '+_age_reg) if _age_reg else None,
                 ''):
         if _c and _c not in _cands: _cands.append(_c)
     title=None
