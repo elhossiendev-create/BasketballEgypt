@@ -88,6 +88,15 @@ for tid, ar_slug, chip, title, desc, girls in PAGES:
         note += ('<p style="margin:6px 0 10px;padding:8px 12px;background:#FFF4E8;border-left:4px solid #E8590C;font-size:14px">'
                  'Safe sport and protecting female players: <a href="en-safety.html">youth safety and safe sport</a> - '
                  'binding rules and complaint channels for women and girls in sports facilities.</p>')
+    # open on the first day that actually has matches (like the English hub)
+    import datetime as _dt
+    _td = g['TODAY']
+    _first = next(((_td + _dt.timedelta(days=kk)).isoformat() for kk in range(0, 60)
+                   if (_td + _dt.timedelta(days=kk)).isoformat() in g['M']), None)
+    s = re.sub(r'<script data-mgo="1">.*?</script>', '', s, flags=re.S)
+    if _first:
+        s = s.replace('</body>', '<script data-mgo="1">window.addEventListener("load",function(){setTimeout(function(){'
+                                 'var b=document.querySelector(\'.ms .dy[data-d="%s"]\');if(b)b.click()},50)})</script></body>' % _first, 1)
     blk = ''.join(bar) + note
     if '<!--MS-->' in s:
         i = s.find('<!--MS-->')
