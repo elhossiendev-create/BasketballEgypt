@@ -354,7 +354,7 @@ def page(slug, d):
     en_slug = 'en-legend-%s.html' % slug
     url = '%s/en/p/%s' % (B, en_slug)
     name = d['name_en']
-    title = '%s — Egypt basketball legend | Egy Basketball' % name
+    title = TITLE.get(slug) or '%s — Egypt basketball legend | Egy Basketball' % name
     if len(title) > 60:
         title = '%s — basketball legend | Egy Basketball' % name
     desc = '%s (%s): Egyptian basketball legend — career facts and the sources behind every line.' % (name, d['name_ar'])
