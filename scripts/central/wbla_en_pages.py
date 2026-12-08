@@ -51,6 +51,8 @@ def page(slug, title, desc, h1, body_html, ar_url):
                     % re.escape(prop), lambda m: m.group(1) + url + m.group(2), hd)
     hd = re.sub(r'(<meta[^>]*property=["\']og:locale["\'][^>]*content=["\'])[^"\']*(["\'])',
                 lambda m: m.group(1) + 'en_US' + m.group(2), hd)
+    if 'post-title{display:block' not in hd:
+        hd = hd.replace('</head>', "<style>.post-title{display:block!important;font-size:1.45em;margin:12px 0;font-weight:700}</style>\n</head>", 1)
     body = ("<main class='centered-bottom' id='main' role='main' tabindex='-1'>"
             "<h1 class='post-title entry-title'>%s</h1>"
             "<div class='post-body entry-content float-container'><div class='nw'>" % E(h1)) + body_html + \
