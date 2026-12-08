@@ -7,14 +7,10 @@ Usage: python3 scripts/central/build_wbla_post_image.py /downloads/image-cfeb11b
 """
 import os, subprocess, sys, tempfile
 from PIL import Image, ImageEnhance
-src = sys.argv[1]; out = sys.argv[2]
+out = sys.argv[1]
 here = os.path.dirname(os.path.abspath(__file__))
 tmp = tempfile.mkdtemp()
-im = Image.open(src).convert("RGB")
-bg = im.crop((180, 52, 1500, 432)).resize((1320, 380), Image.LANCZOS)
-bg = ImageEnhance.Color(bg).enhance(1.08); bg = ImageEnhance.Contrast(bg).enhance(1.05)
-bgp = os.path.join(tmp, "banner_card.jpg"); bg.save(bgp, quality=93)
-html = open(os.path.join(here, "reels/wbla_2026/post_image.html"), encoding="utf-8").read().replace("banner_card.jpg", bgp)
+html = open(os.path.join(here, "reels/wbla_2026/post_image.html"), encoding="utf-8").read()
 hp = os.path.join(tmp, "p.html"); open(hp, "w", encoding="utf-8").write(html)
 subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
                 "--force-device-scale-factor=1", "--window-size=1080,1350", "--screenshot=" + out,

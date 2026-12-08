@@ -1,33 +1,40 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1350px;overflow:hidden}
-body{background:#1B2A41;font-family:'Noto Kufi Arabic',sans-serif;color:#FFF4E8;position:relative}
-body:before{content:'';position:absolute;inset:0;background:
- radial-gradient(circle at 50% -8%, rgba(232,89,12,.30), transparent 55%),
- radial-gradient(circle at 50% 120%, rgba(232,89,12,.14), transparent 55%),
- repeating-linear-gradient(0deg, rgba(255,244,232,.028) 0 2px, transparent 2px 96px)}
+body{background:#1B2A41;font-family:'Noto Kufi Arabic',sans-serif;color:#FFF4E8;position:relative;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(circle at 50% -10%, rgba(232,89,12,.34), transparent 52%),
+  radial-gradient(circle at 50% 112%, rgba(232,89,12,.18), transparent 50%),
+  linear-gradient(158deg,#101d2d 0%,#1B2A41 46%,#243a55 100%)}
+.speed{position:absolute;inset:0;opacity:.5;background:
+  repeating-linear-gradient(28deg, rgba(255,244,232,.05) 0 3px, transparent 3px 46px),
+  repeating-linear-gradient(-28deg, rgba(255,244,232,.03) 0 3px, transparent 3px 72px)}
+.arc{position:absolute;width:1180px;height:1180px;border-radius:50%;border:26px solid rgba(232,89,12,.20);
+  right:-560px;bottom:-660px}
+.arc2{position:absolute;width:640px;height:640px;border-radius:50%;border:18px solid rgba(232,89,12,.13);
+  left:-300px;top:-300px}
 .edge{position:absolute;left:0;right:0;height:14px;background:#E8590C;z-index:9}
 .edge.t{top:0}.edge.b{bottom:0}
-.kick{position:absolute;left:0;right:0;top:88px;text-align:center;font-size:33px;font-weight:700;color:#FFC9A8;z-index:5}
-.card{position:absolute;left:64px;top:146px;width:952px;padding:16px 16px 12px;border-radius:26px;background:rgba(255,244,232,.06);
- border:5px solid rgba(232,89,12,.55);box-shadow:0 22px 48px rgba(0,0,0,.45);z-index:5}
-.card img{display:block;width:100%;height:auto;border-radius:14px}
-.cap{text-align:center;font-size:26px;font-weight:700;color:#FFC9A8;margin-top:12px}
-.rule{position:absolute;left:450px;top:566px;width:180px;height:10px;background:#E8590C;border-radius:6px;z-index:5}
-.h1{position:absolute;left:0;right:0;top:612px;text-align:center;font-size:108px;line-height:1.2;font-weight:900;z-index:5}
-.h2{position:absolute;left:0;right:0;top:742px;text-align:center;font-size:108px;line-height:1.2;font-weight:900;z-index:5}
-.d1{position:absolute;left:0;right:0;top:900px;text-align:center;font-size:72px;font-weight:900;color:#E8590C;z-index:5}
-.d2{position:absolute;left:0;right:0;top:1000px;text-align:center;font-size:50px;font-weight:800;z-index:5}
-.pill{position:absolute;left:50%;transform:translateX(-50%);top:1122px;padding:16px 42px;border:4px solid rgba(232,89,12,.75);
- border-radius:60px;font-size:42px;font-weight:900;letter-spacing:1px;direction:ltr;z-index:5}
+.kick{position:relative;font-size:36px;font-weight:700;color:#FFC9A8;letter-spacing:.3px}
+.mini{position:relative;width:96px;height:8px;background:#E8590C;border-radius:6px;margin:34px 0 46px}
+.h1{position:relative;font-size:122px;line-height:1.16;font-weight:900}
+.h2{position:relative;font-size:122px;line-height:1.16;font-weight:900;margin-top:12px}
+.h2 bdi{letter-spacing:1px}
+.rule{position:relative;width:210px;height:10px;background:#E8590C;border-radius:6px;margin:52px 0 42px}
+.date{position:relative;font-size:46px;font-weight:800;line-height:1.5}
+.date i{color:#E8590C;font-style:normal}
+.venue{position:relative;font-size:44px;font-weight:700;opacity:.92;margin-top:8px}
+.badge{position:relative;margin-top:96px;padding:20px 52px;border:4px solid rgba(232,89,12,.85);border-radius:70px;
+  font-size:46px;font-weight:900;letter-spacing:1px;direction:ltr;background:rgba(232,89,12,.10)}
 </style></head><body>
+<div class="bg"></div><div class="speed"></div><div class="arc"></div><div class="arc2"></div>
 <div class="edge t"></div><div class="edge b"></div>
-<div class="kick">بطولة أفريقيا للأندية للسيدات — WBLA</div>
-<div class="card"><img src="banner_card.jpg"><div class="cap">نهائيات منطقة القاهرة لكرة السلة — صالة النهائيات</div></div>
-<div class="rule"></div>
+<div class="kick">بطولة أفريقيا للأندية للسيدات — <bdi>WBLA 2026</bdi></div>
+<div class="mini"></div>
 <div class="h1">شجع الأهلي</div>
 <div class="h2">في <bdi>WBLA</bdi></div>
-<div class="d1">١١ – ٢٠ ديسمبر</div>
-<div class="d2">صالة الأهلي بالجزيرة</div>
-<div class="pill">egybasketball.com</div>
+<div class="rule"></div>
+<div class="date">١١ – ٢٠ ديسمبر <i>·</i> صالة الأهلي بالجزيرة</div>
+<div class="badge">egybasketball.com</div>
 </body></html>
