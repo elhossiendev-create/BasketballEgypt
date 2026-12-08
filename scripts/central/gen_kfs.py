@@ -4,7 +4,7 @@ import sqlite3,re,sys,html,urllib.parse as up
 R=(sys.argv[1] if len(sys.argv)>1 else '/tmp/gm').rstrip('/')+'/'; E=html.escape
 db=sqlite3.connect('/tmp/central/multi_v3.db')
 rid=db.execute("select id from regions where name_ar='كفرالشيخ'").fetchone()[0]
-T=db.execute("select t.id,a.code,a.name_ar from tournaments t join age_groups a on a.id=t.age_group_id where t.region_id=? and t.season_id=1",(rid,)).fetchall()
+T=db.execute("select t.id,a.code,coalesce(nullif(replace(t.name_ar,'منطقة كفرالشيخ ',''),''),a.name_ar) from tournaments t join age_groups a on a.id=t.age_group_id where t.region_id=? and t.season_id=1",(rid,)).fetchall()
 ORDER=['u14-boys','u14-girls','u16-boys','u16-girls','u18-boys','u18-girls','u20-boys','u20-girls']
 T=sorted(T,key=lambda x:ORDER.index(x[1]))
 tpl=open(R+'p/z-ps-u14-boys.html',encoding='utf8').read()
