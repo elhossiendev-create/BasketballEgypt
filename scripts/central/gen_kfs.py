@@ -51,6 +51,16 @@ for tid,code,agn in T:
     s=s.replace('بورسعيد','كفرالشيخ')
     # share links carry the old title url-encoded
     s=s.replace(up.quote('ترتيب منطقة بورسعيد ناشئين تحت 14 سنة'),up.quote(ttl)).replace('z-ps-u14-boys',fname(code)[:-5])
+    if rows:
+        top=rows[0]
+        dsc='ترتيب منطقة كفرالشيخ %s 2026/2027: %d فرق، %s في المقدمة بـ%s %s. الجدول الكامل والنتائج على Egy Basketball.'%(agn,len(rows),top[1],top[6],'نقاط' if 3<=int(top[6])<=10 else 'نقطة')
+    else:
+        dsc='ترتيب منطقة كفرالشيخ %s 2026/2027 على Egy Basketball.'%agn
+    s=re.sub(r'(<meta data-seo="1" name="description" content=")[^"]*(")',lambda m:m.group(1)+E(dsc)+m.group(2),s,count=1)
+    s=re.sub(r'(<meta name="twitter:description" content=")[^"]*(")',lambda m:m.group(1)+E(dsc)+m.group(2),s,count=1)
+    s=re.sub(r'(<meta[^>]*property="og:description" content=")[^"]*(")',lambda m:m.group(1)+E(dsc)+m.group(2),s,count=1)
+    if 'hreflang="en"' not in s:
+        s=s.replace('<link rel="alternate" hreflang="x-default"','<link rel="alternate" hreflang="en" href="https://egybasketball.com/en/p/en-%s">\n<link rel="alternate" hreflang="x-default"'%fname(code),1)
     open(R+'p/'+fname(code),'w',encoding='utf8').write(s); rows_out.append(code)
 # hub
 hb=body=('<div dir="rtl" style="text-align:right"><h2 class="pt">منطقة كفرالشيخ</h2><p>دوري منطقة كفرالشيخ لكرة السلة، موسم 2026/2027: ترتيب الفرق في كل فئة سنية.</p><p>%s</p>'%chips(''))
