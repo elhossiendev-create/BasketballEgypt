@@ -90,8 +90,8 @@ def artime(t):
     return '%d:%s %s' % (h12, mm, ap)
 
 
-CS = 'border:1px solid #bbb;padding:4px'
-HDR = ''.join('<th style="%s;background:#eee">%s</th>' % (CS, h)
+CS = 'border:1px solid #bbb;padding:4px 3px;text-align:center'
+HDR = ''.join('<th style="%s;background:#eee;font-size:11px;white-space:nowrap">%s</th>' % (CS, h)
               for h in ['#', 'الفريق', 'لعب', 'فوز', 'خسارة', 'له', 'عليه', 'الفارق', 'النقاط'])
 
 
@@ -104,8 +104,8 @@ def standings_html(rows):
               '<td style="%s"><b>%d</b></td></tr>') % (
             CS, i, CS, E(nm), CS, s['p'], CS, s['w'], CS, s['l'], CS, s['f'], CS, s['a'], CS, d, CS,
             s['w'] * 2 + s['l'])
-    return ('<table dir="rtl" style="width:100%%;border-collapse:collapse;font-size:14px;margin:6px 0 14px">'
-            '<thead><tr>%s</tr></thead><tbody>%s</tbody></table>') % (HDR, b)
+    return ('<table dir="rtl" style="width:100%%;max-width:100%%;border-collapse:collapse;font-size:12px;'
+            'margin:4px 0 14px;table-layout:auto"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>') % (HDR, b)
 
 
 # ---------------- body ----------------
@@ -152,9 +152,14 @@ for g in GL:
 parts.append('<h2>الترتيب بعد 3 جولات</h2>')
 parts.append('<p>الترتيب بيجمع نتايج التلات جولات كلها في الدور الثاني: الجمعة 4 ديسمبر، والأحد 6 ديسمبر، '
              'والنتايج الثمانية بتاعة الثلاثاء 8 ديسمبر.</p>')
+RULE = ('الترتيب بالنقاط: الفوز نقطتين والخسارة نقطة واحدة، ولو اتساوى فريقين في النقاط بيفرق '
+        'فارق الأهداف (له ناقص عليه).')
 for g in GL:
     parts.append('<p style="font-weight:800;color:#1B2A41;margin:10px 0 2px">%s</p>' % E(g['name_ar']))
+    parts.append('<p style="margin:0 0 2px;font-size:13px;color:#555">ترتيب %s بعد 3 جولات. '
+                 'أول وتاني المجموعة صعدوا للدور قبل النهائي.</p>' % E(g['name_ar']))
     parts.append(standings_html(allrows[g['id']]))
+parts.append('<p style="margin:8px 0 4px;font-size:13px;color:#1B2A41"><b>قاعدة الترتيب:</b> %s</p>' % RULE)
 
 parts.append('<h2>الفرق اللي صعدت للدور قبل النهائي</h2>')
 parts.append('<p>أول وتاني كل مجموعة صعدوا للدور قبل النهائي (نصف النهائي) بعد التلات جولات. '
