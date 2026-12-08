@@ -31,8 +31,8 @@ def seo_reg(key,ptype,eid,fn,title,desc,og,idx,ld):
     SEEN[key]=1
 
 DEF={('match','title_scheduled'):'موعد ومكان مباراة {a} × {b} {date} | {tour} {season}',
-('match','title_finished'):'موعد ونتيجة ومكان مباراة {a} × {b} {date} | {tour} {season}',
-('match','title_finished_winner'):'موعد ونتيجة ومكان مباراة {a} × {b} {date} | {tour} {season} - بطل المباراة: {winner}',
+('match','title_finished'):'موعد ونتيجة ومكان مباراة {a} {sa}-{sb} {b} {date} | {tour} {season}',
+('match','title_finished_winner'):'موعد ونتيجة ومكان مباراة {a} {sa}-{sb} {b} {date} | {tour} {season} - بطل المباراة: {winner}',
 ('match','desc_scheduled'):'موعد مباراة {a} و{b} يوم {longdate} في {tour} {season}. مكان المباراة: {venue}. الوقت: {time}.',
 ('match','desc_finished'):'نتيجة مباراة {a} و{b} يوم {longdate} في {tour} {season}: {a} {sa} - {sb} {b}. بطل المباراة: {winner}. مكان المباراة: {venue}.',
 ('match','desc_finished_noscore'):'انتهت مباراة {a} و{b} يوم {longdate} في {tour} {season}. مكان المباراة: {venue}.',
@@ -121,6 +121,7 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
         _nw.sort(key=lambda x:0 if x[0]=='match' else 1)
         for _k,_s,_t in _nw: lines.append('<p><a href="news-%s.html">%s: %s</a></p>'%(_s,'اقرأ الخبر' if _k=='match' else 'اقرأ خبر المعاينة',E(_t)))
     _ti=TINFO.get(tid); _cp=CPAGE[_ti[0]](_ti[1],_ti[2]) if _ti and _ti[0] in CPAGE else None
+    if stid and os.path.exists(ROOT+'/p/st-%d.html'%stid): lines.append('<p><a href="st-%d.html">المرحلة: %s</a></p>'%(stid,E(stn)))
     if _cp and os.path.exists(ROOT+'/p/'+_cp): lines.append('<p>البطولة: <a href="%s">%s %s: كل المباريات والترتيب</a></p>'%(_cp,E(tourn),E(sea)))
     _vp=VPL.get(vid)
     _mp=vmu or PLACE.get(vid)
@@ -143,7 +144,7 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
         if _g: _ad["addressRegion"]=_g
         ld["location"]["address"]=_ad
         if _m: ld["location"]["hasMap"]=_m
-    if 'location' not in ld or 'address' not in ld['location']: ld=None  # Event markup needs a real location; no venue known => no Event markup
+    # keep the SportsEvent markup even when no venue is known: teams, date, competition and result are still valid
     seo_reg('m-%d'%mid,'match',mid,'m-%d.html'%mid,title,desc,B+ogp,idx,ld)
     if title in TTL: print('ALERT duplicate match title',mid,TTL[title],file=sys.stderr)
     TTL[title]=mid
