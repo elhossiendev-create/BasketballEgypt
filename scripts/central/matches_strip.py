@@ -92,8 +92,16 @@ def comp(pref,allbase,title_tag,cap=None):
         else: cards='<div class="none">لا توجد مباريات مجدولة في هذا اليوم</div>'
         panes.append('<div class="pn%s" data-d="%s">%s</div>'%(' on' if k==ON else '',ds,cards))
     return '<!--MS--><div class="ms" id="ms-top"><h2 style="margin:0 0 8px;font-size:20px;color:#1B2A41;display:flex;justify-content:space-between;align-items:center;gap:8px">المباريات <a class="all" data-base="%s" href="%s?d=%s#ms-top" style="font-size:13px;color:#E8590C!important;font-weight:700;text-decoration:none">عرض الكل</a></h2><div class="strip" dir="rtl">%s</div>%s<div class="shr"><a class="sh wa" target="_blank" rel="noopener" href="#">📲 شارك مباريات اليوم</a><button type="button" class="sh cp">🔗 نسخ الرابط</button></div>%s</div><!--/MS-->'%(allbase,allbase,TODAY.isoformat(),ALLB+''.join(strip),FLT if title_tag=='m' else '',''.join(panes))
+SAFE_BNR='<p style="background:#FFF4E8;border:1px solid #E8590C;border-radius:12px;padding:10px 14px;margin:12px 0">الرياضة الآمنة وحماية اللاعبات:'
 def put(path,block,find_old):
     s=open(path,encoding='utf-8').read()
+    # drop stale copies of the safety banner (older runs appended one per run); the fresh block carries its own
+    while True:
+        i=s.find(SAFE_BNR)
+        if i<0: break
+        j=s.find('</p>',i)
+        if j<0: break
+        s=s[:i]+s[j+4:]
     s=re.sub(r'<div class="cch"[^>]*>.*?</div>','',s,flags=re.S)  # strip stale coach lines; the fresh block carries its own
     if '<!--MS-->' in s:
         i=s.find('<!--MS-->');j=s.find('<!--/MS-->')+10;s=s[:i]+block+s[j:]
