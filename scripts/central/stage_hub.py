@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Stage hub pages p/st-<stage id>.html built from the DB: stage matches + group standings + related news. Idempotent. Usage: stage_hub.py ROOT
 Shell/head comes from the stage's first group page (g-<id>.html) so site chrome stays identical."""
-import sqlite3,re,sys,os,html,datetime
+import sqlite3,re,sys,os,html,datetime,json
 ROOT=(sys.argv[1] if len(sys.argv)>1 else '/tmp/gm').rstrip('/')
 E=lambda s:html.escape(str(s),quote=True)
 c=sqlite3.connect('/tmp/central/multi_v3.db'); c.row_factory=sqlite3.Row
@@ -86,5 +86,7 @@ for st in stages:
     h=re.sub(r"(<h1 class='post-title entry-title'>)(.*?)(</h1>)",lambda m:m.group(1)+E(h1)+m.group(3),h,count=1,flags=re.S)
     h=re.sub(r'<script type="application/ld\+json">.*?</script>','',h,flags=re.S) if False else h
     out=h+START+body+'</div>'+tail
+    _esc=json.dumps(title,ensure_ascii=False)[1:-1]
+    out=re.sub(r'("position":3,"name":")[^"]*(")',lambda m:m.group(1)+_esc+m.group(2),out,count=1)
     open(ROOT+'/p/'+fn,'w',encoding='utf8').write(out); n+=1
 print('stage hubs',n)
