@@ -138,6 +138,23 @@ for rid in only:
         else:
             sh+='<div class="zh-c"><a class="l" href="%s">%s</a><small>الترتيب الكامل</small></div>'%(f,E(t['name_ar'])) if f else ''
     body+=sect('standings','الترتيب',(sh+('' if verified else '<p class="zh-no">الترتيب محسوب من النتائج المسجلة في الموقع.</p>')) if sh else '<div class="zh-no">لا يوجد ترتيب بعد.</div>')
+    if rid==10:  # Kafr El-Sheikh: season harvest + published tables (federation posters)
+        _pg={t['code']:'z-kfs-%s.html'%t['code'] for t in T}
+        _hl=[('دوري الشباب تحت 20 سنة','البطل مركز التنمية الشبابية بدسوق، والوصيف نادي كفر الشيخ','u20-boys'),
+             ('دوري الشباب تحت 18 سنة','البطل نادي كفر الشيخ، والوصيف نادي ميت علوان','u18-boys'),
+             ('دوري الأولاد تحت 16 سنة','البطل مركز التنمية الشبابية بدسوق، والوصيف نادي كفر الشيخ','u16-boys'),
+             ('دوري الأولاد تحت 14 سنة','البطل مركز التنمية الشبابية بدسوق، والوصيف نادي كفر الشيخ','u14-boys')]
+        _li=''
+        for _t,_h,_c in _hl:
+            _f=_pg.get(_c)
+            _li+='<li><b>%s:</b> %s — %s</li>'%(E(_t),E(_h),('<a href="%s">جدول الترتيب</a>'%_f) if (_f and os.path.exists(R+'/p/'+_f)) else '<span style="color:#666">جدول الترتيب لم يصل بعد</span>')
+        body+=sect('harvest','حصاد الموسم 2026/2027','<p>نتائج دوريات منطقة كفرالشيخ لموسم 2026/2027 كما أعلنها الاتحاد:</p><ul style="line-height:2;font-size:15px">'+_li+'</ul>')
+        _pt=''
+        for t in sorted(T,key=lambda x:(-x['max_age'],x['code'])):
+            if not db.execute('select 1 from imported_standings where tournament_id=? limit 1',(t['id'],)).fetchone(): continue
+            _nm=t['name_ar'].replace('منطقة كفرالشيخ ','').strip()
+            _pt+='<li><a href="z-kfs-%s.html">%s</a></li>'%(t['code'],E(_nm))
+        if _pt: body+=sect('published','جداول الترتيب المنشورة','<ul style="line-height:2;font-size:15px">'+_pt+'</ul>')
     # ---- 3-column mini homepage (same design as the main homepage) ----
     WDN=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']; MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
     t0=datetime.date.today(); tabs=''; panes=''; anym=False

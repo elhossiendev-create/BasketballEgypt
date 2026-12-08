@@ -12,6 +12,14 @@ hub=open(R+'p/z-portsaid.html',encoding='utf8').read()
 CS='border:1px solid #bbb;padding:4px'
 def sgn(d): return ('+%d'%d) if d>0 else str(d)
 def fname(code): return 'z-kfs-%s.html'%code
+LEXTRA={
+ 'u20-boys':'<p style="font-size:15px;font-weight:800;color:#1B2A41;margin:12px 0 6px">دوري الشباب تحت 20 سنة — موسم 2026/2027</p><p style="font-size:14px;color:#C24608;font-weight:700;margin:0 0 8px">حصاد الموسم: البطل مركز التنمية الشبابية بدسوق، والوصيف نادي كفر الشيخ.</p>',
+ 'u18-boys':'<p style="font-size:15px;font-weight:800;color:#1B2A41;margin:12px 0 6px">دوري الشباب تحت 18 سنة — موسم 2026/2027</p><p style="font-size:14px;color:#C24608;font-weight:700;margin:0 0 8px">حصاد الموسم: البطل نادي كفر الشيخ، والوصيف نادي ميت علوان.</p>',
+ 'u16-boys':'<p style="font-size:15px;font-weight:800;color:#1B2A41;margin:12px 0 6px">دوري الأولاد تحت 16 سنة — موسم 2026/2027</p><p style="font-size:14px;color:#C24608;font-weight:700;margin:0 0 8px">حصاد الموسم: البطل مركز التنمية الشبابية بدسوق، والوصيف نادي كفر الشيخ.</p>',
+ 'u14-boys':'<p style="font-size:15px;font-weight:800;color:#1B2A41;margin:12px 0 6px">دوري الأولاد تحت 14 سنة — موسم 2026/2027</p><p style="font-size:14px;color:#C24608;font-weight:700;margin:0 0 8px">حصاد الموسم: البطل مركز التنمية الشبابية بدسوق، والوصيف نادي كفر الشيخ.</p>',
+ 'u14-girls':'<p style="font-size:15px;font-weight:800;color:#1B2A41;margin:12px 0 6px">دوري الناشئات تحت 14 سنة — موسم 2026/2027</p>',
+ 'u18-girls':'<p style="font-size:15px;font-weight:800;color:#1B2A41;margin:12px 0 6px">دوري الناشئات تحت 18 سنة — موسم 2026/2027</p>',
+}
 def chips(cur):
     return ''.join('<a class="chip" href="%s"%s>%s</a>'%(fname(c),' style="outline:3px solid #1B2A41"' if c==cur else '',E(n)) for _,c,n in T)
 def body_start(s): return s.find('<div dir="rtl" style="text-align:right">')
@@ -34,8 +42,9 @@ for tid,code,agn in T:
     for r in rows:
         tb+='<tr>'+''.join('<td style="%s;background:#FFF3EA">%s</td>'%(CS,v) for v in [r[0],tcell(r[1]),r[2],r[3],r[4],sgn(r[5]) if r[5] is not None else '-','<b>%s</b>'%r[6]])+'</tr>'
     tb+='</tbody></table></div>'
-    body=('<div dir="rtl" style="text-align:right"><h2 class="pt">%s</h2><p>الفوز نقطتان والخسارة نقطة. البيانات على مستوى الفرق فقط.</p><p>%s</p><h2>%s</h2>%s'
-          '<p style="font-size:13px;color:#555">الجدول بحسب آخر ترتيب منشور للمنطقة. النقاط كما نُشرت رسمياً.</p></div>')%(E(ttl),chips(code),E(agn),tb)
+    ext=LEXTRA.get(code,'')
+    body=('<div dir="rtl" style="text-align:right"><h2 class="pt">%s</h2><p>الفوز نقطتان والخسارة نقطة. البيانات على مستوى الفرق فقط.</p><p>%s</p><h2>%s</h2>%s%s'
+          '<p style="font-size:13px;color:#555">الجدول بحسب آخر ترتيب منشور للمنطقة. النقاط كما نُشرت رسمياً.</p></div>')%(E(ttl),chips(code),E(agn),ext,tb)
     s=tpl; a,b=body_start(s),body_end(s); s=s[:a]+body+s[b:]
     s=s.replace('ترتيب منطقة بورسعيد ناشئين تحت 14 سنة',ttl).replace('z-ps-u14-boys.html',fname(code))
     s=re.sub(r'<link rel="alternate" hreflang="en"[^>]*>\n?','',s)
