@@ -48,12 +48,23 @@ G=[('2026-10-24','5.00','ستاد المنصورة','ستاد المنصورة',
 ('2026-12-19','5.00','ميت غمر','ميت غمر',(W,'ب')),('2026-12-19','5.00',W,(W,'د'),'الحوار'),('2026-12-19','7.00',W,(W,'أ'),'فيبا ستارز'),('2026-12-19','5.00','ملعب الإمارات','منية النصر','وادي دجلة'),('2026-12-19','7.30','ستاد المنصورة','ستاد المنصورة',(W,'ج')),
 ('2026-12-26','5.00','نادي الحوار','الحوار','فيبا ستارز'),('2026-12-26','5.00',W,(W,'ب'),'وادي دجلة'),('2026-12-26','6.30',W,'منية النصر',(W,'ج')),('2026-12-26','8.00',W,(W,'أ'),(W,'د')),('2026-12-26','7.30','ستاد المنصورة','ستاد المنصورة','ميت غمر')]
 def tm(x): return team(x[0],x[1]) if isinstance(x,tuple) else team(x)
+def _nrm(x):
+    x=(x or '').replace('ى','ي').replace('أ','ا').replace('إ','ا')
+    return ' '.join(x.split())
+def _dup(t,st,d,a,b,ta,tb):
+    """same tournament+stage+date and the same two team names (ids differ when a club was re-created)"""
+    def _full(x):
+        return ('%s %s'%(x[0],x[1])) if isinstance(x,tuple) else x
+    na=_nrm(_full(a)); nb=_nrm(_full(b))
+    for x,y in db.execute("select ta2.name_ar,tb2.name_ar from matches m left join teams ta2 on ta2.id=m.team_a_id left join teams tb2 on tb2.id=m.team_b_id where m.tournament_id=? and m.stage_id=? and m.match_date=?",(t,st,d)):
+        if _nrm(x)==na and _nrm(y)==nb: return True
+    return False
 def run(t,rows):
     st=stage(t); n=0
     for d,tt,v,a,b in rows:
         ta,tb=tm(a),tm(b); vid=venue(v)
         for x in (ta,tb): db.execute("insert or ignore into tournament_teams(tournament_id,team_id) values(?,?)",(t,x))
-        if db.execute("select 1 from matches where tournament_id=? and match_date=? and team_a_id=? and team_b_id=?",(t,d,ta,tb)).fetchone(): continue
+        if _dup(t,st,d,a,b,ta,tb): continue
         db.execute("insert into matches(tournament_id,stage_id,match_date,match_time,venue_id,team_a_id,team_b_id,status) values(?,?,?,?,?,?,?,'scheduled')",(t,st,d,T[tt],vid,ta,tb)); n+=1
     return n
 print('boys',run(TB,B),'girls',run(TG,G))

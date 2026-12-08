@@ -41,6 +41,11 @@ def match(t,st,d,tt,v,a,b,rn,mn):
     for x in (ta,tb): db.execute("insert or ignore into tournament_teams(tournament_id,team_id) values(?,?)",(t,x))
     if mn is not None and db.execute("select 1 from matches where tournament_id=? and stage_id=? and match_no=?",(t,st,mn)).fetchone(): return
     if db.execute("select 1 from matches where tournament_id=? and stage_id=? and match_date=? and team_a_id=? and team_b_id=?",(t,st,d,ta,tb)).fetchone(): return
+    _f=lambda x:('%s %s'%(x[0],x[1])) if isinstance(x,tuple) else x
+    _na,_nb=_f(a),_f(b)
+    _n=lambda x:' '.join((x or '').replace('ى','ي').replace('أ','ا').replace('إ','ا').split())
+    for _x,_y in db.execute("select ta2.name_ar,tb2.name_ar from matches m left join teams ta2 on ta2.id=m.team_a_id left join teams tb2 on tb2.id=m.team_b_id where m.tournament_id=? and m.stage_id=? and m.match_date=?",(t,st,d)):
+        if _n(_x)==_n(_na) and _n(_y)==_n(_nb): return
     db.execute("insert into matches(tournament_id,stage_id,match_date,match_time,venue_id,team_a_id,team_b_id,status,round_no,match_no) values(?,?,?,?,?,?,?,'scheduled',?,?)",(t,st,d,tt,vid,ta,tb,rn,mn)); ins+=1
 def tbd(t,st,sa,sb,d=None,tt=None,mn=None):
     global ins
