@@ -1,0 +1,200 @@
+
+- `p/matches.html` (85→47)
+  - old: مباريات كرة السلة اليوم | جدول مباريات كرة السلة المصرية اليوم والغد - Egy Basketball
+  - new: مباريات كرة السلة اليوم في مصر | Egy Basketball
+- `p/c-u14-boys.html` (93→55)
+  - old: جدول ترتيب نهائيات منطقة القاهرة لكرة السلة تحت 14 سنة 2026 والنتائج الكاملة | Egy Basketball
+  - new: ترتيب نهائيات القاهرة تحت 14 سنة أولاد | Egy Basketball
+- `p/c-premier-b-men.html` (67→48)
+  - old: الدوري الممتاز ب رجال 2026/2027 — النتائج والترتيب | Egy Basketball
+  - new: الدوري الممتاز ب رجال 2026/2027 | Egy Basketball
+- `p/c-premier-b-women.html` (68→49)
+  - old: الدوري الممتاز ب سيدات 2026/2027 — النتائج والترتيب | Egy Basketball
+  - new: الدوري الممتاز ب سيدات 2026/2027 | Egy Basketball
+- `p/s-alexandria-final-u14-boys.html` (90→55)
+  - old: بطولة الإسكندرية ناشئين تحت 14 سنة 2026-2027: الترتيب النهائي وكل النتائج | Egy Basketball
+  - new: الإسكندرية ناشئين تحت 14 سنة 2026-2027 | Egy Basketball
+- `p/s-alexandria-final-u18-boys.html` (90→55)
+  - old: بطولة الإسكندرية ناشئين تحت 18 سنة 2026-2027: الترتيب النهائي وكل النتائج | Egy Basketball
+  - new: الإسكندرية ناشئين تحت 18 سنة 2026-2027 | Egy Basketball
+- `p/s-alexandria-final-u20-girls.html` (89→54)
+  - old: بطولة الإسكندرية شابات تحت 20 سنة 2026-2027: الترتيب النهائي وكل النتائج | Egy Basketball
+  - new: الإسكندرية شابات تحت 20 سنة 2026-2027 | Egy Basketball
+- `p/s-alexandria-u18g.html` (87→55)
+  - old: نهائيات بطولة الإسكندرية ناشئات تحت 18 سنة 2026-2027: النتائج والترتيب | Egy Basketball
+  - new: الإسكندرية ناشئات تحت 18 سنة 2026-2027 | Egy Basketball
+- `p/s-cairo-u14.html` (102→58)
+  - old: جدول ترتيب نهائيات منطقة القاهرة لكرة السلة تحت 14 سنة 2026: نتائج كل يوم والمجموعتين | Egy Basketball
+  - new: القاهرة تحت 14 سنة 2026: الترتيب والنتائج | Egy Basketball
+- `p/s-cairo-u14g.html` (82→60)
+  - old: ترتيب ناشئات تحت 14 سنة منطقة القاهرة 2026-2027: المراكز 1-4 و5-8 | Egy Basketball
+  - new: ناشئات القاهرة تحت 14 سنة: المراكز 1-4 و5-8 | Egy Basketball
+- `p/s-premier-b-women.html` (76→60)
+  - old: دوري الممتاز ب سيدات 2026/2027: الترتيب والنتائج والمباريات | Egy Basketball
+  - new: الممتاز ب سيدات 2026/2027: الترتيب والنتائج | Egy Basketball
+- `p/wbla-2026.html` (83→56)
+  - old: بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA 2026) في القاهرة | Egy Basketball
+  - new: بطولة إفريقيا للأندية سيدات 2026 (WBLA) | Egy Basketball
+- `p/wbla-club-al-ahly.html` (70→56)
+  - old: الأهلي — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  - new: الأهلي — WBLA 2026: المجموعة والمباريات | Egy Basketball
+- `p/wbla-club-apr.html` (67→53)
+  - old: APR — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  - new: APR — WBLA 2026: المجموعة والمباريات | Egy Basketball
+- `p/wbla-club-bravehearts.html` (86→51)
+  - old: بريف هارتس Bravehearts — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  - new: بريف هارتس Bravehearts — WBLA 2026 | Egy Basketball
+- `p/wbla-club-cnss.html` (93→58)
+  - old: الصندوق الوطني الكونغولي CNSS — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  - new: الصندوق الوطني الكونغولي CNSS — WBLA 2026 | Egy Basketball
+- `p/wbla-club-fap.html` (71→57)
+  - old: فاب FAP — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  - new: فاب FAP — WBLA 2026: المجموعة والمباريات | Egy Basketball
+- `p/wbla-club-fba.html` (93→47)
+  - old: رابطة الأصدقاء لكرة السلة FBA — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  - new: رابطة الأصدقاء FBA — WBLA 2026 | Egy Basketball
+- `p/wbla-club-ferroviario-maputo.html` (81→56)
+  - old: فيروفياريو مابوتو — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  - new: فيروفياريو مابوتو — WBLA 2026: المجموعة | Egy Basketball
+- `p/wbla-club-fireball.html` (81→56)
+  - old: فاير بول FireBall — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  - new: فاير بول FireBall — WBLA 2026: المجموعة | Egy Basketball
+- `p/wbla-club-kpa.html` (87→52)
+  - old: هيئة الموانئ الكيني KPA — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  - new: هيئة الموانئ الكيني KPA — WBLA 2026 | Egy Basketball
+- `p/wbla-club-mfm-queens.html` (89→47)
+  - old: إم إف إم كوينز MFM Queens — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  - new: إم إف إم كوينز MFM — WBLA 2026 | Egy Basketball
+- `p/wbla-club-primeiro-de-agosto.html` (73→59)
+  - old: أول أغسطس — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  - new: أول أغسطس — WBLA 2026: المجموعة والمباريات | Egy Basketball
+- `p/wbla-club-reg.html` (71→57)
+  - old: ريج REG — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  - new: ريج REG — WBLA 2026: المجموعة والمباريات | Egy Basketball
+- `p/z-asy-first-b-men.html` (73→55)
+  - old: الدرجة الأولى ب رجال - الدور التمهيدي - المجموعة الثالثة | Egy Basketball
+  - new: الدرجة الأولى ب رجال: المجموعة الثالثة | Egy Basketball
+- `p/z-ebf-first-b-men-g2.html` (73→55)
+  - old: الدرجة الأولى ب رجال - الدور التمهيدي - المجموعة الثانية | Egy Basketball
+  - new: الدرجة الأولى ب رجال: المجموعة الثانية | Egy Basketball
+- `p/z-ebf-murtabit-r8.html` (67→56)
+  - old: دوري المرتبط - سيدات وناشئات تحت 16 سنة - دور الـ8 | Egy Basketball
+  - new: دوري المرتبط سيدات وناشئات 16: دور الـ8 | Egy Basketball
+- `p/z-dk-u13-boys.html` (69→54)
+  - old: مباريات الدقهلية ودمياط تحت 13 (أولاد) - مباريات فقط | Egy Basketball
+  - new: الدقهلية ودمياط تحت 13 أولاد: مباريات | Egy Basketball
+- `p/z-dk-u13-girls.html` (68→53)
+  - old: مباريات الدقهلية ودمياط تحت 13 (بنات) - مباريات فقط | Egy Basketball
+  - new: الدقهلية ودمياط تحت 13 بنات: مباريات | Egy Basketball
+- `p/z-qlr-u16-boys.html` (66→56)
+  - old: منطقة قنا والأقصر والبحر الأحمر ناشئين تحت 16 سنة | Egy Basketball
+  - new: قنا والأقصر والبحر الأحمر تحت 16 ناشئين | Egy Basketball
+- `p/z-qlr-u16-girls.html` (66→56)
+  - old: منطقة قنا والأقصر والبحر الأحمر ناشئات تحت 16 سنة | Egy Basketball
+  - new: قنا والأقصر والبحر الأحمر تحت 16 ناشئات | Egy Basketball
+- `p/z-qlr-u18-boys.html` (66→56)
+  - old: منطقة قنا والأقصر والبحر الأحمر ناشئين تحت 18 سنة | Egy Basketball
+  - new: قنا والأقصر والبحر الأحمر تحت 18 ناشئين | Egy Basketball
+- `p/z-uni-women-a.html` (87→63)
+  - old: أولمبياد الجامعات المصرية 54 - دوري كرة السلة طالبات المستوى الأول (A) | Egy Basketball
+  - new: أولمبياد الجامعات المصرية 54: طالبات مستوى أول | Egy Basketball
+
+- `p/matches.html` (47→47)
+  - old: مباريات كرة السلة اليوم في مصر | Egy Basketball
+  - new: مباريات كرة السلة اليوم في مصر | Egy Basketball
+- `p/c-u14-boys.html` (55→55)
+  - old: ترتيب نهائيات القاهرة تحت 14 سنة أولاد | Egy Basketball
+  - new: ترتيب نهائيات القاهرة تحت 14 سنة أولاد | Egy Basketball
+- `p/c-premier-b-men.html` (48→48)
+  - old: الدوري الممتاز ب رجال 2026/2027 | Egy Basketball
+  - new: الدوري الممتاز ب رجال 2026/2027 | Egy Basketball
+- `p/c-premier-b-women.html` (49→49)
+  - old: الدوري الممتاز ب سيدات 2026/2027 | Egy Basketball
+  - new: الدوري الممتاز ب سيدات 2026/2027 | Egy Basketball
+- `p/s-alexandria-final-u14-boys.html` (55→55)
+  - old: الإسكندرية ناشئين تحت 14 سنة 2026-2027 | Egy Basketball
+  - new: الإسكندرية ناشئين تحت 14 سنة 2026-2027 | Egy Basketball
+- `p/s-alexandria-final-u18-boys.html` (55→55)
+  - old: الإسكندرية ناشئين تحت 18 سنة 2026-2027 | Egy Basketball
+  - new: الإسكندرية ناشئين تحت 18 سنة 2026-2027 | Egy Basketball
+- `p/s-alexandria-final-u20-girls.html` (54→54)
+  - old: الإسكندرية شابات تحت 20 سنة 2026-2027 | Egy Basketball
+  - new: الإسكندرية شابات تحت 20 سنة 2026-2027 | Egy Basketball
+- `p/s-alexandria-u18g.html` (55→55)
+  - old: الإسكندرية ناشئات تحت 18 سنة 2026-2027 | Egy Basketball
+  - new: الإسكندرية ناشئات تحت 18 سنة 2026-2027 | Egy Basketball
+- `p/s-cairo-u14.html` (58→58)
+  - old: القاهرة تحت 14 سنة 2026: الترتيب والنتائج | Egy Basketball
+  - new: القاهرة تحت 14 سنة 2026: الترتيب والنتائج | Egy Basketball
+- `p/s-cairo-u14g.html` (60→60)
+  - old: ناشئات القاهرة تحت 14 سنة: المراكز 1-4 و5-8 | Egy Basketball
+  - new: ناشئات القاهرة تحت 14 سنة: المراكز 1-4 و5-8 | Egy Basketball
+- `p/s-premier-b-women.html` (60→60)
+  - old: الممتاز ب سيدات 2026/2027: الترتيب والنتائج | Egy Basketball
+  - new: الممتاز ب سيدات 2026/2027: الترتيب والنتائج | Egy Basketball
+- `p/wbla-2026.html` (56→56)
+  - old: بطولة إفريقيا للأندية سيدات 2026 (WBLA) | Egy Basketball
+  - new: بطولة إفريقيا للأندية سيدات 2026 (WBLA) | Egy Basketball
+- `p/wbla-club-al-ahly.html` (56→56)
+  - old: الأهلي — WBLA 2026: المجموعة والمباريات | Egy Basketball
+  - new: الأهلي — WBLA 2026: المجموعة والمباريات | Egy Basketball
+- `p/wbla-club-apr.html` (53→53)
+  - old: APR — WBLA 2026: المجموعة والمباريات | Egy Basketball
+  - new: APR — WBLA 2026: المجموعة والمباريات | Egy Basketball
+- `p/wbla-club-bravehearts.html` (51→51)
+  - old: بريف هارتس Bravehearts — WBLA 2026 | Egy Basketball
+  - new: بريف هارتس Bravehearts — WBLA 2026 | Egy Basketball
+- `p/wbla-club-cnss.html` (58→58)
+  - old: الصندوق الوطني الكونغولي CNSS — WBLA 2026 | Egy Basketball
+  - new: الصندوق الوطني الكونغولي CNSS — WBLA 2026 | Egy Basketball
+- `p/wbla-club-fap.html` (57→57)
+  - old: فاب FAP — WBLA 2026: المجموعة والمباريات | Egy Basketball
+  - new: فاب FAP — WBLA 2026: المجموعة والمباريات | Egy Basketball
+- `p/wbla-club-fba.html` (47→47)
+  - old: رابطة الأصدقاء FBA — WBLA 2026 | Egy Basketball
+  - new: رابطة الأصدقاء FBA — WBLA 2026 | Egy Basketball
+- `p/wbla-club-ferroviario-maputo.html` (56→56)
+  - old: فيروفياريو مابوتو — WBLA 2026: المجموعة | Egy Basketball
+  - new: فيروفياريو مابوتو — WBLA 2026: المجموعة | Egy Basketball
+- `p/wbla-club-fireball.html` (56→56)
+  - old: فاير بول FireBall — WBLA 2026: المجموعة | Egy Basketball
+  - new: فاير بول FireBall — WBLA 2026: المجموعة | Egy Basketball
+- `p/wbla-club-kpa.html` (52→52)
+  - old: هيئة الموانئ الكيني KPA — WBLA 2026 | Egy Basketball
+  - new: هيئة الموانئ الكيني KPA — WBLA 2026 | Egy Basketball
+- `p/wbla-club-mfm-queens.html` (47→47)
+  - old: إم إف إم كوينز MFM — WBLA 2026 | Egy Basketball
+  - new: إم إف إم كوينز MFM — WBLA 2026 | Egy Basketball
+- `p/wbla-club-primeiro-de-agosto.html` (59→59)
+  - old: أول أغسطس — WBLA 2026: المجموعة والمباريات | Egy Basketball
+  - new: أول أغسطس — WBLA 2026: المجموعة والمباريات | Egy Basketball
+- `p/wbla-club-reg.html` (57→57)
+  - old: ريج REG — WBLA 2026: المجموعة والمباريات | Egy Basketball
+  - new: ريج REG — WBLA 2026: المجموعة والمباريات | Egy Basketball
+- `p/z-asy-first-b-men.html` (55→55)
+  - old: الدرجة الأولى ب رجال: المجموعة الثالثة | Egy Basketball
+  - new: الدرجة الأولى ب رجال: المجموعة الثالثة | Egy Basketball
+- `p/z-ebf-first-b-men-g2.html` (55→55)
+  - old: الدرجة الأولى ب رجال: المجموعة الثانية | Egy Basketball
+  - new: الدرجة الأولى ب رجال: المجموعة الثانية | Egy Basketball
+- `p/z-ebf-murtabit-r8.html` (56→56)
+  - old: دوري المرتبط سيدات وناشئات 16: دور الـ8 | Egy Basketball
+  - new: دوري المرتبط سيدات وناشئات 16: دور الـ8 | Egy Basketball
+- `p/z-dk-u13-boys.html` (54→54)
+  - old: الدقهلية ودمياط تحت 13 أولاد: مباريات | Egy Basketball
+  - new: الدقهلية ودمياط تحت 13 أولاد: مباريات | Egy Basketball
+- `p/z-dk-u13-girls.html` (53→53)
+  - old: الدقهلية ودمياط تحت 13 بنات: مباريات | Egy Basketball
+  - new: الدقهلية ودمياط تحت 13 بنات: مباريات | Egy Basketball
+- `p/z-qlr-u16-boys.html` (56→56)
+  - old: قنا والأقصر والبحر الأحمر تحت 16 ناشئين | Egy Basketball
+  - new: قنا والأقصر والبحر الأحمر تحت 16 ناشئين | Egy Basketball
+- `p/z-qlr-u16-girls.html` (56→56)
+  - old: قنا والأقصر والبحر الأحمر تحت 16 ناشئات | Egy Basketball
+  - new: قنا والأقصر والبحر الأحمر تحت 16 ناشئات | Egy Basketball
+- `p/z-qlr-u18-boys.html` (56→56)
+  - old: قنا والأقصر والبحر الأحمر تحت 18 ناشئين | Egy Basketball
+  - new: قنا والأقصر والبحر الأحمر تحت 18 ناشئين | Egy Basketball
+- `p/z-uni-women-a.html` (63→53)
+  - old: أولمبياد الجامعات المصرية 54: طالبات مستوى أول | Egy Basketball
+  - new: أولمبياد الجامعات المصرية 54: طالبات | Egy Basketball
