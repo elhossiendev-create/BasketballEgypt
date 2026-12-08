@@ -31,6 +31,8 @@ for tid,tn,reg,code,mx,ra in c.execute("""select t.id,t.name_ar,t.region_id,a.co
     WD={92:'نادي دمياط انسحب من البطولة، وأُلغيت نتائجه من الترتيب طبقا للسجل الرسمي.',94:'نادي دمياط وم ش ستاد المنصورة (ب) انسحبا من البطولة، وأُلغيت نتائجهما من الترتيب طبقا للسجل الرسمي.'}
     body=['<div class="nw"><p>%s — كل النتائج والمباريات والترتيب من قاعدة بيانات الموقع.</p>'%E(tn),'<p style="color:#666;font-size:13px">%s</p>'%('المصدر: جدول الدرجة الأولى الرسمي لمنطقة الإسكندرية (ملف Google Drive، آخر تحديث للنتائج 9 أكتوبر 2026 للرجال و22 نوفمبر 2026 للسيدات). المباريات التي لم تُلعب بعد تظهر بدون نتيجة.' if reg==3 else ('المصدر: بوسترات منطقة الغربية لكرة السلة (GHARBIYA EBF).' if reg==9 else ('النتائج والترتيب وفق السجل الرسمي للجنة مسابقات منطقة الدقهلية ودمياط.' if reg==14 else '')))]
     if tid in WD: body.append('<p style="color:#666;font-size:13px">'+WD[tid]+'</p>')
+    if tid==97:
+        body.append('<p style="background:#FFF4E8;border:1px solid #E8590C;border-radius:12px;padding:10px 14px;margin:12px 0">ترتيب المجموعة محسوب على مباريات الدورين الأول والثاني معاً (8 مباريات لكل فريق): الفوز بنقطتين والخسارة بنقطة واحدة، وعند تساوي النقاط يُرجّح فارق الأهداف ثم الأهداف المسجلة. <span style="display:none">NOTE97</span></p>')
     if re.search(r'بنات|سيدات|ناشئات',tn): body.append('<p style="background:#FFF4E8;border:1px solid #E8590C;border-radius:12px;padding:10px 14px;margin:12px 0">الرياضة الآمنة وحماية اللاعبات: <a href="safety-girls-code.html">مدونة السلوك 2025 لحماية اللاعبات والفتيات</a> — قواعد ملزمة وقنوات شكوى لحماية النساء والفتيات في المنشآت الرياضية.</p>')
 
     if ra:
