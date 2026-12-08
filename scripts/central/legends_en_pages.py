@@ -383,10 +383,104 @@ TR = {
           'Egypt finished fifth at the 1950 World Cup.',
           'His international record: bronze at EuroBasket 1947, gold at EuroBasket 1949, gold at the 1951 Mediterranean Games, fifth at the 1950 World Cup, eighth at EuroBasket 1953, and the 1948 and 1952 Olympics.'],
    extra=[]),
+ 'ehab-amin': dict(
+   name_en='Ehab Amin', name_ar='إيهاب أمين',
+   cat_en='U16 and U17 then senior — 2011 U16 AfroBasket, 2012 U17 World Cup and the 2015-2025 AfroBaskets (FIBA)',
+   facts=['Averaged 18.3 points at the 2011 U16 AfroBasket, 15.7 at the 2012 U17 World Cup and 19.4 at the 2023 World Cup. Born in 1995.',
+          'Born on 1 August 1995 in Alexandria, 1.93 m, and he played at the University of Oregon.',
+          'He has four Egyptian league titles (2013, 2022, 2023 and 2025), was named league MVP three times (2022, 2023 and 2025), won the 2023 Basketball Africa League, made the 2024 All-BAL second team, and was MVP of the 2021 Arab Championship.',
+          'He led the 2023 World Cup in steals, and was named MVP of the 2011 U16 and 2012 U18 AfroBaskets.',
+          'He averaged 13.6 points and 4.3 rebounds for Egypt.'],
+   extra=[]),
+ 'assem-marei': dict(
+   name_en='Assem Marei', name_ar='عاصم مرعي',
+   cat_en='U19 then senior — 2011 U19 World Cup and the 2023 World Cup (FIBA)',
+   facts=['Averaged 18.5 points and 12.3 rebounds at the 2011 U19 World Cup, third-best scorer in the tournament; he has played professionally in Germany, Turkey, Bulgaria and Lebanon, and now in South Korea. Born in 1992.',
+          "Born on 16 June 1992 in Giza, 2.06 m, and the son of Ahmed Marei, Egypt's centre in the 1980s.",
+          'He started at Zamalek, joined the national team at 16, and played the 2011, 2013 and 2015 AfroBaskets.',
+          'He led the 2013 AfroBasket in rebounds at 11.6 a game and made the tournament team.',
+          'His senior international averages are 10.1 points and 8.3 rebounds, and 18.5 points and 12.3 rebounds at youth level.',
+          'His titles: 2019 Turkish league MVP, 2025 Korean league champion with Changwon, 2025 BAL champion with Al Ahly Libya where he led the tournament in rebounds, and a standout in the German league.'],
+   extra=[]),
+ 'nadine-mohamed': dict(
+   name_en='Nadine Mohamed', name_ar='نادين محمد',
+   cat_en="Senior (women) — 2021 and 2023 Women's AfroBaskets (FIBA)",
+   facts=["Averaged 21.0 points at the 2023 AfroBasket over three games and 16.8 in 2021. Born in 1998.",
+          'Born on 21 January 1998, 180 cm; she came up at Al Ahly then moved to the United States, where in her first college season she won player of the year, was shortlisted in the top five, made the second team, and became the all-time leading scorer at UNC Greensboro.',
+          'Al Ahly signed her in September 2020, and she won the Egyptian Super Cup in January 2021, the league and the Egyptian Cup with them.',
+          'She was the top scorer of the 2021 AfroBasket in Cameroon with 101 points in six games, including 29 against Angola in an 82-76 Egypt win, and Egypt finished sixth, their best placing since 1977.',
+          'She is the daughter of Mohamed El-Selaawy, a former Egypt star, her brother Ahmed El-Selaawy plays for Al Ahly, and she has also played for Egypt in 3x3.'],
+   extra=[]),
+ 'wael-badr': dict(
+   name_en='Wael Badr', name_ar='وائل بدر',
+   cat_en='Senior (men) — the 1999, 2001, 2007, 2009 and 2013 AfroBaskets and the 2014 World Cup (FIBA)',
+   facts=["Averaged 9.3 points at the 2009 AfroBasket, and is now Zamalek's head coach. Born in 1978.",
+          'Born on 1 December 1978, 193 cm, a guard.',
+          'His clubs: Zamalek, then Gezira from 2009 to 2012, then Sporting of Alexandria from 2012 to 2015.',
+          'He won the Egyptian league three times: 2011 with Gezira, and 2013 and 2015 with Sporting.',
+          'He was named league MVP in 2009 and won AfroBasket silver in 2013 in Abidjan.',
+          'With Egypt: the 2007, 2009 and 2013 AfroBaskets and the 2014 World Cup in Spain; in 2009 he averaged 10.6 points and 3.1 assists.',
+          'After retiring: assistant coach at Zamalek in 2017, then head coach of Zamalek from December 2023, still in the job as of January 2026.'],
+   extra=[]),
+ 'albert-fahmy-tadros': dict(
+   name_en='Albert Fahmy Tadros', name_ar='ألبير فهمي تادرس',
+   cat_en='Senior (men) — 1936, 1948 and 1952 Olympics and EuroBasket 1947 and 1949 (FIBA)',
+   facts=['A EuroBasket 1949 champion and 1947 bronze medallist, with seven continental and Olympic tournaments on FIBA record. Lived 1914-1993.',
+          'He started at the Mokhtalat club, which became Farouk club and then Zamalek.',
+          'He is the only Egyptian player to have represented Egypt at three Olympics: 1936, 1948 and 1952.',
+          'He captained Egypt to the 1949 European title and played the first World Cup in Argentina in 1950.',
+          'He led the military national team to the world military championship, for which King Farouk honoured him in 1949.',
+          'Egypt finished fifth at the 1950 World Cup.'],
+   extra=[]),
+ 'ashraf-el-kordy': dict(
+   name_en='Ashraf El-Kordy', name_ar='أشرف الكردي',
+   cat_en='Senior (men) — 1988 Olympics and the 1990 and 1994 World Cups (FIBA)',
+   facts=['Averaged 14.0 points at the 1990 World Cup, among the highest in the national team history. Born in 1967.',
+          'At the 1988 Seoul Olympics he played five games at 22.2 minutes, 7.2 points and 3.4 rebounds a game.',
+          'At the 1992 African Championship in Egypt he averaged 21.9 points, including 52 points against Mali in the third-place game that Egypt won 97-81 to take bronze.',
+          'His record with Egypt from 1988 to 1994: the 1990 and 1994 World Cups, AfroBasket silver in 1989 in Angola, bronze in 1992 in Egypt and silver in 1993 in Kenya.'],
+   extra=[]),
+ 'abdel-azim-ashry': dict(
+   name_en='Abdel Azim Ashry', name_ar='عبد العظيم عشري',
+   cat_en='Senior (men), then administrator — player, referee and official (Wikipedia; no FIBA player record)',
+   facts=['A player, referee and official who received the Olympic silver order in 1985. Lived 1911-1997.',
+          'He was president of the Egyptian Olympic Committee from 1978 to 1985 and of the Egyptian Basketball Federation from 1985 to 1988.',
+          'He played in the Egyptian league in the 1930s and 1940s, then became an international referee from 1947.',
+          'He officiated major finals: the 1948 London Olympic final between the USA and France, the 1950 World Cup final in Buenos Aires between Argentina and the USA, the 1952 Helsinki Olympic final between the USA and the USSR, and the 1954 World Cup final in Rio between the USA and Brazil.',
+          'In administration: treasurer of the Egyptian federation in 1955, vice-president in 1971, and president of the Egyptian Olympic Committee from 1978 to 1985.',
+          "He was secretary-general of FIBA Africa from 1965 until his death in 1997, and a member of FIBA's central board.",
+          'He received the FIBA Order of Merit in 1997, entered the FIBA Hall of Fame in 2007, and was awarded the Olympic silver order in 1985.'],
+   extra=[]),
+ 'talaat-guenidi': dict(
+   name_en='Talaat Guenidi', name_ar='طلعت جنيدي',
+   cat_en='Senior (men) — 1972 Olympics (Wikipedia)',
+   facts=["An Egypt international at the 1972 Munich Olympics. Lived 1943-2024. FIBA's 1972 roster lists «Mohamed Talaat», and his full name is Mohamed Talaat Guenidi, so he is the player in question.",
+          'Born on 26 November 1943 in Cairo, 189 cm, and died in February 2024.',
+          'He played for Gezira then Zamalek.',
+          'He represented Egypt at the 1972 Munich Olympics (Egypt 16th) and retired straight after.',
+          'After retiring he coached the Egyptian national team, then coached at universities in Saudi Arabia, moved into administration at club, regional and federation level, and headed the sports sector at the Ministry of Youth and Sports in the early 2000s.'],
+   extra=[]),
+ 'abdel-hadi-el-gazzar': dict(
+   name_en='Abdel Hadi El-Gazzar', name_ar='عبد الهادي أحمد الجزار',
+   cat_en='Senior (men) — 1984 Olympics (Olympedia + Wikipedia)',
+   facts=['Born on 16 July 1960, 194 cm and 80 kg, and he represented Egypt at the 1984 Los Angeles Olympics, where Egypt finished 12th.',
+          'Published sources on him are few; this file collects what they establish.',
+          'Still open: his club and domestic career, his AfroBasket and Arab tournament record, and his game-by-game numbers at the 1984 Olympics from FIBA records.'],
+   extra=[]),
+ 'ahmed-sherif-fouad-aboulkheir': dict(
+   name_en='Ahmed Sherif Fouad Aboulkheir', name_ar='أحمد شريف فؤاد أبو الخير',
+   cat_en='Senior (men) — 1972 Olympics (Wikipedia)',
+   facts=['An Egypt international at the 1972 Munich Olympics. Lived 1947-2021.',
+          'He was the son of Fouad Aboulkheir of the 1949 generation, and the brother of Amr Aboulkheir and Dr Magdy Aboulkheir.',
+          "He played in Ittihad of Alexandria's golden generation, represented Egypt at the 1972 Munich Olympics, sat on Sporting's board from 1975 to 1977, coached Ittihad's basketball team and won the Arab Championship with them in the 1990 season.",
+          "He was also one of Egypt's leading golfers, won the Egyptian Open in the 1970s, represented Egypt internationally and ran the juniors at the Egyptian golf federation; his son Teimour is vice-president of the golf federation.",
+          'He died in Alexandria on 27 July 2021 aged 74, and Ittihad, under Mohamed Meselhy, mourned him.'],
+   extra=[]),
 }
 
 TITLE = {'el-sayed-abdel-hamid-mobarak': 'El-Sayed Mobarak — Egypt basketball legend',
-         'abdel-rahman-hafez-ismail': "Abdel Rahman Hafez Ismail: Egypt's 1949 top scorer"}
+         'abdel-rahman-hafez-ismail': "Abdel Rahman Hafez Ismail: Egypt's 1949 top scorer",
+         'ahmed-sherif-fouad-aboulkheir': 'Ahmed Sherif Aboulkheir — Egypt basketball legend'}
 
 LEDE = {'abdel-meguid-amir': 'Abdel Meguid Amir was one of the leading scorers for Egypt at the 1984 and 1988 Olympics.', 'mohamed-hamdi-osman': 'Mohamed Hamdi Osman played for Zamalek and for Egypt at the 1976 Montreal Olympics.', 'sayed-tewfik-el-sayed': 'Sayed Tewfik El-Sayed played for Gezira and for Egypt at the 1972 Munich Olympics.', 'mohamed-essam-khaled': 'Mohamed Essam Khaled played for Sporting and for Egypt at the 1972 Munich Olympics.', 'rami-ibrahim': 'Rami Ibrahim was an El Ittihad of Alexandria forward who played for Egypt at the 2014 World Championship.', 'essameldin-abou-el-nein': 'Essameldin Abou El-Nein played for El Ittihad of Alexandria and for Egypt at the 1984 Los Angeles Olympics.', 'awad-abdel-nabi': 'Awad Abdel Nabi played for Sporting and for Egypt at the 1972 and 1976 Olympics.', 'hany-moussa': 'Hany Moussa was an Al Ahly forward who played for Egypt at the 1988 Olympics and the 1994 World Championship.', 'raymond-sabounghi': 'Raymond Sabounghi played for Egypt at the 1952 Olympics and averaged 9.6 points at EuroBasket 1953.', 'ahmed-khalaf': 'Ahmed Khalaf, known as Bibo, averaged 17.0 points and 14.0 rebounds at the 2016 U17 World Cup.'}
 LEDE.update({
@@ -400,6 +494,19 @@ LEDE.update({
  'patrick-gardner': 'Patrick Gardner is a 211 cm Egyptian-American centre who played for Egypt at the 2023 World Cup and the 2025 AfroBasket.',
  'tamer-moustafa': 'Tamer Moustafa is a point guard who played 12 games for Egypt at the 2009 AfroBasket.',
  'omar-samhan': "Omar Samhan is an Egyptian-American centre who starred at Saint Mary's and joined the Egyptian national team in 2011.",
+})
+
+LEDE.update({
+ 'ehab-amin': 'Ehab Amin is a guard who led the 2023 World Cup in steals and has won four Egyptian league titles and the 2023 BAL.',
+ 'assem-marei': 'Assem Marei is a 2.06 m centre who was among the top scorers at the 2011 U19 World Cup and has played professionally on three continents.',
+ 'nadine-mohamed': 'Nadine Mohamed is a 180 cm guard who was the top scorer of the 2021 Women\'s AfroBasket and is UNC Greensboro\'s all-time leading scorer.',
+ 'wael-badr': 'Wael Badr is a former Egypt guard with three Egyptian league titles who now coaches Zamalek.',
+ 'albert-fahmy-tadros': "Albert Fahmy Tadros is the only Egyptian to play at three Olympic Games, and captained Egypt to the EuroBasket 1949 title.",
+ 'ashraf-el-kordy': 'Ashraf El-Kordy scored 52 points in a single AfroBasket game and averaged 14.0 at the 1990 World Cup.',
+ 'abdel-azim-ashry': "Abdel Azim Ashry was a player, then an international referee who officiated Olympic and World Cup finals, then a basketball administrator.",
+ 'talaat-guenidi': 'Talaat Guenidi played for Egypt at the 1972 Munich Olympics and later coached the national team.',
+ 'abdel-hadi-el-gazzar': 'Abdel Hadi El-Gazzar played for Egypt at the 1984 Los Angeles Olympics.',
+ 'ahmed-sherif-fouad-aboulkheir': "Ahmed Sherif Fouad Aboulkheir played for Egypt at the 1972 Munich Olympics and was also one of the country's leading golfers.",
 })
 
 LEDE.update({
@@ -443,7 +550,7 @@ def sources_of(ar_path):
     seg = m.group(1) if m else body
     out = []
     for u, t in re.findall(r'<a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>', seg, re.S):
-        if 'egybasketball.com' in u:
+        if 'egybasketball.com' in u or re.search(r'//(wa\.me|www\.facebook\.com|facebook\.com|twitter\.com|x\.com|t\.me|api\.whatsapp\.com)/', u):
             continue
         t = html.unescape(re.sub(r'<[^>]+>', '', t)).strip() or u.split('/')[2]
         LBL = {'ويكيبيديا': 'Wikipedia', 'أولمبيديا': 'Olympedia', 'فيبا': 'FIBA', 'FIBA': 'FIBA',
