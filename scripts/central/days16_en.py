@@ -473,7 +473,14 @@ def build_article(n):
 
 
 os.makedirs(ROOT + '/en/p', exist_ok=True)
-build_hub()
+FORCE = '--force' in sys.argv
+if not os.path.exists(ROOT + '/en/p/' + HUB_EN + '.html') or FORCE:
+    build_hub()
+else:
+    print('skip existing hub:', ROOT + '/en/p/' + HUB_EN + '.html')
 for _n in range(1, N + 1):
+    _p = ROOT + '/en/p/' + slug(_n) + '.html'
+    if os.path.exists(_p) and not FORCE:
+        print('skip existing', _p); continue
     build_article(_n)
 print('days16-en: hub + %d articles (through day %d) -> %s/en/p/' % (N, N, ROOT))

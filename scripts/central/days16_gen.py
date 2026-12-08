@@ -228,6 +228,17 @@ def build_article(n):
     open(ROOT+'/p/'+slug(n)+'.html','w',encoding='utf8').write(shell2(
       t+' | ملف 16 يومًا من النشاط | Egy Basketball', lead, inner, slug(n), art_jl(n,t,lead,(aimg[1] if aimg else None)), (aimg[1] if aimg else None), ('en-'+slug(n))))
 
-build_hub()
-for n in range(1,N+1): build_article(n)
+# Guard: never overwrite a published day or the hand-edited hub. The site pages
+# carry chrome (WBLA bar, nav, gtag, share block, footer) that this generator does
+# not emit, and days 11+ were edited by hand. Pass --force only for a fresh ROOT.
+FORCE='--force' in sys.argv
+if not os.path.exists(ROOT+'/p/'+HUB_SLUG+'.html') or FORCE:
+    build_hub()
+else:
+    print('skip existing hub (hand-edited):', ROOT+'/p/'+HUB_SLUG+'.html')
+for n in range(1,N+1):
+    _p=ROOT+'/p/'+slug(n)+'.html'
+    if os.path.exists(_p) and not FORCE:
+        print('skip existing', _p); continue
+    build_article(n)
 print('days16: hub + %d articles (through day %d) -> %s/p/'%(N,N,ROOT))
