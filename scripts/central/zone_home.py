@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Unified zone home template (data-driven, one DB). Usage: zone_home.py ROOT [region_id ...]. Adding a zone = add a row to ZONES."""
-import sqlite3,sys,re,html,datetime,os,importlib.util
+import sqlite3,sys,re,html,datetime,os,importlib.util,json
 from collections import defaultdict
 def ld(n):
     s=importlib.util.spec_from_file_location(n,'/tmp/central/%s.py'%n); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
@@ -51,7 +51,12 @@ for rid in only:
       where t.region_id=? and t.season_id=1 and t.status='active' order by a.max_age,a.gender desc""",(rid,)).fetchall()
     tids=[t['id'] for t in T]; ph=','.join('?'*len(tids)) or '0'
     nav=[('news','الأخبار'),('champs','البطولات'),('matches','المباريات'),('standings','الترتيب'),('clubs','الأندية'),('courts','الملاعب'),('community','المجتمع'),('stats','الإحصائيات'),('opps','الفرص')]
-    body='<div dir="rtl" class="ms" style="text-align:right">'+CSS+'<style>'+MC.ROWCSS+'</style>'+'<div class="zh-hd"><h1 class="pt">%s</h1><p>موسم 2026/2027 | كل البيانات من قاعدة بيانات الموقع وتتحدث تلقائياً</p></div>'%E(NAME)
+    _ntf=''
+    _nf=R+'/docs/zone-notices.json'
+    if os.path.exists(_nf):
+        try: _ntf=''.join(json.load(open(_nf,encoding='utf8')).get(str(rid),[]))
+        except Exception: _ntf=''
+    body='<div dir="rtl" class="ms" style="text-align:right">'+_ntf+CSS+'<style>'+MC.ROWCSS+'</style>'+'<div class="zh-hd"><h1 class="pt">%s</h1><p>موسم 2026/2027 | كل البيانات من قاعدة بيانات الموقع وتتحدث تلقائياً</p></div>'%E(NAME)
     body+='<nav class="zh-nav">'+''.join('<a href="#%s">%s</a>'%x for x in nav)+'</nav>'
     # news (only this zone's matches/leaders)
     nw=[]
@@ -65,7 +70,7 @@ for rid in only:
             ok=ok or int(re.match(r'leader-t(\d+)',sl).group(1)) in tids
         if sl in ZONE_NEWS.get(rid,()):
             ok=True
-        if ok: nw.append(r)
+        if ok and os.path.exists(R+'/p/news-%s.html'%sl): nw.append(r)
     nw=sorted(nw,key=lambda r:r['slug'].startswith('news-preview') or r['slug'].startswith('preview-'))  # real news before auto previews (stable)
     _rl=''.join('<p><a class="l" href="%s">%s</a></p>'%x for x in ZONE_RES.get(rid,()))
     body+=sect('news','أخبار المنطقة','<ul class="zh-n">'+''.join('<li><a href="news-%s.html">%s</a><small>%s</small></li>'%(r['slug'],E(r['title_ar']),r['published_on']) for r in nw[:8])+'</ul>' if nw else '<div class="zh-no">لا توجد أخبار للمنطقة حالياً.</div>','news.html').replace('</section>',_rl+'</section>',1)
