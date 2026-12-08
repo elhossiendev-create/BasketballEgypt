@@ -198,3 +198,2822 @@
 - `p/z-uni-women-a.html` (63→53)
   - old: أولمبياد الجامعات المصرية 54: طالبات مستوى أول | Egy Basketball
   - new: أولمبياد الجامعات المصرية 54: طالبات | Egy Basketball
+
+- `p/t-15-mayo-u14-girls.html` (77→58)
+  - old: 15 مايو - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 15 مايو - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-15-mayo-u16-girls-a.html` (81→53)
+  - old: 15 مايو (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 15 مايو (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-15-mayo-u16-girls-b.html` (81→53)
+  - old: 15 مايو (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 15 مايو (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-15-mayo-u18-girls.html` (77→58)
+  - old: 15 مايو - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 15 مايو - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-aerosport-u16-girls.html` (79→60)
+  - old: ايروسبورت - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ايروسبورت - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-aerosport-u18-girls.html` (79→60)
+  - old: ايروسبورت - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ايروسبورت - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-aerosport-u20-girls.html` (78→59)
+  - old: ايروسبورت - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ايروسبورت - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-al-ahly-u14-boys.html` (76→57)
+  - old: الاهلي - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاهلي - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-al-ahly-u14-girls.html` (76→57)
+  - old: الاهلي - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاهلي - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-al-ahly-u16-boys-a.html` (80→52)
+  - old: الاهلي (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاهلي (أ) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-al-ahly-u16-boys-b.html` (80→52)
+  - old: الاهلي (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاهلي (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-al-ahly-u16-girls-b.html` (80→52)
+  - old: الاهلي (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاهلي (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-al-ahly-u18-boys.html` (76→57)
+  - old: الاهلي - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاهلي - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-al-ahly-u18-girls.html` (76→57)
+  - old: الاهلي - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاهلي - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-al-ahly-u20-boys.html` (74→55)
+  - old: الاهلي - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاهلي - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-al-ahly-u20-girls.html` (75→56)
+  - old: الاهلي - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاهلي - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-al-maadi-u14-boys.html` (77→58)
+  - old: المعادي - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المعادي - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-al-maadi-u14-girls.html` (77→58)
+  - old: المعادي - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المعادي - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-al-maadi-u16-boys.html` (77→58)
+  - old: المعادي - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المعادي - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-al-maadi-u16-girls-a.html` (81→53)
+  - old: المعادي (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المعادي (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-al-maadi-u16-girls-b.html` (81→53)
+  - old: المعادي (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المعادي (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-al-maadi-u18-boys.html` (77→58)
+  - old: المعادي - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المعادي - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-al-maadi-u18-girls.html` (77→58)
+  - old: المعادي - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المعادي - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-al-maadi-u20-boys.html` (75→56)
+  - old: المعادي - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المعادي - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-al-maadi-u20-girls.html` (76→57)
+  - old: المعادي - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المعادي - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-anfoushi-u14-girls.html` (78→59)
+  - old: الأنفوشي - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأنفوشي - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-anfoushi.html` (71→56)
+  - old: الأنفوشي (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأنفوشي (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-fath-u14-girls.html` (75→56)
+  - old: الفتح - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الفتح - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-fath-u16-girls.html` (75→56)
+  - old: الفتح - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الفتح - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-fath-u18-girls.html` (75→56)
+  - old: الفتح - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الفتح - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-fath.html` (68→59)
+  - old: الفتح (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الفتح (الإسكندرية): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-alex-el-gaish-u14-boys-a.html` (77→58)
+  - old: الجيش أ - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجيش أ - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-gaish-u14-girls-a.html` (77→58)
+  - old: الجيش أ - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجيش أ - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-gaish-u16-boys-b.html` (77→58)
+  - old: الجيش ب - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجيش ب - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-gaish-u16-boys.html` (75→56)
+  - old: الجيش - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجيش - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-gaish-u16-girls-a.html` (77→58)
+  - old: الجيش أ - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجيش أ - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-gaish-u16-girls-b.html` (77→58)
+  - old: الجيش ب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجيش ب - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-gaish-u18-boys.html` (75→56)
+  - old: الجيش - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجيش - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-gaish-u18-girls.html` (75→56)
+  - old: الجيش - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجيش - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-gaish.html` (68→59)
+  - old: الجيش (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجيش (الإسكندرية): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-alex-el-gehad-u14-girls.html` (76→57)
+  - old: الجهاد - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجهاد - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-gehad-u16-girls-a.html` (78→59)
+  - old: الجهاد أ - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجهاد أ - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-gehad-u16-girls-b.html` (78→59)
+  - old: الجهاد ب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجهاد ب - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-gehad-u18-boys.html` (76→57)
+  - old: الجهاد - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجهاد - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-gehad-u18-girls.html` (76→57)
+  - old: الجهاد - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجهاد - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-gehad.html` (69→60)
+  - old: الجهاد (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجهاد (الإسكندرية): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-alex-el-giyad-u14-boys-a.html` (78→59)
+  - old: الجياد أ - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد أ - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-giyad-u14-boys-b.html` (78→59)
+  - old: الجياد ب - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد ب - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-giyad-u14-girls-a.html` (78→59)
+  - old: الجياد أ - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد أ - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-giyad-u16-boys-a.html` (78→59)
+  - old: الجياد أ - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد أ - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-giyad-u16-boys-b.html` (78→59)
+  - old: الجياد ب - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد ب - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-giyad-u16-boys-c.html` (78→59)
+  - old: الجياد ج - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد ج - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-giyad-u16-girls-a.html` (78→59)
+  - old: الجياد أ - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد أ - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-giyad-u16-girls-b.html` (78→59)
+  - old: الجياد ب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد ب - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-giyad-u18-boys-a.html` (78→59)
+  - old: الجياد أ - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد أ - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-giyad-u18-boys-b.html` (78→59)
+  - old: الجياد ب - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد ب - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-giyad-u18-girls.html` (76→57)
+  - old: الجياد - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-giyad-u20-boys.html` (74→55)
+  - old: الجياد - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-giyad-u20-girls.html` (75→56)
+  - old: الجياد - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-giyad.html` (69→60)
+  - old: الجياد (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجياد (الإسكندرية): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-alex-el-maseehiya-u16-boys.html` (78→59)
+  - old: المسيحية - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المسيحية - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-maseehiya-u18-boys.html` (78→59)
+  - old: المسيحية - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المسيحية - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-maseehiya-u20-boys.html` (76→57)
+  - old: المسيحية - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المسيحية - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-maseehiya.html` (71→56)
+  - old: المسيحية (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المسيحية (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser-u14-boys-a.html` (79→60)
+  - old: المنتصر أ - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر أ - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser-u14-boys-b.html` (79→60)
+  - old: المنتصر ب - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر ب - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser-u14-girls-a.html` (79→60)
+  - old: المنتصر أ - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر أ - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser-u14-girls-b.html` (79→60)
+  - old: المنتصر ب - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر ب - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser-u14-girls-c.html` (79→60)
+  - old: المنتصر ج - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر ج - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser-u16-boys-a.html` (79→60)
+  - old: المنتصر أ - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر أ - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser-u16-boys-b.html` (79→60)
+  - old: المنتصر ب - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر ب - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser-u16-boys-c.html` (79→60)
+  - old: المنتصر ج - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر ج - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser-u16-girls-a.html` (79→60)
+  - old: المنتصر أ - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر أ - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser-u16-girls-b.html` (79→60)
+  - old: المنتصر ب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر ب - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser-u16-girls-c.html` (79→60)
+  - old: المنتصر ج - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر ج - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser-u18-boys.html` (77→58)
+  - old: المنتصر - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser-u18-girls.html` (77→58)
+  - old: المنتصر - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-montasser.html` (70→55)
+  - old: المنتصر (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-muslimeen-u16-boys-a.html` (80→52)
+  - old: المسلمين أ - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المسلمين أ - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-alex-el-muslimeen-u16-girls.html` (78→59)
+  - old: المسلمين - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المسلمين - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-muslimeen.html` (71→56)
+  - old: المسلمين (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المسلمين (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-nubi-el-aam-u14-boys.html` (82→54)
+  - old: النوبي العام - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النوبي العام - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-alex-el-nubi-el-aam-u14-girls.html` (82→54)
+  - old: النوبي العام - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النوبي العام - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-alex-el-nubi-el-aam-u16-boys.html` (82→54)
+  - old: النوبي العام - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النوبي العام - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-alex-el-nubi-el-aam-u16-girls.html` (82→54)
+  - old: النوبي العام - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النوبي العام - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-el-nubi-el-aam.html` (75→60)
+  - old: النوبي العام (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النوبي العام (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-seid-u16-boys.html` (75→56)
+  - old: الصيد - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الصيد - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-seid-u16-girls.html` (75→56)
+  - old: الصيد - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الصيد - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-seid-u18-boys.html` (75→56)
+  - old: الصيد - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الصيد - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-seid-u18-girls.html` (75→56)
+  - old: الصيد - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الصيد - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-seid-u20-boys.html` (73→54)
+  - old: الصيد - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الصيد - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-seid.html` (68→59)
+  - old: الصيد (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الصيد (الإسكندرية): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-alex-el-yakhet-u14-boys.html` (75→56)
+  - old: اليخت - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اليخت - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-yakhet-u16-boys.html` (75→56)
+  - old: اليخت - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اليخت - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-yakhet-u16-girls.html` (75→56)
+  - old: اليخت - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اليخت - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-yakhet-u18-boys.html` (75→56)
+  - old: اليخت - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اليخت - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-yakhet-u18-girls.html` (75→56)
+  - old: اليخت - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اليخت - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-el-yakhet.html` (68→59)
+  - old: اليخت (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اليخت (الإسكندرية): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-alex-ittihad-u14-boys-a.html` (88→60)
+  - old: الاتحاد السكندري أ - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري أ - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u14-boys-b.html` (88→60)
+  - old: الاتحاد السكندري ب - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري ب - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u14-boys-c.html` (88→60)
+  - old: الاتحاد السكندري ج - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري ج - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u14-girls-a.html` (88→60)
+  - old: الاتحاد السكندري أ - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري أ - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u14-girls-b.html` (88→60)
+  - old: الاتحاد السكندري ب - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري ب - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u16-boys-a.html` (88→60)
+  - old: الاتحاد السكندري أ - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري أ - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u16-boys-b.html` (88→60)
+  - old: الاتحاد السكندري ب - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري ب - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u16-girls-a.html` (88→60)
+  - old: الاتحاد السكندري أ - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري أ - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u16-girls-b.html` (88→60)
+  - old: الاتحاد السكندري ب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري ب - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u18-boys-a.html` (88→60)
+  - old: الاتحاد السكندري أ - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري أ - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u18-boys.html` (86→58)
+  - old: الاتحاد السكندري - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u18-girls-a.html` (88→60)
+  - old: الاتحاد السكندري أ - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري أ - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u18-girls-b.html` (88→60)
+  - old: الاتحاد السكندري ب - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري ب - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u20-boys.html` (84→56)
+  - old: الاتحاد السكندري - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري - شباب تحت 20: النتائج | Egy Basketball
+- `p/t-alex-ittihad-u20-girls.html` (85→57)
+  - old: الاتحاد السكندري - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري - شابات تحت 20: النتائج | Egy Basketball
+- `p/t-alex-ittihad.html` (70→55)
+  - old: الاتحاد (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-m-sh-anfoushi-u14-girls.html` (83→55)
+  - old: م.ش. الأنفوشي - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الأنفوشي - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-alex-m-sh-anfoushi-u16-boys.html` (83→55)
+  - old: م.ش. الأنفوشي - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الأنفوشي - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-alex-m-sh-anfoushi-u16-girls.html` (83→55)
+  - old: م.ش. الأنفوشي - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الأنفوشي - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-m-sh-anfoushi.html` (76→52)
+  - old: م.ش. الأنفوشي (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الأنفوشي (الإسكندرية): النتائج | Egy Basketball
+- `p/t-alex-m-sh-el-haramein-u14-boys.html` (82→54)
+  - old: م.ش. الحرمين - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الحرمين - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-alex-m-sh-el-haramein-u14-girls.html` (82→54)
+  - old: م.ش. الحرمين - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الحرمين - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-alex-m-sh-el-haramein-u16-boys.html` (82→54)
+  - old: م.ش. الحرمين - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الحرمين - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-alex-m-sh-el-haramein-u16-girls.html` (82→54)
+  - old: م.ش. الحرمين - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الحرمين - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-m-sh-el-haramein-u18-boys.html` (82→54)
+  - old: م.ش. الحرمين - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الحرمين - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-alex-m-sh-el-haramein-u18-girls.html` (82→54)
+  - old: م.ش. الحرمين - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الحرمين - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-alex-m-sh-el-haramein-u20-boys.html` (80→52)
+  - old: م.ش. الحرمين - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الحرمين - شباب تحت 20: النتائج | Egy Basketball
+- `p/t-alex-m-sh-el-haramein.html` (75→60)
+  - old: م.ش. الحرمين (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الحرمين (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-m-sh-el-maamoura-u14-girls.html` (83→55)
+  - old: م.ش. المعمورة - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. المعمورة - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-alex-m-sh-el-maamoura.html` (76→52)
+  - old: م.ش. المعمورة (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. المعمورة (الإسكندرية): النتائج | Egy Basketball
+- `p/t-alex-m-sh-el-obour-u14-girls.html` (81→53)
+  - old: م.ش. العبور - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. العبور - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-alex-m-sh-el-obour-u18-girls.html` (81→53)
+  - old: م.ش. العبور - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. العبور - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-alex-m-sh-el-obour.html` (74→59)
+  - old: م.ش. العبور (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. العبور (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-m-sh-el-shalalat-u16-girls.html` (83→55)
+  - old: م.ش. الشلالات - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الشلالات - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-m-sh-el-shalalat.html` (76→52)
+  - old: م.ش. الشلالات (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. الشلالات (الإسكندرية): النتائج | Egy Basketball
+- `p/t-alex-m-sh-smouha-u14-girls-a.html` (82→54)
+  - old: م.ش. سموحة أ - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. سموحة أ - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-alex-m-sh-smouha-u14-girls-b.html` (82→54)
+  - old: م.ش. سموحة ب - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. سموحة ب - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-alex-m-sh-smouha-u16-girls-a.html` (82→54)
+  - old: م.ش. سموحة أ - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. سموحة أ - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-m-sh-smouha-u16-girls-b.html` (82→54)
+  - old: م.ش. سموحة ب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. سموحة ب - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-m-sh-smouha-u16-girls.html` (80→52)
+  - old: م.ش. سموحة - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. سموحة - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-m-sh-smouha-u18-girls.html` (80→52)
+  - old: م.ش. سموحة - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. سموحة - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-alex-m-sh-smouha-u20-girls.html` (79→60)
+  - old: م.ش. سموحة - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. سموحة - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-m-sh-smouha.html` (73→58)
+  - old: م.ش. سموحة (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش. سموحة (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-nogoum-el-nasr-u14-boys.html` (80→52)
+  - old: نجوم النصر - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نجوم النصر - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-alex-nogoum-el-nasr-u14-girls-a.html` (82→54)
+  - old: نجوم النصر أ - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نجوم النصر أ - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-alex-nogoum-el-nasr-u14-girls-b.html` (82→54)
+  - old: نجوم النصر ب - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نجوم النصر ب - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-alex-nogoum-el-nasr-u16-girls-a.html` (82→54)
+  - old: نجوم النصر أ - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نجوم النصر أ - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-nogoum-el-nasr-u16-girls-b.html` (82→54)
+  - old: نجوم النصر ب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نجوم النصر ب - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-nogoum-el-nasr.html` (73→58)
+  - old: نجوم النصر (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نجوم النصر (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-olympi-u14-boys-a.html` (81→53)
+  - old: الأوليمبي أ - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأوليمبي أ - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-alex-olympi-u14-girls-a.html` (81→53)
+  - old: الأوليمبي أ - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأوليمبي أ - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-alex-olympi-u16-boys-a.html` (81→53)
+  - old: الأوليمبي أ - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأوليمبي أ - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-alex-olympi-u16-boys-b.html` (81→53)
+  - old: الأوليمبي ب - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأوليمبي ب - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-alex-olympi-u16-girls-a.html` (81→53)
+  - old: الأوليمبي أ - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأوليمبي أ - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-olympi-u16-girls-b.html` (81→53)
+  - old: الأوليمبي ب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأوليمبي ب - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-olympi-u18-boys-a.html` (81→53)
+  - old: الأوليمبي أ - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأوليمبي أ - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-alex-olympi-u18-boys-b.html` (81→53)
+  - old: الأوليمبي ب - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأوليمبي ب - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-alex-olympi-u18-boys.html` (79→60)
+  - old: الأوليمبي - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأوليمبي - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-olympi-u18-girls.html` (79→60)
+  - old: الأوليمبي - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأوليمبي - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-olympi-u20-boys.html` (77→58)
+  - old: الأوليمبي - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأوليمبي - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-olympi-u20-girls.html` (78→59)
+  - old: الأوليمبي - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأوليمبي - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-olympi.html` (72→57)
+  - old: الأوليمبي (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأوليمبي (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-raya-u20-girls.html` (73→54)
+  - old: راية - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: راية - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-raya.html` (67→58)
+  - old: راية (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: راية (الإسكندرية): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-alex-rio-u14-girls.html` (73→54)
+  - old: ريو - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ريو - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-rio-u16-girls-b.html` (75→56)
+  - old: ريو ب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ريو ب - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-rio-u16-girls.html` (73→54)
+  - old: ريو - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ريو - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-rio.html` (66→57)
+  - old: ريو (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ريو (الإسكندرية): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-alex-saint-mark-u14-boys-a.html` (80→52)
+  - old: سان مارك أ - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سان مارك أ - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-alex-saint-mark-u16-boys-a.html` (80→52)
+  - old: سان مارك أ - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سان مارك أ - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-alex-saint-mark-u16-boys-b.html` (80→52)
+  - old: سان مارك ب - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سان مارك ب - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-alex-saint-mark-u16-boys-c.html` (80→52)
+  - old: سان مارك ج - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سان مارك ج - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-alex-saint-mark-u18-boys-a.html` (80→52)
+  - old: سان مارك أ - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سان مارك أ - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-alex-saint-mark-u18-boys-b.html` (80→52)
+  - old: سان مارك ب - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سان مارك ب - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-alex-saint-mark-u20-boys.html` (76→57)
+  - old: سان مارك - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سان مارك - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-saint-mark.html` (71→56)
+  - old: سان مارك (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سان مارك (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-shubban-muslimeen-u18-boys.html` (85→57)
+  - old: الشبان المسلمين - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشبان المسلمين - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-alex-shubban-muslimeen-u18-girls.html` (85→57)
+  - old: الشبان المسلمين - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشبان المسلمين - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-alex-shubban-muslimeen.html` (78→54)
+  - old: الشبان المسلمين (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشبان المسلمين (الإسكندرية): النتائج | Egy Basketball
+- `p/t-alex-smouha-u14-boys-a.html` (77→58)
+  - old: سموحة أ - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة أ - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u14-boys-b.html` (77→58)
+  - old: سموحة ب - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة ب - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u14-boys-c.html` (77→58)
+  - old: سموحة ج - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة ج - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u14-girls-a.html` (77→58)
+  - old: سموحة أ - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة أ - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u14-girls-b.html` (77→58)
+  - old: سموحة ب - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة ب - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u14-girls-c.html` (77→58)
+  - old: سموحة ج - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة ج - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u16-boys-a.html` (77→58)
+  - old: سموحة أ - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة أ - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u16-boys-b.html` (77→58)
+  - old: سموحة ب - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة ب - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u16-boys-c.html` (77→58)
+  - old: سموحة ج - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة ج - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u16-girls-a.html` (77→58)
+  - old: سموحة أ - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة أ - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u16-girls-b.html` (77→58)
+  - old: سموحة ب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة ب - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u16-girls-c.html` (77→58)
+  - old: سموحة ج - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة ج - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u18-boys-a.html` (77→58)
+  - old: سموحة أ - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة أ - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u18-boys.html` (75→56)
+  - old: سموحة - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u18-girls.html` (75→56)
+  - old: سموحة - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u20-boys.html` (73→54)
+  - old: سموحة - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha-u20-girls.html` (74→55)
+  - old: سموحة - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-smouha.html` (68→59)
+  - old: سموحة (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سموحة (الإسكندرية): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-alex-sporting-u14-boys-a.html` (79→60)
+  - old: سبورتنج أ - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج أ - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u14-boys-b.html` (79→60)
+  - old: سبورتنج ب - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج ب - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u14-girls-a.html` (79→60)
+  - old: سبورتنج أ - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج أ - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u14-girls-b.html` (79→60)
+  - old: سبورتنج ب - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج ب - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u16-boys-a.html` (79→60)
+  - old: سبورتنج أ - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج أ - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u16-boys-b.html` (79→60)
+  - old: سبورتنج ب - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج ب - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u16-boys-c.html` (79→60)
+  - old: سبورتنج ج - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج ج - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u16-girls-a.html` (79→60)
+  - old: سبورتنج أ - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج أ - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u16-girls-b.html` (79→60)
+  - old: سبورتنج ب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج ب - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u16-girls-c.html` (79→60)
+  - old: سبورتنج ج - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج ج - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u18-boys-a.html` (79→60)
+  - old: سبورتنج أ - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج أ - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u18-boys-b.html` (79→60)
+  - old: سبورتنج ب - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج ب - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u18-girls.html` (77→58)
+  - old: سبورتنج - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u20-boys.html` (75→56)
+  - old: سبورتنج - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting-u20-girls.html` (76→57)
+  - old: سبورتنج - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-sporting.html` (70→55)
+  - old: سبورتنج (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سبورتنج (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-tarbeya-riyadia-u14-girls.html` (82→54)
+  - old: تربية رياضية - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: تربية رياضية - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-alex-tarbeya-riyadia-u16-girls.html` (82→54)
+  - old: تربية رياضية - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: تربية رياضية - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-tarbeya-riyadia-u18-girls.html` (82→54)
+  - old: تربية رياضية - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: تربية رياضية - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-alex-tarbeya-riyadia.html` (75→60)
+  - old: تربية رياضية (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: تربية رياضية (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-thomas-el-nubi-u16-boys.html` (82→54)
+  - old: توماس النوبي - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: توماس النوبي - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-alex-thomas-el-nubi-u16-girls.html` (82→54)
+  - old: توماس النوبي - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: توماس النوبي - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-alex-thomas-el-nubi-u18-girls.html` (82→54)
+  - old: توماس النوبي - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: توماس النوبي - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-alex-thomas-el-nubi-u20-girls.html` (81→53)
+  - old: توماس النوبي - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: توماس النوبي - شابات تحت 20: النتائج | Egy Basketball
+- `p/t-alex-thomas-el-nubi.html` (75→60)
+  - old: توماس النوبي (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: توماس النوبي (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-alex-tram-u14-boys.html` (76→57)
+  - old: الترام - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترام - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-tram-u14-girls.html` (76→57)
+  - old: الترام - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترام - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-tram-u16-boys-b.html` (78→59)
+  - old: الترام ب - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترام ب - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-tram-u16-boys.html` (76→57)
+  - old: الترام - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترام - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-tram-u16-girls-a.html` (78→59)
+  - old: الترام أ - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترام أ - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-tram-u16-girls-b.html` (78→59)
+  - old: الترام ب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترام ب - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-tram-u18-boys.html` (76→57)
+  - old: الترام - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترام - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-tram-u18-girls.html` (76→57)
+  - old: الترام - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترام - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-alex-tram-u20-boys.html` (74→55)
+  - old: الترام - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترام - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-tram-u20-girls.html` (75→56)
+  - old: الترام - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترام - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-alex-tram.html` (69→60)
+  - old: الترام (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترام (الإسكندرية): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-alex-wadi-degla-u14-boys.html` (79→60)
+  - old: وادي دجلة - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-wadi-degla-u14-girls.html` (79→60)
+  - old: وادي دجلة - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-alex-wadi-degla-u16-boys.html` (79→60)
+  - old: وادي دجلة - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-wadi-degla-u16-girls.html` (79→60)
+  - old: وادي دجلة - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-alex-wadi-degla.html` (72→57)
+  - old: وادي دجلة (الإسكندرية): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة (الإسكندرية): النتائج والترتيب | Egy Basketball
+- `p/t-arab-contractors-a.html` (69→60)
+  - old: المقاولون العرب (أ): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المقاولون العرب (أ): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-arab-contractors-b.html` (69→60)
+  - old: المقاولون العرب (ب): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المقاولون العرب (ب): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-arab-contractors-u14-boys.html` (85→57)
+  - old: المقاولون العرب - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المقاولون العرب - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-arab-contractors-u14-girls-a.html` (89→52)
+  - old: المقاولون العرب (أ) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المقاولون العرب (أ) - ناشئات تحت 14 | Egy Basketball
+- `p/t-arab-contractors-u14-girls-b.html` (89→52)
+  - old: المقاولون العرب (ب) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المقاولون العرب (ب) - ناشئات تحت 14 | Egy Basketball
+- `p/t-arab-contractors-u16-boys.html` (85→57)
+  - old: المقاولون العرب - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المقاولون العرب - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-arab-contractors-u16-girls-a.html` (89→52)
+  - old: المقاولون العرب (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المقاولون العرب (أ) - ناشئات تحت 16 | Egy Basketball
+- `p/t-arab-contractors-u16-girls-b.html` (89→52)
+  - old: المقاولون العرب (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المقاولون العرب (ب) - ناشئات تحت 16 | Egy Basketball
+- `p/t-arab-contractors-u18-girls.html` (85→57)
+  - old: المقاولون العرب - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المقاولون العرب - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-assiut-sporting-2.html` (84→60)
+  - old: اسيوط الرياضي: نتائج ومباريات وترتيب كرة السلة (القاهرة والمحافظات) | Egy Basketball
+  - new: اسيوط الرياضي: النتائج (القاهرة والمحافظات) | Egy Basketball
+- `p/t-assiut-sporting.html` (84→60)
+  - old: أسيوط الرياضي: نتائج ومباريات وترتيب كرة السلة (القاهرة والمحافظات) | Egy Basketball
+  - new: أسيوط الرياضي: النتائج (القاهرة والمحافظات) | Egy Basketball
+- `p/t-bhr-dam-u14-boys.html` (82→54)
+  - old: ألعاب دمنهور - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ألعاب دمنهور - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-bhr-dam-u14-girls.html` (82→54)
+  - old: ألعاب دمنهور - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ألعاب دمنهور - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-bhr-dam-u18-boys.html` (82→54)
+  - old: ألعاب دمنهور - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ألعاب دمنهور - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-bhr-dam-u18-girls.html` (82→54)
+  - old: ألعاب دمنهور - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ألعاب دمنهور - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-bhr-dam-u20-boys.html` (80→52)
+  - old: ألعاب دمنهور - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ألعاب دمنهور - شباب تحت 20: النتائج | Egy Basketball
+- `p/t-bhr-dam.html` (78→54)
+  - old: ألعاب دمنهور - منطقة البحيرة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ألعاب دمنهور - منطقة البحيرة: النتائج | Egy Basketball
+- `p/t-bhr-hommos-u14-boys.html` (81→53)
+  - old: م ش أبو حمص - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش أبو حمص - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-bhr-hommos-u14-girls.html` (81→53)
+  - old: م ش أبو حمص - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش أبو حمص - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-bhr-hommos-u16-boys.html` (81→53)
+  - old: م ش أبو حمص - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش أبو حمص - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-bhr-hommos-u18-boys.html` (81→53)
+  - old: م ش أبو حمص - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش أبو حمص - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-bhr-hommos.html` (77→53)
+  - old: م ش أبو حمص - منطقة البحيرة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش أبو حمص - منطقة البحيرة: النتائج | Egy Basketball
+- `p/t-bhr-horreya-u14-boys.html` (80→52)
+  - old: م ش الحرية - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الحرية - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-bhr-horreya-u16-boys.html` (80→52)
+  - old: م ش الحرية - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الحرية - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-bhr-horreya-u18-boys.html` (80→52)
+  - old: م ش الحرية - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الحرية - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-bhr-horreya-u18-girls.html` (80→52)
+  - old: م ش الحرية - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الحرية - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-bhr-horreya-u20-boys.html` (78→59)
+  - old: م ش الحرية - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الحرية - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-bhr-horreya.html` (76→52)
+  - old: م ش الحرية - منطقة البحيرة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الحرية - منطقة البحيرة: النتائج | Egy Basketball
+- `p/t-bhr-nasr-u16-boys.html` (79→60)
+  - old: م ش النصر - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش النصر - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-bhr-nasr-u20-boys.html` (77→58)
+  - old: م ش النصر - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش النصر - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-bhr-nasr.html` (75→60)
+  - old: م ش النصر - منطقة البحيرة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش النصر - منطقة البحيرة: النتائج والترتيب | Egy Basketball
+- `p/t-bhr-rashid-u14-girls.html` (78→59)
+  - old: م ش رشيد - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش رشيد - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-bhr-rashid-u18-girls.html` (78→59)
+  - old: م ش رشيد - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش رشيد - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-bhr-rashid.html` (74→59)
+  - old: م ش رشيد - منطقة البحيرة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش رشيد - منطقة البحيرة: النتائج والترتيب | Egy Basketball
+- `p/t-bhr-raya-u14-boys.html` (74→55)
+  - old: راية - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: راية - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-bhr-raya-u14-girls.html` (74→55)
+  - old: راية - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: راية - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-bhr-raya-u16-boys.html` (74→55)
+  - old: راية - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: راية - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-bhr-raya-u20-boys.html` (72→53)
+  - old: راية - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: راية - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-bhr-raya.html` (70→55)
+  - old: راية - منطقة البحيرة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: راية - منطقة البحيرة: النتائج والترتيب | Egy Basketball
+- `p/t-city-club-beni-suef.html` (68→59)
+  - old: سيتي كلوب بني سويف: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سيتي كلوب بني سويف: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-city-club-shorouk.html` (66→57)
+  - old: سيتي كلوب الشروق: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سيتي كلوب الشروق: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-city-club-u14-girls.html` (79→60)
+  - old: سيتي كلوب - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سيتي كلوب - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-city-club-u16-girls.html` (79→60)
+  - old: سيتي كلوب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سيتي كلوب - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-city-club-u18-girls.html` (79→60)
+  - old: سيتي كلوب - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سيتي كلوب - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-city-club.html` (72→57)
+  - old: سيتي كلوب - سجل النادي: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سيتي كلوب - سجل النادي: النتائج والترتيب | Egy Basketball
+- `p/t-degla-maadi-u14-boys.html` (82→54)
+  - old: دجلة المعادي - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: دجلة المعادي - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-degla-maadi-u14-girls.html` (82→54)
+  - old: دجلة المعادي - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: دجلة المعادي - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-degla-maadi.html` (75→60)
+  - old: دجلة المعادي - سجل النادي: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: دجلة المعادي - سجل النادي: النتائج والترتيب | Egy Basketball
+- `p/t-desouk-youth-center.html` (79→55)
+  - old: م ش دسوق: نتائج ومباريات وترتيب كرة السلة (القاهرة والمحافظات) | Egy Basketball
+  - new: م ش دسوق: النتائج (القاهرة والمحافظات) | Egy Basketball
+- `p/t-desouk.html` (75→60)
+  - old: دسوق: نتائج ومباريات وترتيب كرة السلة (القاهرة والمحافظات) | Egy Basketball
+  - new: دسوق: النتائج والترتيب (القاهرة والمحافظات) | Egy Basketball
+- `p/t-el-daher-2-u14-girls.html` (76→57)
+  - old: الظاهر - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الظاهر - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-el-daher-2-u16-girls.html` (76→57)
+  - old: الظاهر - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الظاهر - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-el-daher-2-u18-girls.html` (76→57)
+  - old: الظاهر - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الظاهر - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-el-daher-2-u20-boys.html` (74→55)
+  - old: الظاهر - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الظاهر - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-el-daher-2-u20-girls.html` (75→56)
+  - old: الظاهر - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الظاهر - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-el-dakhleya-u14-boys.html` (78→59)
+  - old: الداخلية - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الداخلية - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-el-entag-el-harby-a.html` (68→59)
+  - old: الانتاج الحربي (أ): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الانتاج الحربي (أ): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-el-entag-el-harby-b.html` (68→59)
+  - old: الانتاج الحربي (ب): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الانتاج الحربي (ب): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-el-entag-el-harby-u14-girls.html` (84→56)
+  - old: الانتاج الحربي - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الانتاج الحربي - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-el-entag-el-harby-u16-girls-a.html` (88→60)
+  - old: الانتاج الحربي (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الانتاج الحربي (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-el-entag-el-harby-u16-girls-b.html` (88→60)
+  - old: الانتاج الحربي (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الانتاج الحربي (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-el-ghaba-u14-girls.html` (76→57)
+  - old: الغابة - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الغابة - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-el-ghaba-u16-boys-a.html` (80→52)
+  - old: الغابة (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الغابة (أ) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-el-ghaba-u16-boys-b.html` (80→52)
+  - old: الغابة (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الغابة (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-el-ghaba-u16-girls-a.html` (80→52)
+  - old: الغابة (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الغابة (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-el-ghaba-u16-girls-b.html` (80→52)
+  - old: الغابة (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الغابة (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-el-ghaba-u18-boys.html` (76→57)
+  - old: الغابة - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الغابة - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-el-ghaba-u18-girls.html` (76→57)
+  - old: الغابة - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الغابة - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-el-ghaba-u20-boys.html` (74→55)
+  - old: الغابة - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الغابة - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-el-ghaba-u20-girls.html` (75→56)
+  - old: الغابة - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الغابة - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-el-kahraba-u14-girls.html` (78→59)
+  - old: الكهرباء - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الكهرباء - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-el-kahraba-u16-boys.html` (78→59)
+  - old: الكهرباء - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الكهرباء - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-el-kahraba-u16-girls-a.html` (82→54)
+  - old: الكهرباء (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الكهرباء (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-el-kahraba-u16-girls-b.html` (82→54)
+  - old: الكهرباء (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الكهرباء (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-el-kahraba-u18-boys.html` (78→59)
+  - old: الكهرباء - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الكهرباء - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-el-kahraba-u18-girls.html` (78→59)
+  - old: الكهرباء - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الكهرباء - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-el-nasr-u14-boys.html` (75→56)
+  - old: النصر - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النصر - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-el-nasr-u14-girls.html` (75→56)
+  - old: النصر - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النصر - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-el-nasr-u16-boys-b.html` (79→60)
+  - old: النصر (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النصر (ب) - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-el-nasr-u16-boys.html` (75→56)
+  - old: النصر - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النصر - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-el-nasr-u16-girls-a.html` (79→60)
+  - old: النصر (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النصر (أ) - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-el-nasr-u16-girls-b.html` (79→60)
+  - old: النصر (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النصر (ب) - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-el-nasr-u18-boys.html` (75→56)
+  - old: النصر - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النصر - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-el-nasr-u18-girls.html` (75→56)
+  - old: النصر - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النصر - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-el-nil-u14-girls.html` (75→56)
+  - old: النيل - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النيل - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-el-qahera-el-gedida-a.html` (69→60)
+  - old: القاهرة الجديدة (أ): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة الجديدة (أ): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-el-qahera-el-gedida-b.html` (69→60)
+  - old: القاهرة الجديدة (ب): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة الجديدة (ب): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-el-qahera-el-gedida-u14-girls.html` (85→57)
+  - old: القاهرة الجديدة - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة الجديدة - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-el-qahera-el-gedida-u16-girls-a.html` (89→52)
+  - old: القاهرة الجديدة (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة الجديدة (أ) - ناشئات تحت 16 | Egy Basketball
+- `p/t-el-qahera-el-gedida-u16-girls-b.html` (89→52)
+  - old: القاهرة الجديدة (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة الجديدة (ب) - ناشئات تحت 16 | Egy Basketball
+- `p/t-el-qahera-el-gedida-u18-girls-a.html` (89→52)
+  - old: القاهرة الجديدة (أ) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة الجديدة (أ) - ناشئات تحت 18 | Egy Basketball
+- `p/t-el-qahera-el-gedida-u18-girls-b.html` (89→52)
+  - old: القاهرة الجديدة (ب) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة الجديدة (ب) - ناشئات تحت 18 | Egy Basketball
+- `p/t-el-qahera-u14-boys.html` (77→58)
+  - old: القاهرة - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-el-qahera-u14-girls.html` (77→58)
+  - old: القاهرة - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-el-qahera-u16-boys.html` (77→58)
+  - old: القاهرة - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-el-qahera-u16-girls.html` (77→58)
+  - old: القاهرة - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-el-qahera-u18-boys.html` (77→58)
+  - old: القاهرة - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-el-qahera-u18-girls.html` (77→58)
+  - old: القاهرة - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-el-qahera-u20-girls.html` (76→57)
+  - old: القاهرة - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-el-qahera.html` (78→54)
+  - old: القاهرة: نتائج ومباريات وترتيب كرة السلة (القاهرة والمحافظات) | Egy Basketball
+  - new: القاهرة: النتائج (القاهرة والمحافظات) | Egy Basketball
+- `p/t-el-sekka-el-hadid-a.html` (66→57)
+  - old: السكة الحديد (أ): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد (أ): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-el-sekka-el-hadid-el-sekka-el-hadid-u14-boys.html` (82→54)
+  - old: السكة الحديد - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-el-sekka-el-hadid-el-sekka-el-hadid-u14-girls.html` (82→54)
+  - old: السكة الحديد - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-el-sekka-el-hadid-el-sekka-el-hadid-u16-boys-a.html` (84→56)
+  - old: السكة الحديد أ - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد أ - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-el-sekka-el-hadid-el-sekka-el-hadid-u16-boys-b.html` (84→56)
+  - old: السكة الحديد ب - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد ب - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-el-sekka-el-hadid-el-sekka-el-hadid-u16-boys.html` (82→54)
+  - old: السكة الحديد - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-el-sekka-el-hadid-el-sekka-el-hadid-u16-girls-b.html` (84→56)
+  - old: السكة الحديد ب - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد ب - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-el-sekka-el-hadid-el-sekka-el-hadid-u18-boys-a.html` (84→56)
+  - old: السكة الحديد أ - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد أ - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-el-sekka-el-hadid-el-sekka-el-hadid-u18-boys-b.html` (84→56)
+  - old: السكة الحديد ب - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد ب - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-el-sekka-el-hadid-el-sekka-el-hadid-u18-girls-a.html` (84→56)
+  - old: السكة الحديد أ - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد أ - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-el-sekka-el-hadid-el-sekka-el-hadid-u18-girls-b.html` (84→56)
+  - old: السكة الحديد ب - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد ب - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-el-sekka-el-hadid-el-sekka-el-hadid-u20-boys.html` (80→52)
+  - old: السكة الحديد - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد - شباب تحت 20: النتائج | Egy Basketball
+- `p/t-el-sekka-el-hadid-el-sekka-el-hadid-u20-girls.html` (81→53)
+  - old: السكة الحديد - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد - شابات تحت 20: النتائج | Egy Basketball
+- `p/t-el-shams-u14-boys.html` (75→56)
+  - old: الشمس - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشمس - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-el-shams-u14-girls.html` (75→56)
+  - old: الشمس - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشمس - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-el-shams-u16-boys-a.html` (79→60)
+  - old: الشمس (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشمس (أ) - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-el-shams-u16-boys.html` (75→56)
+  - old: الشمس - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشمس - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-el-shams-u16-girls-b.html` (79→60)
+  - old: الشمس (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشمس (ب) - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-el-shams-u18-boys.html` (75→56)
+  - old: الشمس - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشمس - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-el-shams-u18-girls.html` (75→56)
+  - old: الشمس - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشمس - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-el-shams-u20-boys.html` (73→54)
+  - old: الشمس - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشمس - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-el-shams-u20-girls.html` (74→55)
+  - old: الشمس - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشمس - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-el-tayaran-u14-boys.html` (77→58)
+  - old: الطيران - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الطيران - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-el-tayaran-u14-girls.html` (77→58)
+  - old: الطيران - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الطيران - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-el-tayaran-u16-boys-b.html` (81→53)
+  - old: الطيران (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الطيران (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-el-tayaran-u16-boys.html` (77→58)
+  - old: الطيران - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الطيران - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-el-tayaran-u16-girls-a.html` (81→53)
+  - old: الطيران (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الطيران (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-el-tayaran-u16-girls-b.html` (81→53)
+  - old: الطيران (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الطيران (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-el-tayaran-u18-boys.html` (77→58)
+  - old: الطيران - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الطيران - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-el-tayaran-u18-girls.html` (77→58)
+  - old: الطيران - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الطيران - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-el-tayaran-u20-boys.html` (75→56)
+  - old: الطيران - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الطيران - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-el-tayaran-u20-girls.html` (76→57)
+  - old: الطيران - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الطيران - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gezira-club-u14-boys.html` (77→58)
+  - old: الجزيرة - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجزيرة - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-gezira-club-u14-girls.html` (77→58)
+  - old: الجزيرة - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجزيرة - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-gezira-club-u16-boys-a.html` (81→53)
+  - old: الجزيرة (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجزيرة (أ) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gezira-club-u16-boys-b.html` (81→53)
+  - old: الجزيرة (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجزيرة (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gezira-club-u16-girls-b.html` (81→53)
+  - old: الجزيرة (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجزيرة (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gezira-club-u18-boys.html` (77→58)
+  - old: الجزيرة - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجزيرة - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-gezira-club-u18-girls.html` (77→58)
+  - old: الجزيرة - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجزيرة - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-gezira-club-u20-boys.html` (75→56)
+  - old: الجزيرة - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجزيرة - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gezira-club-u20-girls.html` (76→57)
+  - old: الجزيرة - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الجزيرة - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gmg-academy-u18-girls.html` (82→54)
+  - old: اكاديمية GMG - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اكاديمية GMG - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-green-hills-u14-boys.html` (79→60)
+  - old: جرين هيلز - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: جرين هيلز - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-green-hills-u14-girls-a.html` (83→55)
+  - old: جرين هيلز (أ) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: جرين هيلز (أ) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-green-hills-u14-girls-b.html` (83→55)
+  - old: جرين هيلز (ب) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: جرين هيلز (ب) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-green-hills-u16-boys-a.html` (83→55)
+  - old: جرين هيلز (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: جرين هيلز (أ) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-green-hills-u16-boys-b.html` (83→55)
+  - old: جرين هيلز (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: جرين هيلز (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-green-hills-u16-girls-a.html` (83→55)
+  - old: جرين هيلز (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: جرين هيلز (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-green-hills-u16-girls-b.html` (83→55)
+  - old: جرين هيلز (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: جرين هيلز (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-green-hills-u18-boys.html` (79→60)
+  - old: جرين هيلز - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: جرين هيلز - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-green-hills-u18-girls.html` (79→60)
+  - old: جرين هيلز - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: جرين هيلز - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-green-hills-u20-girls.html` (78→59)
+  - old: جرين هيلز - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: جرين هيلز - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gz-6-october-u14-boys.html` (78→59)
+  - old: 6 أكتوبر - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-gz-6-october-u14-girls.html` (78→59)
+  - old: 6 أكتوبر - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-gz-6-october-u16-boys-a.html` (82→54)
+  - old: 6 أكتوبر (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر (أ) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-6-october-u16-boys-b.html` (82→54)
+  - old: 6 أكتوبر (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-6-october-u16-boys.html` (78→59)
+  - old: 6 أكتوبر - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-gz-6-october-u16-girls-a.html` (82→54)
+  - old: 6 أكتوبر (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-6-october-u16-girls-b.html` (82→54)
+  - old: 6 أكتوبر (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-6-october-u18-boys-a.html` (82→54)
+  - old: 6 أكتوبر (أ) - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر (أ) - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-gz-6-october-u18-boys-b.html` (82→54)
+  - old: 6 أكتوبر (ب) - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر (ب) - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-gz-6-october-u18-boys.html` (78→59)
+  - old: 6 أكتوبر - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-gz-6-october-u18-girls-b.html` (82→54)
+  - old: 6 أكتوبر (ب) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر (ب) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-6-october-u18-girls.html` (78→59)
+  - old: 6 أكتوبر - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-gz-6-october-u20-boys.html` (76→57)
+  - old: 6 أكتوبر - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gz-6-october-u20-girls.html` (77→58)
+  - old: 6 أكتوبر - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gz-6-october.html` (73→58)
+  - old: 6 أكتوبر - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر - منطقة الجيزة: النتائج والترتيب | Egy Basketball
+- `p/t-gz-abu-el-hol-u14-boys.html` (79→60)
+  - old: أبو الهول - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: أبو الهول - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-gz-abu-el-hol-u16-boys.html` (79→60)
+  - old: أبو الهول - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: أبو الهول - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-gz-abu-el-hol-u16-girls.html` (79→60)
+  - old: أبو الهول - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: أبو الهول - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-gz-abu-el-hol-u18-boys.html` (79→60)
+  - old: أبو الهول - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: أبو الهول - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-gz-abu-el-hol-u20-girls.html` (78→59)
+  - old: أبو الهول - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: أبو الهول - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gz-abu-el-hol.html` (74→59)
+  - old: أبو الهول - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: أبو الهول - منطقة الجيزة: النتائج والترتيب | Egy Basketball
+- `p/t-gz-ahly-bank-u14-boys.html` (82→54)
+  - old: البنك الأهلي - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البنك الأهلي - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-gz-ahly-bank-u14-girls.html` (82→54)
+  - old: البنك الأهلي - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البنك الأهلي - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-ahly-bank-u16-boys.html` (82→54)
+  - old: البنك الأهلي - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البنك الأهلي - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-ahly-bank-u16-girls-a.html` (86→58)
+  - old: البنك الأهلي (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البنك الأهلي (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-ahly-bank-u16-girls-b.html` (86→58)
+  - old: البنك الأهلي (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البنك الأهلي (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-ahly-bank-u18-boys.html` (82→54)
+  - old: البنك الأهلي - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البنك الأهلي - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-gz-ahly-bank-u18-girls-a.html` (86→58)
+  - old: البنك الأهلي (أ) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البنك الأهلي (أ) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-ahly-bank-u18-girls-b.html` (86→58)
+  - old: البنك الأهلي (ب) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البنك الأهلي (ب) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-ahly-bank-u20-boys.html` (80→52)
+  - old: البنك الأهلي - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البنك الأهلي - شباب تحت 20: النتائج | Egy Basketball
+- `p/t-gz-ahly-bank-u20-girls.html` (81→53)
+  - old: البنك الأهلي - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البنك الأهلي - شابات تحت 20: النتائج | Egy Basketball
+- `p/t-gz-ahly-bank.html` (77→53)
+  - old: البنك الأهلي - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البنك الأهلي - منطقة الجيزة: النتائج | Egy Basketball
+- `p/t-gz-elamiyeen-u16-girls.html` (80→52)
+  - old: الإعلاميين - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الإعلاميين - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-elamiyeen.html` (75→60)
+  - old: الإعلاميين - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الإعلاميين - منطقة الجيزة: النتائج والترتيب | Egy Basketball
+- `p/t-gz-gezira-yc-u14-girls-a.html` (85→57)
+  - old: م ش الجزيرة (أ) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الجزيرة (أ) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-gezira-yc-u14-girls-b.html` (85→57)
+  - old: م ش الجزيرة (ب) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الجزيرة (ب) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-gezira-yc-u14-girls-c.html` (85→57)
+  - old: م ش الجزيرة (ج) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الجزيرة (ج) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-gezira-yc-u16-girls-a.html` (85→57)
+  - old: م ش الجزيرة (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الجزيرة (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-gezira-yc-u16-girls-c.html` (85→57)
+  - old: م ش الجزيرة (ج) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الجزيرة (ج) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-gezira-yc-u18-girls.html` (81→53)
+  - old: م ش الجزيرة - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الجزيرة - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-gezira-yc.html` (76→52)
+  - old: م ش الجزيرة - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الجزيرة - منطقة الجيزة: النتائج | Egy Basketball
+- `p/t-gz-hadayek-ahram-u14-boys.html` (83→55)
+  - old: حدائق الأهرام - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: حدائق الأهرام - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-gz-hadayek-ahram-u14-girls.html` (83→55)
+  - old: حدائق الأهرام - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: حدائق الأهرام - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-hadayek-ahram-u16-boys.html` (83→55)
+  - old: حدائق الأهرام - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: حدائق الأهرام - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-hadayek-ahram-u16-girls-b.html` (87→59)
+  - old: حدائق الأهرام (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: حدائق الأهرام (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-hadayek-ahram-u16-girls.html` (83→55)
+  - old: حدائق الأهرام - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: حدائق الأهرام - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-hadayek-ahram-u18-girls.html` (83→55)
+  - old: حدائق الأهرام - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: حدائق الأهرام - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-hadayek-ahram.html` (78→54)
+  - old: حدائق الأهرام - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: حدائق الأهرام - منطقة الجيزة: النتائج | Egy Basketball
+- `p/t-gz-hawamdia-sugar-u16-girls.html` (83→55)
+  - old: سكر الحوامدية - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سكر الحوامدية - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-hawamdia-sugar-u18-girls.html` (83→55)
+  - old: سكر الحوامدية - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سكر الحوامدية - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-hawamdia-sugar.html` (78→54)
+  - old: سكر الحوامدية - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سكر الحوامدية - منطقة الجيزة: النتائج | Egy Basketball
+- `p/t-gz-mina-sporting-u14-boys.html` (82→54)
+  - old: مينا سبورتنج - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مينا سبورتنج - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-gz-mina-sporting-u14-girls-a.html` (86→58)
+  - old: مينا سبورتنج (أ) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مينا سبورتنج (أ) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-mina-sporting-u14-girls-b.html` (86→58)
+  - old: مينا سبورتنج (ب) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مينا سبورتنج (ب) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-mina-sporting-u14-girls-c.html` (86→58)
+  - old: مينا سبورتنج (ج) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مينا سبورتنج (ج) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-mina-sporting-u16-boys.html` (82→54)
+  - old: مينا سبورتنج - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مينا سبورتنج - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-mina-sporting-u16-girls.html` (82→54)
+  - old: مينا سبورتنج - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مينا سبورتنج - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-mina-sporting-u18-boys.html` (82→54)
+  - old: مينا سبورتنج - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مينا سبورتنج - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-gz-mina-sporting-u18-girls-a.html` (86→58)
+  - old: مينا سبورتنج (أ) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مينا سبورتنج (أ) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-mina-sporting.html` (77→53)
+  - old: مينا سبورتنج - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مينا سبورتنج - منطقة الجيزة: النتائج | Egy Basketball
+- `p/t-gz-misr-insurance-u14-boys.html` (81→53)
+  - old: مصر للتأمين - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتأمين - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-gz-misr-insurance-u14-girls.html` (81→53)
+  - old: مصر للتأمين - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتأمين - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-misr-insurance-u16-boys-a.html` (85→57)
+  - old: مصر للتأمين (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتأمين (أ) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-misr-insurance-u16-boys-b.html` (85→57)
+  - old: مصر للتأمين (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتأمين (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-misr-insurance-u16-girls-a.html` (85→57)
+  - old: مصر للتأمين (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتأمين (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-misr-insurance-u16-girls-b.html` (85→57)
+  - old: مصر للتأمين (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتأمين (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-misr-insurance-u18-boys-a.html` (85→57)
+  - old: مصر للتأمين (أ) - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتأمين (أ) - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-gz-misr-insurance-u18-girls-a.html` (85→57)
+  - old: مصر للتأمين (أ) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتأمين (أ) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-misr-insurance-u18-girls-b.html` (85→57)
+  - old: مصر للتأمين (ب) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتأمين (ب) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-misr-insurance-u20-boys.html` (79→60)
+  - old: مصر للتأمين - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتأمين - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gz-misr-insurance-u20-girls.html` (80→52)
+  - old: مصر للتأمين - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتأمين - شابات تحت 20: النتائج | Egy Basketball
+- `p/t-gz-misr-insurance.html` (76→52)
+  - old: مصر للتأمين - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتأمين - منطقة الجيزة: النتائج | Egy Basketball
+- `p/t-gz-nadi-nadi-u14-boys.html` (81→53)
+  - old: نادي النادي - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نادي النادي - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-gz-nadi-nadi-u14-girls.html` (81→53)
+  - old: نادي النادي - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نادي النادي - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-nadi-nadi-u16-boys.html` (81→53)
+  - old: نادي النادي - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نادي النادي - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-nadi-nadi-u16-girls-a.html` (85→57)
+  - old: نادي النادي (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نادي النادي (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-nadi-nadi-u16-girls-b.html` (85→57)
+  - old: نادي النادي (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نادي النادي (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-nadi-nadi-u16-girls.html` (81→53)
+  - old: نادي النادي - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نادي النادي - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-nadi-nadi.html` (76→52)
+  - old: نادي النادي - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نادي النادي - منطقة الجيزة: النتائج | Egy Basketball
+- `p/t-gz-new-giza-u14-boys.html` (78→59)
+  - old: نيو جيزة - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نيو جيزة - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-gz-new-giza-u14-girls-a.html` (82→54)
+  - old: نيو جيزة (أ) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نيو جيزة (أ) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-new-giza-u16-girls-a.html` (82→54)
+  - old: نيو جيزة (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نيو جيزة (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-new-giza-u16-girls-b.html` (82→54)
+  - old: نيو جيزة (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نيو جيزة (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-new-giza-u16-girls-c.html` (82→54)
+  - old: نيو جيزة (ج) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نيو جيزة (ج) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-new-giza-u18-girls-a.html` (82→54)
+  - old: نيو جيزة (أ) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نيو جيزة (أ) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-new-giza-u18-girls-b.html` (82→54)
+  - old: نيو جيزة (ب) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نيو جيزة (ب) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-new-giza-u20-girls.html` (77→58)
+  - old: نيو جيزة - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نيو جيزة - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gz-new-giza.html` (73→58)
+  - old: نيو جيزة - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نيو جيزة - منطقة الجيزة: النتائج والترتيب | Egy Basketball
+- `p/t-gz-olympic-champion-u14-boys.html` (84→56)
+  - old: البطل الأولمبي - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البطل الأولمبي - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-gz-olympic-champion-u14-girls.html` (84→56)
+  - old: البطل الأولمبي - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البطل الأولمبي - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-olympic-champion-u16-boys-a.html` (88→60)
+  - old: البطل الأولمبي (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البطل الأولمبي (أ) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-olympic-champion-u16-boys-b.html` (88→60)
+  - old: البطل الأولمبي (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البطل الأولمبي (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-olympic-champion-u16-girls-a.html` (88→60)
+  - old: البطل الأولمبي (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البطل الأولمبي (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-olympic-champion-u16-girls-b.html` (88→60)
+  - old: البطل الأولمبي (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البطل الأولمبي (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-olympic-champion-u16-girls-c.html` (88→60)
+  - old: البطل الأولمبي (ج) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البطل الأولمبي (ج) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-olympic-champion-u18-boys.html` (84→56)
+  - old: البطل الأولمبي - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البطل الأولمبي - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-gz-olympic-champion-u18-girls-a.html` (88→60)
+  - old: البطل الأولمبي (أ) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البطل الأولمبي (أ) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-olympic-champion-u18-girls-b.html` (88→60)
+  - old: البطل الأولمبي (ب) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البطل الأولمبي (ب) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-olympic-champion-u20-girls.html` (83→55)
+  - old: البطل الأولمبي - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البطل الأولمبي - شابات تحت 20: النتائج | Egy Basketball
+- `p/t-gz-olympic-champion.html` (79→55)
+  - old: البطل الأولمبي - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البطل الأولمبي - منطقة الجيزة: النتائج | Egy Basketball
+- `p/t-gz-pegasus-u16-boys.html` (77→58)
+  - old: بيجاسوس - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بيجاسوس - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-gz-pegasus-u16-girls.html` (77→58)
+  - old: بيجاسوس - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بيجاسوس - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-gz-pegasus.html` (72→57)
+  - old: بيجاسوس - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بيجاسوس - منطقة الجيزة: النتائج والترتيب | Egy Basketball
+- `p/t-gz-remo-u14-girls.html` (74→55)
+  - old: ريمو - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ريمو - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-gz-remo-u16-girls.html` (74→55)
+  - old: ريمو - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ريمو - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-gz-remo.html` (69→60)
+  - old: ريمو - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ريمو - منطقة الجيزة: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-gz-sayd-dokki-u14-boys-a.html` (83→55)
+  - old: صيد الدقي (أ) - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد الدقي (أ) - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-gz-sayd-dokki-u14-boys-b.html` (83→55)
+  - old: صيد الدقي (ب) - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد الدقي (ب) - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-gz-sayd-dokki-u14-girls-a.html` (83→55)
+  - old: صيد الدقي (أ) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد الدقي (أ) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-sayd-dokki-u16-boys-a.html` (83→55)
+  - old: صيد الدقي (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد الدقي (أ) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-sayd-dokki-u16-boys-b.html` (83→55)
+  - old: صيد الدقي (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد الدقي (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-sayd-dokki-u16-boys-c.html` (83→55)
+  - old: صيد الدقي (ج) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد الدقي (ج) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-sayd-dokki-u16-girls-a.html` (83→55)
+  - old: صيد الدقي (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد الدقي (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-sayd-dokki-u16-girls-b.html` (83→55)
+  - old: صيد الدقي (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد الدقي (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-sayd-dokki-u18-boys.html` (79→60)
+  - old: صيد الدقي - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد الدقي - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-gz-sayd-dokki-u20-boys.html` (77→58)
+  - old: صيد الدقي - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد الدقي - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gz-sayd-dokki-u20-girls.html` (78→59)
+  - old: صيد الدقي - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد الدقي - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gz-sayd-dokki.html` (74→59)
+  - old: صيد الدقي - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد الدقي - منطقة الجيزة: النتائج والترتيب | Egy Basketball
+- `p/t-gz-sayd-october-u14-girls-a.html` (84→56)
+  - old: صيد أكتوبر (أ) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد أكتوبر (أ) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-sayd-october-u16-boys.html` (80→52)
+  - old: صيد أكتوبر - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد أكتوبر - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-sayd-october-u16-girls.html` (80→52)
+  - old: صيد أكتوبر - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد أكتوبر - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-sayd-october-u18-girls.html` (80→52)
+  - old: صيد أكتوبر - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد أكتوبر - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-sayd-october.html` (75→60)
+  - old: صيد أكتوبر - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد أكتوبر - منطقة الجيزة: النتائج والترتيب | Egy Basketball
+- `p/t-gz-sharqia-tobacco-u14-girls.html` (84→56)
+  - old: الشرقية للدخان - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشرقية للدخان - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-sharqia-tobacco-u16-boys.html` (84→56)
+  - old: الشرقية للدخان - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشرقية للدخان - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-sharqia-tobacco-u16-girls.html` (84→56)
+  - old: الشرقية للدخان - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشرقية للدخان - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-sharqia-tobacco-u18-boys.html` (84→56)
+  - old: الشرقية للدخان - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشرقية للدخان - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-gz-sharqia-tobacco.html` (79→55)
+  - old: الشرقية للدخان - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشرقية للدخان - منطقة الجيزة: النتائج | Egy Basketball
+- `p/t-gz-sheikh-zayed-u14-boys.html` (80→52)
+  - old: الشيخ زايد - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشيخ زايد - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-gz-sheikh-zayed-u16-boys.html` (80→52)
+  - old: الشيخ زايد - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشيخ زايد - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-sheikh-zayed-u16-girls-a.html` (84→56)
+  - old: الشيخ زايد (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشيخ زايد (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-sheikh-zayed-u16-girls-b.html` (84→56)
+  - old: الشيخ زايد (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشيخ زايد (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-sheikh-zayed-u18-boys.html` (80→52)
+  - old: الشيخ زايد - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشيخ زايد - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-gz-sheikh-zayed-u18-girls-b.html` (84→56)
+  - old: الشيخ زايد (ب) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشيخ زايد (ب) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-sheikh-zayed-u18-girls.html` (80→52)
+  - old: الشيخ زايد - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشيخ زايد - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-sheikh-zayed-u20-boys.html` (78→59)
+  - old: الشيخ زايد - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشيخ زايد - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gz-sheikh-zayed-u20-girls.html` (79→60)
+  - old: الشيخ زايد - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشيخ زايد - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gz-sheikh-zayed.html` (75→60)
+  - old: الشيخ زايد - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشيخ زايد - منطقة الجيزة: النتائج والترتيب | Egy Basketball
+- `p/t-gz-sodic-u14-girls.html` (90→53)
+  - old: سوديك - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة (منطقة الجيزة) | Egy Basketball
+  - new: سوديك - ناشئات تحت 14 (منطقة الجيزة) | Egy Basketball
+- `p/t-gz-sodic-u16-girls.html` (75→56)
+  - old: سوديك - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سوديك - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-gz-sodic.html` (70→55)
+  - old: سوديك - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سوديك - منطقة الجيزة: النتائج والترتيب | Egy Basketball
+- `p/t-gz-tawfiqiya-u14-girls.html` (79→60)
+  - old: التوفيقية - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التوفيقية - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-gz-tawfiqiya-u16-girls.html` (79→60)
+  - old: التوفيقية - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التوفيقية - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-gz-tawfiqiya.html` (74→59)
+  - old: التوفيقية - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التوفيقية - منطقة الجيزة: النتائج والترتيب | Egy Basketball
+- `p/t-gz-tersana-u14-boys.html` (78→59)
+  - old: الترسانة - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترسانة - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-gz-tersana-u14-girls.html` (78→59)
+  - old: الترسانة - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترسانة - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-gz-tersana-u16-boys-a.html` (82→54)
+  - old: الترسانة (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترسانة (أ) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-tersana-u16-boys-b.html` (82→54)
+  - old: الترسانة (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترسانة (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-tersana-u16-girls-a.html` (82→54)
+  - old: الترسانة (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترسانة (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-tersana-u16-girls-b.html` (82→54)
+  - old: الترسانة (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترسانة (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-tersana-u18-boys.html` (78→59)
+  - old: الترسانة - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترسانة - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-gz-tersana-u18-girls.html` (78→59)
+  - old: الترسانة - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترسانة - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-gz-tersana-u20-boys.html` (76→57)
+  - old: الترسانة - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترسانة - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gz-tersana.html` (73→58)
+  - old: الترسانة - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترسانة - منطقة الجيزة: النتائج والترتيب | Egy Basketball
+- `p/t-gz-wadi-degla-u14-boys-1.html` (90→53)
+  - old: وادي دجلة (الجيزة) 1 - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة (الجيزة) 1 - ناشئين تحت 14 | Egy Basketball
+- `p/t-gz-wadi-degla-u14-boys-2.html` (90→53)
+  - old: وادي دجلة (الجيزة) 2 - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة (الجيزة) 2 - ناشئين تحت 14 | Egy Basketball
+- `p/t-gz-wadi-degla-u14-girls-1.html` (90→53)
+  - old: وادي دجلة (الجيزة) 1 - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة (الجيزة) 1 - ناشئات تحت 14 | Egy Basketball
+- `p/t-gz-wadi-degla-u14-girls-2.html` (90→53)
+  - old: وادي دجلة (الجيزة) 2 - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة (الجيزة) 2 - ناشئات تحت 14 | Egy Basketball
+- `p/t-gz-wadi-degla-u16-boys-1.html` (90→53)
+  - old: وادي دجلة (الجيزة) 1 - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة (الجيزة) 1 - ناشئين تحت 16 | Egy Basketball
+- `p/t-gz-wadi-degla-u16-boys-2.html` (90→53)
+  - old: وادي دجلة (الجيزة) 2 - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة (الجيزة) 2 - ناشئين تحت 16 | Egy Basketball
+- `p/t-gz-wadi-degla-u16-girls-1.html` (90→53)
+  - old: وادي دجلة (الجيزة) 1 - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة (الجيزة) 1 - ناشئات تحت 16 | Egy Basketball
+- `p/t-gz-wadi-degla-u16-girls-2.html` (90→53)
+  - old: وادي دجلة (الجيزة) 2 - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة (الجيزة) 2 - ناشئات تحت 16 | Egy Basketball
+- `p/t-gz-wadi-degla.html` (83→59)
+  - old: وادي دجلة (الجيزة) - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة (الجيزة) - منطقة الجيزة: النتائج | Egy Basketball
+- `p/t-gz-zamalek-u14-boys.html` (77→58)
+  - old: الزمالك - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزمالك - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-gz-zamalek-u14-girls.html` (77→58)
+  - old: الزمالك - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزمالك - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-gz-zamalek-u16-boys-b.html` (81→53)
+  - old: الزمالك (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزمالك (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-zamalek-u16-girls-a.html` (81→53)
+  - old: الزمالك (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزمالك (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-zamalek-u16-girls-b.html` (81→53)
+  - old: الزمالك (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزمالك (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-zamalek-u18-boys.html` (77→58)
+  - old: الزمالك - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزمالك - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-gz-zamalek-u18-girls.html` (77→58)
+  - old: الزمالك - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزمالك - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-gz-zamalek-u20-boys.html` (75→56)
+  - old: الزمالك - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزمالك - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gz-zamalek-u20-girls.html` (76→57)
+  - old: الزمالك - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزمالك - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-gz-zamalek.html` (72→57)
+  - old: الزمالك - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزمالك - منطقة الجيزة: النتائج والترتيب | Egy Basketball
+- `p/t-gz-zayed-united-u14-girls.html` (82→54)
+  - old: زايد يونايتد - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: زايد يونايتد - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-gz-zayed-united-u16-boys-b.html` (86→58)
+  - old: زايد يونايتد (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: زايد يونايتد (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-zayed-united-u16-boys.html` (82→54)
+  - old: زايد يونايتد - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: زايد يونايتد - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-gz-zayed-united-u16-girls.html` (82→54)
+  - old: زايد يونايتد - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: زايد يونايتد - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-gz-zayed-united-u18-boys.html` (82→54)
+  - old: زايد يونايتد - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: زايد يونايتد - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-gz-zayed-united-u18-girls.html` (82→54)
+  - old: زايد يونايتد - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: زايد يونايتد - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-gz-zayed-united-u20-boys.html` (80→52)
+  - old: زايد يونايتد - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: زايد يونايتد - شباب تحت 20: النتائج | Egy Basketball
+- `p/t-gz-zayed-united.html` (77→53)
+  - old: زايد يونايتد - منطقة الجيزة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: زايد يونايتد - منطقة الجيزة: النتائج | Egy Basketball
+- `p/t-hay-qebly-youth-center.html` (67→58)
+  - old: مركز شباب حي قبلي: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مركز شباب حي قبلي: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-heliolido-u14-boys.html` (78→59)
+  - old: هليوليدو - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوليدو - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-heliolido-u14-girls.html` (78→59)
+  - old: هليوليدو - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوليدو - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-heliolido-u16-boys.html` (78→59)
+  - old: هليوليدو - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوليدو - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-heliolido-u16-girls.html` (78→59)
+  - old: هليوليدو - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوليدو - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-heliolido-u18-boys.html` (78→59)
+  - old: هليوليدو - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوليدو - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-heliolido-u18-girls.html` (78→59)
+  - old: هليوليدو - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوليدو - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-heliolido-u20-boys.html` (76→57)
+  - old: هليوليدو - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوليدو - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-heliolido-u20-girls.html` (77→58)
+  - old: هليوليدو - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوليدو - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-heliopolis-shorouk-a-2.html` (70→55)
+  - old: هليوبوليس الشروق (أ): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس الشروق (أ): النتائج والترتيب | Egy Basketball
+- `p/t-heliopolis-shorouk-a.html` (68→59)
+  - old: هليوبوليس الشروق أ: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس الشروق أ: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-heliopolis-shorouk-b-2.html` (70→55)
+  - old: هليوبوليس الشروق (ب): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس الشروق (ب): النتائج والترتيب | Egy Basketball
+- `p/t-heliopolis-shorouk-b.html` (68→59)
+  - old: هليوبوليس الشروق ب: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس الشروق ب: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-heliopolis-shorouk-u14-girls.html` (86→58)
+  - old: هليوبوليس الشروق - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس الشروق - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-heliopolis-shorouk-u16-boys.html` (86→58)
+  - old: هليوبوليس الشروق - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس الشروق - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-heliopolis-shorouk-u16-girls.html` (86→58)
+  - old: هليوبوليس الشروق - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس الشروق - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-heliopolis-shorouk-u18-girls.html` (86→58)
+  - old: هليوبوليس الشروق - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس الشروق - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-heliopolis-shorouk.html` (66→57)
+  - old: هليوبوليس الشروق: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس الشروق: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-heliopolis-u14-boys.html` (79→60)
+  - old: هليوبوليس - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-heliopolis-u14-girls.html` (79→60)
+  - old: هليوبوليس - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-heliopolis-u16-boys-a.html` (83→55)
+  - old: هليوبوليس (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس (أ) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-heliopolis-u16-girls-c.html` (83→55)
+  - old: هليوبوليس (ج) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس (ج) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-heliopolis-u18-boys.html` (79→60)
+  - old: هليوبوليس - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-heliopolis-u18-girls.html` (79→60)
+  - old: هليوبوليس - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-heliopolis-u20-boys.html` (77→58)
+  - old: هليوبوليس - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-heliopolis-u20-girls.html` (78→59)
+  - old: هليوبوليس - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوبوليس - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-helwan-u14-girls.html` (75→56)
+  - old: حلوان - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: حلوان - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-helwan-u16-girls.html` (75→56)
+  - old: حلوان - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: حلوان - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-helwan-u18-girls.html` (75→56)
+  - old: حلوان - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: حلوان - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-ittihad-alexandria.html` (66→57)
+  - old: الاتحاد السكندري: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد السكندري: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-ittihad-el-shorta-u14-boys.html` (82→54)
+  - old: اتحاد الشرطة - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اتحاد الشرطة - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-ittihad-el-shorta-u14-girls.html` (82→54)
+  - old: اتحاد الشرطة - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اتحاد الشرطة - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-ittihad-el-shorta-u16-boys.html` (82→54)
+  - old: اتحاد الشرطة - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اتحاد الشرطة - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-ittihad-el-shorta-u16-girls.html` (82→54)
+  - old: اتحاد الشرطة - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اتحاد الشرطة - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-ittihad-el-shorta-u18-boys.html` (82→54)
+  - old: اتحاد الشرطة - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اتحاد الشرطة - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-ittihad-el-shorta-u18-girls.html` (82→54)
+  - old: اتحاد الشرطة - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اتحاد الشرطة - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-ittihad-el-shorta-u20-boys.html` (80→52)
+  - old: اتحاد الشرطة - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اتحاد الشرطة - شباب تحت 20: النتائج | Egy Basketball
+- `p/t-ittihad-el-shorta-u20-girls.html` (81→53)
+  - old: اتحاد الشرطة - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اتحاد الشرطة - شابات تحت 20: النتائج | Egy Basketball
+- `p/t-kafr-el-sheikh-2.html` (79→55)
+  - old: كفرالشيخ: نتائج ومباريات وترتيب كرة السلة (القاهرة والمحافظات) | Egy Basketball
+  - new: كفرالشيخ: النتائج (القاهرة والمحافظات) | Egy Basketball
+- `p/t-katameya-petrosport.html` (68→59)
+  - old: القطامية بتروسبورت: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القطامية بتروسبورت: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-madinaty-u14-girls.html` (76→57)
+  - old: مدينتي - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مدينتي - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-madinaty-u16-girls.html` (76→57)
+  - old: مدينتي - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مدينتي - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-markaz-shabab-al-haramain.html` (67→58)
+  - old: مركز شباب الحرمين: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مركز شباب الحرمين: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-markaz-shabab-el-gezira-u14-boys.html` (81→53)
+  - old: م.ش.الجزيرة - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.الجزيرة - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-markaz-shabab-el-gezira-u14-girls.html` (81→53)
+  - old: م.ش.الجزيرة - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.الجزيرة - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-markaz-shabab-el-gezira-u16-boys.html` (81→53)
+  - old: م.ش.الجزيرة - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.الجزيرة - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-markaz-shabab-el-gezira-u16-girls.html` (81→53)
+  - old: م.ش.الجزيرة - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.الجزيرة - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-markaz-shabab-el-gezira-u18-girls.html` (81→53)
+  - old: م.ش.الجزيرة - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.الجزيرة - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-markaz-shabab-el-gezira-u20-girls.html` (80→52)
+  - old: م.ش.الجزيرة - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.الجزيرة - شابات تحت 20: النتائج | Egy Basketball
+- `p/t-markaz-shabab-el-gezira.html` (67→58)
+  - old: مركز شباب الجزيرة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مركز شباب الجزيرة: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-markaz-shabab-el-qahera-el-gedida.html` (69→60)
+  - old: م.ش القاهرة الجديدة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش القاهرة الجديدة: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-markaz-shabab-el-tagamoa-el-awal-2.html` (66→57)
+  - old: م.ش التجمع الأول: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش التجمع الأول: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-markaz-shabab-el-tagamoa-el-awal-a.html` (70→55)
+  - old: م.ش.التجمع الاول (أ): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.التجمع الاول (أ): النتائج والترتيب | Egy Basketball
+- `p/t-markaz-shabab-el-tagamoa-el-awal-b.html` (70→55)
+  - old: م.ش.التجمع الاول (ب): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.التجمع الاول (ب): النتائج والترتيب | Egy Basketball
+- `p/t-markaz-shabab-el-tagamoa-el-awal-u14-girls.html` (86→58)
+  - old: م.ش.التجمع الاول - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.التجمع الاول - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-markaz-shabab-el-tagamoa-el-awal-u16-girls-a.html` (90→53)
+  - old: م.ش.التجمع الاول (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.التجمع الاول (أ) - ناشئات تحت 16 | Egy Basketball
+- `p/t-markaz-shabab-el-tagamoa-el-awal-u16-girls-b.html` (90→53)
+  - old: م.ش.التجمع الاول (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.التجمع الاول (ب) - ناشئات تحت 16 | Egy Basketball
+- `p/t-markaz-shabab-el-tagamoa-el-awal-u18-girls.html` (86→58)
+  - old: م.ش.التجمع الاول - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.التجمع الاول - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-markaz-shabab-el-tagamoa-el-awal-u20-girls.html` (85→57)
+  - old: م.ش.التجمع الاول - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.التجمع الاول - شابات تحت 20: النتائج | Egy Basketball
+- `p/t-markaz-shabab-el-tagamoa-el-awal.html` (72→57)
+  - old: مركز شباب التجمع الأول: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مركز شباب التجمع الأول: النتائج والترتيب | Egy Basketball
+- `p/t-markaz-shabab-manshiet-el-tahrir-u16-girls.html` (87→59)
+  - old: م.ش.منشية التحرير - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.منشية التحرير - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-markaz-shabab-manshiet-el-tahrir.html` (67→58)
+  - old: م.ش منشية التحرير: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش منشية التحرير: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-markaz-shabab-saqr-quraish-u16-girls.html` (82→54)
+  - old: م.ش.صقر قريش - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.صقر قريش - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-markaz-shabab-saqr-quraish-u18-girls.html` (82→54)
+  - old: م.ش.صقر قريش - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م.ش.صقر قريش - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-misr-lel-betrol-u14-boys.html` (81→53)
+  - old: مصر للبترول - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للبترول - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-misr-lel-betrol-u14-girls.html` (81→53)
+  - old: مصر للبترول - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للبترول - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-misr-lel-betrol-u16-boys.html` (81→53)
+  - old: مصر للبترول - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للبترول - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-misr-lel-betrol-u16-girls.html` (81→53)
+  - old: مصر للبترول - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للبترول - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-misr-lel-betrol-u18-girls.html` (81→53)
+  - old: مصر للبترول - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للبترول - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-misr-lel-betrol-u20-girls.html` (80→52)
+  - old: مصر للبترول - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للبترول - شابات تحت 20: النتائج | Egy Basketball
+- `p/t-misr-lel-tameen-u14-boys.html` (81→53)
+  - old: مصر للتامين - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتامين - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-misr-lel-tameen-u14-girls.html` (81→53)
+  - old: مصر للتامين - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتامين - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-misr-lel-tameen-u16-boys.html` (81→53)
+  - old: مصر للتامين - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتامين - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-misr-lel-tameen-u18-boys.html` (81→53)
+  - old: مصر للتامين - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتامين - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-misr-lel-tameen-u18-girls.html` (81→53)
+  - old: مصر للتامين - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتامين - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-misr-lel-tameen-u20-boys.html` (79→60)
+  - old: مصر للتامين - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتامين - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-misr-lel-tameen-u20-girls.html` (80→52)
+  - old: مصر للتامين - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتامين - شابات تحت 20: النتائج | Egy Basketball
+- `p/t-mit-alwan.html` (80→56)
+  - old: ميت علوان: نتائج ومباريات وترتيب كرة السلة (القاهرة والمحافظات) | Egy Basketball
+  - new: ميت علوان: النتائج (القاهرة والمحافظات) | Egy Basketball
+- `p/t-mokattam-u14-girls.html` (76→57)
+  - old: المقطم - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المقطم - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-mokattam-u16-girls.html` (76→57)
+  - old: المقطم - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المقطم - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-mokattam-u18-girls.html` (76→57)
+  - old: المقطم - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المقطم - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-muslimeen-qena.html` (81→57)
+  - old: مسلمين قنا: نتائج ومباريات وترتيب كرة السلة (القاهرة والمحافظات) | Egy Basketball
+  - new: مسلمين قنا: النتائج (القاهرة والمحافظات) | Egy Basketball
+- `p/t-nasr-city-u14-boys.html` (79→60)
+  - old: مدينة نصر - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مدينة نصر - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-nasr-city-u14-girls.html` (79→60)
+  - old: مدينة نصر - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مدينة نصر - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-nasr-city-u16-boys.html` (79→60)
+  - old: مدينة نصر - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مدينة نصر - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-nasr-city-u16-girls-b.html` (83→55)
+  - old: مدينة نصر (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مدينة نصر (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-nasr-city-u18-boys.html` (79→60)
+  - old: مدينة نصر - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مدينة نصر - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-nasr-city-u18-girls.html` (79→60)
+  - old: مدينة نصر - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مدينة نصر - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-nasr-city-u20-boys.html` (77→58)
+  - old: مدينة نصر - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مدينة نصر - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-nasr-city-u20-girls.html` (78→59)
+  - old: مدينة نصر - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مدينة نصر - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-obour-youth-center.html` (66→57)
+  - old: مركز شباب العبور: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مركز شباب العبور: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-petrojet-u14-boys.html` (77→58)
+  - old: بتروجيت - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروجيت - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-petrojet-u14-girls.html` (77→58)
+  - old: بتروجيت - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروجيت - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-petrojet-u16-boys-a.html` (81→53)
+  - old: بتروجيت (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروجيت (أ) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-petrojet-u16-boys-b.html` (81→53)
+  - old: بتروجيت (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروجيت (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-petrojet-u18-boys.html` (77→58)
+  - old: بتروجيت - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروجيت - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-petrojet-u20-boys.html` (75→56)
+  - old: بتروجيت - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروجيت - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-petrosport-u14-boys.html` (79→60)
+  - old: بتروسبورت - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروسبورت - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-petrosport-u14-girls.html` (79→60)
+  - old: بتروسبورت - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروسبورت - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-petrosport-u16-boys.html` (79→60)
+  - old: بتروسبورت - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروسبورت - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-petrosport-u16-girls-a.html` (83→55)
+  - old: بتروسبورت (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروسبورت (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-petrosport-u16-girls-b.html` (83→55)
+  - old: بتروسبورت (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروسبورت (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-petrosport-u16-girls-c.html` (83→55)
+  - old: بتروسبورت (ج) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروسبورت (ج) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-petrosport-u18-boys.html` (79→60)
+  - old: بتروسبورت - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروسبورت - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-petrosport-u18-girls-a.html` (83→55)
+  - old: بتروسبورت (أ) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروسبورت (أ) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-petrosport-u18-girls-b.html` (83→55)
+  - old: بتروسبورت (ب) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بتروسبورت (ب) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-platinum-u14-boys.html` (79→60)
+  - old: بلاتينيوم - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بلاتينيوم - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-platinum-u14-girls.html` (79→60)
+  - old: بلاتينيوم - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بلاتينيوم - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-platinum-u16-girls-a.html` (83→55)
+  - old: بلاتينيوم (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بلاتينيوم (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-platinum-u16-girls-b.html` (83→55)
+  - old: بلاتينيوم (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بلاتينيوم (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-ps-kabsy-u14-boys.html` (75→56)
+  - old: كابسي - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: كابسي - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-ps-kabsy-u14-girls.html` (75→56)
+  - old: كابسي - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: كابسي - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-ps-kabsy-u16-boys.html` (75→56)
+  - old: كابسي - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: كابسي - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-ps-kabsy-u16-girls.html` (75→56)
+  - old: كابسي - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: كابسي - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-ps-kabsy-u18-boys.html` (75→56)
+  - old: كابسي - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: كابسي - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-ps-kabsy-u18-girls.html` (75→56)
+  - old: كابسي - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: كابسي - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-ps-kabsy-u20-boys.html` (73→54)
+  - old: كابسي - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: كابسي - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-ps-kabsy.html` (71→56)
+  - old: كابسي - منطقة بورسعيد: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: كابسي - منطقة بورسعيد: النتائج والترتيب | Egy Basketball
+- `p/t-ps-mashrou-u16-boys.html` (77→58)
+  - old: المشروع - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المشروع - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-ps-mashrou.html` (73→58)
+  - old: المشروع - منطقة بورسعيد: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المشروع - منطقة بورسعيد: النتائج والترتيب | Egy Basketball
+- `p/t-ps-merreikh-u14-boys.html` (76→57)
+  - old: المريخ - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المريخ - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-ps-merreikh-u14-girls.html` (76→57)
+  - old: المريخ - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المريخ - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-ps-merreikh-u16-boys.html` (76→57)
+  - old: المريخ - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المريخ - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-ps-merreikh-u16-girls.html` (76→57)
+  - old: المريخ - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المريخ - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-ps-merreikh-u18-boys.html` (76→57)
+  - old: المريخ - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المريخ - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-ps-merreikh-u18-girls.html` (76→57)
+  - old: المريخ - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المريخ - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-ps-merreikh-u20-boys.html` (74→55)
+  - old: المريخ - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المريخ - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-ps-merreikh.html` (72→57)
+  - old: المريخ - منطقة بورسعيد: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المريخ - منطقة بورسعيد: النتائج والترتيب | Egy Basketball
+- `p/t-ps-mostaqbal-u16-boys.html` (78→59)
+  - old: المستقبل - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المستقبل - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-ps-mostaqbal-u16-girls.html` (78→59)
+  - old: المستقبل - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المستقبل - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-ps-mostaqbal-u18-boys.html` (78→59)
+  - old: المستقبل - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المستقبل - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-ps-mostaqbal.html` (74→59)
+  - old: المستقبل - منطقة بورسعيد: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المستقبل - منطقة بورسعيد: النتائج والترتيب | Egy Basketball
+- `p/t-ps-ramses-u14-boys.html` (75→56)
+  - old: رمسيس - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رمسيس - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-ps-ramses-u14-girls.html` (75→56)
+  - old: رمسيس - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رمسيس - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-ps-ramses-u16-boys.html` (75→56)
+  - old: رمسيس - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رمسيس - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-ps-ramses-u16-girls.html` (75→56)
+  - old: رمسيس - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رمسيس - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-ps-ramses-u18-boys.html` (75→56)
+  - old: رمسيس - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رمسيس - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-ps-ramses-u18-girls.html` (75→56)
+  - old: رمسيس - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رمسيس - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-ps-ramses.html` (71→56)
+  - old: رمسيس - منطقة بورسعيد: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رمسيس - منطقة بورسعيد: النتائج والترتيب | Egy Basketball
+- `p/t-ps-shabaan-u14-boys.html` (76→57)
+  - old: الشبان - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشبان - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-ps-shabaan-u14-girls.html` (76→57)
+  - old: الشبان - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشبان - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-ps-shabaan-u16-boys.html` (76→57)
+  - old: الشبان - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشبان - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-ps-shabaan.html` (72→57)
+  - old: الشبان - منطقة بورسعيد: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشبان - منطقة بورسعيد: النتائج والترتيب | Egy Basketball
+- `p/t-ps-tagdeef-u14-boys.html` (77→58)
+  - old: التجديف - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجديف - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-ps-tagdeef-u14-girls.html` (77→58)
+  - old: التجديف - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجديف - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-ps-tagdeef-u16-boys.html` (77→58)
+  - old: التجديف - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجديف - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-ps-tagdeef-u16-girls.html` (77→58)
+  - old: التجديف - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجديف - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-ps-tagdeef.html` (73→58)
+  - old: التجديف - منطقة بورسعيد: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجديف - منطقة بورسعيد: النتائج والترتيب | Egy Basketball
+- `p/t-qarun.html` (76→52)
+  - old: قارون: نتائج ومباريات وترتيب كرة السلة (القاهرة والمحافظات) | Egy Basketball
+  - new: قارون: النتائج (القاهرة والمحافظات) | Egy Basketball
+- `p/t-qus-sugar.html` (78→54)
+  - old: سكر قوص: نتائج ومباريات وترتيب كرة السلة (القاهرة والمحافظات) | Egy Basketball
+  - new: سكر قوص: النتائج (القاهرة والمحافظات) | Egy Basketball
+- `p/t-rebound-u14-boys.html` (77→58)
+  - old: ريباوند - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ريباوند - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-rebound-u14-girls.html` (77→58)
+  - old: ريباوند - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ريباوند - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-rebound-u16-boys.html` (77→58)
+  - old: ريباوند - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ريباوند - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-rebound-u16-girls.html` (77→58)
+  - old: ريباوند - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ريباوند - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-royal-u14-girls.html` (75→56)
+  - old: رويال - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رويال - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-royal-u16-boys.html` (75→56)
+  - old: رويال - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رويال - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-royal-u16-girls-a.html` (79→60)
+  - old: رويال (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رويال (أ) - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-royal-u16-girls-b.html` (79→60)
+  - old: رويال (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رويال (ب) - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-royal-u18-girls.html` (75→56)
+  - old: رويال - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رويال - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-royal-u20-girls.html` (74→55)
+  - old: رويال - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رويال - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-sayd-el-katameya-2-u14-girls.html` (82→54)
+  - old: صيد القطامية - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد القطامية - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-sayd-el-katameya-2-u16-girls.html` (82→54)
+  - old: صيد القطامية - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد القطامية - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-sayd-el-katameya-2-u18-girls.html` (82→54)
+  - old: صيد القطامية - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: صيد القطامية - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-sekka-hadid-b.html` (66→57)
+  - old: السكة الحديد (ب): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد (ب): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-shq-abukebir-u14-boys.html` (78→59)
+  - old: أبو كبير - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: أبو كبير - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-shq-abukebir-u16-boys.html` (78→59)
+  - old: أبو كبير - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: أبو كبير - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-shq-abukebir-u18-boys.html` (78→59)
+  - old: أبو كبير - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: أبو كبير - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-shq-abukebir-u20-boys.html` (76→57)
+  - old: أبو كبير - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: أبو كبير - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-shq-abukebir.html` (74→59)
+  - old: أبو كبير - منطقة الشرقية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: أبو كبير - منطقة الشرقية: النتائج والترتيب | Egy Basketball
+- `p/t-shq-bahary-u14-boys.html` (78→59)
+  - old: م ش بحري - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش بحري - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-shq-bahary-u16-boys.html` (78→59)
+  - old: م ش بحري - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش بحري - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-shq-bahary-u18-boys.html` (78→59)
+  - old: م ش بحري - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش بحري - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-shq-bahary-u20-boys.html` (76→57)
+  - old: م ش بحري - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش بحري - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-shq-bahary.html` (74→59)
+  - old: م ش بحري - منطقة الشرقية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش بحري - منطقة الشرقية: النتائج والترتيب | Egy Basketball
+- `p/t-shq-belbeis-u14-girls.html` (75→56)
+  - old: بلبيس - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بلبيس - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-shq-belbeis-u16-girls.html` (75→56)
+  - old: بلبيس - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بلبيس - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-shq-belbeis.html` (71→56)
+  - old: بلبيس - منطقة الشرقية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بلبيس - منطقة الشرقية: النتائج والترتيب | Egy Basketball
+- `p/t-shq-fakous-u14-girls.html` (81→53)
+  - old: م ش ت فاقوس - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش ت فاقوس - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-shq-fakous-u16-boys.html` (81→53)
+  - old: م ش ت فاقوس - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش ت فاقوس - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-shq-fakous-u16-girls.html` (81→53)
+  - old: م ش ت فاقوس - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش ت فاقوس - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-shq-fakous.html` (77→53)
+  - old: م ش ت فاقوس - منطقة الشرقية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش ت فاقوس - منطقة الشرقية: النتائج | Egy Basketball
+- `p/t-shq-ghar-hira-u16-girls.html` (78→59)
+  - old: غار حراء - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: غار حراء - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-shq-ghar-hira.html` (74→59)
+  - old: غار حراء - منطقة الشرقية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: غار حراء - منطقة الشرقية: النتائج والترتيب | Egy Basketball
+- `p/t-shq-ibrahimia-u14-boys.html` (81→53)
+  - old: الابراهيمية - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الابراهيمية - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-shq-ibrahimia-u14-girls.html` (81→53)
+  - old: الابراهيمية - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الابراهيمية - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-shq-ibrahimia-u18-boys.html` (81→53)
+  - old: الابراهيمية - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الابراهيمية - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-shq-ibrahimia.html` (77→53)
+  - old: الابراهيمية - منطقة الشرقية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الابراهيمية - منطقة الشرقية: النتائج | Egy Basketball
+- `p/t-shq-m-abukebir-u14-girls.html` (82→54)
+  - old: م ش أبو كبير - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش أبو كبير - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-shq-m-abukebir-u16-girls.html` (82→54)
+  - old: م ش أبو كبير - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش أبو كبير - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-shq-m-abukebir.html` (78→54)
+  - old: م ش أبو كبير - منطقة الشرقية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش أبو كبير - منطقة الشرقية: النتائج | Egy Basketball
+- `p/t-shq-nasser-u16-boys.html` (80→52)
+  - old: م ش ت ناصر - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش ت ناصر - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-shq-nasser-u16-girls.html` (80→52)
+  - old: م ش ت ناصر - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش ت ناصر - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-shq-nasser-u18-boys.html` (80→52)
+  - old: م ش ت ناصر - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش ت ناصر - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-shq-nasser.html` (76→52)
+  - old: م ش ت ناصر - منطقة الشرقية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش ت ناصر - منطقة الشرقية: النتائج | Egy Basketball
+- `p/t-shq-rowad-u14-boys.html` (76→57)
+  - old: الرواد - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الرواد - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-shq-rowad-u14-girls.html` (76→57)
+  - old: الرواد - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الرواد - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-shq-rowad-u16-boys.html` (76→57)
+  - old: الرواد - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الرواد - ناشئين تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-shq-rowad-u16-girls.html` (76→57)
+  - old: الرواد - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الرواد - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-shq-rowad-u18-boys.html` (76→57)
+  - old: الرواد - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الرواد - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-shq-rowad-u18-girls.html` (76→57)
+  - old: الرواد - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الرواد - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-shq-rowad.html` (72→57)
+  - old: الرواد - منطقة الشرقية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الرواد - منطقة الشرقية: النتائج والترتيب | Egy Basketball
+- `p/t-shq-safwa-u14-girls-a.html` (88→60)
+  - old: الصفوه أ (الشرقية) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الصفوه أ (الشرقية) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-shq-safwa-u14-girls-b.html` (88→60)
+  - old: الصفوه ب (الشرقية) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الصفوه ب (الشرقية) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-shq-safwa-u16-girls-a.html` (88→60)
+  - old: الصفوه أ (الشرقية) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الصفوه أ (الشرقية) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-shq-safwa-u16-girls-b.html` (88→60)
+  - old: الصفوه ب (الشرقية) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الصفوه ب (الشرقية) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-shq-safwa-u18-girls.html` (86→58)
+  - old: الصفوه (الشرقية) - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الصفوه (الشرقية) - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-shq-safwa.html` (82→58)
+  - old: الصفوه (الشرقية) - منطقة الشرقية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الصفوه (الشرقية) - منطقة الشرقية: النتائج | Egy Basketball
+- `p/t-shq-sharqia-u14-boys.html` (77→58)
+  - old: الشرقيه - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشرقيه - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-shq-sharqia-u14-girls.html` (77→58)
+  - old: الشرقيه - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشرقيه - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-shq-sharqia-u16-girls.html` (77→58)
+  - old: الشرقيه - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشرقيه - ناشئات تحت 16: النتائج والترتيب | Egy Basketball
+- `p/t-shq-sharqia-u18-girls.html` (77→58)
+  - old: الشرقيه - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشرقيه - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-shq-sharqia.html` (73→58)
+  - old: الشرقيه - منطقة الشرقية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشرقيه - منطقة الشرقية: النتائج والترتيب | Egy Basketball
+- `p/t-shq-zagazig-univ-u14-boys.html` (87→59)
+  - old: ع بجامعة الزقازيق - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ع بجامعة الزقازيق - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-shq-zagazig-univ-u14-girls.html` (87→59)
+  - old: ع بجامعة الزقازيق - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ع بجامعة الزقازيق - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-shq-zagazig-univ-u16-boys.html` (87→59)
+  - old: ع بجامعة الزقازيق - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ع بجامعة الزقازيق - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-shq-zagazig-univ-u16-girls.html` (87→59)
+  - old: ع بجامعة الزقازيق - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ع بجامعة الزقازيق - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-shq-zagazig-univ-u18-boys.html` (87→59)
+  - old: ع بجامعة الزقازيق - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ع بجامعة الزقازيق - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-shq-zagazig-univ-u18-girls.html` (87→59)
+  - old: ع بجامعة الزقازيق - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ع بجامعة الزقازيق - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-shq-zagazig-univ.html` (83→59)
+  - old: ع بجامعة الزقازيق - منطقة الشرقية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ع بجامعة الزقازيق - منطقة الشرقية: النتائج | Egy Basketball
+- `p/t-sodic-u14-girls.html` (75→56)
+  - old: سوديك - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سوديك - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-sr-first-men-abu-kebir.html` (79→55)
+  - old: ابو كبير | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ابو كبير | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-al-maadi.html` (78→54)
+  - old: المعادي | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المعادي | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-baladeyet-el-mahalla.html` (83→59)
+  - old: بلدية المحلة | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بلدية المحلة | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-beni-suef.html` (79→55)
+  - old: بني سويف | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بني سويف | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-desouk-youth-center.html` (79→55)
+  - old: م ش دسوق | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش دسوق | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-desouk.html` (75→60)
+  - old: دسوق | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: دسوق | الدرجة الأولى رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-first-men-el-ghaba.html` (77→53)
+  - old: الغابة | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الغابة | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-el-qahera.html` (78→54)
+  - old: القاهرة | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-ghazl-el-mahalla.html` (81→57)
+  - old: غزل المحلة | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: غزل المحلة | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-haramain-youth-center.html` (82→58)
+  - old: م ش الحرمين | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الحرمين | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-heliolido.html` (79→55)
+  - old: هليوليدو | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوليدو | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-horreya-youth-center.html` (81→57)
+  - old: م ش الحرية | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش الحرية | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-kafr-el-sheikh-2.html` (79→55)
+  - old: كفرالشيخ | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: كفرالشيخ | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-mit-alwan.html` (80→56)
+  - old: ميت علوان | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ميت علوان | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-nasr-youth-center.html` (80→56)
+  - old: م ش النصر | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش النصر | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-men-remo.html` (75→60)
+  - old: ريمو | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ريمو | الدرجة الأولى رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-first-men-sharkia.html` (78→54)
+  - old: الشرقية | الدرجة الأولى رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشرقية | الدرجة الأولى رجال: النتائج | Egy Basketball
+- `p/t-sr-first-women-al-ittihad.html` (79→55)
+  - old: الاتحاد | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الاتحاد | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-baladeyet-el-mahalla.html` (84→60)
+  - old: بلدية المحلة | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بلدية المحلة | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-capsy.html` (77→53)
+  - old: كابسي | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: كابسي | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-desouk.html` (76→52)
+  - old: دسوق | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: دسوق | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-el-daher.html` (78→54)
+  - old: الضاهر | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الضاهر | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-el-hewar.html` (78→54)
+  - old: الحوار | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الحوار | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-el-merreikh.html` (78→54)
+  - old: المريخ | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المريخ | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-el-montaser.html` (79→55)
+  - old: المنتصر | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المنتصر | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-el-mostaqbal.html` (80→56)
+  - old: المستقبل | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المستقبل | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-el-nasr.html` (77→53)
+  - old: النصر | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: النصر | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-el-safwa.html` (78→54)
+  - old: الصفوة | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الصفوة | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-green-hills.html` (81→57)
+  - old: جرين هيلز | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: جرين هيلز | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-heliolido.html` (80→56)
+  - old: هليوليدو | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: هليوليدو | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-ittihad-el-shorta.html` (84→60)
+  - old: اتحاد الشرطة | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اتحاد الشرطة | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-mit-alwan.html` (81→57)
+  - old: ميت علوان | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ميت علوان | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-muslimeen-banha.html` (83→59)
+  - old: مسلمين بنها | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مسلمين بنها | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-ramses.html` (77→53)
+  - old: رمسيس | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: رمسيس | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-suez-select.html` (84→60)
+  - old: منتخب السويس | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: منتخب السويس | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-tagamoa-heights.html` (84→60)
+  - old: التجمع هايتس | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجمع هايتس | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-tanta.html` (76→52)
+  - old: طنطا | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: طنطا | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-first-women-zayed-united.html` (84→60)
+  - old: زايد يونايتد | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: زايد يونايتد | الدرجة الأولى سيدات: النتائج | Egy Basketball
+- `p/t-sr-premier-b-6th-of-october.html` (75→60)
+  - old: 6 أكتوبر | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر | الممتاز ب رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-premier-b-banha.html` (71→56)
+  - old: بنها | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: بنها | الممتاز ب رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-premier-b-el-dakhleya.html` (75→60)
+  - old: الداخلية | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الداخلية | الممتاز ب رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-premier-b-el-kahraba.html` (75→60)
+  - old: الكهرباء | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الكهرباء | الممتاز ب رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-premier-b-el-obour.html` (73→58)
+  - old: العبور | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: العبور | الممتاز ب رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-premier-b-el-sekka-el-hadid-el-sekka-el-hadid.html` (79→55)
+  - old: السكة الحديد | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: السكة الحديد | الممتاز ب رجال: النتائج | Egy Basketball
+- `p/t-sr-premier-b-el-shams.html` (72→57)
+  - old: الشمس | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشمس | الممتاز ب رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-premier-b-el-tayaran.html` (74→59)
+  - old: الطيران | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الطيران | الممتاز ب رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-premier-b-el-tersana.html` (75→60)
+  - old: الترسانة | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترسانة | الممتاز ب رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-premier-b-el-tram.html` (73→58)
+  - old: الترام | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترام | الممتاز ب رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-premier-b-gezirat-el-ward.html` (78→54)
+  - old: جزيرة الورد | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: جزيرة الورد | الممتاز ب رجال: النتائج | Egy Basketball
+- `p/t-sr-premier-b-ittihad-el-shorta.html` (79→55)
+  - old: اتحاد الشرطة | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: اتحاد الشرطة | الممتاز ب رجال: النتائج | Egy Basketball
+- `p/t-sr-premier-b-misr-lel-betrol.html` (78→54)
+  - old: مصر للبترول | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للبترول | الممتاز ب رجال: النتائج | Egy Basketball
+- `p/t-sr-premier-b-misr-lel-tameen.html` (78→54)
+  - old: مصر للتأمين | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للتأمين | الممتاز ب رجال: النتائج | Egy Basketball
+- `p/t-sr-premier-b-nasr-city.html` (76→52)
+  - old: مدينة نصر | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مدينة نصر | الممتاز ب رجال: النتائج | Egy Basketball
+- `p/t-sr-premier-b-raya.html` (71→56)
+  - old: راية | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: راية | الممتاز ب رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-premier-b-san-marc.html` (75→60)
+  - old: سان مارك | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سان مارك | الممتاز ب رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-premier-b-tanta.html` (71→56)
+  - old: طنطا | الممتاز ب رجال: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: طنطا | الممتاز ب رجال: النتائج والترتيب | Egy Basketball
+- `p/t-sr-premier-b-women-al-maadi.html` (84→60)
+  - old: المعادي | الدوري الممتاز (ب) سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المعادي | الدوري الممتاز (ب) سيدات: النتائج | Egy Basketball
+- `p/t-sr-premier-b-women-el-ghaba.html` (83→59)
+  - old: الغابة | الدوري الممتاز (ب) سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الغابة | الدوري الممتاز (ب) سيدات: النتائج | Egy Basketball
+- `p/t-sr-premier-b-women-el-obour.html` (83→59)
+  - old: العبور | الدوري الممتاز (ب) سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: العبور | الدوري الممتاز (ب) سيدات: النتائج | Egy Basketball
+- `p/t-sr-premier-b-women-el-qahera.html` (84→60)
+  - old: القاهرة | الدوري الممتاز (ب) سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القاهرة | الدوري الممتاز (ب) سيدات: النتائج | Egy Basketball
+- `p/t-sr-premier-b-women-el-tayaran.html` (84→60)
+  - old: الطيران | الدوري الممتاز (ب) سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الطيران | الدوري الممتاز (ب) سيدات: النتائج | Egy Basketball
+- `p/t-sr-premier-b-women-el-tram.html` (83→59)
+  - old: الترام | الدوري الممتاز (ب) سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الترام | الدوري الممتاز (ب) سيدات: النتائج | Egy Basketball
+- `p/t-sr-premier-b-women-raya.html` (81→57)
+  - old: راية | الدوري الممتاز (ب) سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: راية | الدوري الممتاز (ب) سيدات: النتائج | Egy Basketball
+- `p/t-sr-premier-b-women-remo.html` (81→57)
+  - old: ريمو | الدوري الممتاز (ب) سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: ريمو | الدوري الممتاز (ب) سيدات: النتائج | Egy Basketball
+- `p/t-tagamoa-heights-a.html` (66→57)
+  - old: التجمع هايتس (أ): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجمع هايتس (أ): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-tagamoa-heights-b.html` (66→57)
+  - old: التجمع هايتس (ب): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجمع هايتس (ب): نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-tagamoa-heights-u14-girls.html` (82→54)
+  - old: التجمع هايتس - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجمع هايتس - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-tagamoa-heights-u16-boys.html` (82→54)
+  - old: التجمع هايتس - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجمع هايتس - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-tagamoa-heights-u16-girls-a.html` (86→58)
+  - old: التجمع هايتس (أ) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجمع هايتس (أ) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-tagamoa-heights-u16-girls-b.html` (86→58)
+  - old: التجمع هايتس (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجمع هايتس (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-tagamoa-heights-u18-boys.html` (82→54)
+  - old: التجمع هايتس - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجمع هايتس - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-tagamoa-heights-u18-girls.html` (82→54)
+  - old: التجمع هايتس - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجمع هايتس - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-tagamoa-heights-u20-boys.html` (80→52)
+  - old: التجمع هايتس - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجمع هايتس - شباب تحت 20: النتائج | Egy Basketball
+- `p/t-tagamoa-heights-u20-girls.html` (81→53)
+  - old: التجمع هايتس - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: التجمع هايتس - شابات تحت 20: النتائج | Egy Basketball
+- `p/t-talaea-el-gaish-u14-boys.html` (81→53)
+  - old: طلائع الجيش - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: طلائع الجيش - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-talaea-el-gaish-u14-girls.html` (81→53)
+  - old: طلائع الجيش - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: طلائع الجيش - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-talaea-el-gaish-u16-boys-a.html` (85→57)
+  - old: طلائع الجيش (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: طلائع الجيش (أ) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-talaea-el-gaish-u16-boys-b.html` (85→57)
+  - old: طلائع الجيش (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: طلائع الجيش (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-talaea-el-gaish-u16-girls.html` (81→53)
+  - old: طلائع الجيش - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: طلائع الجيش - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-talaea-el-gaish-u18-boys.html` (81→53)
+  - old: طلائع الجيش - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: طلائع الجيش - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-talaea-el-gaish-u18-girls.html` (81→53)
+  - old: طلائع الجيش - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: طلائع الجيش - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-talaea-el-gaish-u20-boys.html` (79→60)
+  - old: طلائع الجيش - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: طلائع الجيش - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-team-368.html` (67→58)
+  - old: تنمية شبابية دسوق: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: تنمية شبابية دسوق: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-team-393.html` (70→55)
+  - old: موهوبين البحر الأحمر: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: موهوبين البحر الأحمر: النتائج والترتيب | Egy Basketball
+- `p/t-team-396.html` (69→60)
+  - old: م ش سيدي عبد الرحيم: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: م ش سيدي عبد الرحيم: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-team-398.html` (66→57)
+  - old: الرياضات البحرية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الرياضات البحرية: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-team-401.html` (70→55)
+  - old: نادي الغردقة الرياضي: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: نادي الغردقة الرياضي: النتائج والترتيب | Egy Basketball
+- `p/t-team-406.html` (68→59)
+  - old: الأكاديمية العربية: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الأكاديمية العربية: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-team-432.html` (67→58)
+  - old: المصرية للاتصالات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المصرية للاتصالات: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-team-476.html` (67→58)
+  - old: المصرية للاتصالات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المصرية للاتصالات: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-telecom-egypt-2-u14-boys.html` (87→59)
+  - old: المصرية الاتصالات - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المصرية الاتصالات - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-telecom-egypt-2.html` (80→56)
+  - old: المصرية الاتصالات - سجل النادي: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المصرية الاتصالات - سجل النادي: النتائج | Egy Basketball
+- `p/t-telecom-egypt-b.html` (71→56)
+  - old: المصرية للاتصالات (ب): نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المصرية للاتصالات (ب): النتائج والترتيب | Egy Basketball
+- `p/t-telecom-egypt-u14-boys.html` (87→59)
+  - old: المصرية للاتصالات - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المصرية للاتصالات - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-telecom-egypt-u16-boys-a.html` (91→54)
+  - old: المصرية للاتصالات (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المصرية للاتصالات (أ) - ناشئين تحت 16 | Egy Basketball
+- `p/t-telecom-egypt-u16-boys-b.html` (91→54)
+  - old: المصرية للاتصالات (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المصرية للاتصالات (ب) - ناشئين تحت 16 | Egy Basketball
+- `p/t-telecom-egypt-u16-girls.html` (87→59)
+  - old: المصرية للاتصالات - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المصرية للاتصالات - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-telecom-egypt-u18-boys.html` (87→59)
+  - old: المصرية للاتصالات - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المصرية للاتصالات - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-telecom-egypt-u18-girls.html` (87→59)
+  - old: المصرية للاتصالات - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المصرية للاتصالات - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-telecom-egypt-u20-boys.html` (85→57)
+  - old: المصرية للاتصالات - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المصرية للاتصالات - شباب تحت 20: النتائج | Egy Basketball
+- `p/t-telecom-egypt.html` (67→58)
+  - old: المصرية للاتصالات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: المصرية للاتصالات: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-wadi-degla-el-nakheel-u14-boys.html` (86→58)
+  - old: وادي دجلة النخيل - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة النخيل - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-wadi-degla-el-nakheel-u14-girls.html` (86→58)
+  - old: وادي دجلة النخيل - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة النخيل - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-wadi-degla-el-nakheel-u16-boys.html` (86→58)
+  - old: وادي دجلة النخيل - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة النخيل - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-wadi-degla-el-nakheel-u16-girls.html` (86→58)
+  - old: وادي دجلة النخيل - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة النخيل - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-wadi-degla-el-nakheel.html` (66→57)
+  - old: وادي دجلة النخيل: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة النخيل: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-wadi-degla-lotus-2-u14-boys.html` (84→56)
+  - old: وادي دجلة لوتس - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة لوتس - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-wadi-degla-lotus-2-u14-girls.html` (84→56)
+  - old: وادي دجلة لوتس - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة لوتس - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-wadi-degla-maadi-u14-boys.html` (87→59)
+  - old: وادي دجلة المعادي - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة المعادي - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-wadi-degla-maadi-u14-girls.html` (87→59)
+  - old: وادي دجلة المعادي - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة المعادي - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-wadi-degla-maadi-u16-boys.html` (87→59)
+  - old: وادي دجلة المعادي - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة المعادي - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-wadi-degla-maadi-u16-girls.html` (87→59)
+  - old: وادي دجلة المعادي - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة المعادي - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-wadi-degla-maadi-u18-boys.html` (87→59)
+  - old: وادي دجلة المعادي - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة المعادي - ناشئين تحت 18: النتائج | Egy Basketball
+- `p/t-wadi-degla-maadi-u18-girls.html` (87→59)
+  - old: وادي دجلة المعادي - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة المعادي - ناشئات تحت 18: النتائج | Egy Basketball
+- `p/t-wadi-degla-maadi-u20-boys.html` (85→57)
+  - old: وادي دجلة المعادي - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة المعادي - شباب تحت 20: النتائج | Egy Basketball
+- `p/t-wadi-degla-maadi-u20-girls.html` (86→58)
+  - old: وادي دجلة المعادي - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة المعادي - شابات تحت 20: النتائج | Egy Basketball
+- `p/t-wadi-degla-maadi.html` (67→58)
+  - old: وادي دجلة المعادي: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة المعادي: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-wadi-degla-sheraton-u14-boys.html` (87→59)
+  - old: وادي دجلة شيراتون - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة شيراتون - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-wadi-degla-sheraton-u14-girls.html` (87→59)
+  - old: وادي دجلة شيراتون - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة شيراتون - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-wadi-degla-sheraton-u16-boys.html` (87→59)
+  - old: وادي دجلة شيراتون - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة شيراتون - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-wadi-degla-sheraton-u16-girls.html` (87→59)
+  - old: وادي دجلة شيراتون - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة شيراتون - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-wadi-degla-sheraton.html` (67→58)
+  - old: وادي دجلة شيراتون: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة شيراتون: نتائج وترتيب كرة السلة | Egy Basketball
+- `p/t-wadi-degla-u20-boys.html` (77→58)
+  - old: وادي دجلة - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-wadi-degla-u20-girls.html` (78→59)
+  - old: وادي دجلة - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة - شابات تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-ymca-u16-girls.html` (85→57)
+  - old: الشبان المسيحية - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الشبان المسيحية - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-zohour-tagamoa-u14-boys.html` (85→57)
+  - old: الزهور (التجمع) - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزهور (التجمع) - ناشئين تحت 14: النتائج | Egy Basketball
+- `p/t-zohour-tagamoa-u14-girls.html` (85→57)
+  - old: الزهور (التجمع) - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزهور (التجمع) - ناشئات تحت 14: النتائج | Egy Basketball
+- `p/t-zohour-tagamoa-u16-boys.html` (85→57)
+  - old: الزهور (التجمع) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزهور (التجمع) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-zohour-tagamoa-u16-girls.html` (85→57)
+  - old: الزهور (التجمع) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزهور (التجمع) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-zohour-u14-boys.html` (76→57)
+  - old: الزهور - ناشئين تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزهور - ناشئين تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-zohour-u14-girls.html` (76→57)
+  - old: الزهور - ناشئات تحت 14 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزهور - ناشئات تحت 14: النتائج والترتيب | Egy Basketball
+- `p/t-zohour-u16-boys-a.html` (80→52)
+  - old: الزهور (أ) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزهور (أ) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-zohour-u16-boys-b.html` (80→52)
+  - old: الزهور (ب) - ناشئين تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزهور (ب) - ناشئين تحت 16: النتائج | Egy Basketball
+- `p/t-zohour-u16-girls-b.html` (80→52)
+  - old: الزهور (ب) - ناشئات تحت 16 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزهور (ب) - ناشئات تحت 16: النتائج | Egy Basketball
+- `p/t-zohour-u18-boys.html` (76→57)
+  - old: الزهور - ناشئين تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزهور - ناشئين تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-zohour-u18-girls.html` (76→57)
+  - old: الزهور - ناشئات تحت 18 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزهور - ناشئات تحت 18: النتائج والترتيب | Egy Basketball
+- `p/t-zohour-u20-boys.html` (74→55)
+  - old: الزهور - شباب تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزهور - شباب تحت 20: النتائج والترتيب | Egy Basketball
+- `p/t-zohour-u20-girls.html` (75→56)
+  - old: الزهور - شابات تحت 20 سنة: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: الزهور - شابات تحت 20: النتائج والترتيب | Egy Basketball
+
+- `p/t-shq-olympic-project-u16-girls.html` (66→58)
+  - old: المشروع القومي للبطل الاولمبي - ناشئات تحت 16 سنة | Egy Basketball
+  - new: المشروع القومي للبطل الاولمبي - ناشئات 16 | Egy Basketball
+- `p/t-sr-first-women-city-club-banha.html` (86→53)
+  - old: سيتي كلوب بنها | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: سيتي كلوب بنها | الدرجة الأولى سيدات | Egy Basketball
+- `p/t-sr-first-women-hadayek-el-ahram.html` (85→52)
+  - old: حدائق الأهرام | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: حدائق الأهرام | الدرجة الأولى سيدات | Egy Basketball
+- `p/t-sr-first-women-hay-qebly-youth-center.html` (89→56)
+  - old: مركز شباب حي قبلي | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مركز شباب حي قبلي | الدرجة الأولى سيدات | Egy Basketball
+- `p/t-sr-first-women-katameya-petrosport.html` (90→57)
+  - old: القطامية بتروسبورت | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: القطامية بتروسبورت | الدرجة الأولى سيدات | Egy Basketball
+- `p/t-sr-first-women-markaz-shabab-al-haramain.html` (89→56)
+  - old: مركز شباب الحرمين | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مركز شباب الحرمين | الدرجة الأولى سيدات | Egy Basketball
+- `p/t-sr-first-women-markaz-shabab-el-gezira.html` (89→56)
+  - old: مركز شباب الجزيرة | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مركز شباب الجزيرة | الدرجة الأولى سيدات | Egy Basketball
+- `p/t-sr-first-women-obour-youth-center.html` (88→55)
+  - old: مركز شباب العبور | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مركز شباب العبور | الدرجة الأولى سيدات | Egy Basketball
+- `p/t-sr-first-women-olympic-champion.html` (86→53)
+  - old: البطل الأولمبي | الدرجة الأولى سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: البطل الأولمبي | الدرجة الأولى سيدات | Egy Basketball
+- `p/t-sr-premier-b-women-6th-of-october.html` (85→52)
+  - old: 6 أكتوبر | الدوري الممتاز (ب) سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: 6 أكتوبر | الدوري الممتاز (ب) سيدات | Egy Basketball
+- `p/t-sr-premier-b-women-misr-lel-betrol.html` (88→55)
+  - old: مصر للبترول | الدوري الممتاز (ب) سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: مصر للبترول | الدوري الممتاز (ب) سيدات | Egy Basketball
+- `p/t-sr-premier-b-women-wadi-degla.html` (86→53)
+  - old: وادي دجلة | الدوري الممتاز (ب) سيدات: نتائج ومباريات وترتيب كرة السلة | Egy Basketball
+  - new: وادي دجلة | الدوري الممتاز (ب) سيدات | Egy Basketball
