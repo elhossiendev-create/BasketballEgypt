@@ -3106,3 +3106,91 @@
 - `en/p/en-v-91.html` (72→57)
   - old: المركز الرياضي بالعباسية (ميدان عبده باشا): match venue | Egy Basketball
   - new: Abbassia Sports Center: basketball venue | Egy Basketball
+
+- `p/news-3x3-africa-cup-2026-egypt-men-final-2026-12-06.html` (68→68)
+  - old: رجال مصر 3×3 إلى نهائي كأس أفريقيا 2026 أمام مدغشقر | Egy Basketball
+  - new: رجال مصر 3×3 إلى نهائي كأس أفريقيا 2026 أمام مدغشقر | Egy Basketball
+- `p/news-ahly-cairo-u14g-champion-2026-12-07.html` (68→68)
+  - old: الأهلي بطل منطقة القاهرة لكرة السلة تحت ١٤ سنة بنات | Egy Basketball
+  - new: الأهلي بطل منطقة القاهرة لكرة السلة تحت ١٤ سنة بنات | Egy Basketball
+- `p/news-ahly-women-soraya-mohamed-acl.html` (67→67)
+  - old: الأهلي يعلن إصابة ثريا محمد بقطع في الرباط الصليبي | Egy Basketball
+  - new: الأهلي يعلن إصابة ثريا محمد بقطع في الرباط الصليبي | Egy Basketball
+- `p/news-anas-osama-role-ittihad-title-murtabit-final-2026.html` (73→73)
+  - old: أنس أسامة في قلب فوز الاتحاد: قراءة في أداء نجمي النهائي | Egy Basketball
+  - new: أنس أسامة في قلب فوز الاتحاد: قراءة في أداء نجمي النهائي | Egy Basketball
+- `p/news-beheira-postponed-all-matches-sat-2026-12-05.html` (76→76)
+  - old: منطقة البحيرة: تأجيل جميع مباريات السبت 5 ديسمبر بسبب الطقس | Egy Basketball
+  - new: منطقة البحيرة: تأجيل جميع مباريات السبت 5 ديسمبر بسبب الطقس | Egy Basketball
+- `p/news-cairo-u14-finals-ahly-shams-2026-12-06.html` (75→75)
+  - old: الأهلي ‎84 - 54‎ الشمس | نهائيات منطقة القاهرة تحت 14 بنين | Egy Basketball
+  - new: الأهلي ‎84 - 54‎ الشمس | نهائيات منطقة القاهرة تحت 14 بنين | Egy Basketball
+- `p/news-cairo-u14-placement-roundup-2026-12-06.html` (77→77)
+  - old: الأهلي يتصدر بطولة القاهرة تحت 14 سنة أولاد بالعلامة الكاملة | Egy Basketball
+  - new: الأهلي يتصدر بطولة القاهرة تحت 14 سنة أولاد بالعلامة الكاملة | Egy Basketball
+- `p/news-match-1367.html` (75→75)
+  - old: فوز الاتحاد السكندري أ على الاتحاد السكندري ب بنتيجة 61-28 | Egy Basketball
+  - new: فوز الاتحاد السكندري أ على الاتحاد السكندري ب بنتيجة 61-28 | Egy Basketball
+- `p/news-match-1375.html` (69→69)
+  - old: فوز الاتحاد السكندري أ على النوبي العام بنتيجة 34-17 | Egy Basketball
+  - new: فوز الاتحاد السكندري أ على النوبي العام بنتيجة 34-17 | Egy Basketball
+- `p/news-match-1675.html` (73→73)
+  - old: فوز المصرية للاتصالات على وادي دجلة المعادي بنتيجة 71-49 | Egy Basketball
+  - new: فوز المصرية للاتصالات على وادي دجلة المعادي بنتيجة 71-49 | Egy Basketball
+- `p/news-match-1975.html` (66→66)
+  - old: فوز الأوليمبي على الاتحاد السكندري أ بنتيجة 55-43 | Egy Basketball
+  - new: فوز الأوليمبي على الاتحاد السكندري أ بنتيجة 55-43 | Egy Basketball
+- `p/news-match-2058.html` (67→67)
+  - old: فوز المصرية للاتصالات على طلائع الجيش بنتيجة 59-48 | Egy Basketball
+  - new: فوز المصرية للاتصالات على طلائع الجيش بنتيجة 59-48 | Egy Basketball
+- `p/news-match-3344.html` (66→66)
+  - old: فوز مسيحية أسيوط أ على مسيحية أسيوط ب بنتيجة 44-6 | Egy Basketball
+  - new: فوز مسيحية أسيوط أ على مسيحية أسيوط ب بنتيجة 44-6 | Egy Basketball
+- `p/news-match-3358.html` (66→66)
+  - old: فوز الموهوبين أسيوط على مسيحية أسيوط بنتيجة 76-42 | Egy Basketball
+  - new: فوز الموهوبين أسيوط على مسيحية أسيوط بنتيجة 76-42 | Egy Basketball
+- `p/news-match-3412.html` (68→68)
+  - old: فوز الألومنيوم على م ش سيدي عبد الرحيم بنتيجة 42-16 | Egy Basketball
+  - new: فوز الألومنيوم على م ش سيدي عبد الرحيم بنتيجة 42-16 | Egy Basketball
+- `p/news-match-3927.html` (71→71)
+  - old: فوز جزيرة الورد أ على م ش ستاد المنصورة أ بنتيجة 57-18 | Egy Basketball
+  - new: فوز جزيرة الورد أ على م ش ستاد المنصورة أ بنتيجة 57-18 | Egy Basketball
+- `p/news-match-4570.html` (71→71)
+  - old: فوز م.ش.الجزيرة على المصرية للاتصالات (ب) بنتيجة 56-46 | Egy Basketball
+  - new: فوز م.ش.الجزيرة على المصرية للاتصالات (ب) بنتيجة 56-46 | Egy Basketball
+- `p/news-match-4573.html` (72→72)
+  - old: فوز هليوبوليس الشروق على وادي دجلة شيراتون بنتيجة 30-20 | Egy Basketball
+  - new: فوز هليوبوليس الشروق على وادي دجلة شيراتون بنتيجة 30-20 | Egy Basketball
+- `p/news-match-4574.html` (69→69)
+  - old: فوز القاهرة الجديدة (ب) على طلائع الجيش بنتيجة 46-37 | Egy Basketball
+  - new: فوز القاهرة الجديدة (ب) على طلائع الجيش بنتيجة 46-37 | Egy Basketball
+- `p/news-match-4581.html` (68→68)
+  - old: فوز الزهور (أ) على القاهرة الجديدة (أ) بنتيجة 65-44 | Egy Basketball
+  - new: فوز الزهور (أ) على القاهرة الجديدة (أ) بنتيجة 65-44 | Egy Basketball
+- `p/news-match-4583.html` (69→69)
+  - old: فوز الاهلي (أ) على م.ش.التجمع الاول (أ) بنتيجة 66-18 | Egy Basketball
+  - new: فوز الاهلي (أ) على م.ش.التجمع الاول (أ) بنتيجة 66-18 | Egy Basketball
+- `p/news-match-4657.html` (71→71)
+  - old: فوز نيو جيزة (ب) على وادي دجلة (الجيزة) 1 بنتيجة 39-17 | Egy Basketball
+  - new: فوز نيو جيزة (ب) على وادي دجلة (الجيزة) 1 بنتيجة 39-17 | Egy Basketball
+- `p/news-match-563.html` (69→69)
+  - old: فوز الاتحاد السكندري أ على النوبي العام بنتيجة 49-43 | Egy Basketball
+  - new: فوز الاتحاد السكندري أ على النوبي العام بنتيجة 49-43 | Egy Basketball
+- `p/news-match-883.html` (66→66)
+  - old: فوز طلائع الجيش (ب) على اتحاد الشرطة بنتيجة 57-41 | Egy Basketball
+  - new: فوز طلائع الجيش (ب) على اتحاد الشرطة بنتيجة 57-41 | Egy Basketball
+- `p/news-nasr-city-zohour-murtabit-women-9-12-2026.html` (72→72)
+  - old: مدينة نصر يفوز في الإياب والزهور يلعب على المركز التاسع | Egy Basketball
+  - new: مدينة نصر يفوز في الإياب والزهور يلعب على المركز التاسع | Egy Basketball
+- `p/news-ps-u14-girls-standings-2026-12-02.html` (67→67)
+  - old: التجديف يتصدر ترتيب ناشئات تحت 14 سنة بفرع بورسعيد | Egy Basketball
+  - new: التجديف يتصدر ترتيب ناشئات تحت 14 سنة بفرع بورسعيد | Egy Basketball
+- `p/news-ps-u16-girls-standings-2026-12-02.html` (68→68)
+  - old: المستقبل يتصدر ترتيب ناشئات تحت 16 سنة بفرع بورسعيد | Egy Basketball
+  - new: المستقبل يتصدر ترتيب ناشئات تحت 16 سنة بفرع بورسعيد | Egy Basketball
+- `p/news-sekka-u16-super.html` (66→66)
+  - old: بقيادة كابتن محمد رجب – السكة الحديد تتأهل للسوبر | Egy Basketball
+  - new: بقيادة كابتن محمد رجب – السكة الحديد تتأهل للسوبر | Egy Basketball
+- `p/news-u14g-final-crowd-2026-12-07.html` (73→73)
+  - old: أجواء التشجيع في نهائي ناشئات 14 سنة بين الأهلي والجزيرة | Egy Basketball
+  - new: أجواء التشجيع في نهائي ناشئات 14 سنة بين الأهلي والجزيرة | Egy Basketball
