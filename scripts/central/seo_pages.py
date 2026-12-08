@@ -105,10 +105,42 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
     elif fin: title=T['match','title_finished'] if (not nos) else T['match','title_scheduled'];desc=T['match','desc_finished_noscore']
     else: title=T['match','title_scheduled'];desc=T['match','desc_scheduled']
     title=title.format(**ctx);desc=desc.format(**ctx)
+    # owner rule 2026-12-08: match titles stay inside ~60 chars; the full detail (venue, stage, full competition name)
+    # lives in the description, the H1 and the JSON-LD.
+    _code=(TINFO.get(tid) or (None,'',None))[1] or ''
+    _ag=''
+    if _code.startswith('u') and '-' in _code:
+        _n,_g=_code.split('-',1); _ag=('ناشئات ' if _g.startswith('girls') else 'ناشئين ')+_n[1:]
+    elif _code=='women': _ag='سيدات'
+    elif _code=='men': _ag='رجال'
+    _comp=''
+    for _k in ('السوبر','المرتبط','الدرجة الأولى','الممتاز','كأس مصر'):
+        if _k in tn: _comp=_k; break
+    _reg='' if (not rn or rn.strip()=='مصر' or 'الدوريات' in rn or 'الوطنية' in rn) else rn.strip()
+    _parts=[x for x in (_comp,_ag,_reg) if x]
+    _dm=re.sub(r'\s*20\d\d\s*$','',shortdate(d))
+    _core=('%s %s-%s %s'%(na,sa,sb,nb)) if (fin and sa not in (None,'') and sb not in (None,'')) else ('%s × %s'%(na,nb))
+    _age_reg=' '.join(x for x in (_ag,_reg) if x)
+    _cands=[]
+    for _c in ((' | '+' '.join(x for x in (_comp,_ag,_reg) if x)+' '+_dm),
+                (' | '+_age_reg+' '+_dm) if _age_reg else None,
+                (' | '+_age_reg) if _age_reg else None,
+                (' | '+_ag+' '+_dm) if _ag else None,
+                (' '+_dm),
+                ''):
+        if _c and _c not in _cands: _cands.append(_c)
+    title=None
+    for _c in _cands:
+        _t=_core+_c
+        if len(_t)<=62: title=_t; break
+    if title is None: title=_core
     if len(title)>105: title=title.replace(' | %s %s'%(tourn,sea),' | %s'%tourn)
     if len(desc)>158: desc=desc[:155].rsplit(' ',1)[0]+'...'
     ov=OVR.get('m-%d'%mid); idx='index'; ogp='img/og-default-ar.jpg'
-    if ov: title=ov[0] or title; desc=ov[1] or desc; ogp=ov[2] or ogp; idx=ov[3] or idx
+    if ov:
+        # owner rule 2026-12-08: an old long override title must not beat the new short title
+        if ov[0] and len(ov[0])<=65: title=ov[0]
+        desc=ov[1] or desc; ogp=ov[2] or ogp; idx=ov[3] or idx
     h1='%s × %s'%(na,nb)
     sc=((None,None,False) if nos else (sa,sb,bool(wo))) if fin else None
     cd=card(tourn,d,tm,na,TL.get(ROOT,tid,ia,slug.get(ia)),nb,TL.get(ROOT,tid,ib,slug.get(ib)),vn,vmu or PLACE.get(vid),stt=='postponed',pref='',score=sc,mid=mid,tids=(ia,ib))
