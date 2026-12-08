@@ -17,7 +17,7 @@ slug={}
 for tid,sl in c.execute("select team_id,page_slug from team_page_link where lang='ar' order by rowid"):
     if sl and tid not in slug and os.path.exists(ROOT+'/p/'+sl): slug[tid]=sl
 end=TODAY+datetime.timedelta(days=DAYS-1)
-rows=c.execute("""select m.match_date,m.match_time,t.name_ar,m.team_a_id,ta.name_ar,m.slot_a,m.team_b_id,tb.name_ar,m.slot_b,v.name_ar,m.status,m.venue_id,v.map_url,m.score_a,m.score_b,m.is_walkover,t.age_group_id,t.name_ar,m.id,m.tournament_id,m.stage_id,t.region_id,ag.max_age,ag.code,sg.display_ar,sg.name_ar
+rows=c.execute("""select m.match_date,m.match_time,t.name_ar,m.team_a_id,ta.name_ar,m.slot_a,m.team_b_id,tb.name_ar,m.slot_b,v.name_ar,m.status,m.venue_id,v.map_url,m.score_a,m.score_b,m.is_walkover,t.age_group_id,t.name_ar,m.id,m.tournament_id,m.stage_id,t.region_id,ag.max_age,ag.code,sg.display_ar,sg.name_ar,m.notes
  from matches m join tournaments t on t.id=m.tournament_id left join teams ta on ta.id=m.team_a_id left join teams tb on tb.id=m.team_b_id left join venues v on v.id=m.venue_id join age_groups ag on ag.id=t.age_group_id left join stages sg on sg.id=m.stage_id
  where m.match_date between ? and ? and (m.status in ('scheduled','postponed') or (m.status='finished' and m.score_a is not null and m.score_b is not null and m.match_date<=?))""",((TODAY-datetime.timedelta(days=PAST)).isoformat(),end.isoformat(),TODAY.isoformat())).fetchall()
 M={}
@@ -35,9 +35,9 @@ def cat_of(code):
     return 'ناشئين' if code.endswith('boys') else 'ناشئات'
 def add(d,tm,lab,a,sa,b,sb,ven,post=False,mu=None,sc=None,mid=None,tids=None,attrs=None,po=None):
     M.setdefault(d,[]).append((tm or '99:99',lab,a,sa,b,sb,ven,post,mu,sc,mid,tids,attrs,po))
-for d,tm,tn,ia,na,sla,ib,nb,slb,vn,st,vid,vmu,sca,scb,wo,agid,tname,mid,trn,sid,rid,agmax,agcode,sgd,sgn in rows:
+for d,tm,tn,ia,na,sla,ib,nb,slb,vn,st,vid,vmu,sca,scb,wo,agid,tname,mid,trn,sid,rid,agmax,agcode,sgd,sgn,mno in rows:
     nos=(agid in (9,10,11,12,13)) or ('تأسيس' in (tname or ''))  # U13 and younger / founding categories: no score, just "انتهت"
-    add(d,tm,label_for(trn,sid),na or sla or 'غير متاح',TL.get(ROOT,trn,ia,slug.get(ia)),nb or slb or 'غير متاح',TL.get(ROOT,trn,ib,slug.get(ib)),vn,st=='postponed',vmu or PLACE.get(vid),((None,None,False) if nos else (sca,scb,wo)) if st=='finished' else None,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,(ia,ib),{'region':REGN.get(rid,'الاتحاد المصري'),'catg':cat_of(agcode or ''),'age':(str(agmax) if agmax and agmax<99 else ''),'comp':tn,'stage':(sgd or sgn or '')},po=PO.get(mid))
+    add(d,tm,label_for(trn,sid),na or sla or 'غير متاح',TL.get(ROOT,trn,ia,slug.get(ia)),nb or slb or 'غير متاح',TL.get(ROOT,trn,ib,slug.get(ib)),vn,st=='postponed',vmu or PLACE.get(vid),((None,None,False) if nos else (sca,scb,wo)) if st=='finished' else None,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,(ia,ib),{'region':REGN.get(rid,'الاتحاد المصري'),'catg':cat_of(agcode or ''),'age':(str(agmax) if agmax and agmax<99 else ''),'comp':tn,'stage':(sgd or sgn or ''),'hl':('1' if mno=='hl' else None)},po=PO.get(mid))
 for d,tm,lab,a,sla,b,slb,vt in c.execute("select match_date,match_time,label,side_a,slug_a,side_b,slug_b,venue_text from extra_fixtures where match_date between ? and ?",(TODAY.isoformat(),end.isoformat())):
     add(d,tm,lab,a,sla if sla and os.path.exists(ROOT+'/p/'+sla) else None,b,slb if slb and os.path.exists(ROOT+'/p/'+slb) else None,vt,mu=VMAP.get(vt))
 def tmtxt(t):
@@ -149,7 +149,7 @@ for _cat in ('u10-boys','u10-girls','u11-boys','u11-girls','u12-boys','u12-girls
     _tn='مهرجان تحت %s سنة %s - منطقة الجيزة'%(_cat[1:3],'أولاد' if 'boys' in _cat else 'بنات')
     _r=c.execute("select id from tournaments where name_ar=?",(_tn,)).fetchone()
     if _r: FXPAGES['matches-gz-%s.html'%_cat]=(_r[0],_tn)
-for _f,_t in (('c-u10-girls.html',100),('c-u10-boys.html',101),('c-u11-girls.html',17),('matches-u11-girls.html',17),('matches-u12-boys.html',18),('matches-u12-girls.html',19),('matches-u13-boys.html',20),('matches-u13-girls.html',21)): FXPAGES[_f]=(_t,None)
+for _f,_t in (('c-u10-girls.html',100),('c-u10-boys.html',101),('c-u11-girls.html',17),('matches-u11-girls.html',17),('matches-u12-boys.html',18),('matches-u12-girls.html',19),('matches-u13-boys.html',20),('matches-u13-girls.html',21),('c-u11-boys.html',116),('c-u8-u9.html',117)): FXPAGES[_f]=(_t,None)
 FXPAGES['s-alexandria-u18.html']=(10,None)
 def _fx_old(s):
     i=s.find("id='post-body-")
@@ -162,9 +162,9 @@ for _f,(_tid,_title) in FXPAGES.items():
     _p=ROOT+'/p/'+_f
     if not os.path.exists(_p): continue
     M.clear()
-    for d,tm,ct,tn,ia,na,sla,ib,nb,slb,vn,st,vid,vmu,sca,scb,wo,agid,tname,mid,trn,sid in c.execute("""select m.match_date,m.match_time,m.court,t.name_ar,m.team_a_id,ta.name_ar,m.slot_a,m.team_b_id,tb.name_ar,m.slot_b,v.name_ar,m.status,m.venue_id,v.map_url,m.score_a,m.score_b,m.is_walkover,t.age_group_id,t.name_ar,m.id,m.tournament_id,m.stage_id
+    for d,tm,ct,tn,ia,na,sla,ib,nb,slb,vn,st,vid,vmu,sca,scb,wo,agid,tname,mid,trn,sid,mno in c.execute("""select m.match_date,m.match_time,m.court,t.name_ar,m.team_a_id,ta.name_ar,m.slot_a,m.team_b_id,tb.name_ar,m.slot_b,v.name_ar,m.status,m.venue_id,v.map_url,m.score_a,m.score_b,m.is_walkover,t.age_group_id,t.name_ar,m.id,m.tournament_id,m.stage_id,m.notes
  from matches m join tournaments t on t.id=m.tournament_id left join teams ta on ta.id=m.team_a_id left join teams tb on tb.id=m.team_b_id left join venues v on v.id=m.venue_id where m.status!='cancelled' and m.tournament_id=? and (m.tournament_id!=10 or m.stage_id in (select id from stages where tournament_id=10 and name_ar like 'الدور النهائي%')) """,(_tid,)).fetchall():
-        add(d,tm,label_for(trn,sid),na or sla or 'غير متاح',TL.get(ROOT,trn,ia,slug.get(ia)),nb or slb or 'غير متاح',TL.get(ROOT,trn,ib,slug.get(ib)),(vn+(' - ملعب '+ct if ct else '')) if vn else vn,('x' if st=='cancelled' else st=='postponed'),vmu or PLACE.get(vid),None,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,(ia,ib),po=PO.get(mid))
+        add(d,tm,label_for(trn,sid),na or sla or 'غير متاح',TL.get(ROOT,trn,ia,slug.get(ia)),nb or slb or 'غير متاح',TL.get(ROOT,trn,ib,slug.get(ib)),(vn+(' - ملعب '+ct if ct else '')) if vn else vn,('x' if st=='cancelled' else st=='postponed'),vmu or PLACE.get(vid),None,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,(ia,ib),{'hl':('1' if mno=='hl' else None)},po=PO.get(mid))
     if not M: continue
     _days=sorted(M)
     _t0=TODAY
@@ -189,7 +189,7 @@ for _f,(_tid,_title) in FXPAGES.items():
         return i,i
     if _f=='s-alexandria-u18.html': put(_p,_blk,_fx_ins)
     elif not os.path.basename(_p).startswith('c-'): put(_p,_blk,_fx_old)
-    _cp=ROOT+'/p/'+{17:'c-u11-girls.html',100:'c-u10-girls.html',101:'c-u10-boys.html',18:'c-u12-boys.html',19:'c-u12-girls.html',20:'c-u13-boys.html',21:'c-u13-girls.html'}.get(_tid,'-none-')
+    _cp=ROOT+'/p/'+{17:'c-u11-girls.html',100:'c-u10-girls.html',101:'c-u10-boys.html',18:'c-u12-boys.html',19:'c-u12-girls.html',20:'c-u13-boys.html',21:'c-u13-girls.html',116:'c-u11-boys.html',117:'c-u8-u9.html'}.get(_tid,'-none-')
     if os.path.exists(_cp):
         def _c_old(s):
             i=s.find('<h3 style="color:#1B2A41;margin:14px 0 6px">المباريات</h3>')

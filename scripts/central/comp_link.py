@@ -16,7 +16,7 @@ def _cfg(region,code,mx):
     return None
 # National competitions (region 8) have no standalone page: link to the verified section anchors
 # in results.html / standings.html (anchors confirmed present 2026-11-30).
-PAGE_OVR={110:'s-alexandria-first-men.html',111:'s-alexandria-first-women.html',109:'z-ebf-first-b-men-g2.html',102:'z-suez-ismailia.html',103:'z-suez-ismailia.html',104:'z-suez-ismailia.html',105:'z-suez-ismailia.html',106:'z-suez-ismailia.html',107:'z-suez-ismailia.html',82:'z-ebf-cup-u14-girls.html',83:'z-ebf-cup-u14-boys.html',84:'z-ebf-cup-u18-girls.html',85:'z-ebf-cup-u20-girls.html',86:'z-ebf-cup-u20-boys.html',87:'z-ebf-murtabit-r8.html',88:'z-ebf-murtabit-r8.html',81:'z-uni-women-a.html',77:'z-asy-first-b-men.html',56:'super-men.html',57:'z-gz-nokhba-u18-boys.html'}
+PAGE_OVR={110:'s-alexandria-first-men.html',111:'s-alexandria-first-women.html',109:'z-ebf-first-b-men-g2.html',102:'z-suez-ismailia.html',103:'z-suez-ismailia.html',104:'z-suez-ismailia.html',105:'z-suez-ismailia.html',106:'z-suez-ismailia.html',107:'z-suez-ismailia.html',82:'z-ebf-cup-u14-girls.html',83:'z-ebf-cup-u14-boys.html',84:'z-ebf-cup-u18-girls.html',85:'z-ebf-cup-u20-girls.html',86:'z-ebf-cup-u20-boys.html',87:'z-ebf-murtabit-r8.html',88:'z-ebf-murtabit-r8.html',81:'z-uni-women-a.html',77:'z-asy-first-b-men.html',56:'super-men.html',57:'z-gz-nokhba-u18-boys.html',117:'c-u8-u9.html'}
 NATIONAL={51:'results.html#d-first-men',52:'results.html#d-premier-b-women',53:'results.html#d-murtabit-men',54:'standings.html#d-premier'}
 def get(root,tournament_id):
     key=(root,tournament_id)
