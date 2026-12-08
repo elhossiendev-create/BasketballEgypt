@@ -23,7 +23,7 @@ PUB = '2026-12-08'
 SID, TID = 228, 7
 IMG1 = 'u16g-r2-results-1-2026-12-08.jpg'
 IMG2 = 'u16g-r2-results-2-2026-12-08.jpg'
-OG = 'u16g-r2-results-2026-12-08-og.jpg'
+OG = 'og-default-ar.jpg'
 E = lambda s: html.escape(str(s), quote=False)
 
 AR_TITLE = 'ناشئات 16 سنة منطقة القاهرة: نتائج الدور الثاني من دوري السوبر والترتيب بعد 3 جولات'
@@ -118,11 +118,6 @@ parts.append('<p class="byc" style="margin:0 0 12px;font-size:13px;color:#6b7280
 parts.append('<p>الدور الثاني من دوري السوبر لناشئات تحت 16 سنة بمنطقة القاهرة بيتلعب على تلات جولات: '
              'الجمعة 4 ديسمبر، والأحد 6 ديسمبر، والثلاثاء 8 ديسمبر 2026. وده نتايج الجولة التالتة يوم الثلاثاء '
              '8 ديسمبر: ثماني مباريات في أربع مجموعات.</p>')
-parts.append('<figure style="margin:12px 0;text-align:center">'
-             '<img src="../img/%s" alt="نتائج مباريات ناشئات تحت 16 سنة بمنطقة القاهرة يوم 8 ديسمبر 2026" '
-             'style="max-width:420px;width:100%%;border-radius:12px;border:1px solid #f2d9bf">'
-             '<figcaption style="font-size:13px;color:#555;margin-top:6px">'
-             'أحد بوستري النتائج الرسميين لمنطقة القاهرة يوم الثلاثاء 8 ديسمبر 2026</figcaption></figure>' % IMG1)
 
 GL = groups()
 allrows = {}
@@ -174,11 +169,6 @@ for g in GL:
 parts.append('<ul style="padding-inline-start:20px">%s</ul>' % ''.join(lead))
 parts.append('<p>الثمانية فرق دي هي اللي كمّلت للدور قبل النهائي، ومواعيده وملاعبه هتتعلن من منطقة القاهرة.</p>')
 
-parts.append('<figure style="margin:12px 0;text-align:center">'
-             '<img src="../img/%s" alt="بوستر نتائج ناشئات تحت 16 سنة بمنطقة القاهرة 8 ديسمبر 2026" '
-             'style="max-width:420px;width:100%%;border-radius:12px;border:1px solid #f2d9bf">'
-             '<figcaption style="font-size:13px;color:#555;margin-top:6px">'
-             'البوستر التاني لنتائج نفس اليوم</figcaption></figure>' % IMG2)
 
 parts.append('<p><a href="c-u16-girls.html">ناشئات تحت 16 سنة منطقة القاهرة: كل المباريات والترتيب</a> · '
              '<a href="news.html">كل الأخبار</a></p>')
