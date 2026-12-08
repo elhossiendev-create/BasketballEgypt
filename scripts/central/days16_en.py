@@ -26,8 +26,8 @@ HUB_AR = '16-days-activism'
 HUB_EN = 'en-16-days-activism'
 
 # pull CSS + helpers from the Arabic generator (definitions only, nothing is built)
-_g = {'__name__': 'ar_gen'}
-_src = open('/tmp/central/days16_gen.py', encoding='utf8').read()
+_g = {'__name__': 'ar_gen', '__file__': os.path.join(os.path.dirname(os.path.abspath(__file__)), 'days16_gen.py')}
+_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'days16_gen.py'), encoding='utf8').read()
 exec(_src[:_src.index('# ---------------- hub')], _g)
 CSS = _g['CSS']
 

@@ -19,7 +19,7 @@ HUB_SLUG='16-days-activism'
 AXES=['الرياضة حق للجميع','ملاعب آمنة','المرأة في القيادة الرياضية','المسؤولية الجماعية']
 
 # reuse content (DAYS, CSS helpers) from the preview builder
-_src=open('/tmp/build_dossier.py',encoding='utf8').read()
+_src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'build_dossier.py'),encoding='utf8').read()
 exec(_src[:_src.index('def slug(n)')],globals())
 
 def slug(n): return '16days-day-%02d'%n
