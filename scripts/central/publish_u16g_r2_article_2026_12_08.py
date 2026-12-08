@@ -26,9 +26,10 @@ IMG2 = 'u16g-r2-results-2-2026-12-08.jpg'
 OG = 'u16g-r2-results-2026-12-08-og.jpg'
 E = lambda s: html.escape(str(s), quote=False)
 
-AR_TITLE = 'ناشئات 16 سنة منطقة القاهرة: نتائج الدور الثاني كاملة يوم الثلاثاء 8 ديسمبر'
-AR_DESC = ('ثماني نتائج رسمية في الدور الثاني لناشئات تحت 16 سنة بمنطقة القاهرة: الجزيرة (أ) والزهور (أ) '
-           'والأهلي (أ) ومدينة نصر في صدارة المجموعات الأربع بعد جولتين، وأول وتاني كل مجموعة يصعدوا للدور قبل النهائي.')
+AR_TITLE = 'ناشئات 16 سنة منطقة القاهرة: نتائج الدور الثاني من دوري السوبر والترتيب بعد 3 جولات'
+AR_DESC = ('الدور الثاني من دوري السوبر لناشئات تحت 16 سنة بمنطقة القاهرة على تلات جولات: نتايج الثلاثاء 8 ديسمبر '
+           'والترتيب بعد 3 جولات، والثمانية فرق اللي صعدوا للدور قبل النهائي: الجزيرة (أ) وهليوبوليس (أ) والزهور (أ) '
+           'ووادي دجلة والأهلي (أ) ومصر للبترول والشمس (ب) ومدينة نصر.')
 
 c = sqlite3.connect(DB)
 c.row_factory = sqlite3.Row
@@ -68,13 +69,13 @@ def table(gid):
     return rows
 
 
-def results(gid):
+def results(gid, day=None):
     out = []
     for r in c.execute(
             """select m.id,m.match_time,m.score_a,m.score_b,ta.name_ar a,tb.name_ar b
                from matches m join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id
                where m.stage_id=? and m.group_id=? and m.match_date=? order by m.match_time,m.id""",
-            (SID, gid, PUB)):
+            (SID, gid, day or PUB)):
         out.append(dict(r))
     return out
 
@@ -114,8 +115,9 @@ parts.append('<p class="by" style="margin:2px 0 10px;font-size:14px;color:#1B2A4
 parts.append('<p class="byc" style="margin:0 0 12px;font-size:13px;color:#6b7280">للتواصل: '
              '<a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;'
              'font-weight:700">egyptbasketballhub@gmail.com</a></p>')
-parts.append('<p>نشرت منطقة القاهرة لكرة السلة نتائج مباريات الدور الثاني لناشئات تحت 16 سنة '
-             'يوم الثلاثاء 8 ديسمبر 2026: ثماني مباريات في أربع مجموعات.</p>')
+parts.append('<p>الدور الثاني من دوري السوبر لناشئات تحت 16 سنة بمنطقة القاهرة بيتلعب على تلات جولات: '
+             'الجمعة 4 ديسمبر، والأحد 6 ديسمبر، والثلاثاء 8 ديسمبر 2026. وده نتايج الجولة التالتة يوم الثلاثاء '
+             '8 ديسمبر: ثماني مباريات في أربع مجموعات.</p>')
 parts.append('<figure style="margin:12px 0;text-align:center">'
              '<img src="../img/%s" alt="نتائج مباريات ناشئات تحت 16 سنة بمنطقة القاهرة يوم 8 ديسمبر 2026" '
              'style="max-width:420px;width:100%%;border-radius:12px;border:1px solid #f2d9bf">'
@@ -134,15 +136,29 @@ for g in GL:
         parts.append('<p style="margin:6px 0">%s <a href="m-%d.html" style="font-weight:800;color:#E8590C;'
                      'text-decoration:none">%s</a> %s%s</p>' % (E(m['a']), m['id'], sc, E(m['b']), tm))
 
-parts.append('<h2>الترتيب بعد جولتين</h2>')
-parts.append('<p>الترتيب بيجمع نتايج الدور الأول يوم الجمعة 4 ديسمبر والنتايج الثمانية بتاعة النهاردة.</p>')
+parts.append('<h2>نتائج جولة الأحد 6 ديسمبر</h2>')
+parts.append('<p>الجولة التانية في الدور الثاني اتلعبت الأحد 6 ديسمبر 2026: ثماني مباريات في نفس المجموعات الأربع. '
+             'صالة مباريات اليوم ده مش معلنة، عشان كده مكتوبة «يُعلن لاحقاً».</p>')
+for g in GL:
+    rr = results(g['id'], '2026-12-06')
+    if not rr:
+        continue
+    parts.append('<p style="font-weight:800;color:#1B2A41;margin:10px 0 2px">%s</p>' % E(g['name_ar']))
+    for m in rr:
+        sc = ('%d - %d' % (m['score_a'], m['score_b'])) if m['score_a'] is not None else 'لم تُلعب'
+        parts.append('<p style="margin:6px 0">%s <a href="m-%d.html" style="font-weight:800;color:#E8590C;'
+                     'text-decoration:none">%s</a> %s</p>' % (E(m['a']), m['id'], sc, E(m['b'])))
+
+parts.append('<h2>الترتيب بعد 3 جولات</h2>')
+parts.append('<p>الترتيب بيجمع نتايج التلات جولات كلها في الدور الثاني: الجمعة 4 ديسمبر، والأحد 6 ديسمبر، '
+             'والنتايج الثمانية بتاعة الثلاثاء 8 ديسمبر.</p>')
 for g in GL:
     parts.append('<p style="font-weight:800;color:#1B2A41;margin:10px 0 2px">%s</p>' % E(g['name_ar']))
     parts.append(standings_html(allrows[g['id']]))
 
-parts.append('<h2>الصعود للدور قبل النهائي</h2>')
-parts.append('<p>أول وتاني كل مجموعة بيصعدوا للدور قبل النهائي. وده ترتيب الأول والتاني في كل مجموعة '
-             'بعد جولتين:</p>')
+parts.append('<h2>الفرق اللي صعدت للدور قبل النهائي</h2>')
+parts.append('<p>أول وتاني كل مجموعة صعدوا للدور قبل النهائي (نصف النهائي) بعد التلات جولات. '
+             'والفرق الثمانية اللي فازوا بالصعود:</p>')
 lead = []
 for g in GL:
     rows = allrows[g['id']]
@@ -151,6 +167,7 @@ for g in GL:
             E(g['name_ar']), E(rows[0][0]), rows[0][1]['w'] * 2 + rows[0][1]['l'],
             E(rows[1][0]), rows[1][1]['w'] * 2 + rows[1][1]['l']))
 parts.append('<ul style="padding-inline-start:20px">%s</ul>' % ''.join(lead))
+parts.append('<p>الثمانية فرق دي هي اللي كمّلت للدور قبل النهائي، ومواعيده وملاعبه هتتعلن من منطقة القاهرة.</p>')
 
 parts.append('<figure style="margin:12px 0;text-align:center">'
              '<img src="../img/%s" alt="بوستر نتائج ناشئات تحت 16 سنة بمنطقة القاهرة 8 ديسمبر 2026" '
@@ -160,8 +177,8 @@ parts.append('<figure style="margin:12px 0;text-align:center">'
 
 parts.append('<p><a href="c-u16-girls.html">ناشئات تحت 16 سنة منطقة القاهرة: كل المباريات والترتيب</a> · '
              '<a href="news.html">كل الأخبار</a></p>')
-parts.append('<p class="src">المصدر: بوسترا نتائج رسميان من منطقة القاهرة لكرة السلة، الثلاثاء 8 ديسمبر 2026. '
-             'النتايج والترتيب من نفس البوسترين وقاعدة بيانات الموقع.</p>')
+parts.append('<p class="src">المصدر: بوسترا نتائج رسميان من منطقة القاهرة لكرة السلة، الثلاثاء 8 ديسمبر 2026، '
+             'وبوستر نتايج جولة الأحد 6 ديسمبر. النتايج والترتيب من نفس البوسترات وقاعدة بيانات الموقع.</p>')
 BODY = ''.join(parts)
 
 # ---------------- page ----------------
