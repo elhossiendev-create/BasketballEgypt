@@ -3051,3 +3051,58 @@
 - `p/t-tm-00409.html` (67→58)
   - old: التعليم العالي: نتائج ومباريات كرة السلة 2026/2027 | Egy Basketball
   - new: التعليم العالي: نتائج المباريات 2026/2027 | Egy Basketball
+
+- `p/m-4702.html` (115→60)
+  - old: موعد ومكان مباراة مصر للبترول × م.ش.التجمع الاول (أ) 8 ديسمبر 2026 | منطقة القاهرة ناشئات تحت 16 سنة — الدور الثاني
+  - new: مصر للبترول × م.ش.التجمع الاول (أ) 8 ديسمبر | Egy Basketball
+- `p/m-4703.html` (108→58)
+  - old: موعد ومكان مباراة الاهلي (أ) × السكة الحديد أ 8 ديسمبر 2026 | منطقة القاهرة ناشئات تحت 16 سنة — الدور الثاني
+  - new: الاهلي (أ) × السكة الحديد أ 8 ديسمبر 2026 | Egy Basketball
+- `p/m-4704.html` (103→53)
+  - old: موعد ومكان مباراة الشمس (ب) × الزهور (ب) 8 ديسمبر 2026 | منطقة القاهرة ناشئات تحت 16 سنة — الدور الثاني
+  - new: الشمس (ب) × الزهور (ب) 8 ديسمبر 2026 | Egy Basketball
+- `p/m-4705.html` (104→54)
+  - old: موعد ومكان مباراة مدينة نصر × مصر للتامين 8 ديسمبر 2026 | منطقة القاهرة ناشئات تحت 16 سنة — الدور الثاني
+  - new: مدينة نصر × مصر للتامين 8 ديسمبر 2026 | Egy Basketball
+- `p/m-4706.html` (104→54)
+  - old: موعد ومكان مباراة النصر (أ) × الجزيرة (ب) 8 ديسمبر 2026 | منطقة القاهرة ناشئات تحت 16 سنة — الدور الثاني
+  - new: النصر (أ) × الجزيرة (ب) 8 ديسمبر 2026 | Egy Basketball
+- `p/m-4707.html` (108→58)
+  - old: موعد ومكان مباراة هليوبوليس (أ) × الجزيرة (أ) 8 ديسمبر 2026 | منطقة القاهرة ناشئات تحت 16 سنة — الدور الثاني
+  - new: هليوبوليس (أ) × الجزيرة (أ) 8 ديسمبر 2026 | Egy Basketball
+- `p/m-4708.html` (112→57)
+  - old: موعد ومكان مباراة وادي دجلة × القاهرة الجديدة (أ) 8 ديسمبر 2026 | منطقة القاهرة ناشئات تحت 16 سنة — الدور الثاني
+  - new: وادي دجلة × القاهرة الجديدة (أ) 8 ديسمبر | Egy Basketball
+- `p/m-4709.html` (103→53)
+  - old: موعد ومكان مباراة الزهور (أ) × الشمس (أ) 8 ديسمبر 2026 | منطقة القاهرة ناشئات تحت 16 سنة — الدور الثاني
+  - new: الزهور (أ) × الشمس (أ) 8 ديسمبر 2026 | Egy Basketball
+- `p/v-133.html` (76→54)
+  - old: الصالة الرئيسية بمجمع صالات الدكتور حسن مصطفى: ملعب مباريات | Egy Basketball
+  - new: الصالة الرئيسية بمجمع صالات حسن مصطفى | Egy Basketball
+- `p/v-201.html` (85→48)
+  - old: ملعب كرة سلة للإيجار - مدينة 6 أكتوبر (المحور المركزي): ملعب مباريات | Egy Basketball
+  - new: ملعب كرة سلة للإيجار - 6 أكتوبر | Egy Basketball
+- `p/v-203.html` (71→41)
+  - old: ملعب سيتي كلوب لكرة السلة: الموقع والمباريات (الغربية) | Egy Basketball
+  - new: ملعب سيتي كلوب (الغربية) | Egy Basketball
+- `p/v-83.html` (80→47)
+  - old: صالة مغطاة (الاسم على الخريطة: صالة رياضية مغطاة): ملعب مباريات | Egy Basketball
+  - new: صالة مغطاة (صالة رياضية مغطاة) | Egy Basketball
+- `p/v-91.html` (73→53)
+  - old: المركز الرياضي بالعباسية (ميدان عبده باشا): ملعب مباريات | Egy Basketball
+  - new: المركز الرياضي بالعباسية (عبده باشا) | Egy Basketball
+- `en/p/en-v-201.html` (124→58)
+  - old: Mlab Kra Sla Lleigar - Mdina 6 Aktobr (almahor El Mrakzi): basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Basketball Court for Rent, 6th of October | Egy Basketball
+- `en/p/en-v-202.html` (66→60)
+  - old: غزل المحلة basketball venue: location and matches | Egy Basketball
+  - new: Ghazl El Mahalla: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-203.html` (75→53)
+  - old: سيتي كلوب basketball venue: location and matches (الغربية) | Egy Basketball
+  - new: City Club: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-83.html` (79→56)
+  - old: صالة مغطاة (الاسم على الخريطة: صالة رياضية مغطاة): match venue | Egy Basketball
+  - new: Covered Hall: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-91.html` (72→57)
+  - old: المركز الرياضي بالعباسية (ميدان عبده باشا): match venue | Egy Basketball
+  - new: Abbassia Sports Center: basketball venue | Egy Basketball
