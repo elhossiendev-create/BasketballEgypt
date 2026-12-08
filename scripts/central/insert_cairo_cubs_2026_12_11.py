@@ -43,6 +43,8 @@ def rows_of(d):
             out.append((r[0], tm(r[1]), r[2], r[3], r[4], d['venues'][0]))
         elif len(r) == 6 and str(r[2]).isdigit():        # no, time, court, A, B, venue
             out.append((r[0], tm(r[1]), r[2], r[3], r[4], r[5]))
+        elif len(r) == 6 and str(r[5]).isdigit():        # no, time, A, B, venue, court
+            out.append((r[0], tm(r[1]), r[5], r[2], r[3], r[4]))
         else:                                           # no, time, A, B, venue
             out.append((r[0], tm(r[1]), None, r[2], r[3], r[4]))
     return out

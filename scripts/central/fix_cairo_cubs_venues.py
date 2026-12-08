@@ -17,13 +17,17 @@ for key,tid in TID.items():
     d=json.load(open(os.path.join(D,key+'.json'),encoding='utf-8'))
     fest = key=='u8-u9-festival'
     for r in d['rows']:
+        court=None
         if fest: no,venue=r[0],d['venues'][0]
-        elif len(r)==6 and str(r[2]).isdigit(): no,venue=r[0],r[5]
+        elif len(r)==6 and str(r[2]).isdigit(): no,venue,court=r[0],r[5],r[2]
+        elif len(r)==6 and str(r[5]).isdigit(): no,venue,court=r[0],r[4],r[5]
         else: no,venue=r[0],r[4]
         vid=VEN.get(venue)
         if vid is None: bad.append((key,no,venue)); continue
         if dry: continue
         n+=c.execute("update matches set venue_id=? where tournament_id=? and match_date='2026-12-11' and match_no=?",(vid,tid,no)).rowcount
+        if court:
+            c.execute("update matches set court=? where tournament_id=? and match_date='2026-12-11' and match_no=?",('ملعب %s'%court,tid,no))
 if not dry: c.commit()
 print('venues updated',n,'unknown',bad)
 for r in c.execute("""select t.name_ar,v.name_ar,count(*) from matches m join tournaments t on t.id=m.tournament_id
