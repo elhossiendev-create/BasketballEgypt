@@ -4466,3 +4466,460 @@
   - new: Zohour (Tagamoa): results, fixtures and standings | Egy Basketball
 
 
+
+- `en/p/en-v-1.html` (82→59)
+  - old: Talaea El Gaish: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Talaea El Gaish: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-10.html` (84→52)
+  - old: El Sekka El Hadid: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Sekka El Hadid: basketball venue | Egy Basketball
+- `en/p/en-v-103.html` (75→52)
+  - old: Sporting: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Sporting: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-104.html` (73→50)
+  - old: Smouha: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Smouha: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-105.html` (74→51)
+  - old: El Tram: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Tram: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-106.html` (74→51)
+  - old: Olympic: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Olympic: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-107.html` (75→52)
+  - old: El Gaish: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Gaish: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-108.html` (79→56)
+  - old: El Montasser: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Montasser: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-109.html` (75→52)
+  - old: El Giyad: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Giyad: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-11.html` (72→49)
+  - old: Cairo: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Cairo: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-110.html` (76→53)
+  - old: El Yakhet: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Yakhet: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-116.html` (77→54)
+  - old: Saint Mark: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Saint Mark: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-12.html` (74→51)
+  - old: El Nasr: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Nasr: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-13.html` (77→54)
+  - old: Heliopolis: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Heliopolis: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-130.html` (99→49)
+  - old: Covered Halls Complex, Nasr City: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Covered Halls Complex, Nasr City | Egy Basketball
+- `en/p/en-v-131.html` (72→49)
+  - old: Tanta: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Tanta: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-132.html` (87→55)
+  - old: Baladeyet El Mahalla: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Baladeyet El Mahalla: basketball venue | Egy Basketball
+- `en/p/en-v-134.html` (90→58)
+  - old: Misr Lel Tameen October: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Misr Lel Tameen October: basketball venue | Egy Basketball
+- `en/p/en-v-135.html` (98→48)
+  - old: Workers City Youth Center, Qena: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Workers City Youth Center, Qena | Egy Basketball
+- `en/p/en-v-136.html` (82→59)
+  - old: Qus Sugar Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Qus Sugar Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-137.html` (96→46)
+  - old: Qena Governorate Youth Center: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Qena Governorate Youth Center | Egy Basketball
+- `en/p/en-v-138.html` (89→57)
+  - old: Hurghada Sporting Club: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Hurghada Sporting Club: basketball venue | Egy Basketball
+- `en/p/en-v-139.html` (81→58)
+  - old: Aluminium Hall: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Aluminium Hall: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-14.html` (83→60)
+  - old: Wadi Degla Palms: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Wadi Degla Palms: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-140.html` (77→54)
+  - old: Alexandria: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Alexandria: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-141.html` (75→52)
+  - old: American: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: American: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-142.html` (79→56)
+  - old: Smouha Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Smouha Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-143.html` (87→55)
+  - old: Misr Insurance Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Misr Insurance Court: basketball venue | Egy Basketball
+- `en/p/en-v-144.html` (82→59)
+  - old: Bank Ahly Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Bank Ahly Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-145.html` (79→56)
+  - old: Zohour Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Zohour Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-146.html` (78→55)
+  - old: Shams Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Shams Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-147.html` (88→56)
+  - old: Gezirat El Ward Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Gezirat El Ward Court: basketball venue | Egy Basketball
+- `en/p/en-v-148.html` (80→57)
+  - old: Olympic Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Olympic Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-149.html` (77→54)
+  - old: Ahly Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Ahly Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-15.html` (78→55)
+  - old: El Dakhleya: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Dakhleya: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-150.html` (80→57)
+  - old: Zamalek Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Zamalek Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-151.html` (79→56)
+  - old: Gezira Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Gezira Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-152.html` (83→60)
+  - old: El Ittihad Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Ittihad Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-153.html` (81→58)
+  - old: El Qanah Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Qanah Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-154.html` (83→60)
+  - old: Heliopolis Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Heliopolis Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-155.html` (88→56)
+  - old: Damanhour Games Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Damanhour Games Court: basketball venue | Egy Basketball
+- `en/p/en-v-156.html` (82→59)
+  - old: Nasr City Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Nasr City Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-157.html` (80→57)
+  - old: El Seid Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Seid Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-158.html` (81→58)
+  - old: Sporting Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Sporting Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-159.html` (86→54)
+  - old: Telecom Egypt Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Telecom Egypt Court: basketball venue | Egy Basketball
+- `en/p/en-v-16.html` (82→59)
+  - old: Misr Lel Betrol: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Misr Lel Betrol: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-160.html` (88→56)
+  - old: Talaea El Gaish Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Talaea El Gaish Court: basketball venue | Egy Basketball
+- `en/p/en-v-161.html` (81→58)
+  - old: New Giza Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: New Giza Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-162.html` (81→58)
+  - old: Railways Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Railways Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-163.html` (84→52)
+  - old: Borg El Arab Hall: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Borg El Arab Hall: basketball venue | Egy Basketball
+- `en/p/en-v-164.html` (75→52)
+  - old: Petrojet: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Petrojet: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-165.html` (83→60)
+  - old: Panorama October: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Panorama October: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-166.html` (102→52)
+  - old: Hall 1, Cairo International Stadium: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Hall 1, Cairo International Stadium | Egy Basketball
+- `en/p/en-v-167.html` (82→59)
+  - old: Gezirat El Ward: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Gezirat El Ward: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-168.html` (80→57)
+  - old: Mansoura Club: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Mansoura Club: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-169.html` (83→60)
+  - old: Mansoura Stadium: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Mansoura Stadium: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-17.html` (75→52)
+  - old: El Shams: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Shams: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-170.html` (80→57)
+  - old: El Hiwar Club: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Hiwar Club: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-171.html` (78→55)
+  - old: Police Club: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Police Club: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-172.html` (76→53)
+  - old: Mit Ghamr: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Mit Ghamr: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-173.html` (81→58)
+  - old: Degla Damietta: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Degla Damietta: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-174.html` (81→58)
+  - old: Emirates Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Emirates Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-175.html` (90→58)
+  - old: Police Club, El Mashaya: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Police Club, El Mashaya: basketball venue | Egy Basketball
+- `en/p/en-v-176.html` (84→52)
+  - old: Belqas Youth Club: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Belqas Youth Club: basketball venue | Egy Basketball
+- `en/p/en-v-177.html` (97→47)
+  - old: 25 January Court, Old Damietta: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: 25 January Court, Old Damietta | Egy Basketball
+- `en/p/en-v-178.html` (82→59)
+  - old: Ras El Bar Club: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Ras El Bar Club: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-179.html` (96→46)
+  - old: Wadi Degla Club, New Damietta: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Wadi Degla Club, New Damietta | Egy Basketball
+- `en/p/en-v-18.html` (75→52)
+  - old: El Maadi: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Maadi: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-180.html` (99→49)
+  - old: Mansoura University Covered Hall: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Mansoura University Covered Hall | Egy Basketball
+- `en/p/en-v-181.html` (80→57)
+  - old: El Shaab Club: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Shaab Club: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-182.html` (70→47)
+  - old: Zed: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Zed: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-183.html` (107→57)
+  - old: Education Directorate Hall, El Mothalath: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Education Directorate Hall, El Mothalath | Egy Basketball
+- `en/p/en-v-184.html` (84→52)
+  - old: Suez Select Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Suez Select Court: basketball venue | Egy Basketball
+- `en/p/en-v-185.html` (99→49)
+  - old: Suez Canal Authority Club (Open): basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Suez Canal Authority Club (Open) | Egy Basketball
+- `en/p/en-v-186.html` (88→56)
+  - old: El Salam Youth Center: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Salam Youth Center: basketball venue | Egy Basketball
+- `en/p/en-v-187.html` (92→60)
+  - old: El Mothalath Youth Center: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Mothalath Youth Center: basketball venue | Egy Basketball
+- `en/p/en-v-188.html` (96→46)
+  - old: City Youth Development Center: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: City Youth Development Center | Egy Basketball
+- `en/p/en-v-189.html` (102→52)
+  - old: Hall 3, Cairo International Stadium: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Hall 3, Cairo International Stadium | Egy Basketball
+- `en/p/en-v-19.html` (86→54)
+  - old: Wadi Degla Sheraton: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Wadi Degla Sheraton: basketball venue | Egy Basketball
+- `en/p/en-v-190.html` (79→56)
+  - old: Kfar El Ziat: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Kfar El Ziat: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-192.html` (82→59)
+  - old: Aluminium Court: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Aluminium Court: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-193.html` (80→57)
+  - old: Sala El Athad: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Sala El Athad: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-194.html` (77→54)
+  - old: Sala Smoha: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Sala Smoha: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-195.html` (81→58)
+  - old: City El Gamaia: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: City El Gamaia: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-196.html` (80→57)
+  - old: Sala Sbortang: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Sala Sbortang: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-197.html` (80→57)
+  - old: Sala El Athad: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Sala El Athad: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-198.html` (77→54)
+  - old: Sala Smoha: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Sala Smoha: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-199.html` (81→58)
+  - old: City El Gamaia: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: City El Gamaia: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-2.html` (74→51)
+  - old: Al Ahly: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Al Ahly: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-20.html` (83→60)
+  - old: Arab Contractors: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Arab Contractors: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-200.html` (80→57)
+  - old: Sala Sbortang: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Sala Sbortang: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-21.html` (83→60)
+  - old: Wadi Degla Maadi: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Wadi Degla Maadi: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-22.html` (83→60)
+  - old: Zohour (Tagamoa): basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Zohour (Tagamoa): basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-23.html` (80→57)
+  - old: Telecom Egypt: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Telecom Egypt: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-25.html` (86→54)
+  - old: Gezira Youth Center: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Gezira Youth Center: basketball venue | Egy Basketball
+- `en/p/en-v-26.html` (76→53)
+  - old: Heliolido: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Heliolido: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-28.html` (75→52)
+  - old: Club One: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Club One: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-29.html` (83→60)
+  - old: Wadi Degla Lotus: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Wadi Degla Lotus: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-3.html` (84→52)
+  - old: Ittihad El Shorta: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Ittihad El Shorta: basketball venue | Egy Basketball
+- `en/p/en-v-30.html` (75→52)
+  - old: Platinum: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Platinum: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-31.html` (78→55)
+  - old: Degla Maadi: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Degla Maadi: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-32.html` (75→52)
+  - old: El Ghaba: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Ghaba: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-33.html` (84→52)
+  - old: El Entag El Harby: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Entag El Harby: basketball venue | Egy Basketball
+- `en/p/en-v-34.html` (78→55)
+  - old: El Mokattam: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Mokattam: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-35.html` (96→46)
+  - old: First Settlement Youth Center: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: First Settlement Youth Center | Egy Basketball
+- `en/p/en-v-36.html` (85→53)
+  - old: Heliopolis Shorouk: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Heliopolis Shorouk: basketball venue | Egy Basketball
+- `en/p/en-v-37.html` (75→52)
+  - old: El Zaher: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Zaher: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-38.html` (72→49)
+  - old: Royal: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Royal: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-39.html` (82→59)
+  - old: Tagamoa Heights: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Tagamoa Heights: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-4.html` (76→53)
+  - old: Nasr City: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Nasr City: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-40.html` (75→52)
+  - old: Madinaty: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Madinaty: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-41.html` (76→53)
+  - old: New Cairo: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: New Cairo: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-42.html` (73→50)
+  - old: 15 May: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: 15 May: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-43.html` (77→54)
+  - old: El Kahraba: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Kahraba: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-44.html` (76→53)
+  - old: City Club: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: City Club: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-45.html` (73→50)
+  - old: El Nil: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Nil: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-46.html` (72→49)
+  - old: SODIC: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: SODIC: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-47.html` (80→57)
+  - old: Seid Katameya: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Seid Katameya: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-48.html` (83→60)
+  - old: Panorama October: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Panorama October: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-49.html` (71→48)
+  - old: YMCA: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: YMCA: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-5.html` (82→59)
+  - old: Misr Lel Tameen: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Misr Lel Tameen: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-50.html` (85→53)
+  - old: Rebound (Club One): basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Rebound (Club One): basketball venue | Egy Basketball
+- `en/p/en-v-51.html` (92→60)
+  - old: Saqr Quraish Youth Center: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Saqr Quraish Youth Center: basketball venue | Egy Basketball
+- `en/p/en-v-52.html` (73→50)
+  - old: Helwan: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Helwan: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-53.html` (76→53)
+  - old: Aerosport: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Aerosport: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-54.html` (98→48)
+  - old: Manshiet El Tahrir Youth Center: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Manshiet El Tahrir Youth Center | Egy Basketball
+- `en/p/en-v-55.html` (95→45)
+  - old: Dar Dobbat El Woqoud (Ramaj): basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Dar Dobbat El Woqoud (Ramaj) | Egy Basketball
+- `en/p/en-v-56.html` (77→54)
+  - old: Wadi Degla: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Wadi Degla: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-57.html` (83→60)
+  - old: Zohour (Tagamoa): basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Zohour (Tagamoa): basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-58.html` (82→59)
+  - old: Misr Lel Tameen: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Misr Lel Tameen: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-59.html` (80→57)
+  - old: Mina Sporting: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Mina Sporting: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-6.html` (77→54)
+  - old: Petrosport: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Petrosport: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-60.html` (81→58)
+  - old: 6th of October: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: 6th of October: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-61.html` (77→54)
+  - old: El Tersana: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Tersana: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-62.html` (74→51)
+  - old: Zamalek: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Zamalek: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-63.html` (84→52)
+  - old: Wadi Degla (Giza): basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Wadi Degla (Giza): basketball venue | Egy Basketball
+- `en/p/en-v-64.html` (79→56)
+  - old: Sheikh Zayed: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Sheikh Zayed: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-65.html` (89→57)
+  - old: National Bank of Egypt: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: National Bank of Egypt: basketball venue | Egy Basketball
+- `en/p/en-v-66.html` (75→52)
+  - old: New Giza: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: New Giza: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-67.html` (72→49)
+  - old: SODIC: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: SODIC: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-68.html` (77→54)
+  - old: Seid Dokki: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Seid Dokki: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-69.html` (79→56)
+  - old: Seid October: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Seid October: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-7.html` (73→50)
+  - old: Gezira: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Gezira: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-70.html` (79→56)
+  - old: Zayed United: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Zayed United: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-71.html` (88→56)
+  - old: El Sharqia Lel Dokhan: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Sharqia Lel Dokhan: basketball venue | Egy Basketball
+- `en/p/en-v-72.html` (83→60)
+  - old: Hadayek El Ahram: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Hadayek El Ahram: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-73.html` (79→56)
+  - old: Nady El Nady: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Nady El Nady: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-74.html` (86→54)
+  - old: Bahari Youth Center: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Bahari Youth Center: basketball venue | Egy Basketball
+- `en/p/en-v-75.html` (76→53)
+  - old: Abu Kebir: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Abu Kebir: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-76.html` (107→57)
+  - old: El Mashrou El Qawmi lel Batal El Olympic: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Mashrou El Qawmi lel Batal El Olympic | Egy Basketball
+- `en/p/en-v-8.html` (78→55)
+  - old: Green Hills: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: Green Hills: basketball venue in Egypt | Egy Basketball
+- `en/p/en-v-9.html` (77→54)
+  - old: El Tayaran: basketball venue in Egypt — matches and location | Egy Basketball
+  - new: El Tayaran: basketball venue in Egypt | Egy Basketball
