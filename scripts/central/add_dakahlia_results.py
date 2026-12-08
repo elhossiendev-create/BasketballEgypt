@@ -121,6 +121,12 @@ for tid,dt,na,s1,s2,nb in R:
         pick=cands[0]; note='تاريخ البطاقة %s ≠ الجدول %s'%(dt,pick[1])
     mid,mdate,ta,tb,st,sa,sb=pick
     fa,fb=(s1,s2) if ta in ia else (s2,s1)
+    if len(exact)>1:
+        # صفوف مكررة لنفس المباراة: لو فيه صف بنفس النتيجة بالحرف نتخطاه، ولو النتيجة مختلفة ما نكتبش ونطلع تحذير بالصفين
+        dups=[(c[0],c[5],c[6]) for c in exact]
+        if any((c[5],c[6])==(fa,fb) for c in exact): already+=1
+        else: flags.append('DUP-CONFLICT t%d %s %s×%s: نسخ %s والبطاقة تقول %d-%d'%(tid,dt,na,nb,dups,fa,fb))
+        continue
     if st=='cancelled':
         already+=1; continue  # فريق منسحب: مؤرشف بقرار 1/12/2026، لا يعاد إدخاله
     if st=='finished':
