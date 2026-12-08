@@ -112,7 +112,7 @@ for slug,t,sm,b,im,iw,ih,alt,pd,src,lab,kw,jl in items:
     d=datetime.date.fromisoformat(pd)
     ar=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'][d.weekday()]
     mo={1:'يناير',2:'فبراير',3:'مارس',4:'أبريل',5:'مايو',6:'يونيو',7:'يوليو',8:'أغسطس',9:'سبتمبر',10:'أكتوبر',11:'نوفمبر',12:'ديسمبر'}[d.month]
-    imgh='<img src="../img/%s" width="%d" height="%d" alt="%s">'%(im,iw,ih,E(alt or t)) if im else ''
+    imgh='<img src="../img/%s" width="%d" height="%d" alt="%s" style="max-height:460px;width:100%%;object-fit:cover;object-position:top">'%(im,iw,ih,E(alt or t)) if im else ''
     srcp='<p class="src">المصدر: %s</p>'%E(src) if src else ''
     url='https://egybasketball.com/p/news-%s.html'%slug
     tags=hashtags(slug)

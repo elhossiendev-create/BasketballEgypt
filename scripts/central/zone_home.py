@@ -18,7 +18,7 @@ today=datetime.date.today().isoformat(); since=(datetime.date.today()-datetime.t
 shell_src=open(R+'/p/z-kfs.html',encoding='utf8').read() if os.path.exists(R+'/p/z-kfs.html') else None
 SHELL=open('/tmp/central/z_shell.html',encoding='utf8').read() if os.path.exists('/tmp/central/z_shell.html') else shell_src
 if not os.path.exists('/tmp/central/z_shell.html'): open('/tmp/central/z_shell.html','w',encoding='utf8').write(shell_src)
-CSS='<style data-zh="1">.zh-nav{position:sticky;top:48px;z-index:50;display:flex;gap:6px;overflow-x:auto;padding:8px 4px;background:#fff;border-bottom:2px solid #E8590C;margin:0 0 10px}.zh-nav a{flex:0 0 auto;background:#FFF4E8;border:1px solid #E8590C;color:#1B2A41!important;border-radius:16px;padding:5px 12px;font-weight:700;font-size:13px;text-decoration:none}.zh-hd{background:#1B2A41;color:#fff;border-radius:14px;padding:16px;margin:0 0 10px;text-align:center}.zh-hd h1,.zh-hd h2{margin:0;font-size:22px;color:#fff}.zh-hd p{margin:4px 0 0;color:#FFE3D1;font-size:14px}.zh-s{margin:14px 0}.zh-s>h2{margin:0 0 8px;font-size:20px;color:#1B2A41;border-bottom:2px solid #E8590C;padding-bottom:4px}.zh-s>h2 a{font-size:13px;color:#E8590C!important;font-weight:700;float:left;text-decoration:none}.zh-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.zh-c{position:relative;border:1px solid #f2d9bf;background:#FFF4E8;border-radius:12px;padding:10px;font-size:14px;line-height:1.5}.zh-c a.l{font-weight:800;color:#1B2A41!important;text-decoration:none}.zh-c a.l:after{content:"";position:absolute;inset:0}.zh-c small{display:block;color:#666}.zh-n{list-style:none;padding:0;margin:0}.zh-n li{position:relative;border:1px solid #f2d9bf;background:#FFF4E8;border-radius:10px;padding:8px 10px;margin:0 0 6px}.zh-n li a{color:#1B2A41!important;font-weight:700;text-decoration:none}.zh-n li a:after{content:"";position:absolute;inset:0}.zh-n small{display:block;color:#666}.zh-t{width:100%;border-collapse:collapse;font-size:13px}.zh-t th{background:#1B2A41;color:#fff;padding:4px}.zh-t td{border-bottom:1px solid #f2d9bf;padding:4px 6px;white-space:nowrap}.zh-no{background:#FFF4E8;border-radius:10px;padding:10px;color:#555;font-size:14px}.zh-st h3{font-size:15px;margin:10px 0 4px;color:#E8590C}</style>'
+CSS='<style data-zh="1">.zh-nav{position:sticky;top:48px;z-index:50;display:flex;gap:6px;overflow-x:auto;padding:8px 4px;background:#fff;border-bottom:2px solid #E8590C;margin:0 0 10px}.zh-nav a{flex:0 0 auto;background:#FFF4E8;border:1px solid #E8590C;color:#1B2A41!important;border-radius:16px;padding:5px 12px;font-weight:700;font-size:13px;text-decoration:none}.zh-hd{background:#1B2A41;color:#fff;border-radius:14px;padding:16px;margin:0 0 10px;text-align:center}.zh-hd h1,.zh-hd h2{margin:0;font-size:22px;color:#fff}.zh-hd p{margin:4px 0 0;color:#FFE3D1;font-size:14px}.zh-s{margin:14px 0}.zh-s>h2{margin:0 0 8px;font-size:20px;color:#1B2A41;border-bottom:2px solid #E8590C;padding-bottom:4px}.zh-s>h2 a{font-size:13px;color:#E8590C!important;font-weight:700;float:left;text-decoration:none}.zh-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.zh-c{position:relative;border:1px solid #f2d9bf;background:#FFF4E8;border-radius:12px;padding:10px;font-size:14px;line-height:1.5}.zh-c a.l{font-weight:800;color:#1B2A41!important;text-decoration:none}.zh-c a.l:after{content:"";position:absolute;inset:0}.zh-c small{display:block;color:#666}.zh-n{list-style:none;padding:0;margin:0}.zh-n li{position:relative;border:1px solid #f2d9bf;background:#FFF4E8;border-radius:10px;padding:8px 10px;margin:0 0 6px}.zh-n li a{color:#1B2A41!important;font-weight:700;text-decoration:none}.zh-n li a:after{content:"";position:absolute;inset:0}.zh-n small{display:block;color:#666}.zh-t{width:100%;border-collapse:collapse;font-size:13px}.zh-t th{background:#1B2A41;color:#fff;padding:4px}.zh-t td{border-bottom:1px solid #f2d9bf;padding:4px 6px;white-space:nowrap}.zh-no{background:#FFF4E8;border-radius:10px;padding:10px;color:#555;font-size:14px}.zh-st h3{font-size:15px;margin:10px 0 4px;color:#E8590C}.zh-ng{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.zh-nc{display:block;position:relative;border:1px solid #f2d9bf;background:#FFF4E8;border-radius:12px;overflow:hidden;text-decoration:none;color:#1B2A41!important}.zh-nc img{display:block;width:100%;height:120px;object-fit:cover;background:#1B2A41}.zh-nc .tt{display:block;font-weight:800;font-size:14px;line-height:1.5;padding:8px 10px 2px}.zh-nc small{display:block;color:#666;font-size:12px;padding:0 10px 8px}.zh-nc:hover{border-color:#E8590C}</style>'
 def NN(x):
     x=re.sub(r'[()\.\s]',' ',x or '')
     x=x.replace('ة','ه').replace('ى','ي').replace('أ','ا').replace('إ','ا').replace('آ','ا')
@@ -60,7 +60,7 @@ for rid in only:
     body+='<nav class="zh-nav">'+''.join('<a href="#%s">%s</a>'%x for x in nav)+'</nav>'
     # news (only this zone's matches/leaders)
     nw=[]
-    for r in db.execute("select slug,title_ar,published_on,keywords from news where status='published' order by published_on desc,rowid desc"):
+    for r in db.execute("select slug,title_ar,published_on,keywords,image from news where status='published' order by published_on desc,rowid desc"):
         sl=r['slug']; ok=False
         _zk='منطقة '+zn  # standing rule (user 2026-12-04): regional news shows in its region group, matched by region name in keywords/title
         if _zk in (r['keywords'] or '') or _zk in (r['title_ar'] or ''): ok=True
@@ -70,10 +70,23 @@ for rid in only:
             ok=ok or int(re.match(r'leader-t(\d+)',sl).group(1)) in tids
         if sl in ZONE_NEWS.get(rid,()):
             ok=True
+        if sl.startswith('match-') or sl.startswith('preview-'): ok=False  # owner rule: no auto match/preview pages in the news block
         if ok and os.path.exists(R+'/p/news-%s.html'%sl): nw.append(r)
     nw=sorted(nw,key=lambda r:r['slug'].startswith('news-preview') or r['slug'].startswith('preview-'))  # real news before auto previews (stable)
     _rl=''.join('<p><a class="l" href="%s">%s</a></p>'%x for x in ZONE_RES.get(rid,()))
-    body+=sect('news','أخبار المنطقة','<ul class="zh-n">'+''.join('<li><a href="news-%s.html">%s</a><small>%s</small></li>'%(r['slug'],E(r['title_ar']),r['published_on']) for r in nw[:8])+'</ul>' if nw else '<div class="zh-no">لا توجد أخبار للمنطقة حالياً.</div>','news.html').replace('</section>',_rl+'</section>',1)
+    _mo={1:'يناير',2:'فبراير',3:'مارس',4:'أبريل',5:'مايو',6:'يونيو',7:'يوليو',8:'أغسطس',9:'سبتمبر',10:'أكتوبر',11:'نوفمبر',12:'ديسمبر'}
+    def _nc(r):
+        im=(r['image'] or '').strip()
+        cand=im.rsplit('.',1)[0]+'-og.'+im.rsplit('.',1)[1] if im and '.' in im else ''
+        im=cand if (cand and os.path.exists(R+'/img/'+cand)) else im
+        th='<img src="../img/%s" alt="%s" loading="lazy">'%(im,E(r['title_ar'])) if (im and os.path.exists(R+'/img/'+im)) else ''
+        try:
+            _d=datetime.date.fromisoformat(r['published_on']); ds='%d %s %d'%(_d.day,_mo[_d.month],_d.year)
+        except Exception: ds=r['published_on'] or ''
+        return '<a class="zh-nc" href="news-%s.html">%s<span class="tt">%s</span><small>%s</small></a>'%(r['slug'],th,E(r['title_ar']),ds)
+    _n2=sorted(nw,key=lambda r:0 if re.search(r'بنات|ناشئات|سيدات',(r['title_ar'] or '')+' '+(r['keywords'] or '')) else 1)
+    _n2=sorted(_n2,key=lambda r:r['published_on'] or '',reverse=True)
+    body+=sect('news','أخبار المنطقة','<div class="zh-g zh-ng">'+''.join(_nc(r) for r in _n2[:6])+'</div>' if nw else '<div class="zh-no">لا توجد أخبار للمنطقة حالياً.</div>','news.html').replace('</section>',_rl+'</section>',1)
     # championships
     mx={}; ages=set()
     for t in T:
