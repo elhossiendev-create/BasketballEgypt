@@ -66,11 +66,16 @@ $RUN1 && python3 $S/central/banner_2900.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/champ_murtabit.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/home_champ_news.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/news_series.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/news_matches.py 8 >&2 || true
-$RUN1 && python3 $S/central/cairo_previews.py $(date +%F) $(date +%F) >&2 || true
-$RUN1 && python3 $S/central/cairo_previews.py rebuild >&2 || true
-$RUN1 && python3 $S/central/news_u20g_day1.py >&2 || true
-$RUN1 && python3 $S/central/news_stage_roundup.py 8 >&2 || true
+# DISABLED 09/12 (owner decision): no automatic news per match/preview/round-up. Existing pages stay as-is.
+# $RUN1 && python3 $S/central/news_matches.py 8 >&2 || true
+# DISABLED 09/12 (owner decision): no automatic news per match/preview/round-up. Existing pages stay as-is.
+# $RUN1 && python3 $S/central/cairo_previews.py $(date +%F) $(date +%F) >&2 || true
+# DISABLED 09/12 (owner decision): no automatic news per match/preview/round-up. Existing pages stay as-is.
+# $RUN1 && python3 $S/central/cairo_previews.py rebuild >&2 || true
+# DISABLED 09/12 (owner decision): no automatic news per match/preview/round-up. Existing pages stay as-is.
+# $RUN1 && python3 $S/central/news_u20g_day1.py >&2 || true
+# DISABLED 09/12 (owner decision): no automatic news per match/preview/round-up. Existing pages stay as-is.
+# $RUN1 && python3 $S/central/news_stage_roundup.py 8 >&2 || true
 $RUN1 && python3 $S/central/club_venues.py >&2 || true
 $RUN1 && python3 $S/central/club_missing.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/news_ahly_zamalek.py >&2 || true

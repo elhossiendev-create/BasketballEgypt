@@ -63,3 +63,7 @@ the import replaces only the rows of the matches it owns, and the page script re
   - `https://egybasketball.com/en/p/en-news-nasr-city-zohour-murtabit-women-9-12-2026.html`
   - `https://egybasketball.com/en/p/en-news-anas-osama-role-ittihad-title-murtabit-final-2026.html`
 - لو المستخدم طلب تعديل في أي واحدة منهم: نصلّحها وقتها (نجيب روابط المصادر أو نعيد بناء الصفحة من بيانات الموقع)، وبعدها ترجع الخطوة في `daily.sh`.
+
+## 2026-12-09: automatic news generators (owner decision)
+Disabled in scripts/daily.sh: news_matches.py, cairo_previews.py (both calls), news_u20g_day1.py, news_stage_roundup.py. No new news-match, news-preview or round-up page is generated. Existing pages are untouched. news_pages.py still renders the news table (manual articles).
+Policy for new match news (owner, 2026-12-09): written by hand only for finals and semi-finals, Al Ahly / Zamalek / big clubs, WBLA and national teams, and anything the owner names later. Other matches get the match page only.
