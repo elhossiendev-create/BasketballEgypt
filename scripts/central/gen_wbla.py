@@ -92,17 +92,26 @@ MEDALS = [
     ('First Bank Basketball Club', 1, 0, 6, 14), ('Sporting', 1, 0, 0, 5), ('Djoliba AC', 1, 0, 0, 4),
     ('Abidjan Basket Club', 0, 1, 0, 7), ('Costa do Sol', 0, 1, 0, 1), ('APR WOMEN BBC', 0, 0, 2, 3),
 ]
-CLUB_AR = {'Al Ahly Sporting Club': 'الأهلي المصري (Al Ahly SC)', 'Ferroviario Maputo': 'فيروفياريو دي مابوتو (Ferroviário de Maputo)',
-           'Clube Desportivo 1\u00b0 de Agosto': 'بريميرو دي أجوستو (Primeiro de Agosto)', 'Sporting': 'سبورتنج الإسكندرية',
-           'Inter Clube': 'إنتر كلوب', 'APR WOMEN BBC': 'نادي الجيش الوطني الرواندي (APR)',
-           'Abidjan Basket Club': 'أبيدجان باسكت كلوب', 'Desportivo de Maputo': 'ديسبورتيفو دي مابوتو',
-           'First Bank Basketball Club': 'فيرست بانك', 'Costa do Sol': 'كوستا دو سول',
-           'KPA': 'هيئة الموانئ الكينية (KPA)', 'Academica de Maputo': 'أكاديميكا دي مابوتو',
-           'Liga Muçulmana': 'ليغا مسلمانا (Liga Muçulmana)'}
+CLUB_AR = {'Al Ahly Sporting Club': 'الأهلي المصري (Al Ahly SC)',
+           'Ferroviario Maputo': 'فيروفياريو دي مابوتو (Ferroviário de Maputo)',
+           'Clube Desportivo 1\u00b0 de Agosto': 'بريميرو دي أجوستو (Primeiro de Agosto)',
+           'Sporting': 'سبورتنج الإسكندرية (Sporting Alexandria)',
+           'Inter Clube': 'إنتر كلوب (Interclube)', 'APR WOMEN BBC': 'نادي الجيش الوطني الرواندي (APR)',
+           'Grupo Desportivo': 'ديسبورتيفو دي مابوتو (Grupo Desportivo)',
+           'Desportivo de Maputo': 'ديسبورتيفو دي مابوتو (Grupo Desportivo)',
+           'First Bank Basketball Club': 'فيرست بانك (First Bank)',
+           'Abidjan Basket Club': 'أبيدجان باسكت كلوب (Abidjan Basket Club)',
+           'Costa do Sol': 'كوستا دو سول (Costa do Sol)',
+           'KPA': 'هيئة الموانئ الكينية (KPA)',
+           'Academica de Maputo': 'أكاديميكا دي مابوتو (Académica de Maputo)',
+           'Liga Muçulmana': 'ليغا مسلمانا (Liga Muçulmana)',
+           'Djoliba AC': 'جوليبا (Djoliba AC)'}
 CLUB_EN = {'Al Ahly Sporting Club':'Al Ahly SC','Ferroviario Maputo':'Ferroviário de Maputo',
            'Clube Desportivo 1\u00b0 de Agosto':'Primeiro de Agosto','APR WOMEN BBC':'APR',
            'Abidjan Basket Club':'Abidjan Basket Club','Desportivo de Maputo':'Desportivo de Maputo',
-           'First Bank Basketball Club':'First Bank Basketball Club','Costa do Sol':'Costa do Sol','KPA':'KPA','Academica de Maputo':'Académica de Maputo','Liga Muçulmana':'Liga Muçulmana'}
+           'Grupo Desportivo':'Desportivo de Maputo','First Bank Basketball Club':'First Bank',
+           'Costa do Sol':'Costa do Sol','KPA':'KPA','Inter Clube':'Interclube','Sporting':'Sporting Alexandria',
+           'Academica de Maputo':'Académica de Maputo','Liga Muçulmana':'Liga Muçulmana','Djoliba AC':'Djoliba AC'}
 HOST_AR = {'Egypt': 'مصر', 'Senegal': 'السنغال', 'Mozambique': 'موزمبيق', 'Angola': 'أنجولا',
            'Tunisia': 'تونس', 'Morocco': 'المغرب', "Cote d'Ivoire": 'كوت ديفوار', 'Benin': 'بنين',
            'Kenya': 'كينيا', 'Gabon': 'الجابون', 'Mali': 'مالي', 'Nigeria': 'نيجيريا'}
