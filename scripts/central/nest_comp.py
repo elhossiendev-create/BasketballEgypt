@@ -172,7 +172,7 @@ def agesel(s,page):
     return s
 
 
-STJS=r"""<script id="stjs">(function(){var AR="لم تُلعب بعد",EN="Not played yet",NA="بانتظار النتيجة",NE="Awaiting result";function p2(n){return n<10?"0"+n:""+n}
+STJS=r"""<script id="stjs">(function(){var AR="لم تُلعب بعد",EN="Not played yet",NA="بدون نتيجة مسجلة",NE="No result recorded";function p2(n){return n<10?"0"+n:""+n}
 var f=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),o={};f.forEach(function(x){o[x.type]=x.value});
 var now=Date.UTC(+o.year,+o.month-1,+o.day,+o.hour,+o.minute);
 function tm(t){var m=t.match(/(\d{1,2}):(\d{2})\s*(\u0645|\u0635|PM|AM)?/i);if(!m)return null;var h=+m[1],pm=m[3]&&(m[3]=="\u0645"||/pm/i.test(m[3])),am=m[3]&&(m[3]=="\u0635"||/am/i.test(m[3]));if(pm&&h<12)h+=12;if(am&&h==12)h=0;return[h,+m[2]]}
