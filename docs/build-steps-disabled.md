@@ -77,3 +77,8 @@ Measured again 2026-12-09 with the database held still between runs: the second 
 
 ## 2026-12-09: all site videos removed (owner decision)
 Removed every video block (div.reel, figure.vidfig), the VideoObject JSON-LD, the og:video meta tags and the sitemap video entry, then deleted the 10 mp4 files in video/ (36.7 MB). Pages stay: p/16-days-activism.html, p/news-u14g-final-crowd-2026-12-07.html, p/s-alexandria-u20.html, p/s-cairo-u14.html, p/s-cairo-u14g.html, p/v-scoreboard.html and the two English twins. standings_video.py is disabled in daily.sh so no video block comes back. video/music/hiphop-beat-klaudux-cc0.mp3 is kept (owner: leave it). v-scoreboard.html keeps its text, no redirect, waiting for the owner decision.
+
+## 2026-12-09 12:39: no news at all (owner decision)
+No news is generated and none is written by hand from now on. The 1021 existing news pages (617 Arabic, 404 English) stay exactly as they are: no deletion, no merge, no edit.
+Disabled in daily.sh: news_matches.py, cairo_previews.py (both calls), news_u20g_day1.py, news_stage_roundup.py, news_ahly_zamalek.py, news_series.py. Together with news_en_auto.py and news_link_on_match.py that is every script that inserts a row into the news table.
+data/news-frozen.txt lists the 1021 pages. scripts/news_guard.py runs at the end of every build and prints any news page that appeared outside that list, or any frozen page that disappeared; it never deletes anything.

@@ -66,7 +66,8 @@ $RUN1 && python3 $S/central/halftime_2900.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/banner_2900.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/champ_murtabit.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/home_champ_news.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/news_series.py /tmp/gm >&2 || true
+# DISABLED 09/12 12:39 (owner decision): no news at all, automatic or written.
+# $RUN1 && python3 $S/central/news_series.py /tmp/gm >&2 || true
 # DISABLED 09/12 (owner decision): no automatic news per match/preview/round-up. Existing pages stay as-is.
 # $RUN1 && python3 $S/central/news_matches.py 8 >&2 || true
 # DISABLED 09/12 (owner decision): no automatic news per match/preview/round-up. Existing pages stay as-is.
@@ -79,7 +80,8 @@ $RUN1 && python3 $S/central/news_series.py /tmp/gm >&2 || true
 # $RUN1 && python3 $S/central/news_stage_roundup.py 8 >&2 || true
 $RUN1 && python3 $S/central/club_venues.py >&2 || true
 $RUN1 && python3 $S/central/club_missing.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/news_ahly_zamalek.py >&2 || true
+# DISABLED 09/12 12:39 (owner decision): no news at all, automatic or written.
+# $RUN1 && python3 $S/central/news_ahly_zamalek.py >&2 || true
 $RUN1 && python3 $S/central/news_pages.py /tmp/gm >&2 || true
 # DISABLED 08/12: needs /tmp/central/u_fil.txt, u_yk.txt, u_y7.txt (source links used when the articles were built); those files were never committed and are gone. The four EN pages are live and unchanged; rebuild one only when the owner asks for a change to it.
 # $RUN1 && python3 $S/central/news_en_champion.py /tmp/gm >&2 || true
@@ -204,5 +206,6 @@ if $RUN2; then
   python3 $S/central/check_standings.py /tmp/gm >&2 || { echo "BUILD FAILED: a standings table disagrees with the database" >&2; exit 1; }
 fi
 $RUN2 && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/news_guard.py /tmp/gm >&2 || true
 $RUN2 && git status --short | wc -l
 $RUN2 && bash $S/subcheck.sh
