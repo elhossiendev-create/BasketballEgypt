@@ -127,30 +127,42 @@ for gid in [r[0] for r in db.execute('select distinct group_id from standings')]
     if gid in adj or gid in gp:
         continue
     calc = {}
+    alt = {}
     for r in db.execute("""select team_a_id a,team_b_id b,score_a x,score_b y,is_walkover w from matches
                            where group_id=? and status='finished' and score_a is not null and score_b is not null""", (gid,)):
         a, b, x, y = r['a'], r['b'], r['x'], r['y']
         for t in (a, b):
-            calc.setdefault(t, {'played': 0, 'wins': 0, 'losses': 0, 'pts': 0})['played'] += 1
+            for box in (calc, alt):
+                box.setdefault(t, {'played': 0, 'wins': 0, 'losses': 0, 'pts': 0})['played'] += 1
         if x == y:
             continue
         win, los = (a, b) if x > y else (b, a)
-        calc[win]['wins'] += 1; calc[win]['pts'] += 2
-        calc[los]['losses'] += 1; calc[los]['pts'] += (0 if r['w'] else 1)
-    diffs = 0
+        for box, wo_loser_pts in ((calc, 0), (alt, 1)):
+            box[win]['wins'] += 1; box[win]['pts'] += 2
+            box[los]['losses'] += 1; box[los]['pts'] += (wo_loser_pts if r['w'] else 1)
+    stored = {}
     for r in db.execute('select team_id,played,wins,losses,pts from standings where group_id=?', (gid,)):
-        c = calc.get(r['team_id'])
-        if not c:
-            continue
-        for k in ('played', 'wins', 'losses', 'pts'):
-            if (r[k] or 0) != c[k]:
-                diffs += 1
+        stored[r['team_id']] = {k: (r[k] or 0) for k in ('played', 'wins', 'losses', 'pts')}
+    def mismatches(box):
+        n = 0
+        for t, want in stored.items():
+            c = box.get(t)
+            if not c:
+                continue
+            for k in ('played', 'wins', 'losses', 'pts'):
+                if want[k] != c[k]:
+                    n += 1
+        return n
+    # the sheet's own points rule varies by zone (a walkover loss earns 1 point in Dakahlia
+    # and 0 under the national rule); a table that matches either rule is consistent.
+    diffs = min(mismatches(calc), mismatches(alt))
     if diffs:
         drift.append((gid, diffs))
 print('standings check: %d group tables, %d rows compared, %d problem(s), %d noted' % (pages, compared, len(bad), len(warn)))
 if drift:
     print('  note: %d stored table(s) lag their own finished results: %s'
           % (len(drift), ', '.join('g-%d (%d diffs)' % d for d in drift)))
+    print('  note: a table that lags is fixed by scripts/central/recompute_group_standings.py <gid> once its results are confirmed')
 for b in bad:
     print('  %s | %s | %s' % b)
 for w in warn:

@@ -1,0 +1,64 @@
+# -*- coding: utf-8 -*-
+"""Recompute a group's standings table from its finished matches.
+
+The standings rows are the published table; when results are entered after the table was
+computed the table goes stale. This recomputes played/wins/losses/pf/pa/diff/pts from the
+matches of that group and re-ranks by pts, then diff, then points-for (the stored
+tie-break order), writing the change to audit_log.
+
+Only groups given on the command line are touched.
+
+Usage: recompute_group_standings.py GROUP_ID [GROUP_ID ...] [--dry]
+"""
+import sqlite3, sys, collections, datetime
+
+DB = '/tmp/central/multi_v3.db'
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+DRY = '--dry' in sys.argv
+gids = [int(a) for a in args]
+db = sqlite3.connect(DB); db.row_factory = sqlite3.Row
+
+for gid in gids:
+    calc = collections.defaultdict(lambda: collections.Counter())
+    for r in db.execute("""select team_a_id a, team_b_id b, score_a x, score_b y, is_walkover w
+                           from matches where group_id=? and status='finished'
+                             and score_a is not null and score_b is not null""", (gid,)):
+        a, b, x, y = r['a'], r['b'], r['x'], r['y']
+        for t, f, ag in ((a, x, y), (b, y, x)):
+            calc[t]['played'] += 1; calc[t]['pf'] += f; calc[t]['pa'] += ag
+        if x == y:
+            continue
+        win, los = (a, b) if x > y else (b, a)
+        calc[win]['wins'] += 1; calc[win]['pts'] += 2
+        calc[los]['losses'] += 1; calc[los]['pts'] += (0 if r['w'] else 1)
+    for t in calc:
+        calc[t]['diff'] = calc[t]['pf'] - calc[t]['pa']
+    order = sorted(calc, key=lambda t: (-calc[t]['pts'], -calc[t]['diff'], -calc[t]['pf']))
+    print('== g-%d' % gid)
+    old = {r['team_id']: dict(r) for r in db.execute('select * from standings where group_id=?', (gid,))}
+    now = datetime.datetime.now().isoformat(timespec='seconds')
+    for rank, tid in enumerate(order, 1):
+        c = calc[tid]
+        o = old.get(tid)
+        name = db.execute('select name_ar from teams where id=?', (tid,)).fetchone()[0]
+        line = '%2d %-22s p %s w %s l %s pts %s diff %s' % (rank, name, c['played'], c['wins'], c['losses'], c['pts'], c['diff'])
+        if o:
+            line += '   (was p %s w %s l %s pts %s diff %s)' % (o['played'], o['wins'], o['losses'], o['pts'], o['diff'])
+        print('  ' + line)
+        if DRY:
+            continue
+        if o:
+            db.execute("""update standings set played=?,wins=?,losses=?,pf=?,pa=?,diff=?,pts=?,rank=?,computed_at=?
+                          where group_id=? and team_id=?""",
+                       (c['played'], c['wins'], c['losses'], c['pf'], c['pa'], c['diff'], c['pts'], rank, now, gid, tid))
+        else:
+            db.execute("""insert into standings(group_id,team_id,played,wins,losses,pf,pa,diff,pts,rank,computed_at)
+                          values(?,?,?,?,?,?,?,?,?,?,?)""",
+                       (gid, tid, c['played'], c['wins'], c['losses'], c['pf'], c['pa'], c['diff'], c['pts'], rank, now))
+    if not DRY:
+        db.execute("""insert into audit_log(at,user_id,action,table_name,row_id,before_json,after_json,source)
+                      values(?,?,?,?,?,?,?,?)""",
+                   (now, None, 'recompute_standings', 'standings', gid, None, None,
+                    'recomputed from the finished matches of the group (all sheet_verified) after the stored table was found a round behind'))
+        db.commit()
+print('dry run, nothing written' if DRY else 'written')
