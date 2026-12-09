@@ -12,6 +12,7 @@ import builtins
 import io
 import os
 import pathlib
+import sys
 
 _real_open = builtins.open
 LOG = os.environ.get('NOWRITE_LOG', '/tmp/central/writes.log')
@@ -20,7 +21,7 @@ LOG = os.environ.get('NOWRITE_LOG', '/tmp/central/writes.log')
 def _log(path, action):
     try:
         with _real_open(LOG, 'a', encoding='utf8') as f:
-            f.write('%s\t%s\n' % (action, path))
+            f.write('%s\t%s\t%s\n' % (action, os.path.basename(sys.argv[0] or ''), path))
     except Exception:
         pass
 
