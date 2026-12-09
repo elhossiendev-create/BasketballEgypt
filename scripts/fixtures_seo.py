@@ -38,7 +38,7 @@ def parse(lang,slug):
             m=re.search(r'(\d{1,2})/(\d{2})',c[0])
             if m:
                 d,mo=int(m.group(1)),int(m.group(2)); date=(datetime.date(2026 if mo>=8 else 2027,mo,d),c[0])
-        elif len(c)==5 and date and c[1] in ('لم تُلعب بعد','Not played yet'):
+        elif len(c)==5 and date and c[1] in ('لم تُلعب بعد','Not played yet','بدون نتيجة مسجلة','No result recorded'):
             out.append((date,c[0],c[2],c[3],c[4]))
         elif len(c)==4 and date and '<!--SF-->' in s and re.match(r'\d+:\d+',c[3]):
             out.append((date,c[0],c[1],c[2],c[3]))
