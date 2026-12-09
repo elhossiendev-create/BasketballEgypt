@@ -56,7 +56,7 @@ FIBA_NEWS = [
 # (all taken from the FIBA edition page for that season; runner-up only where FIBA states it in words)
 HIST = [
     ('2026', 'Women\'s Basketball League Africa (WBLA)', 'Egypt', '', '', ''),
-    ('2025', 'Women\'s Basketball League Africa (WBLA)', 'Egypt', 'Al Ahly Sporting Club', '', ''),
+    ('2025', 'Women\'s Basketball League Africa (WBLA)', 'Egypt', 'Al Ahly Sporting Club', 'Ferroviario Maputo', ''),
     ('2024', 'Women\'s Basketball League Africa (WBLA)', 'Senegal', 'Ferroviario Maputo', 'Al Ahly Sporting Club', ''),
     ('2023', 'FIBA Africa Women\'s Basketball League', 'Egypt', 'Sporting', '', '208720'),
     ('2022', 'FIBA Africa Champions Cup Women', 'Mozambique', 'Sporting', 'Costa do Sol', '208512'),
