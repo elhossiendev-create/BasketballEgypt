@@ -27,7 +27,28 @@ const EXPR = `(function(){
     }
     if(rec.blocks.length===2) out.push(rec);
   }
-  return JSON.stringify({path:location.pathname, items:out});
+  var bare=[];
+  var all=[].slice.call(document.querySelectorAll('span.sc')).filter(function(x){
+    var b=x.getBoundingClientRect(); return /^\s*\d+\s*[-\u2013]\s*\d+\s*$/.test(x.textContent) && b.width>0;
+  });
+  for(var j=0;j<all.length && bare.length<2;j++){
+    var sc=all[j], par=sc.parentElement;
+    var tls=[].slice.call(par.children).filter(function(el){return el.classList && el.classList.contains('tl');});
+    if(tls.length<2) tls=[].slice.call(par.querySelectorAll('.tl'));
+    if(tls.length<2) continue;
+    var tn=[].slice.call(sc.childNodes).filter(function(n){return n.nodeType===3;})[0];
+    if(!tn) continue;
+    var txt=tn.nodeValue, nums=[], re=/\d+/g, mm;
+    while((mm=re.exec(txt))){var rg=document.createRange();rg.setStart(tn,mm.index);rg.setEnd(tn,mm.index+mm[0].length);var bb=pick(rg.getBoundingClientRect());bb.v=mm[0];nums.push(bb);}
+    if(nums.length<2) continue;
+    var r1=tls[0].getBoundingClientRect(), r2=tls[1].getBoundingClientRect();
+    var d1=function(n){return Math.min(Math.abs(n.r-r1.left),Math.abs(r1.right-n.l));};
+    var d2=function(n){return Math.min(Math.abs(n.r-r2.left),Math.abs(r2.right-n.l));};
+    var n1=nums.slice().sort(function(a,b){return d1(a)-d1(b);})[0];
+    var n2=nums.slice().sort(function(a,b){return d2(a)-d2(b);})[0];
+    bare.push({text:txt, nums:nums.map(function(n){return {v:n.v,l:n.l,r:n.r};}), near1:n1.v, near2:n2.v});
+  }
+  return JSON.stringify({path:location.pathname, items:out, bare:bare});
 })()`;
 async function worker(queue, results) {
   const t = await (await fetch(base + '/json/new?' + encodeURIComponent('about:blank'), { method: 'PUT' })).json();

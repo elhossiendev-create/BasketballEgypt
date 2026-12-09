@@ -65,6 +65,10 @@ if not CARDS_ONLY:
 for name in sorted(os.listdir(ROOT + '/p')):
     if name.startswith('day-') and name.endswith('.html'):
         jobs.append(('cards', 'p/' + name, None))
+import glob
+for pat in ('p/box-*.html', 'p/c-u1*.html', 'p/c-u2*.html', 'p/*super*.html', 'p/wbla-match-*.html'):
+    for f in sorted(glob.glob(os.path.join(ROOT, pat)))[:3]:
+        jobs.append(('sample', os.path.relpath(f, ROOT), None))
 for name in ('p/matches.html', 'en/p/en-match-center.html', 'p/wbla-2026-matches.html'):
     if os.path.exists(ROOT + '/' + name):
         jobs.append(('cards', name, None))
@@ -114,6 +118,7 @@ kind = {j[1]: j[0] for j in jobs}
 measured = 0
 scores = 0
 bad = []
+notes = []
 for r in res:
     page = r['url'].split('/p/', 1)[1] if '/p/' in r['url'] else r['url']
     page = 'p/' + page if not page.startswith('en/') else page
@@ -122,8 +127,19 @@ for r in res:
         continue
     data = json.loads(r['value'])
     items = data.get('items') or []
-    if not items:
-        bad.append((page, 'no score found on the page'))
+    bare = data.get('bare') or []
+    for b in bare:
+        scores += 1
+        if b['near1'] != b['nums'][0]['v'] or b['near2'] != b['nums'][1]['v']:
+            bad.append((page, 'bare score %r puts %s next to team 1 and %s next to team 2 (x %d / %d)'
+                        % (b['text'], b['near1'], b['near2'], b['nums'][0]['l'], b['nums'][1]['l'])))
+    if not items and bare:
+        measured += 1
+        continue
+    if not items and not bare:
+        # a card list can be hidden behind its filter until the visitor picks one, and the
+        # WBLA pages draw their scores in their own markup; neither is a wrong pairing.
+        notes.append(page)
         continue
     measured += 1
     for k, it in enumerate(items):
@@ -139,8 +155,8 @@ for r in res:
             if got != r['expect']:
                 bad.append((page, 'blocks show %s but the database has %s' % (' - '.join(got), ' - '.join(r['expect']))))
 
-print('score order check: %d page(s) measured, %d score(s), %d problem(s), %.0fs'
-      % (measured, scores, len(bad), elapsed))
+print('score order check: %d page(s) measured, %d score(s), %d problem(s), %d page(s) with no .sc score, %.0fs'
+      % (measured, scores, len(bad), len(notes), elapsed))
 for b in bad:
     print('  %s | %s' % b)
 sys.exit(0 if not bad else 1)
