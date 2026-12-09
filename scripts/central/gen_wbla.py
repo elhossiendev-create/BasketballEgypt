@@ -25,6 +25,8 @@ def en_date(d):
 CSS='<style>.wb-h{background:#1B2A41;color:#fff;border-radius:14px;padding:18px 16px;margin:6px 0 14px}.wb-h h1{margin:0 0 6px;font-size:24px;line-height:1.35}.wb-h .sub{color:#FFF4E8;font-size:14px;opacity:.95}.wb-t{width:100%;border-collapse:collapse;font-size:14px}.wb-t th{background:#FFF4E8;color:#1B2A41;border:1px solid #f2d9bf;padding:6px}.wb-t td{border:1px solid #f2d9bf;padding:6px}.wb-g{display:flex;gap:10px;flex-wrap:wrap}.wb-g>div{flex:1 1 240px;border:1px solid #f2d9bf;border-radius:12px;padding:10px 12px;background:#FFF4E8}.wb-g h4{margin:0 0 6px;color:#1B2A41}.wb-note{background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px;color:#1B2A41;font-size:14px}a.wb-a{color:#E8590C;font-weight:700}</style>'
 def team_slug(i): return 'wbla-team-%d.html'%i
 tid_of={t['ar']:t['id'] for t in teams}
+C_AR={t['ar']:TDATA[t['id']]['country_ar'] for t in teams}
+C_EN={t['ar']:TDATA[t['id']]['country_en'] for t in teams}
 # ---------- sources used by the history section ----------
 HIST_URL = 'https://www.fiba.basketball/en/history/177-fiba-africa-womens-basketball-league'
 MEDAL_URL = HIST_URL + '/medalcount'
@@ -161,11 +163,15 @@ HUB_CSS = ('.wb-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:
  '.wb-cg,.wb-cm{grid-column:1!important;grid-row:auto!important}.wb-cg{order:1}.wb-cm{order:2}'
  '.wb-m{flex:0 0 62%}.wb-hint{display:block}.wb-news{grid-template-columns:1fr}}')
 HUB_CARD_CSS = ('<style>'
+ '.wb-grid{grid-template-columns:minmax(0,1fr) 340px}@media(max-width:820px){.wb-grid{grid-template-columns:1fr}}'
  '.wb-m{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;padding:8px 10px}'
  '.wb-mt{order:1;white-space:nowrap}.wb-mg{order:2;margin:0}'
- '.stt td.t .tcn{display:block;font-size:10px;color:#8a6d3b;font-weight:400;line-height:1.15;margin-top:1px}'
+ '.stt td.t .tcn{font-size:9px;color:#8a6d3b;font-weight:400;white-space:normal;word-break:normal}'
+ '.wb-cn{font-size:10px;color:#8a6d3b;font-weight:400;white-space:nowrap}'
  '.wb-mn{order:3;flex:0 0 100%;margin-top:4px}'
  '</style>')
+HUB_CARD_CSS_EN = HUB_CARD_CSS.replace('.wb-grid{grid-template-columns:minmax(0,1fr) 340px}',
+                                      '.wb-grid{grid-template-columns:340px minmax(0,1fr)}')
 CSS = CSS.replace('</style>', HUB_CSS + '.wb-cg{grid-column:2;grid-row:1}.wb-cm{grid-column:1;grid-row:1}</style>')
 CSS_EN = CSS.replace('.wb-cg{grid-column:2;grid-row:1}.wb-cm{grid-column:1;grid-row:1}',
                      '.wb-cg{grid-column:1;grid-row:1}.wb-cm{grid-column:2;grid-row:1}')
@@ -207,14 +213,14 @@ b.append('<div class="wb-cg"><h3>جدول ترتيب المجموعات</h3>')
 for gid,gn,rows in GROUP_TABLES:
     b.append('<div class="wb-stand"><h4>المجموعة %s</h4><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>النقاط</th></tr></thead><tbody>'%LETTER[gid])
     for i,r in enumerate(rows,1):
-        b.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a><span class="tcn">%s</span></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
+        b.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a> <span class="tcn">(%s)</span></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
                  %(i,team_slug(r['id']),E(r['ar']),E(r['car']),r['p'],r['w'],r['l'],r['pts']))
     b.append('</tbody></table></div>')
 b.append('</div>')
 b.append('<div class="wb-cm"><h3>أول ٦ مباريات</h3><div class="wb-mrow">')
 for m in FIRST:
-    b.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · القاهرة</span><span class="wb-mg">المجموعة %s</span><span class="wb-mn">%s <b>×</b> %s</span></a>'
-             %(m['id'],ar_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(m['a']),E(m['b'])))
+    b.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · القاهرة</span><span class="wb-mg">المجموعة %s</span><span class="wb-mn">%s <span class="wb-cn">(%s)</span> <b>×</b> %s <span class="wb-cn">(%s)</span></span></a>'
+             %(m['id'],ar_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(m['a']),E(C_AR.get(m['a'],'')),E(m['b']),E(C_AR.get(m['b'],''))))
 b.append('</div>')
 b.append('<p style="margin:8px 0 0"><a class="wb-a" href="wbla-2026-matches.html">كل مباريات البطولة (١٨) والمواعيد وصفحة لكل مباراة</a></p>')
 b.append('</div></div>')
@@ -268,7 +274,7 @@ b.append('</tbody></table></div>')
 b.append('<p style="font-size:13px;color:#555">المصدر: صفحات فيبا الرسمية لبطولة WBLA 2026 (نظام البطولة وقائمة الفرق الـ١٢).</p></div>')
 BODY_AR=''.join(b)
 
-e=['<div dir="ltr" style="text-align:left">',CSS_EN,HUB_CARD_CSS]
+e=['<div dir="ltr" style="text-align:left">',CSS_EN,HUB_CARD_CSS_EN]
 e.append('<div class="wb-h"><h1>FIBA Women\'s Basketball League Africa 2026 (WBLA)</h1><div class="sub">Cairo, Egypt · 11-20 December 2026 · Al Ahly SC host and 2025 champion · 12 teams</div></div>')
 e.append('<p>The FIBA Women\'s Basketball League Africa 2026 is played in Cairo from 11 to 20 December 2026 with 12 clubs: two automatically qualified teams (the defending champion and the host) and ten teams from the zone qualifiers. Al Ahly SC of Egypt are the host club and the 2025 champions.</p>')
 e.append('<div class="wb-grid">')
@@ -276,14 +282,14 @@ e.append('<div class="wb-cg"><h3>Group standings</h3>')
 for gid,gn,rows in GROUP_TABLES:
     e.append('<div class="wb-stand"><h4>Group %s</h4><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th></tr></thead><tbody>'%LETTER[gid])
     for i,r in enumerate(rows,1):
-        e.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a><span class="tcn">%s</span></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
+        e.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a> <span class="tcn">(%s)</span></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
                  %(i,team_slug(r['id']),E(r['en']),E(r['cen']),r['p'],r['w'],r['l'],r['pts']))
     e.append('</tbody></table></div>')
 e.append('</div>')
 e.append('<div class="wb-cm"><h3>First 6 games</h3><div class="wb-mrow">')
 for m in FIRST:
-    e.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · Cairo</span><span class="wb-mg">Group %s</span><span class="wb-mn">%s <b>vs</b> %s</span></a>'
-             %(m['id'],en_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(EN_NAME.get(m['a'],m['a'])),E(EN_NAME.get(m['b'],m['b']))))
+    e.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · Cairo</span><span class="wb-mg">Group %s</span><span class="wb-mn">%s <span class="wb-cn">(%s)</span> <b>vs</b> %s <span class="wb-cn">(%s)</span></span></a>'
+             %(m['id'],en_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(EN_NAME.get(m['a'],m['a'])),E(C_EN.get(m['a'],'')),E(EN_NAME.get(m['b'],m['b'])),E(C_EN.get(m['b'],''))))
 e.append('</div>')
 e.append('<p style="margin:8px 0 0"><a class="wb-a" href="wbla-2026-matches.html">All 18 tournament games, times and a page per game</a></p>')
 e.append('</div></div>')
