@@ -170,6 +170,7 @@ $RUN2 && python3 $S/central/ld_event_fix.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/fix_c_pages.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_seo.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_hub.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/gen_wbla.py /tmp/gm >&2 || true   # WBLA hub + team pages rebuilt from the DB, so group standings follow results
 # university basketball hub page (documented results only)
 # DISABLED 07/12: builds the university basketball hub page; not approved yet.
 # $RUN2 && python3 $S/central/uni_basketball.py /tmp/gm >&2 || true

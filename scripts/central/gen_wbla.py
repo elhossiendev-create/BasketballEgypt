@@ -136,39 +136,76 @@ for sl, dt in OUR_NEWS:
     te = page_h1(en_path) if has_en else ''
     OURS.append(dict(slug=sl, date=dt, ar=ta, en=te or ta, has_en=has_en))
 
-HUB_CSS = ('.wb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin:10px 0 6px}'
- '.wb-cg,.wb-cm{min-width:0}.wb-gc{border:1px solid #f2d9bf;border-radius:12px;background:#FFF4E8;padding:10px 12px;margin:0 0 10px}'
- '.wb-gc h4{margin:0 0 6px;color:#1B2A41;font-size:16px}.wb-gc ul{margin:0;padding:0 18px 0 0;list-style:disc}'
- '.wb-gc li{margin:2px 0;font-size:14px}.wb-m{display:block;border:1px solid #f2d9bf;border-radius:10px;padding:8px 10px;'
- 'margin:0 0 8px;text-decoration:none;color:#1B2A41;background:#fff}.wb-m:hover{background:#FFF4E8}'
- '.wb-mt{display:block;font-size:12px;color:#8a6d3b}.wb-mn{display:block;font-weight:700;font-size:15px;line-height:1.5}'
- '.wb-mg{display:inline-block;background:#1B2A41;color:#fff;border-radius:6px;padding:0 6px;font-size:12px;margin:2px 0}'
+HUB_CSS = ('.wb-band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 16px}'
+ '.wb-cg{min-width:0;overflow:hidden}.wb-cm{min-width:0}'
+ '.stt{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;line-height:1.3;background:#fff}'
+ '.stt th{background:#1B2A41;color:#fff;padding:3px 2px;font-weight:700;font-size:10px;white-space:nowrap}'
+ '.stt td{border-bottom:1px solid #f2d9bf;padding:2px 3px;text-align:center}'
+ '.stt td.t{text-align:right;font-weight:700;word-break:break-word}.stt td.pt{font-weight:700;color:#E8590C}'
+ '.stt a{color:#1B2A41;text-decoration:none}'
+ '.wb-stand{margin:0}.wb-stand h4{margin:0 0 4px;color:#1B2A41;font-size:13px;font-weight:700}'
+ '.wb-mrow{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x mandatory}'
+ '.wb-hint{display:none;font-size:12px;color:#8a6d3b;margin:0 0 6px}'
+ '.wb-m{flex:1 1 0;min-width:0;scroll-snap-align:start;display:block;border:1px solid #f2d9bf;border-radius:10px;'
+ 'padding:8px 6px;text-decoration:none;color:#1B2A41;background:#fff}.wb-m:hover{background:#FFF4E8}'
+ '.wb-mt{display:block;font-size:11px;color:#8a6d3b;line-height:1.4}'
+ '.wb-mn{display:block;font-weight:700;font-size:13px;line-height:1.45;word-break:break-word}'
+ '.wb-mg{display:inline-block;background:#1B2A41;color:#fff;border-radius:6px;padding:0 5px;font-size:11px;margin:3px 0}'
  '.wb-news{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}'
  '.wb-news a{display:block;border:1px solid #f2d9bf;border-radius:10px;padding:8px 10px;text-decoration:none;color:#1B2A41;font-weight:700;font-size:14px}'
  '.wb-news a:hover{background:#FFF4E8}.wb-nd{display:block;font-size:12px;color:#8a6d3b;font-weight:400;margin-top:3px}'
  '.wb-h4{margin:14px 0 6px;color:#1B2A41;font-size:16px}'
- '@media(max-width:820px){.wb-grid{grid-template-columns:1fr}.wb-cg,.wb-cm{grid-column:1!important;grid-row:auto!important}'
- '.wb-cg{order:1}.wb-cm{order:2}.wb-news{grid-template-columns:1fr}}')
+ '@media(max-width:820px){.wb-band{grid-template-columns:1fr}'
+ '.wb-cg,.wb-cm{grid-column:1!important;grid-row:auto!important}.wb-cg{order:1}.wb-cm{order:2}'
+ '.wb-m{flex:0 0 62%}.wb-hint{display:block}.wb-news{grid-template-columns:1fr}}')
 CSS = CSS.replace('</style>', HUB_CSS + '.wb-cg{grid-column:2;grid-row:1}.wb-cm{grid-column:1;grid-row:1}</style>')
 CSS_EN = CSS.replace('.wb-cg{grid-column:2;grid-row:1}.wb-cm{grid-column:1;grid-row:1}',
                      '.wb-cg{grid-column:1;grid-row:1}.wb-cm{grid-column:2;grid-row:1}')
 CSS_EN = CSS_EN.replace('.wb-gc ul{margin:0;padding:0 18px 0 0;list-style:disc}','.wb-gc ul{margin:0;padding:0 0 0 18px;list-style:disc}')
-FIRST = SCHED[:8]
+
+def group_table(gid):
+    """table from the stored results: win 2 pts, loss 1 pt, then point difference, then points scored"""
+    rows = {}
+    for t in teams:
+        if t['gid'] != gid: continue
+        rows[t['id']] = dict(id=t['id'], ar=t['ar'], en=EN_NAME.get(t['ar'], t['ar']), p=0, w=0, l=0, pf=0, pa=0)
+    for m in db.execute("""select team_a_id a, team_b_id b, score_a sa, score_b sb from matches
+                           where group_id=? and status='finished'
+                             and score_a is not null and score_b is not null""", (gid,)):
+        A, B = rows.get(m['a']), rows.get(m['b'])
+        if not A or not B: continue
+        A['p'] += 1; B['p'] += 1
+        A['pf'] += m['sa']; A['pa'] += m['sb']
+        B['pf'] += m['sb']; B['pa'] += m['sa']
+        if m['sa'] > m['sb']: A['w'] += 1; B['l'] += 1
+        else: B['w'] += 1; A['l'] += 1
+    out = list(rows.values())
+    for r in out:
+        r['pts'] = r['w'] * 2 + r['l']
+        r['diff'] = r['pf'] - r['pa']
+    out.sort(key=lambda r: (-r['pts'], -r['diff'], -r['pf'], r['ar']))
+    return out
+GROUP_TABLES = [(gid, gn, group_table(gid)) for gid, gn in GROUPS]
+
+FIRST = SCHED[:6]
 
 b=['<div dir="rtl" style="text-align:right">',CSS]
 b.append('<div class="wb-h"><h1>بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA)</h1><div class="sub">القاهرة، مصر · ١١ – ٢٠ ديسمبر ٢٠٢٦ · الأهلي المستضيف وحامل لقب 2025 · ١٢ فريق</div></div>')
 b.append('<p>بطولة إفريقيا للأندية لكرة السلة للسيدات (WBLA) تقام في القاهرة من ١١ إلى ٢٠ ديسمبر ٢٠٢٦ بمشاركة ١٢ فريق: فريقان متأهلان تلقائياً (حامل اللقب والمستضيف) وعشرة فرق تأهلت من تصفيات المناطق. الأهلي المصري مستضيف البطولة وحامل لقب 2025.</p>')
-b.append('<div class="wb-grid">')
-b.append('<div class="wb-cg"><h3>المجموعات الثلاث</h3>')
-for gid,gn in GROUPS:
-    b.append('<div class="wb-gc"><h4>المجموعة %s</h4><ul>'%LETTER[gid]+''.join('<li><a class="wb-a" href="%s">%s</a> <small>%s</small></li>'%(team_slug(t['id']),E(t['ar']),E(t['country'])) for t in teams if t['gid']==gid)+'</ul></div>')
+b.append('<h3>جدول ترتيب المجموعات</h3><div class="wb-band">')
+for gid,gn,rows in GROUP_TABLES:
+    b.append('<div class="wb-stand"><h4>المجموعة %s</h4><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>النقاط</th></tr></thead><tbody>'%LETTER[gid])
+    for i,r in enumerate(rows,1):
+        b.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
+                 %(i,team_slug(r['id']),E(r['ar']),r['p'],r['w'],r['l'],r['pts']))
+    b.append('</tbody></table></div>')
 b.append('</div>')
-b.append('<div class="wb-cm"><h3>أول ٨ مباريات</h3>')
+b.append('<h3>أول ٦ مباريات</h3><p class="wb-hint">اسحب الصف يمين وشمال لباقي المباريات</p><div class="wb-mrow">')
 for m in FIRST:
-    b.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · القاهرة</span><span class="wb-mg">المجموعة %s</span><span class="wb-mn">%s <b>×</b> %s</span></a>'
+    b.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s<br>%s · القاهرة</span><span class="wb-mg">%s</span><span class="wb-mn">%s <b>×</b> %s</span></a>'
              %(m['id'],ar_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(m['a']),E(m['b'])))
+b.append('</div>')
 b.append('<p style="margin:2px 0 0"><a class="wb-a" href="wbla-2026-matches.html">كل مباريات البطولة (١٨) والمواعيد وصفحة لكل مباراة</a></p>')
-b.append('</div></div>')
 # news: our own stories first, then FIBA's official feed
 b.append('<h3>أخبار البطولة</h3>')
 b.append('<div class="wb-news">')
@@ -222,17 +259,20 @@ BODY_AR=''.join(b)
 e=['<div dir="ltr" style="text-align:left">',CSS_EN]
 e.append('<div class="wb-h"><h1>FIBA Women\'s Basketball League Africa 2026 (WBLA)</h1><div class="sub">Cairo, Egypt · 11-20 December 2026 · Al Ahly SC host and 2025 champion · 12 teams</div></div>')
 e.append('<p>The FIBA Women\'s Basketball League Africa 2026 is played in Cairo from 11 to 20 December 2026 with 12 clubs: two automatically qualified teams (the defending champion and the host) and ten teams from the zone qualifiers. Al Ahly SC of Egypt are the host club and the 2025 champions.</p>')
-e.append('<div class="wb-grid">')
-e.append('<div class="wb-cg"><h3>The three groups</h3>')
-for gid,gn in GROUPS:
-    e.append('<div class="wb-gc"><h4>Group %s</h4><ul>'%LETTER[gid]+''.join('<li><a class="wb-a" href="%s">%s</a> <small>%s</small></li>'%(team_slug(t['id']),E(EN_NAME.get(t['ar'],t['ar'])),E(EN_COUNTRY.get(t['country'],t['country']))) for t in teams if t['gid']==gid)+'</ul></div>')
+e.append('<h3>Group standings</h3><div class="wb-band">')
+for gid,gn,rows in GROUP_TABLES:
+    e.append('<div class="wb-stand"><h4>Group %s</h4><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th></tr></thead><tbody>'%LETTER[gid])
+    for i,r in enumerate(rows,1):
+        e.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
+                 %(i,team_slug(r['id']),E(r['en']),r['p'],r['w'],r['l'],r['pts']))
+    e.append('</tbody></table></div>')
 e.append('</div>')
-e.append('<div class="wb-cm"><h3>First 8 games</h3>')
+e.append('<h3>First 6 games</h3><p class="wb-hint">Swipe the row for the rest of the games</p><div class="wb-mrow">')
 for m in FIRST:
-    e.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · Cairo</span><span class="wb-mg">Group %s</span><span class="wb-mn">%s <b>vs</b> %s</span></a>'
+    e.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s<br>%s · Cairo</span><span class="wb-mg">%s</span><span class="wb-mn">%s <b>vs</b> %s</span></a>'
              %(m['id'],en_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(EN_NAME.get(m['a'],m['a'])),E(EN_NAME.get(m['b'],m['b']))))
+e.append('</div>')
 e.append('<p style="margin:2px 0 0"><a class="wb-a" href="wbla-2026-matches.html">All 18 tournament games, times and a page per game</a></p>')
-e.append('</div></div>')
 e.append('<h3>Tournament news</h3><div class="wb-news">')
 for it in OURS:
     href = 'en-news-%s.html'%it['slug'] if it['has_en'] else '../p/news-%s.html'%it['slug']
