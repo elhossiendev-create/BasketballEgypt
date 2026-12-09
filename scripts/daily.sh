@@ -207,5 +207,6 @@ if $RUN2; then
 fi
 $RUN2 && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/news_guard.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/player_guard.py /tmp/gm >&2 || true
 $RUN2 && git status --short | wc -l
 $RUN2 && bash $S/subcheck.sh
