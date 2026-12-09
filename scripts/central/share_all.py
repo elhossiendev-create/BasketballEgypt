@@ -17,7 +17,10 @@ def proc(path,url,lang):
         m=re.search(r'<title>(.*?)</title>',s,re.S)
         t=re.sub(r'\s+',' ',m.group(1)).strip() if m else url
         row='<!--SHR-->'+NL.share_row(url,t,lang)
-        if "<div class='post-bottom'" in s:
+        byc=re.search(r'<div class="byc"[^>]*>.*?</div>',s,re.S)
+        if byc:  # card pages: keep the share row inside the article card, after the contact line
+            s=s[:byc.end()]+row+s[byc.end():]
+        elif "<div class='post-bottom'" in s:
             s=s.replace("<div class='post-bottom'",row+"<div class='post-bottom'",1)
         elif '</body>' in s:
             s=s.replace('</body>',row+'</body>',1)
