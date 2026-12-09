@@ -85,8 +85,10 @@ MEDALS = [
     ('Abidjan Basket Club', 0, 1, 0, 7), ('Costa do Sol', 0, 1, 0, 1), ('APR WOMEN BBC', 0, 0, 2, 3),
 ]
 CLUB_AR = {'Al Ahly Sporting Club': 'الأهلي المصري (Al Ahly SC)', 'Ferroviario Maputo': 'فيروفياريو دي مابوتو (Ferroviário de Maputo)',
-           'Clube Desportivo 1\u00b0 de Agosto': 'بريميرو دي أجوستو', 'Sporting': 'سبورتنج الإسكندرية',
-           'Inter Clube': 'إنتر كلوب'}
+           'Clube Desportivo 1\u00b0 de Agosto': 'بريميرو دي أجوستو (Primeiro de Agosto)', 'Sporting': 'سبورتنج الإسكندرية',
+           'Inter Clube': 'إنتر كلوب', 'APR WOMEN BBC': 'نادي الجيش الوطني الرواندي (APR)'}
+CLUB_EN = {'Al Ahly Sporting Club':'Al Ahly SC','Ferroviario Maputo':'Ferroviário de Maputo',
+           'Clube Desportivo 1\u00b0 de Agosto':'Primeiro de Agosto','APR WOMEN BBC':'APR'}
 HOST_AR = {'Egypt': 'مصر', 'Senegal': 'السنغال', 'Mozambique': 'موزمبيق', 'Angola': 'أنجولا',
            'Tunisia': 'تونس', 'Morocco': 'المغرب', "Cote d'Ivoire": 'كوت ديفوار', 'Benin': 'بنين',
            'Kenya': 'كينيا', 'Gabon': 'الجابون', 'Mali': 'مالي'}
@@ -259,7 +261,7 @@ b.append('<ul>'
  '<li>فيبا بتقول إن جائحة كورونا وقّفت البطولة في 2020 و2021، ونسخة 2022 في مابوتو كانت أول نسخة بعد الجائحة.</li>'
  '<li>نسخة 2022 كانت النسخة 26، وكسبها سبورتنج الإسكندرية لأول مرة، وجاء بعده كوستا دو سول وفييروفياريو.</li>'
  '<li>من 2023 الاسم اتغيّر لـ«Women\'s Basketball League Africa (WBLA)»، واستضافت الإسكندرية النسخة، وكسبها سبورتنج للمرة التانية.</li>'
- '<li>نسخة 2024 في داكار بسنغال شارك فيها 12 فريق من 8 دول، وكسب فيروفياريو مابوتو النهائي على الأهلي 81-72.</li>'
+ '<li>نسخة 2024 في داكار بسنغال شارك فيها 12 فريق من 8 دول، وكسب فيروفياريو دي مابوتو (Ferroviário de Maputo) النهائي على الأهلي المصري (Al Ahly SC) 81-72.</li>'
  '<li>نسخة 2025 في القاهرة كسبها الأهلي.</li>'
  '</ul>')
 b.append('<p style="font-size:13px;color:#555">المصادر: <a class="wb-a" href="%s">سجل نسخ البطولة على فيبا</a> · <a class="wb-a" href="%s">جدول الميداليات</a> · <a class="wb-a" href="%s">أرقام نسخ 2022-2024</a>.</p>'%(HIST_URL,MEDAL_URL,RECORDS_URL))
@@ -309,19 +311,19 @@ e.append('<div class="tw"><table class="wb-t"><thead><tr><th>Season</th><th>Comp
 for yr,name,host,win,run,eid in HIST:
     url = '%s/%s'%(HIST_URL,eid) if eid else ''
     yc = '<a class="wb-a" href="%s">%s</a>'%(url,yr) if url else yr
-    e.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,E(name),E(host),E(win),E(run)))
+    e.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,E(name),E(host),E(CLUB_EN.get(win,win)),E(CLUB_EN.get(run,run))))
 e.append('</tbody></table></div>')
 e.append('<h4 class="wb-h4">Most decorated clubs, per FIBA</h4><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Club</th><th>Gold</th><th>Silver</th><th>Bronze</th><th>Played</th></tr></thead><tbody>')
 for i,(c,g,s,br,p) in enumerate(MEDALS,1):
-    e.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td></tr>'%(i,E(c),g,s,br,p))
+    e.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td></tr>'%(i,E(CLUB_EN.get(c,c)),g,s,br,p))
 e.append('</tbody></table></div>')
 e.append('<ul>'
  '<li>The competition has carried several names: African Cup for Women\'s Champion Clubs in 2005-2006, then FIBA Africa Cup for Women\'s Clubs and FIBA Africa Champions Cup for Women, later FIBA Africa Champions Cup Women, up to today\'s Women\'s Basketball League Africa (WBLA). The name in each row above is the one FIBA uses on that season\'s page.</li>'
  '<li>FIBA states that the COVID-19 pandemic stalled the event in 2020 and 2021, and that the 2022 edition in Maputo was the first one after the pandemic.</li>'
- '<li>The 2022 edition was the 26th, and Sporting Alexandria won their first title, with Costa do Sol and Ferroviario de Maputo second and third.</li>'
+ '<li>The 2022 edition was the 26th, and Sporting Alexandria won their first title, with Costa do Sol and Ferroviário de Maputo second and third.</li>'
  '<li>From 2023 the competition was rebranded as the Women\'s Basketball League Africa (WBLA); Alexandria hosted that edition and Sporting won it again.</li>'
- '<li>The 2024 edition in Dakar, Senegal, had 12 teams from 8 countries, and Ferroviario de Maputo beat Al Ahly 81-72 in the final.</li>'
- '<li>The 2025 edition in Cairo was won by Al Ahly.</li>'
+ '<li>The 2024 edition in Dakar, Senegal, had 12 teams from 8 countries, and Ferroviário de Maputo beat Al Ahly SC 81-72 in the final.</li>'
+ '<li>The 2025 edition in Cairo was won by Al Ahly SC.</li>'
  '</ul>')
 e.append('<p style="font-size:13px;color:#555">Sources: <a class="wb-a" href="%s">FIBA editions record</a> · <a class="wb-a" href="%s">medal count</a> · <a class="wb-a" href="%s">records of the 2022-2024 editions</a>.</p>'%(HIST_URL,MEDAL_URL,RECORDS_URL))
 e.append('<h3>Competition system</h3><ul><li>The twelve clubs are divided into three groups of four teams each.</li><li>Each group is played in a single round-robin format.</li><li>The teams ranked 1st and 2nd in each group and the two best 3rd-placed teams on point differential qualify for the quarter-finals.</li><li>The four eliminated teams play classification games for 9th-12th place.</li><li>The four quarter-final winners reach the semi-finals; the four losers play classification games for 5th-8th place.</li><li>The two semi-final winners play the final; the two losers play for 3rd place.</li><li>Ranking: group winners 1st-3rd by wins and point differential, second-placed teams 4th-6th, and the two best third-placed teams 7th-8th.</li></ul>')
