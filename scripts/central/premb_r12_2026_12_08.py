@@ -103,7 +103,7 @@ old_ty = re.search(r'<div class="mc" data-mu="m-4618\.html">.*?(?=<p style="marg
 if old_ty:
     new_ty = ('<div class="mc done" data-mu="m-4618.html"><small>'
               '<a href="m-4618.html">دوري الممتاز ب رجال | الجمعة 4 ديسمبر 2026</a></small>'
-              '<div class="vs">%s <span class="sc" dir="ltr">66 - 56</span> %s</div>'
+              '<div class="vs">%s <span class="sc">66 - 56</span> %s</div>'
               '<small><span class="fin">انتهت</span> | 📍 يُعلن لاحقاً</small></div>'
               % (name_html('الطيران'), name_html('الكهرباء')))
     s = s[:old_ty.start()] + new_ty + s[old_ty.end():]
@@ -113,7 +113,7 @@ if old_ty:
 cards = []
 for a, sa, b, sb in RES:
     cards.append('<div class="mc done"><small>دوري الممتاز ب رجال | الثلاثاء 8 ديسمبر 2026</small>'
-                 '<div class="vs">%s <span class="sc" dir="ltr">%d - %d</span> %s</div>'
+                 '<div class="vs">%s <span class="sc">%d - %d</span> %s</div>'
                  '<small><span class="fin">انتهت</span> | 📍 يُعلن لاحقاً</small></div>'
                  % (name_html(a), sa, sb, name_html(b)))
 for a, b in POST:

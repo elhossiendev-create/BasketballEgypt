@@ -47,7 +47,7 @@ if tm:
 else:
     tlabel = 'يُعلن لاحقاً'
 done = st == 'finished' and sa is not None and sb is not None
-mid_txt = '<span class="sc" style="font-size:22px">%d - %d</span>' % (sa, sb) if done else '<span class="sc" dir="ltr">×</span>'
+mid_txt = '<span class="sc" style="font-size:22px">%d - %d</span>' % (sa, sb) if done else '<span class="sc">×</span>'
 status = '<b>انتهت المباراة</b>' if done else 'لم تُلعب بعد'
 if done:
     w = na if sa > sb else nb

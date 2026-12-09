@@ -188,6 +188,9 @@ if $RUN2; then
   python3 $S/central/normalize_hreflang.py /tmp/gm >&2
   python3 $S/central/normalize_hreflang.py /tmp/gm --check >&2 || { echo "BUILD FAILED: hreflang mismatch (an alternate points at another page)" >&2; exit 1; }
   python3 $S/central/check_scores.py /tmp/gm >&2 || { echo "BUILD FAILED: a match page score or winner disagrees with the database" >&2; exit 1; }
+  # every team's score sits inside its own block: no bidi direction can flip it
+  python3 $S/central/blocks_score_cards.py /tmp/gm >&2
+  python3 $S/central/check_score_blocks.py /tmp/gm >&2 || { echo "BUILD FAILED: a team's score is not inside that team's own block" >&2; exit 1; }
   # standings tables follow the database: rewrite the numbers first, then fail if anything is still off
   python3 $S/central/sync_group_standings.py /tmp/gm >&2
   python3 $S/central/check_standings.py /tmp/gm >&2 || { echo "BUILD FAILED: a standings table disagrees with the database" >&2; exit 1; }

@@ -332,7 +332,7 @@ def render(g, siblings=None):
     if siblings and len(siblings) > 1:
         body.append('<h2>مباريات %s</h2><ul class="fx">' % E(m['st']))
         for sid, sa_, sb_, ssa, ssb in siblings:
-            body.append('<li><a href="box-%d.html">%s × %s</a><span class="sc" dir="ltr">%s – %s</span></li>'
+            body.append('<li><a href="box-%d.html">%s × %s</a><span class="sc">%s – %s</span></li>'
                         % (sid, E(sa_), E(sb_), LRM + str(ssa) + LRM, LRM + str(ssb) + LRM))
         body.append('</ul>')
     if meta_lines:

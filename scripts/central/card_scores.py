@@ -6,7 +6,7 @@ R=sys.argv[1] if len(sys.argv)>1 else '/tmp/gm'
 c=sqlite3.connect('/tmp/central/multi_v3.db')
 sc={str(r[0]):(r[1],r[2]) for r in c.execute("select id,score_a,score_b from matches where status='finished' and score_a is not null and score_b is not null")}
 MU=re.compile(r'data-mu="m-(\d+)\.html"')
-SC=re.compile(r'<span class="sc" dir="ltr">\d+ - \d+</span>')
+SC=re.compile(r'<span class="sc">\d+ - \d+</span>')
 tot=0
 for f in glob.glob(R+'/p/c-*.html'):
     s=open(f,encoding='utf8').read()
@@ -16,7 +16,7 @@ for f in glob.glob(R+'/p/c-*.html'):
         if not t: continue
         mm=SC.search(s,m.end(),m.end()+800)
         if not mm: continue
-        new='<span class="sc" dir="ltr">%d - %d</span>'%t
+        new='<span class="sc">%d - %d</span>'%t
         if mm.group(0)!=new: rep.append((mm.start(),mm.end(),new))
     if not rep: continue
     for a,b,new in reversed(rep): s=s[:a]+new+s[b:]

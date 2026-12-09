@@ -183,7 +183,7 @@ def build_block(c, page, sid):
         inner = ''
         for mid, dd, tm, stt, sa, sb, na, nb, vn in days[d]:
             done = sa is not None and sb is not None
-            sc = '<span class="sc" dir="ltr">%d - %d</span>' % (sa, sb) if done else '<span class="sc" dir="ltr">%s</span>' % time_ar(tm)
+            sc = '<span class="sc">%d - %d</span>' % (sa, sb) if done else '<span class="sc">%s</span>' % time_ar(tm)
             stat = '<span class="fin">انتهت</span>' if done else ('<span class="pst">مؤجلة</span>' if stt == 'postponed' else 'قادمة')
             inner += ('<div class="mc done" data-mu="m-%d.html"><small><a href="m-%d.html">%s | %s</a></small>'
                       '<div class="vs"><span class="tl">%s</span> %s <span class="tl">%s</span></div>'

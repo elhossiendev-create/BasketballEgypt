@@ -95,7 +95,7 @@ def card(label,ds,tm,a,pa,b,pb,venue=None,map_url=None,postponed=False,pref='p/'
         if parts: co='<small class="co">'+' | '.join(parts)+'</small>'
     if score is not None:
         sa,sb,wo=score
-        vs=('%s × %s'%(team(a,pa,pref),team(b,pb,pref))) if sa is None else '%s <span class="sc" dir="ltr">%s - %s</span> %s'%(team(a,pa,pref),sa,sb,team(b,pb,pref))
+        vs=('%s × %s'%(team(a,pa,pref),team(b,pb,pref))) if sa is None else '%s <span class="sc">%s - %s</span> %s'%(team(a,pa,pref),sa,sb,team(b,pb,pref))
         t='<span class="fin">انتهت</span>'+(' <span class="pst">(انسحاب)</span>' if wo else '')+' | '+timetxt(tm if tm else None).replace('الوقت يُعلن لاحقاً','')
         t=t.rstrip(' |')
         return '<div class="mc done"%s><small>%s</small><div class="vs">%s</div>%s<small>%s | 📍 %s</small></div>'%(du,lab,vs,co,t,v)
@@ -121,7 +121,7 @@ def row(label,ds,tm,a,b,venue=None,postponed=False,pref='p/',score=None,mid=None
         if sa is None:
             midc='<span class="mrs fin">%s</span>'%tr('انتهت')
         else:
-            midc='<span class="sc" dir="ltr">%s - %s</span><span class="mrs fin">%s%s</span>'%(sa,sb,tr('انتهت'),tr(' (انسحاب)') if wo else '')
+            midc='<span class="sc">%s - %s</span><span class="mrs fin">%s%s</span>'%(sa,sb,tr('انتهت'),tr(' (انسحاب)') if wo else '')
         return '<div class="mc mcr done"%s%s%s>%s%s<div class="vs mvr">%s<span class="mrm">%s</span>%s</div><small>%s 📍 %s</small></div>'%(du,dc,at,rl,sm0,TA,midc,TB,(tt+' | ') if tm else '',v)
     chip='<span class="mrs live">%s</span>'%tr('مباشرة') if live else ('<span class="mrs p">%s</span>'%tr('ملغاة' if postponed=='x' else 'مؤجلة') if postponed else '<span class="mrs">%s</span>'%tr('بانتظار النتيجة' if (ds and ds < _today_iso()) else 'قادمة'))
     return '<div class="mc mcr"%s%s%s>%s%s<div class="vs mvr">%s<span class="mrm">%s%s</span>%s</div><small>%s | 📍 %s</small></div>'%(du,dc,at,rl,sm0,TA,tt,chip,TB,tt,v)

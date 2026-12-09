@@ -13,7 +13,7 @@ CARD=re.compile(r'<div class="mc(?: done)?" data-mu="m-(\d+)\.html"><small>.*?</
 def done_card(card,mid):
     mi=MINFO[mid]
     out=card.replace('class="mc"','class="mc done"',1)
-    out=out.replace('</span> × <span class="tl">','</span> <span class="sc" dir="ltr">%d - %d</span> <span class="tl">'%(mi['score_a'],mi['score_b']),1)
+    out=out.replace('</span> × <span class="tl">','</span> <span class="sc">%d - %d</span> <span class="tl">'%(mi['score_a'],mi['score_b']),1)
     i=out.rfind('<small>')
     return out[:i]+'<small><span class="fin">انتهت</span> | '+out[i+7:]
 def dlabel(iso):
