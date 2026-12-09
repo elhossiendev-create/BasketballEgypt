@@ -7,7 +7,7 @@ def tr(x): return T_EN.get(x,x) if EN else x
 E=html.escape
 WD=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
 MO={1:'يناير',2:'فبراير',3:'مارس',4:'أبريل',5:'مايو',6:'يونيو',7:'يوليو',8:'أغسطس',9:'سبتمبر',10:'أكتوبر',11:'نوفمبر',12:'ديسمبر'}
-CSS='<style>.mc{border:1px solid #f2d9bf;border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#FFF4E8;font-size:14px}.mc small{display:block;color:#555}.mc .vs{font-weight:800;color:#1B2A41;margin:2px 0}.mc .vs a{color:#1B2A41!important;text-decoration:underline dotted #E8590C;text-underline-offset:2px}.mc.done{background:#fff}.mc .sc{color:#E8590C}.mc .fin{font-weight:700}.mc .pst{color:#B03A2E;font-weight:700}.mc .co{display:block;margin:1px 0 2px;font-size:12px;color:#555}.mc .co a{color:#E8590C!important;font-weight:700;text-decoration:underline!important;text-underline-offset:2px}@media(min-width:701px){.mc{display:inline-block;width:49%;vertical-align:top;margin-inline-end:1%}}</style>'
+CSS='<style>.mc{border:1px solid #f2d9bf;border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#FFF4E8;font-size:14px}.mc small{display:block;color:#555}.mc .vs{font-weight:800;color:#1B2A41;margin:2px 0}.mc .vs a{color:#1B2A41!important;text-decoration:underline dotted #E8590C;text-underline-offset:2px}.mc.done{background:#fff}.mc .sc{color:#E8590C}.mc .tb{display:inline-block;white-space:nowrap}.mc .tb .sv{color:#E8590C;margin-inline-start:6px}.mc .vsm{color:#1B2A41;margin:0 6px}.mc .fin{font-weight:700}.mc .pst{color:#B03A2E;font-weight:700}.mc .co{display:block;margin:1px 0 2px;font-size:12px;color:#555}.mc .co a{color:#E8590C!important;font-weight:700;text-decoration:underline!important;text-underline-offset:2px}@media(min-width:701px){.mc{display:inline-block;width:49%;vertical-align:top;margin-inline-end:1%}}</style>'
 STG={}   # stage_id -> display label (display_ar override or name_ar)
 TNM={}   # tournament_id -> name_ar
 LABSID={}  # banner label -> stage id (for the stage hub link)
@@ -95,7 +95,7 @@ def card(label,ds,tm,a,pa,b,pb,venue=None,map_url=None,postponed=False,pref='p/'
         if parts: co='<small class="co">'+' | '.join(parts)+'</small>'
     if score is not None:
         sa,sb,wo=score
-        vs=('%s × %s'%(team(a,pa,pref),team(b,pb,pref))) if sa is None else '%s <span class="sc">%s - %s</span> %s'%(team(a,pa,pref),sa,sb,team(b,pb,pref))
+        vs=('%s × %s'%(team(a,pa,pref),team(b,pb,pref))) if sa is None else '<span class="tb">%s<b class="sv">%s</b></span><span class="vsm">–</span><span class="tb">%s<b class="sv">%s</b></span>'%(team(a,pa,pref),sa,team(b,pb,pref),sb)
         t='<span class="fin">انتهت</span>'+(' <span class="pst">(انسحاب)</span>' if wo else '')+' | '+timetxt(tm if tm else None).replace('الوقت يُعلن لاحقاً','')
         t=t.rstrip(' |')
         return '<div class="mc done"%s><small>%s</small><div class="vs">%s</div>%s<small>%s | 📍 %s</small></div>'%(du,lab,vs,co,t,v)
