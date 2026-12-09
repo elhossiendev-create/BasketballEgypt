@@ -181,5 +181,10 @@ $RUN2 && python3 $S/central/super_news_hub.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/verified_results_pages.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/super_home_poll.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/ga_add.py >&2 || true
+# social meta must carry each page's own title and description: normalise, then fail the build if anything is left
+if $RUN2; then
+  python3 $S/central/normalize_seo_og.py /tmp/gm >&2
+  python3 $S/central/check_seo_og.py /tmp/gm >&2 || { echo "BUILD FAILED: SEO meta mismatch (og/twitter != page title/description)" >&2; exit 1; }
+fi
 $RUN2 && git status --short | wc -l
 $RUN2 && bash $S/subcheck.sh
