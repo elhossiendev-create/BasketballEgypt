@@ -75,6 +75,11 @@ for st in stages:
     _j=shell.find('<!--SHR-->')
     if _j<0: _j=shell.find("<div class='post-bottom'>")
     tail=shell[_j:]
+    # the share row belongs to the source group page, not to this stage page: drop it and
+    # let share_all.py build one from this page's own title and URL.
+    if tail.startswith('<!--SHR-->'):
+        _k=tail.find('</div>')
+        if _k>0: tail=tail[_k+6:]
     h=re.sub(r'<title>[^<]*</title>','<title>%s</title>'%E(title),h,1)
     h=re.sub(r'(name="description" content=")[^"]*',lambda m:m.group(1)+E(desc),h)
     h=re.sub(r'(property="og:description" content=")[^"]*',lambda m:m.group(1)+E(desc),h)
