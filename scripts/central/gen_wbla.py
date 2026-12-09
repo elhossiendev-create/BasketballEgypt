@@ -230,8 +230,8 @@ b.append('<div class="wb-cg"><h3>جدول ترتيب المجموعات</h3>')
 for gid,gn,rows in GROUP_TABLES:
     b.append('<div class="wb-stand"><h4>المجموعة %s</h4><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>النقاط</th></tr></thead><tbody>'%LETTER[gid])
     for i,r in enumerate(rows,1):
-        b.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a> <span class="tcn">· %s</span></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
-                 %(i,team_slug(r['id']),E(SHORT_AR.get(r['ar'],r['ar'])),E(r['car']),r['p'],r['w'],r['l'],r['pts']))
+        b.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
+                 %(i,team_slug(r['id']),E(SHORT_AR.get(r['ar'],r['ar'])),r['p'],r['w'],r['l'],r['pts']))
     b.append('</tbody></table></div>')
 b.append('</div>')
 b.append('<div class="wb-cm"><h3><a class="wb-h3a" href="wbla-2026-matches.html">المباريات <span class="wb-h3ar">←</span></a></h3><div class="wb-mrow">')
@@ -298,8 +298,8 @@ e.append('<div class="wb-cg"><h3>Group standings</h3>')
 for gid,gn,rows in GROUP_TABLES:
     e.append('<div class="wb-stand"><h4>Group %s</h4><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th></tr></thead><tbody>'%LETTER[gid])
     for i,r in enumerate(rows,1):
-        e.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a> <span class="tcn">· %s</span></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
-                 %(i,team_slug(r['id']),E(r['en']),E(r['cen']),r['p'],r['w'],r['l'],r['pts']))
+        e.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
+                 %(i,team_slug(r['id']),E(r['en']),r['p'],r['w'],r['l'],r['pts']))
     e.append('</tbody></table></div>')
 e.append('</div>')
 e.append('<div class="wb-cm"><h3><a class="wb-h3a" href="wbla-2026-matches.html">Matches <span class="wb-h3ar">→</span></a></h3><div class="wb-mrow">')
