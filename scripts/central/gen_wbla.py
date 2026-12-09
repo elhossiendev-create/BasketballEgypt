@@ -8,9 +8,9 @@ GROUPS=[(g['id'],g['name_ar']) for g in db.execute("select g.id,g.name_ar from g
 LETTER={GROUPS[0][0]:'A',GROUPS[1][0]:'B',GROUPS[2][0]:'C'}
 teams=[]
 for gid,gn in GROUPS:
-    for r in db.execute("""select t.id,t.name_ar,c.name_ar club,c.governorate country from group_teams gt join teams t on t.id=gt.team_id left join clubs c on c.id=t.club_id where gt.group_id=? order by t.name_ar""",(gid,)):
+    for r in db.execute("""select t.id,t.name_ar,c.name_ar club,c.governorate country from group_teams gt join teams t on t.id=gt.team_id left join clubs c on c.id=t.club_id where gt.group_id=? order by gt.rowid""",(gid,)):
         teams.append(dict(id=r['id'],ar=r['name_ar'],club=r['club'] or r['name_ar'],country=r['country'] or '',gid=gid,letter=LETTER[gid]))
-EN_NAME={'الأهلي':'Al Ahly SC','سي إن إس إس':'CNSS','إف بي إيه':'Friends Basketball Association (FBA)','بريفهارتس':'Bravehearts','فيروفياريو مابوتو':'Ferroviario de Maputo','فايربول':'FireBall','كيه بي إيه':'Kenya Ports Authority (KPA)','آر إي جي':'REG','إيه بي آر':'APR','بريميرو دي أجوستو':'Primeiro de Agosto','إف إيه بي':'FAP','إم إف إم كوينز':'MFM Queens'}
+EN_NAME={'الأهلي المصري (Al Ahly SC)':'Al Ahly SC','سي إن إس إس (CNSS)':'CNSS','فريندز باسكت بول أسوسييشن (FBA)':'FBA','بريف هارتس (Bravehearts)':'Bravehearts','فيروفياريو دي مابوتو (Ferroviário de Maputo)':'Ferroviário de Maputo','فاير بول أتلتيك (FireBall Athletic)':'FireBall Athletic','هيئة الموانئ الكينية (KPA)':'KPA','مجموعة رواندا للطاقة (REG)':'REG','نادي الجيش الوطني الرواندي (APR)':'APR','بريميرو دي أجوستو (Primeiro de Agosto)':'Primeiro de Agosto','القوات المسلحة والشرطة (FAP)':'FAP','إم إف إم كوينز (MFM Queens)':'MFM Queens'}
 EN_COUNTRY={'مصر':'Egypt','الكونغو الديمقراطية':'DR Congo','كوت ديفوار':"Cote d'Ivoire",'مالاوي':'Malawi','موزمبيق':'Mozambique','غينيا':'Guinea','كينيا':'Kenya','رواندا':'Rwanda','أنغولا':'Angola','الكاميرون':'Cameroon','نيجيريا':'Nigeria'}
 # country spellings already used on the team pages (same source: FIBA's Meet the Team articles)
 from wbla_team_data import DATA as TDATA
@@ -84,7 +84,7 @@ MEDALS = [
     ('First Bank Basketball Club', 1, 0, 6, 14), ('Sporting', 1, 0, 0, 5), ('Djoliba AC', 1, 0, 0, 4),
     ('Abidjan Basket Club', 0, 1, 0, 7), ('Costa do Sol', 0, 1, 0, 1), ('APR WOMEN BBC', 0, 0, 2, 3),
 ]
-CLUB_AR = {'Al Ahly Sporting Club': 'الأهلي', 'Ferroviario Maputo': 'فيروفياريو مابوتو',
+CLUB_AR = {'Al Ahly Sporting Club': 'الأهلي المصري (Al Ahly SC)', 'Ferroviario Maputo': 'فيروفياريو دي مابوتو (Ferroviário de Maputo)',
            'Clube Desportivo 1\u00b0 de Agosto': 'بريميرو دي أجوستو', 'Sporting': 'سبورتنج الإسكندرية',
            'Inter Clube': 'إنتر كلوب'}
 HOST_AR = {'Egypt': 'مصر', 'Senegal': 'السنغال', 'Mozambique': 'موزمبيق', 'Angola': 'أنجولا',
@@ -203,7 +203,7 @@ def group_table(gid):
     for r in out:
         r['pts'] = r['w'] * 2 + r['l']
         r['diff'] = r['pf'] - r['pa']
-    out.sort(key=lambda r: (-r['pts'], -r['diff'], -r['pf'], r['ar']))
+    out.sort(key=lambda r: (-r['pts'], -r['diff'], -r['pf'], r['id']))
     return out
 GROUP_TABLES = [(gid, gn, group_table(gid)) for gid, gn in GROUPS]
 
@@ -217,13 +217,13 @@ b.append('<div class="wb-cg"><h3>جدول ترتيب المجموعات</h3>')
 for gid,gn,rows in GROUP_TABLES:
     b.append('<div class="wb-stand"><h4>المجموعة %s</h4><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>النقاط</th></tr></thead><tbody>'%LETTER[gid])
     for i,r in enumerate(rows,1):
-        b.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a> <span class="tcn">(%s)</span></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
+        b.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a> <span class="tcn">· %s</span></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
                  %(i,team_slug(r['id']),E(r['ar']),E(r['car']),r['p'],r['w'],r['l'],r['pts']))
     b.append('</tbody></table></div>')
 b.append('</div>')
 b.append('<div class="wb-cm"><h3><a class="wb-h3a" href="wbla-2026-matches.html">المباريات <span class="wb-h3ar">←</span></a></h3><div class="wb-mrow">')
 for m in FIRST:
-    b.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · القاهرة</span><span class="wb-mg">المجموعة %s</span><span class="wb-mn">%s <span class="wb-cn">(%s)</span> <b>×</b> %s <span class="wb-cn">(%s)</span></span></a>'
+    b.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · القاهرة</span><span class="wb-mg">المجموعة %s</span><span class="wb-mn">%s <span class="wb-cn">· %s</span> <b>×</b> %s <span class="wb-cn">· %s</span></span></a>'
              %(m['id'],ar_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(m['a']),E(C_AR.get(m['a'],'')),E(m['b']),E(C_AR.get(m['b'],''))))
 b.append('</div>')
 b.append('</div></div>')
@@ -285,13 +285,13 @@ e.append('<div class="wb-cg"><h3>Group standings</h3>')
 for gid,gn,rows in GROUP_TABLES:
     e.append('<div class="wb-stand"><h4>Group %s</h4><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th></tr></thead><tbody>'%LETTER[gid])
     for i,r in enumerate(rows,1):
-        e.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a> <span class="tcn">(%s)</span></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
+        e.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a> <span class="tcn">· %s</span></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
                  %(i,team_slug(r['id']),E(r['en']),E(r['cen']),r['p'],r['w'],r['l'],r['pts']))
     e.append('</tbody></table></div>')
 e.append('</div>')
 e.append('<div class="wb-cm"><h3><a class="wb-h3a" href="wbla-2026-matches.html">Matches <span class="wb-h3ar">→</span></a></h3><div class="wb-mrow">')
 for m in FIRST:
-    e.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · Cairo</span><span class="wb-mg">Group %s</span><span class="wb-mn">%s <span class="wb-cn">(%s)</span> <b>vs</b> %s <span class="wb-cn">(%s)</span></span></a>'
+    e.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · Cairo</span><span class="wb-mg">Group %s</span><span class="wb-mn">%s <span class="wb-cn">· %s</span> <b>vs</b> %s <span class="wb-cn">· %s</span></span></a>'
              %(m['id'],en_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(EN_NAME.get(m['a'],m['a'])),E(C_EN.get(m['a'],'')),E(EN_NAME.get(m['b'],m['b'])),E(C_EN.get(m['b'],''))))
 e.append('</div>')
 e.append('</div></div>')
@@ -381,14 +381,14 @@ def facts_en(tm,d):
     return '<div class="tw"><table class="wb-t"><tbody>'+''.join('<tr><th style="text-align:left;width:34%%">%s</th><td>%s</td></tr>'%(E(k),E(v)) for k,v in rows)+'</tbody></table></div>'
 for tm in teams:
     sl=team_slug(tm['id']); d=DATA[tm['id']]
-    ar=['<div dir="rtl" style="text-align:right">',CSS,'<div class="wb-h"><h1>%s</h1><div class="sub">%s · المجموعة %s · بطولة إفريقيا للأندية لكرة السلة سيدات 2026</div></div>'%(E(d['en']),E(d['country_ar']),tm['letter'])]
+    ar=['<div dir="rtl" style="text-align:right">',CSS,'<div class="wb-h"><h1>%s</h1><div class="sub">%s · المجموعة %s · بطولة إفريقيا للأندية لكرة السلة سيدات 2026</div></div>'%(E(d['ar']),E(d['country_ar']),tm['letter'])]
     ar.append(facts_ar(tm,d))
     if d['players_ar']:
         ar.append('<h3>لاعبات بارزات حسب فيبا</h3><ul>'+''.join('<li>%s%s</li>'%(E(n),(' — '+E(r)) if r else '') for n,r in d['players_ar'])+'</ul>')
         ar.append('<p style="font-size:13px;color:#555">الأسماء والمراكز زي ما ذكرتها فيبا في مقال Meet the Team. من غير أرقام قمصان.</p>')
     if d['note_ar']: ar.append('<div class="wb-note">%s</div>'%E(d['note_ar']))
     ar.append('<p><a class="wb-a" href="wbla-2026.html">كل البطولة: الفرق والمجموعات وجدول المباريات</a></p></div>')
-    shell(R+'p/z-dk-u20-girls.html',R+'p/'+sl,''.join(ar),'%s | بطولة إفريقيا للأندية لكرة السلة سيدات 2026 | Egy Basketball'%d['en'],'%s (%s) في بطولة إفريقيا للأندية لكرة السلة سيدات 2026 بالقاهرة: البيانات والمدرب واللاعبات البارزات.'%(d['en'],d['ar']),'https://egybasketball.com/p/'+sl,'https://egybasketball.com/en/p/'+sl,'https://egybasketball.com/p/'+sl)
+    shell(R+'p/z-dk-u20-girls.html',R+'p/'+sl,''.join(ar),'%s | بطولة إفريقيا للأندية لكرة السلة سيدات 2026 | Egy Basketball'%d['ar'],'%s في بطولة إفريقيا للأندية لكرة السلة سيدات 2026 بالقاهرة: البيانات والمدرب واللاعبات البارزات.'%(d['ar']),'https://egybasketball.com/p/'+sl,'https://egybasketball.com/en/p/'+sl,'https://egybasketball.com/p/'+sl)
     en2=['<div dir="ltr" style="text-align:left">',CSS,'<div class="wb-h"><h1>%s</h1><div class="sub">%s · Group %s · FIBA Women\'s Basketball League Africa 2026</div></div>'%(E(d['en']),E(d['country_en']),tm['letter'])]
     en2.append(facts_en(tm,d))
     if d['players_en']:
