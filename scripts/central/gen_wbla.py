@@ -99,12 +99,21 @@ def en_day(iso):
     return '%d %s %d' % (int(d), months[int(m) - 1], int(y))
 
 def page_h1(path):
+    """headline shown on the page: its h1, or the <title> when the page has no h1"""
     try:
         h = open(path, encoding='utf-8').read()
-        m = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S)
-        return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', m.group(1)))).strip() if m else ''
     except Exception:
         return ''
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S)
+    if m:
+        t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', m.group(1)))).strip()
+        if t: return t
+    m = re.search(r'<title>(.*?)</title>', h, re.S)
+    if not m: return ''
+    t = html.unescape(m.group(1)).strip()
+    for suf in (' | Egy Basketball', '| Egy Basketball'):
+        if t.endswith(suf): t = t[:-len(suf)].strip()
+    return t
 
 # our own published WBLA stories, newest first
 OUR_NEWS = []
