@@ -112,6 +112,18 @@ CLUB_EN = {'Al Ahly Sporting Club':'Al Ahly SC','Ferroviario Maputo':'Ferroviár
            'Grupo Desportivo':'Desportivo de Maputo','First Bank Basketball Club':'First Bank',
            'Costa do Sol':'Costa do Sol','KPA':'KPA','Inter Clube':'Interclube','Sporting':'Sporting Alexandria',
            'Academica de Maputo':'Académica de Maputo','Liga Muçulmana':'Liga Muçulmana','Djoliba AC':'Djoliba AC'}
+CLUB_HREF_AR = {'الأهلي المصري (Al Ahly SC)':'wbla-team-615.html',
+  'فيروفياريو دي مابوتو (Ferroviário de Maputo)':'wbla-team-619.html',
+  'بريميرو دي أجوستو (Primeiro de Agosto)':'wbla-team-624.html',
+  'هيئة الموانئ الكينية (KPA)':'wbla-team-621.html',
+  'سبورتنج الإسكندرية (Sporting Alexandria)':'club-c33.html'}
+CLUB_HREF_EN = {'Al Ahly SC':'wbla-team-615.html','Ferroviário de Maputo':'wbla-team-619.html',
+  'Primeiro de Agosto':'wbla-team-624.html','KPA':'wbla-team-621.html','Sporting Alexandria':'club-alex-sporting.html'}
+def club_cell_en(c):
+    if not c: return ''
+    lab = CLUB_EN.get(c, c)
+    h = CLUB_HREF_EN.get(lab)
+    return ('<a class="wb-a" href="%s">%s</a>'%(h,E(lab))) if h else E(lab)
 HOST_AR = {'Egypt': 'مصر', 'Senegal': 'السنغال', 'Mozambique': 'موزمبيق', 'Angola': 'أنجولا',
            'Tunisia': 'تونس', 'Morocco': 'المغرب', "Cote d'Ivoire": 'كوت ديفوار', 'Benin': 'بنين',
            'Kenya': 'كينيا', 'Gabon': 'الجابون', 'Mali': 'مالي', 'Nigeria': 'نيجيريا'}
@@ -266,7 +278,9 @@ b.append('</div>')
 b.append('<h3>تاريخ البطولة</h3>')
 def club_cell(c):
     if not c: return ''
-    return E(CLUB_AR[c]) if c in CLUB_AR else '<span dir="ltr">%s</span>' % E(c)
+    if c not in CLUB_AR: return '<span dir="ltr">%s</span>' % E(c)
+    lab = CLUB_AR[c]; h = CLUB_HREF_AR.get(lab)
+    return ('<a class="wb-a" href="%s">%s</a>'%(h,E(lab))) if h else E(lab)
 b.append('<div class="tw"><table class="wb-t"><thead><tr><th>الموسم</th><th>اسم البطولة وقتها</th><th>المستضيف</th><th>البطل</th><th>الوصيف</th></tr></thead><tbody>')
 for yr,name,host,win,run,eid in HIST:
     nm = '<span dir="ltr">%s</span>'%E(name) if not name.startswith('Women') else E(name)
@@ -276,7 +290,7 @@ for yr,name,host,win,run,eid in HIST:
 b.append('</tbody></table></div>')
 b.append('<h4 class="wb-h4">أكثر الأندية تتويجًا حسب فيبا</h4><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th><th>ذهبية</th><th>فضية</th><th>برونزية</th><th>مشاركات</th></tr></thead><tbody>')
 for i,(c,g,s,br,p) in enumerate(MEDALS,1):
-    cn = E(CLUB_AR[c]) if c in CLUB_AR else '<span dir="ltr">%s</span>'%E(c)
+    cn = club_cell(c)
     b.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td></tr>'%(i,cn,g,s,br,p))
 b.append('</tbody></table></div>')
 b.append('<ul>'
@@ -334,11 +348,11 @@ e.append('<div class="tw"><table class="wb-t"><thead><tr><th>Season</th><th>Comp
 for yr,name,host,win,run,eid in HIST:
     url = '%s/%s'%(HIST_URL,eid) if eid else ''
     yc = '<a class="wb-a" href="%s">%s</a>'%(url,yr) if url else yr
-    e.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,E(name),E(host),E(CLUB_EN.get(win,win)),E(CLUB_EN.get(run,run))))
+    e.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,E(name),E(host),club_cell_en(win),club_cell_en(run)))
 e.append('</tbody></table></div>')
 e.append('<h4 class="wb-h4">Most decorated clubs, per FIBA</h4><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Club</th><th>Gold</th><th>Silver</th><th>Bronze</th><th>Played</th></tr></thead><tbody>')
 for i,(c,g,s,br,p) in enumerate(MEDALS,1):
-    e.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td></tr>'%(i,E(CLUB_EN.get(c,c)),g,s,br,p))
+    e.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td></tr>'%(i,club_cell_en(c),g,s,br,p))
 e.append('</tbody></table></div>')
 e.append('<ul>'
  '<li>The competition has carried several names: African Cup for Women\'s Champion Clubs in 2005-2006, then FIBA Africa Cup for Women\'s Clubs and FIBA Africa Champions Cup for Women, later FIBA Africa Champions Cup Women, up to today\'s Women\'s Basketball League Africa (WBLA). The name in each row above is the one FIBA uses on that season\'s page.</li>'
