@@ -168,7 +168,7 @@ for it in OURS:
 b.append('</div>')
 b.append('<h4 class="wb-h4">أخبار فيبا الرسمية</h4><div class="wb-news">')
 for dt,ti,sl in FIBA_NEWS:
-    b.append('<a href="%s%s" target="_blank" rel="noopener"><span class="wb-nt">%s</span><span class="wb-nd">%s · فيبا</span></a>'%(FIBA_NEWS_BASE,sl,E(ti),ar_day(dt)))
+    b.append('<a href="%s%s" target="_blank" rel="noopener"><bdi class="wb-nt">%s</bdi><span class="wb-nd">%s · فيبا</span></a>'%(FIBA_NEWS_BASE,sl,E(ti),ar_day(dt)))
 b.append('</div>')
 # tournament history
 b.append('<h3>تاريخ البطولة</h3>')
