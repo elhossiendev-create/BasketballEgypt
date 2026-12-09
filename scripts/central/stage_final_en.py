@@ -39,7 +39,7 @@ def rows_html(bp):
                 '<td style="padding:7px 6px;border-top:1px solid #f2d9bf">%s</td></tr>') % (ds, t, a, b, sc)
     return out
 blk = ('<!--FINALSTAGEEN--><h2 id="st-final">Cairo region finals: placement matches</h2>'
- '<p>These are placement matches, not the title match. Source: the Cairo region finals poster. '
+ '<p>These are placement matches, not the title match. Source: the Cairo region finals table. '
  'The third-place result is from Cairo Basketball\'s official Facebook page (7 December 2026). '
  'The title match result is not published here until it is confirmed. '
  '<a href="../../p/s-cairo-u14g.html">Standings for places 1-4 and 5-8 (Arabic)</a>.</p>'
