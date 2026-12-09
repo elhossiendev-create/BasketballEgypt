@@ -11,6 +11,12 @@ for gid,gn in GROUPS:
     for r in db.execute("""select t.id,t.name_ar,c.name_ar club,c.governorate country from group_teams gt join teams t on t.id=gt.team_id left join clubs c on c.id=t.club_id where gt.group_id=? order by gt.rowid""",(gid,)):
         teams.append(dict(id=r['id'],ar=r['name_ar'],club=r['club'] or r['name_ar'],country=r['country'] or '',gid=gid,letter=LETTER[gid]))
 EN_NAME={'الأهلي المصري (Al Ahly SC)':'Al Ahly SC','سي إن إس إس (CNSS)':'CNSS','فريندز باسكت بول أسوسييشن (FBA)':'FBA','بريف هارتس (Bravehearts)':'Bravehearts','فيروفياريو دي مابوتو (Ferroviário de Maputo)':'Ferroviário de Maputo','فاير بول أتلتيك (FireBall Athletic)':'FireBall Athletic','هيئة الموانئ الكينية (KPA)':'KPA','مجموعة رواندا للطاقة (REG)':'REG','نادي الجيش الوطني الرواندي (APR)':'APR','بريميرو دي أجوستو (Primeiro de Agosto)':'Primeiro de Agosto','القوات المسلحة والشرطة (FAP)':'FAP','إم إف إم كوينز (MFM Queens)':'MFM Queens'}
+SHORT_AR={'الأهلي المصري (Al Ahly SC)':'الأهلي (Al Ahly SC)','سي إن إس إس (CNSS)':'سي إن إس إس (CNSS)',
+'فريندز باسكت بول أسوسييشن (FBA)':'فريندز (FBA)','بريف هارتس (Bravehearts)':'بريف هارتس (Bravehearts)',
+'فيروفياريو دي مابوتو (Ferroviário de Maputo)':'فيروفياريو (Ferroviário)','فاير بول أتلتيك (FireBall Athletic)':'فاير بول (FireBall)',
+'هيئة الموانئ الكينية (KPA)':'الموانئ الكينية (KPA)','مجموعة رواندا للطاقة (REG)':'رواندا للطاقة (REG)',
+'نادي الجيش الوطني الرواندي (APR)':'الجيش الرواندي (APR)','بريميرو دي أجوستو (Primeiro de Agosto)':'بريميرو (Primeiro)',
+'القوات المسلحة والشرطة (FAP)':'القوات المسلحة (FAP)','إم إف إم كوينز (MFM Queens)':'إم إف إم كوينز (MFM)'}
 EN_COUNTRY={'مصر':'Egypt','الكونغو الديمقراطية':'DR Congo','كوت ديفوار':"Cote d'Ivoire",'مالاوي':'Malawi','موزمبيق':'Mozambique','غينيا':'Guinea','كينيا':'Kenya','رواندا':'Rwanda','أنغولا':'Angola','الكاميرون':'Cameroon','نيجيريا':'Nigeria'}
 # country spellings already used on the team pages (same source: FIBA's Meet the Team articles)
 from wbla_team_data import DATA as TDATA
@@ -55,28 +61,28 @@ FIBA_NEWS = [
 # every edition FIBA lists, with the competition's own name that season, host and winner
 # (all taken from the FIBA edition page for that season; runner-up only where FIBA states it in words)
 HIST = [
-    ('2026', 'Women\'s Basketball League Africa (WBLA)', 'Egypt', '', '', ''),
-    ('2025', 'Women\'s Basketball League Africa (WBLA)', 'Egypt', 'Al Ahly Sporting Club', 'Ferroviario Maputo', ''),
-    ('2024', 'Women\'s Basketball League Africa (WBLA)', 'Senegal', 'Ferroviario Maputo', 'Al Ahly Sporting Club', ''),
-    ('2023', 'FIBA Africa Women\'s Basketball League', 'Egypt', 'Sporting', '', '208720'),
+    ('2026', "Women's Basketball League Africa (WBLA)", 'Egypt', '', '', ''),
+    ('2025', "Women's Basketball League Africa (WBLA)", 'Egypt', 'Al Ahly Sporting Club', 'Ferroviario Maputo', ''),
+    ('2024', "Women's Basketball League Africa (WBLA)", 'Senegal', 'Ferroviario Maputo', 'Al Ahly Sporting Club', ''),
+    ('2023', "FIBA Africa Women's Basketball League", 'Egypt', 'Sporting', 'KPA', '208720'),
     ('2022', 'FIBA Africa Champions Cup Women', 'Mozambique', 'Sporting', 'Costa do Sol', '208512'),
     ('2021', 'FIBA Africa Champions Cup Women', '', '', '', '208373'),
-    ('2019', 'FIBA Africa Champions Cup Women', 'Egypt', 'Ferroviario Maputo', '', '208165'),
-    ('2018', 'FIBA Africa Women\'s Champions Cup', 'Mozambique', 'Ferroviario Maputo', '', '208069'),
-    ('2017', 'FIBA Africa Champions Cup for Women', 'Angola', 'Clube Desportivo 1\u00b0 de Agosto', '', '10966'),
-    ('2016', 'FIBA Africa Champions Cup for Women', '', 'Inter Clube', '', '10178'),
-    ('2015', 'FIBA Africa Champions Cup for Women', 'Angola', 'Clube Desportivo 1\u00b0 de Agosto', '', '9705'),
-    ('2014', 'FIBA Africa Cup for Women\'s Clubs', 'Tunisia', 'Inter Clube', '', '9009'),
-    ('2013', 'FIBA Africa Cup for Women\'s Clubs', 'Morocco', 'Inter Clube', '', '7747'),
-    ('2012', 'FIBA Africa Champions Cup for Women', "Cote d'Ivoire", '', '', '7100'),
-    ('2011', 'FIBA Africa Champions Cup for Women', '', '', '', '6678'),
-    ('2010', 'FIBA Africa Champions Cup for Women', 'Tunisia', '', '', '6264'),
-    ('2009', 'FIBA Africa Champions Cup for Women', 'Benin', 'First Bank Basketball Club', '', '5608'),
-    ('2008', 'FIBA Africa Cup for Women\'s Clubs', 'Kenya', 'Grupo Desportivo', '', '3337'),
-    ('2007', 'FIBA Africa Cup for Women\'s Clubs', '', 'Grupo Desportivo', '', '3312'),
-    ('2006', 'African Cup for Women\'s Champion Clubs', 'Gabon', 'Clube Desportivo 1\u00b0 de Agosto', '', '4124'),
-    ('2005', 'African Cup for Women\'s Champion Clubs', 'Mali', 'Djoliba AC', '', '2935'),
-    ('1993', 'African Cup for Women\'s Champion Clubs', '', '', '', '2574'),
+    ('2019', 'FIBA Africa Champions Cup Women', 'Egypt', 'Ferroviario Maputo', 'Inter Clube', '208165'),
+    ('2018', "FIBA Africa Women's Champions Cup", 'Mozambique', 'Ferroviario Maputo', 'Inter Clube', '208069'),
+    ('2017', 'FIBA Africa Champions Cup for Women', 'Angola', 'Clube Desportivo 1° de Agosto', 'Ferroviario Maputo', '10966'),
+    ('2016', 'FIBA Africa Champions Cup for Women', '', 'Inter Clube', 'Ferroviario Maputo', '10178'),
+    ('2015', 'FIBA Africa Champions Cup for Women', 'Angola', 'Clube Desportivo 1° de Agosto', 'Inter Clube', '9705'),
+    ('2014', "FIBA Africa Cup for Women's Clubs", 'Tunisia', 'Inter Clube', 'Clube Desportivo 1° de Agosto', '9009'),
+    ('2013', "FIBA Africa Cup for Women's Clubs", 'Morocco', 'Inter Clube', 'Clube Desportivo 1° de Agosto', '7747'),
+    ('2012', 'FIBA Africa Champions Cup for Women', "Cote d'Ivoire", '', 'Inter Clube', '7100'),
+    ('2011', 'FIBA Africa Champions Cup for Women', '', '', 'First Bank Basketball Club', '6678'),
+    ('2010', 'FIBA Africa Champions Cup for Women', 'Tunisia', '', 'Desportivo de Maputo', '6264'),
+    ('2009', 'FIBA Africa Champions Cup for Women', 'Benin', 'First Bank Basketball Club', 'Abidjan Basket Club', '5608'),
+    ('2008', "FIBA Africa Cup for Women's Clubs", 'Kenya', 'Grupo Desportivo', 'Clube Desportivo 1° de Agosto', '3337'),
+    ('2007', "FIBA Africa Cup for Women's Clubs", '', 'Grupo Desportivo', 'Clube Desportivo 1° de Agosto', '3312'),
+    ('2006', "African Cup for Women's Champion Clubs", 'Gabon', 'Clube Desportivo 1° de Agosto', 'Ferroviario Maputo', '4124'),
+    ('2005', "African Cup for Women's Champion Clubs", 'Mali', 'Djoliba AC', 'Clube Desportivo 1° de Agosto', '2935'),
+    ('1993', "African Cup for Women's Champion Clubs", '', '', '', '2574'),
 ]
 MEDALS = [
     ('Clube Desportivo 1\u00b0 de Agosto', 3, 5, 0, 10), ('Ferroviario Maputo', 3, 4, 3, 11),
@@ -86,9 +92,14 @@ MEDALS = [
 ]
 CLUB_AR = {'Al Ahly Sporting Club': 'الأهلي المصري (Al Ahly SC)', 'Ferroviario Maputo': 'فيروفياريو دي مابوتو (Ferroviário de Maputo)',
            'Clube Desportivo 1\u00b0 de Agosto': 'بريميرو دي أجوستو (Primeiro de Agosto)', 'Sporting': 'سبورتنج الإسكندرية',
-           'Inter Clube': 'إنتر كلوب', 'APR WOMEN BBC': 'نادي الجيش الوطني الرواندي (APR)'}
+           'Inter Clube': 'إنتر كلوب', 'APR WOMEN BBC': 'نادي الجيش الوطني الرواندي (APR)',
+           'Abidjan Basket Club': 'أبيدجان باسكت كلوب', 'Desportivo de Maputo': 'ديسبورتيفو دي مابوتو',
+           'First Bank Basketball Club': 'فيرست بانك', 'Costa do Sol': 'كوستا دو سول',
+           'KPA': 'هيئة الموانئ الكينية (KPA)'}
 CLUB_EN = {'Al Ahly Sporting Club':'Al Ahly SC','Ferroviario Maputo':'Ferroviário de Maputo',
-           'Clube Desportivo 1\u00b0 de Agosto':'Primeiro de Agosto','APR WOMEN BBC':'APR'}
+           'Clube Desportivo 1\u00b0 de Agosto':'Primeiro de Agosto','APR WOMEN BBC':'APR',
+           'Abidjan Basket Club':'Abidjan Basket Club','Desportivo de Maputo':'Desportivo de Maputo',
+           'First Bank Basketball Club':'First Bank Basketball Club','Costa do Sol':'Costa do Sol','KPA':'KPA'}
 HOST_AR = {'Egypt': 'مصر', 'Senegal': 'السنغال', 'Mozambique': 'موزمبيق', 'Angola': 'أنجولا',
            'Tunisia': 'تونس', 'Morocco': 'المغرب', "Cote d'Ivoire": 'كوت ديفوار', 'Benin': 'بنين',
            'Kenya': 'كينيا', 'Gabon': 'الجابون', 'Mali': 'مالي'}
@@ -220,7 +231,7 @@ for gid,gn,rows in GROUP_TABLES:
     b.append('<div class="wb-stand"><h4>المجموعة %s</h4><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>النقاط</th></tr></thead><tbody>'%LETTER[gid])
     for i,r in enumerate(rows,1):
         b.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a> <span class="tcn">· %s</span></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
-                 %(i,team_slug(r['id']),E(r['ar']),E(r['car']),r['p'],r['w'],r['l'],r['pts']))
+                 %(i,team_slug(r['id']),E(SHORT_AR.get(r['ar'],r['ar'])),E(r['car']),r['p'],r['w'],r['l'],r['pts']))
     b.append('</tbody></table></div>')
 b.append('</div>')
 b.append('<div class="wb-cm"><h3><a class="wb-h3a" href="wbla-2026-matches.html">المباريات <span class="wb-h3ar">←</span></a></h3><div class="wb-mrow">')
