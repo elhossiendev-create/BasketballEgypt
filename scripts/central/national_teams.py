@@ -14,8 +14,10 @@ NAT = [r[0] for r in db.execute("""select distinct cl.id from clubs cl join team
       join tournament_teams tt on tt.team_id=t.id join tournaments tn on tn.id=tt.tournament_id
       where cl.region_id is null and tn.region_id=16 order by cl.id""")]
 names = {r[0]: r[1] for r in db.execute('select id,name_ar from clubs')}
-subprocess.run([sys.executable, ROOT + '/scripts/central/club_pages_all.py', ROOT,
-                '--ids', ','.join(map(str, NAT))], check=True, capture_output=True)
+need = [i for i in NAT if not os.path.exists(ROOT + '/p/club-c%d.html' % i)]
+if need:
+    subprocess.run([sys.executable, ROOT + '/scripts/central/club_pages_all.py', ROOT,
+                    '--ids', ','.join(map(str, need))], check=False, capture_output=True)
 E = html.escape
 for cid in NAT:
     f = ROOT + '/p/club-c%d.html' % cid
