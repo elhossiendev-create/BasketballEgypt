@@ -8,7 +8,7 @@ r=c.execute("select id from stages where tournament_id=? and name_ar='نهائي
 S=r[0] if r else c.execute("insert into stages(tournament_id,name_ar,ordinal,has_standings,stage_type) values(?,?,6,0,'league')",(T,'نهائي السوبر')).lastrowid
 Z,H,G,W,A,P,SH,TL=26,11,6,32,1,25,16,31
 low='الترتيب من الخامس إلى الثامن';top='الترتيب من الأول إلى الرابع'
-src='المصدر: بوستر نهائيات منطقة القاهرة (نهائي دوري السوبر)، '
+src='المصدر: جدول نهائيات منطقة القاهرة (نهائي دوري السوبر)، '
 D=[('2026-12-02',[(Z,H,'14:00',low),(G,W,'16:00',low),(A,P,'18:00',top),(SH,TL,'20:00',top)]),
 ('2026-12-04',[(Z,W,'14:00',low),(H,G,'16:00',low),(A,TL,'18:00',top),(P,SH,'20:00',top)]),
 ('2026-12-06',[(W,H,'14:00',low),(Z,G,'16:00',low),(TL,P,'18:00',top),(A,SH,'20:00',top)])]

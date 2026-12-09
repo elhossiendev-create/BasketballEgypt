@@ -3,7 +3,7 @@
 import sqlite3
 db=sqlite3.connect('/tmp/central/multi_v3.db')
 T=10; SN='الدور النهائي - الدورة المجمعة الأولى'
-NOTE='المصدر: بوستر منطقة الإسكندرية لكرة السلة - جدول مباريات الدور النهائي تحت 18 سنة، الدورة المجمعة الأولى'
+NOTE='المصدر: جداول اتحاد كرة السلة – منطقة الإسكندرية، الدور النهائي تحت 18 سنة، الدورة المجمعة الأولى'
 r=db.execute("select id from stages where tournament_id=? and name_ar=?",(T,SN)).fetchone()
 if not r:
     o=db.execute("select max(ordinal) from stages where tournament_id=?",(T,)).fetchone()[0]+1
@@ -23,7 +23,7 @@ def venue(n):
         k='الإسكندرية|'+n
         pl=db.execute("select id from venue_places where key=?",(k,)).fetchone()
         if not pl:
-            db.execute("insert into venue_places(key,name_ar,gov,kind,location_source,notes,updated_at,loc_status) values(?,?,'الإسكندرية','venue',?,?,datetime('now'),'unverified')",(k,n,'بوستر منطقة الإسكندرية لكرة السلة (2/12/2026): اسم القاعة فقط','أضيف من بوستر الدور النهائي تحت 18؛ لا يوجد رابط خريطة موثق'))
+            db.execute("insert into venue_places(key,name_ar,gov,kind,location_source,notes,updated_at,loc_status) values(?,?,'الإسكندرية','venue',?,?,datetime('now'),'unverified')",(k,n,'جداول اتحاد كرة السلة – منطقة الإسكندرية (2/12/2026): اسم القاعة فقط','أضيف من جدول الدور النهائي تحت 18؛ لا يوجد رابط خريطة موثق'))
             pl=db.execute("select max(id) from venue_places").fetchone()
         db.execute("insert into venue_alias(alias,place_id,venue_id,source) values(?,?,?,'DB venues')",(n,pl[0],vid))
     return vid

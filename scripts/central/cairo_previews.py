@@ -154,6 +154,6 @@ for m in rows:
     else:
         desc=('%s أمام %s: %s'%(a,b,dt(d)))+(' الساعة %s'%tm(m['match_time']) if m['match_time'] else '')+((' على '+m['vn']) if m['vn'] else '')+'.'
     c.execute("insert or replace into news(slug,title_ar,summary_ar,body_html,image,published_on,source_note,status) values(?,?,?,?,null,?,?,'published')",
-      ('preview-%d'%m['id'],t,desc,B+R,d,('مواعيد منطقة %s حسب بوسترات وجداول اتحاد كرة السلة، والسجل من نتائج الموسم على الموقع.'%m['rn'])))
+      ('preview-%d'%m['id'],t,desc,B+R,d,('جداول اتحاد كرة السلة – منطقة %s'%m['rn'])))
     n+=1
 c.commit();print('articles',n)

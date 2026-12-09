@@ -9,7 +9,7 @@ db=sqlite3.connect('/tmp/central/multi_v3.db')
 rows=db.execute("""select m.id,m.match_date,m.match_time,m.team_a_id,ta.name_ar,m.team_b_id,tb.name_ar,v.name_ar,s.name_ar,m.score_a,m.score_b from matches m join stages s on s.id=m.stage_id join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id left join venues v on v.id=m.venue_id where m.tournament_id=10 and s.name_ar like 'الدور النهائي%' order by m.match_date,m.match_time""").fetchall()
 slug={r[0]:r[1] for r in db.execute("select id,slug from teams")}
 def build(ar):
-    out='<!--A18F--><div class="nw"><h2 style="color:#1B2A41;margin:8px 0">%s</h2><p style="color:#666;font-size:13px">%s</p>'%('تحت 18 ناشئين: الدور النهائي - الدورة المجمعة الأولى','المصدر: بوستر منطقة الإسكندرية لكرة السلة. مواعيد فقط.')
+    out='<!--A18F--><div class="nw"><h2 style="color:#1B2A41;margin:8px 0">%s</h2><p style="color:#666;font-size:13px">%s</p>'%('تحت 18 ناشئين: الدور النهائي - الدورة المجمعة الأولى','المصدر: جداول اتحاد كرة السلة – منطقة الإسكندرية. مواعيد فقط.')
     for mid,d,t,ia,na,ib,nb,vn,sn,sa,sb in rows:
         out+=MC.card(sn,d,t,na,TL.get(ROOT,10,ia,slug.get(ia)),nb,TL.get(ROOT,10,ib,slug.get(ib)),vn,None,False,pref='',score=None if sa is None else (sa,sb,False),mid=mid,tids=(ia,ib))
     return out+'</div><!--/A18F-->'

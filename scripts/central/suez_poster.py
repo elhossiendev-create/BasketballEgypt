@@ -15,5 +15,5 @@ for tid,a,b,t,no in [(103,'غزل السويس','ترسانة السويس ال�
     else:
         c.execute("insert into stages(tournament_id,name_ar,ordinal,has_standings,stage_type) values(?,?,0,0,'league')",(tid,'مباراة افتتاحية'));sid=c.lastrowid
     if not c.execute("select 1 from matches where tournament_id=? and match_no=?",(tid,no)).fetchone():
-        c.execute("insert into matches(tournament_id,stage_id,match_date,match_time,venue_id,team_a_id,team_b_id,status,round_no,match_no,notes) values(?,?,?,?,?,?,?,'scheduled',0,?,?)",(tid,sid,'2026-09-16',t,V,tm(tid,a),tm(tid,b),no,'المصدر: بوستر منطقة السويس والإسماعيلية (مباراة افتتاحية، خارج جدول الدوري)'))
+        c.execute("insert into matches(tournament_id,stage_id,match_date,match_time,venue_id,team_a_id,team_b_id,status,round_no,match_no,notes) values(?,?,?,?,?,?,?,'scheduled',0,?,?)",(tid,sid,'2026-09-16',t,V,tm(tid,a),tm(tid,b),no,'المصدر: جداول اتحاد كرة السلة – منطقة السويس والإسماعيلية (مباراة افتتاحية، خارج جدول الدوري)'))
 db.commit();print('ok')

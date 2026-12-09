@@ -8,7 +8,7 @@ S=r[0] if r else c.execute("insert into stages(tournament_id,name_ar,ordinal,has
 # team ids (tournament 3): Ahly 1, Madinet Nasr 3, Gezira 6, Heliopolis 11, Shams 16, Zohour 26, Wadi Degla Maadi 32, Green Hills (A) 73
 A,N,G,H,SH,Z,W,GH=1,3,6,11,16,26,32,73
 low='الترتيب من الخامس إلى الثامن';top='الترتيب من الأول إلى الرابع'
-src='المصدر: بوستر نهائيات منطقة القاهرة (نهائي دوري السوبر، ناشئات تحت 14 سنة)، '
+src='المصدر: جداول اتحاد كرة السلة – منطقة القاهرة (نهائي دوري السوبر، ناشئات تحت 14 سنة)، '
 D=[('2026-12-03',[(H,N,'14:00',low),(SH,GH,'16:00',low),(A,Z,'18:00',top),(G,W,'20:00',top)]),
 ('2026-12-05',[(H,GH,'14:00',low),(N,SH,'16:00',low),(A,W,'18:00',top),(Z,G,'20:00',top)]),
 ('2026-12-07',[(GH,N,'14:00',low),(H,SH,'16:00',low),(W,Z,'18:00',top),(A,G,'20:00',top)])]

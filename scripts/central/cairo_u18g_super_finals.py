@@ -18,9 +18,9 @@ H1 = 'نهائيات منطقة القاهرة لكرة السلة — نهائ�
 D = ('جدول مباريات نهائيات منطقة القاهرة لكرة السلة، دوري السوبر، مرحلة 18 سنة ناشئات، موسم 2026/2027: '
      'ثلاثة أيام (9 و11 و13 ديسمبر 2026) في صالة جامعة العاصمة (حلوان سابقاً)، مقسمة على مجموعتي الترتيب من الأول إلى الرابع ومن الخامس إلى الثامن.')
 IMG = 'cairo-u18g-super-finals-2026-og.jpg'
-POSTERS = [('cairo-u18g-super-finals-2026-12-09.jpg', 'بوستر الأربعاء 9 ديسمبر 2026'),
-           ('cairo-u18g-super-finals-2026-12-11.jpg', 'بوستر الجمعة 11 ديسمبر 2026'),
-           ('cairo-u18g-super-finals-2026-12-13.jpg', 'بوستر الأحد 13 ديسمبر 2026')]
+TABLES = [('cairo-u18g-super-finals-2026-12-09.jpg', 'جدول الأربعاء 9 ديسمبر 2026'),
+           ('cairo-u18g-super-finals-2026-12-11.jpg', 'جدول الجمعة 11 ديسمبر 2026'),
+           ('cairo-u18g-super-finals-2026-12-13.jpg', 'جدول الأحد 13 ديسمبر 2026')]
 VENUE = 'صالة جامعة العاصمة - حلوان سابقاً'
 
 BAND_A = 'الترتيب من الأول الي الرابع'
@@ -57,14 +57,14 @@ def table(rows):
 
 body = ('<p>نهائيات منطقة القاهرة لكرة السلة، نهائي دوري السوبر، مرحلة 18 سنة ناشئات، موسم 2026/2027، بتقام على ثلاثة أيام: '
         'الأربعاء 9 ديسمبر، والجمعة 11 ديسمبر، والأحد 13 ديسمبر 2026، على ' + E(VENUE) + '. '
-        'كل يوم فيه أربع مباريات بنفس المواعيد: 2:00 PM و4:00 PM و6:00 PM و8:00 PM، والمباريات مقسومة على مجموعتي ترتيب زي ما جت في بوسترات المنطقة.</p>'
-        '<div style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0">%s</div>' % ''.join('<figure style="margin:0;flex:1 1 220px;max-width:300px"><img src="../img/%s" width="864" height="1080" alt="%s" style="width:100%%;height:auto;border-radius:8px;border:1px solid #eee">''<figcaption style="font-size:.85em;color:#555;margin-top:4px">%s (بوستر رسمي من منطقة القاهرة)</figcaption></figure>' % (f, cap, cap) for f, cap in POSTERS) +
+        'كل يوم فيه أربع مباريات بنفس المواعيد: 2:00 PM و4:00 PM و6:00 PM و8:00 PM، والمباريات مقسومة على مجموعتي ترتيب زي ما جت في جداول المنطقة.</p>'
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0">%s</div>' % ''.join('<figure style="margin:0;flex:1 1 220px;max-width:300px"><img src="../img/%s" width="864" height="1080" alt="%s" style="width:100%%;height:auto;border-radius:8px;border:1px solid #eee">''<figcaption style="font-size:.85em;color:#555;margin-top:4px">%s (من جداول منطقة القاهرة)</figcaption></figure>' % (f, cap, cap) for f, cap in TABLES) +
         '<h2>مباريات الترتيب من الأول الي الرابع</h2>' + table(A) +
         '<p style="font-size:.9em;color:#555">الفرق: الأهلي، الجزيرة، هليوبوليس، مصر للبترول.</p>'
         '<h2>مباريات الترتيب من الخامس الي الثامن</h2>' + table(B) +
         '<p style="font-size:.9em;color:#555">الفرق: مدينة نصر، الزهور، مصر للتأمين، الشمس.</p>'
         '<p style="background:#FFF4E8;border:1px solid #E2C4A0;border-radius:8px;padding:10px 12px;line-height:1.9">'
-        'المواعيد والتقسيم مأخوذة من بوسترات رسمية لمنطقة القاهرة لكرة السلة (9 و11 و13 ديسمبر 2026). '
+        'المواعيد والتقسيم مأخوذة من جداول رسمية لمنطقة القاهرة لكرة السلة (9 و11 و13 ديسمبر 2026). '
         'مفيش نتائج ولا ترتيب نهائي لسه، وبنضيفهم هنا أول ما يُنشروا.</p>'
         '<p class="dt">إعداد: الحسين محمود محمد</p>'
         )

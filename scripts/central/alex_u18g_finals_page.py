@@ -171,7 +171,7 @@ page = ('<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf
         + '<div class="wrap">'
         + '<nav class="crumbs"><a href="%s/">الرئيسية</a> ← <a href="z-alexandria.html">منطقة الإسكندرية</a>'
           ' ← <span>ناشئات تحت 18 سنة</span></nav>' % SITE
-        + '<p class="upd">النتائج من بوستر الاتحاد المصري لكرة السلة — منطقة الإسكندرية «نهائي بطولات الأهم»، '
+        + '<p class="upd">النتائج من جداول الاتحاد المصري لكرة السلة — منطقة الإسكندرية «نهائي بطولات الأهم»، '
           'ومباراة سموحة × الأوليمبي من ورقة الإحصاء الرسمية. الترتيب محسوب من النتائج المسجلة (فوز 2 نقطة، خسارة 1).</p>'
         + champ + table_html
         + (pend_note if not complete else '')
