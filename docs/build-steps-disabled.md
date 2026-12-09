@@ -67,3 +67,9 @@ the import replaces only the rows of the matches it owns, and the page script re
 ## 2026-12-09: automatic news generators (owner decision)
 Disabled in scripts/daily.sh: news_matches.py, cairo_previews.py (both calls), news_u20g_day1.py, news_stage_roundup.py. No new news-match, news-preview or round-up page is generated. Existing pages are untouched. news_pages.py still renders the news table (manual articles).
 Policy for new news (owner, 2026-12-09): written by hand only, and only for the important matches: finals and semi-finals, Al Ahly / Zamalek / big clubs, WBLA and national teams, and anything the owner names later. Extra emphasis on Al Ahly: more coverage and more news for their matches than for other clubs. Every other match gets the match page only.
+
+## 2026-12-09: auto news pages out of the sitemaps (owner decision)
+scripts/sitemap_guard.py removes every news-match-<id> and news-preview-<id> URL (Arabic and English) from sitemap-news.xml and sitemap-pages.xml. The pages stay live and noindex; only the sitemap entries go. daily.sh runs it at the end of every build so a regenerated sitemap cannot bring them back. Removed 2026-12-09: 313 from sitemap-news.xml, 227 from sitemap-pages.xml. news-rd-* and news-leader-* were not named in the decision and stay.
+
+## 2026-12-09: write only if changed (step 1)
+scripts/_nowrite.py with scripts/sitecustomize.py (loaded through PYTHONPATH in daily.sh) buffers every file write and only touches the file when the bytes differ; each write logs WROTE or SAME to /tmp/central/writes.log. Measured: run 1 wrote 3744 files (453 were already identical); run 2 still changed 957 pages, so the generators that rewrite their own output are not idempotent yet. Run 2 families: news-match 225, club-c 171, v- 154, news-preview 84, st- 61, news-rd 54, t-team- 47.

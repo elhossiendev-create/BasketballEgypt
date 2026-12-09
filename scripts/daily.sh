@@ -3,6 +3,7 @@
 # /tmp is only a scratch working copy: hydrated from the repo at the start of every run.
 STAGE=${1:-all}
 S="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONPATH="$S:${PYTHONPATH:-}"   # enables scripts/sitecustomize.py (write only if changed)
 export S
 mkdir -p /tmp/central /tmp/learn2
 rsync -a --exclude 'multi_v3.db' --exclude '__pycache__' "$S/central/" /tmp/central/ 2>/dev/null
@@ -201,5 +202,6 @@ if $RUN2; then
   python3 $S/central/sync_group_standings.py /tmp/gm >&2
   python3 $S/central/check_standings.py /tmp/gm >&2 || { echo "BUILD FAILED: a standings table disagrees with the database" >&2; exit 1; }
 fi
+$RUN2 && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
 $RUN2 && git status --short | wc -l
 $RUN2 && bash $S/subcheck.sh
