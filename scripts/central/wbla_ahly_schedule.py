@@ -29,6 +29,15 @@ SC = 'color:#E8590C;font-weight:700'
 A = lambda u, t: '<a href="%s" style="%s">%s</a>' % (u, SC, t)
 
 TBD = '<span style="color:#8a6d3b;background:#FFF4E8;border:1px solid #f2d9bf;border-radius:6px;padding:1px 6px">يُعلن قريبًا</span>'
+VENUE = 'صالة الأمير عبد الله الفيصل، الجزيرة'
+# Dates of Al Ahly's three group games: FilGoal (8 Dec 2026, 23:32) and the club's official site,
+# both reporting the club's own announcement. Times are still single-source (El Watan) so they stay TBD.
+AHLY_DATES = {'cnss': 'الجمعة 11 ديسمبر 2026', 'fba': 'الأحد 13 ديسمبر 2026', 'bravehearts': 'الثلاثاء 15 ديسمبر 2026'}
+def ahl_date(name):
+    low = (name or '').lower()
+    for k, v in AHLY_DATES.items():
+        if k in low: return v
+    return TBD
 
 grp = c.execute("""select g.name_ar, t.name_ar, coalesce(cl.governorate,'')
 from groups g join stages s on s.id=g.stage_id join tournaments tr on tr.id=s.tournament_id
@@ -47,7 +56,7 @@ sched = ('<table style="width:100%%;border-collapse:collapse;margin:8px 0">'
     '<tr><td style="padding:6px;border-bottom:1px solid #eee">الأهلي × %s</td>'
     '<td style="padding:6px;border-bottom:1px solid #eee">%s</td>'
     '<td style="padding:6px;border-bottom:1px solid #eee">%s</td>'
-    '<td style="padding:6px;border-bottom:1px solid #eee">%s</td></tr>' % (E(n), TBD, TBD, TBD) for n in opps)
+    '<td style="padding:6px;border-bottom:1px solid #eee">%s</td></tr>' % (E(n), ahl_date(n), TBD, VENUE) for n in opps)
 
 gtb = ('<table style="width:100%%;border-collapse:collapse;margin:8px 0">'
        '<thead><tr><th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">الفريق</th>'
@@ -58,7 +67,7 @@ gtb = ('<table style="width:100%%;border-collapse:collapse;margin:8px 0">'
 
 REPORTED = ('<h2>مواعيد متداولة (مصدر واحد، غير مؤكدة)</h2>'
             '<div style="background:#FFF4E8;border:1px solid #E8590C;border-radius:10px;padding:10px 12px;line-height:1.9">'
-            '<p style="margin:0 0 6px">«الوطن سبورت» نشرت في 8 ديسمبر 2026 مواعيد مباريات الأهلي التلاتة في دور المجموعات:</p>'
+            '<p style="margin:0 0 6px">«الوطن سبورت» نشرت في 8 ديسمبر 2026 مواعيد مباريات الأهلي التلاتة في دور المجموعات. التواريخ اتأكدت بعدها من فيل جول والموقع الرسمي للأهلي (8 ديسمبر 2026)، والتوقيتات لسه من مصدر واحد:</p>'
             '<ul style="margin:0 0 6px;padding-inline-start:20px">'
             '<li>الجمعة 11 ديسمبر 2026 — 7:30 مساءً: الأهلي × الصندوق الوطني الكونغولي (CNSS)</li>'
             '<li>الأحد 13 ديسمبر 2026 — 8 مساءً: الأهلي × رابطة الأصدقاء لكرة السلة (FBA) الإيفوارية</li>'
@@ -76,7 +85,7 @@ body = ('<p class="cap" style="font-size:.9em;color:#555;margin:4px 0 12px">%s</
         'والمجموعات أُعلنت في قرعة أبيدجان ونشرتها كورة بلس في 8 ديسمبر 2026. '
         'الصفحة المركزية للبطولة: %s.</p>' % (E(ahly_group or 'المجموعة الأولى'), A(HUB, 'WBLA 2026 على الموقع')) +
         '<h2>جدول مباريات الأهلي في البطولة</h2>' + sched +
-        EMPTY('الاتحاد الدولي لكرة السلة (فيبا) لسه ما نشرش مواعيد مباريات البطولة، وصفحة البطولة الرسمية عنده ما فيهاش جدول. '
+        EMPTY('التواريخ اتأكدت من فيل جول والموقع الرسمي للأهلي (8 ديسمبر 2026). التوقيت الرسمي لسه ما نُشرش: الاتحاد الدولي لكرة السلة (فيبا) ما أعلنش جدول المباريات، وصفحة البطولة الرسمية عنده ما فيهاش جدول. '
               'أول ما يُعلن الجدول رسميًا نكتب هنا التاريخ والتوقيت والملعب لكل مباراة، من غير أي تخمين.') +
         REPORTED +
         '<h2>مجموعة الأهلي</h2>' + gtb +

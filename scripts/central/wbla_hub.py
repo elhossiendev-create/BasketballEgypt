@@ -23,6 +23,14 @@ SC = 'color:#E8590C;font-weight:700'
 A = lambda u, t: '<a href="%s" style="%s">%s</a>' % (u, SC, t)
 EMPTY = lambda t: '<p style="background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px">%s</p>' % t
 TBD = '<span style="color:#8a6d3b;background:#FFF4E8;border:1px solid #f2d9bf;border-radius:6px;padding:1px 6px">يُعلن قريبًا</span>'
+# Dates of Al Ahly's three group games: FilGoal (8 Dec 2026, 23:32) and the club's official site,
+# both reporting the club's own announcement. Times are still single-source (El Watan) so they stay TBD.
+AHLY_DATES = {'cnss': 'الجمعة 11 ديسمبر 2026', 'fba': 'الأحد 13 ديسمبر 2026', 'bravehearts': 'الثلاثاء 15 ديسمبر 2026'}
+def ahl_date(name):
+    low = (name or '').lower()
+    for k, v in AHLY_DATES.items():
+        if k in low: return v
+    return TBD
 
 teams = [('الأهلي', 'مصر'), ('فاير بول', 'غينيا'), ('رابطة الأصدقاء FBA', 'كوت ديفوار'), ('MFM كوينز', 'نيجيريا'),
          ('FAP', 'الكاميرون'), ('CNSS', 'الكونغو الديمقراطية'), ('APR', 'رواندا'), ('REG', 'رواندا'),
@@ -59,7 +67,7 @@ sched = ('<table style="width:100%%;border-collapse:collapse;margin:8px 0"><thea
          '<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">التاريخ</th>'
          '<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">التوقيت</th></tr></thead><tbody>%s</tbody></table>') % ''.join(
     '<tr><td style="padding:6px;border-bottom:1px solid #eee">الأهلي × %s</td>'
-    '<td style="padding:6px;border-bottom:1px solid #eee">%s</td><td style="padding:6px;border-bottom:1px solid #eee">%s</td></tr>' % (E(n), TBD, TBD) for n in opps)
+    '<td style="padding:6px;border-bottom:1px solid #eee">%s</td><td style="padding:6px;border-bottom:1px solid #eee">%s</td></tr>' % (E(n), ahl_date(n), TBD) for n in opps)
 
 imgh = '<img src="../img/%s" width="1200" height="675" alt="بطولة إفريقيا للأندية لكرة السلة سيدات 2026 والأهلي المصري المستضيف">' % IMG
 
@@ -87,7 +95,7 @@ body = ('<p class="cap" style="font-size:.9em;color:#555;margin:4px 0 12px">ال
  '<li>المستضيف وحامل اللقب: الأهلي. كان سبورتنج قد اختير للاستضافة في أبريل ثم اعتذر في سبتمبر لأسباب مادية.</li>'
  '<li>القرعة: أُجريت في أبيدجان وأُعلنت نتائجها في 8 ديسمبر 2026.</li></ul>'
  '<h2>جدول المباريات</h2>' + sched +
- EMPTY('المواعيد الرسمية لسه ما نُشرتش. الاتحاد الدولي لكرة السلة (فيبا) ما أعلنش جدول المباريات، وصفحة البطولة الرسمية عنده ما فيهاش توقيتات. '
+ EMPTY('تواريخ مباريات الأهلي التلاتة اتأكدت من مصدرين (فيل جول والموقع الرسمي للأهلي، 8 ديسمبر 2026). التوقيتات الرسمية لسه ما نُشرتش: الاتحاد الدولي لكرة السلة (فيبا) ما أعلنش جدول المباريات، وصفحة البطولة الرسمية عنده ما فيهاش توقيتات. '
        '«الوطن سبورت» نشرت في 8 ديسمبر 2026 مواعيد متداولة لمباريات الأهلي التلاتة (11 و13 و15 ديسمبر بتوقيتات 7:30 و8 مساءً) — مصدر واحد، غير مؤكدة، ومحطوطة بتفصيلها في صفحة جدول الأهلي. '
        'أول ما يُنشر الجدول الرسمي نكتب التاريخ والتوقيت والملعب لكل مباراة، من غير تخمين. جدول الأهلي وحده هنا: ' + A(AH, 'جدول مباريات الأهلي في البطولة') + '.') +
  '<h2>النتائج</h2>' + EMPTY('لا توجد نتائج بعد. تبدأ المباريات في 11 ديسمبر، ويُضاف هنا كل نتيجة موثقة أولًا بأول، وكل نتيجة ليها صفحة مباراة على الموقع.') +
