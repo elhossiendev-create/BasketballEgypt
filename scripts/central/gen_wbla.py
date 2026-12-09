@@ -158,6 +158,11 @@ HUB_CSS = ('.wb-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:
  '@media(max-width:820px){.wb-grid{grid-template-columns:1fr}'
  '.wb-cg,.wb-cm{grid-column:1!important;grid-row:auto!important}.wb-cg{order:1}.wb-cm{order:2}'
  '.wb-m{flex:0 0 62%}.wb-hint{display:block}.wb-news{grid-template-columns:1fr}}')
+HUB_CARD_CSS = ('<style>'
+ '.wb-m{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;padding:8px 10px}'
+ '.wb-mt{order:1;white-space:nowrap}.wb-mg{order:2;margin:0}'
+ '.wb-mn{order:3;flex:0 0 100%;margin-top:4px}'
+ '</style>')
 CSS = CSS.replace('</style>', HUB_CSS + '.wb-cg{grid-column:2;grid-row:1}.wb-cm{grid-column:1;grid-row:1}</style>')
 CSS_EN = CSS.replace('.wb-cg{grid-column:2;grid-row:1}.wb-cm{grid-column:1;grid-row:1}',
                      '.wb-cg{grid-column:1;grid-row:1}.wb-cm{grid-column:2;grid-row:1}')
@@ -190,7 +195,7 @@ GROUP_TABLES = [(gid, gn, group_table(gid)) for gid, gn in GROUPS]
 
 FIRST = SCHED[:6]
 
-b=['<div dir="rtl" style="text-align:right">',CSS]
+b=['<div dir="rtl" style="text-align:right;max-width:1000px;margin:0 auto">',CSS,HUB_CARD_CSS]
 b.append('<div class="wb-h"><h1>بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA)</h1><div class="sub">القاهرة، مصر · ١١ – ٢٠ ديسمبر ٢٠٢٦ · الأهلي المستضيف وحامل لقب 2025 · ١٢ فريق</div></div>')
 b.append('<p>بطولة إفريقيا للأندية لكرة السلة للسيدات (WBLA) تقام في القاهرة من ١١ إلى ٢٠ ديسمبر ٢٠٢٦ بمشاركة ١٢ فريق: فريقان متأهلان تلقائياً (حامل اللقب والمستضيف) وعشرة فرق تأهلت من تصفيات المناطق. الأهلي المصري مستضيف البطولة وحامل لقب 2025.</p>')
 b.append('<div class="wb-grid">')
@@ -259,7 +264,7 @@ b.append('</tbody></table></div>')
 b.append('<p style="font-size:13px;color:#555">المصدر: صفحات فيبا الرسمية لبطولة WBLA 2026 (نظام البطولة وقائمة الفرق الـ١٢).</p></div>')
 BODY_AR=''.join(b)
 
-e=['<div dir="ltr" style="text-align:left">',CSS_EN]
+e=['<div dir="ltr" style="text-align:left">',CSS_EN,HUB_CARD_CSS]
 e.append('<div class="wb-h"><h1>FIBA Women\'s Basketball League Africa 2026 (WBLA)</h1><div class="sub">Cairo, Egypt · 11-20 December 2026 · Al Ahly SC host and 2025 champion · 12 teams</div></div>')
 e.append('<p>The FIBA Women\'s Basketball League Africa 2026 is played in Cairo from 11 to 20 December 2026 with 12 clubs: two automatically qualified teams (the defending champion and the host) and ten teams from the zone qualifiers. Al Ahly SC of Egypt are the host club and the 2025 champions.</p>')
 e.append('<div class="wb-grid">')
