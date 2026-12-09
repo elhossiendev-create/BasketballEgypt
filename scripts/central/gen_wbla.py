@@ -12,6 +12,8 @@ for gid,gn in GROUPS:
         teams.append(dict(id=r['id'],ar=r['name_ar'],club=r['club'] or r['name_ar'],country=r['country'] or '',gid=gid,letter=LETTER[gid]))
 EN_NAME={'الأهلي':'Al Ahly SC','سي إن إس إس':'CNSS','إف بي إيه':'Friends Basketball Association (FBA)','بريفهارتس':'Bravehearts','فيروفياريو مابوتو':'Ferroviario de Maputo','فايربول':'FireBall','كيه بي إيه':'Kenya Ports Authority (KPA)','آر إي جي':'REG','إيه بي آر':'APR','بريميرو دي أجوستو':'Primeiro de Agosto','إف إيه بي':'FAP','إم إف إم كوينز':'MFM Queens'}
 EN_COUNTRY={'مصر':'Egypt','الكونغو الديمقراطية':'DR Congo','كوت ديفوار':"Cote d'Ivoire",'مالاوي':'Malawi','موزمبيق':'Mozambique','غينيا':'Guinea','كينيا':'Kenya','رواندا':'Rwanda','أنغولا':'Angola','الكاميرون':'Cameroon','نيجيريا':'Nigeria'}
+# country spellings already used on the team pages (same source: FIBA's Meet the Team articles)
+from wbla_team_data import DATA as TDATA
 
 SCHED=db.execute("""select m.id,m.match_date,m.match_time,m.group_id,ta.name_ar a,tb.name_ar b from matches m join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id where m.tournament_id=? and m.status='scheduled' order by m.match_date,m.match_time""",(TID,)).fetchall()
 VEN=db.execute("select distinct v.name_ar from matches m join venues v on v.id=m.venue_id where m.tournament_id=?",(TID,)).fetchall()
@@ -161,6 +163,7 @@ HUB_CSS = ('.wb-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:
 HUB_CARD_CSS = ('<style>'
  '.wb-m{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;padding:8px 10px}'
  '.wb-mt{order:1;white-space:nowrap}.wb-mg{order:2;margin:0}'
+ '.stt td.t .tcn{display:block;font-size:10px;color:#8a6d3b;font-weight:400;line-height:1.15;margin-top:1px}'
  '.wb-mn{order:3;flex:0 0 100%;margin-top:4px}'
  '</style>')
 CSS = CSS.replace('</style>', HUB_CSS + '.wb-cg{grid-column:2;grid-row:1}.wb-cm{grid-column:1;grid-row:1}</style>')
@@ -174,7 +177,8 @@ def group_table(gid):
     rows = {}
     for t in teams:
         if t['gid'] != gid: continue
-        rows[t['id']] = dict(id=t['id'], ar=t['ar'], en=EN_NAME.get(t['ar'], t['ar']), p=0, w=0, l=0, pf=0, pa=0)
+        rows[t['id']] = dict(id=t['id'], ar=t['ar'], en=EN_NAME.get(t['ar'], t['ar']), p=0, w=0, l=0, pf=0, pa=0,
+                             car=TDATA[t['id']]['country_ar'], cen=TDATA[t['id']]['country_en'])
     for m in db.execute("""select team_a_id a, team_b_id b, score_a sa, score_b sb from matches
                            where group_id=? and status='finished'
                              and score_a is not null and score_b is not null""", (gid,)):
@@ -203,8 +207,8 @@ b.append('<div class="wb-cg"><h3>جدول ترتيب المجموعات</h3>')
 for gid,gn,rows in GROUP_TABLES:
     b.append('<div class="wb-stand"><h4>المجموعة %s</h4><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>النقاط</th></tr></thead><tbody>'%LETTER[gid])
     for i,r in enumerate(rows,1):
-        b.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
-                 %(i,team_slug(r['id']),E(r['ar']),r['p'],r['w'],r['l'],r['pts']))
+        b.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a><span class="tcn">%s</span></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
+                 %(i,team_slug(r['id']),E(r['ar']),E(r['car']),r['p'],r['w'],r['l'],r['pts']))
     b.append('</tbody></table></div>')
 b.append('</div>')
 b.append('<div class="wb-cm"><h3>أول ٦ مباريات</h3><div class="wb-mrow">')
@@ -272,8 +276,8 @@ e.append('<div class="wb-cg"><h3>Group standings</h3>')
 for gid,gn,rows in GROUP_TABLES:
     e.append('<div class="wb-stand"><h4>Group %s</h4><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th></tr></thead><tbody>'%LETTER[gid])
     for i,r in enumerate(rows,1):
-        e.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
-                 %(i,team_slug(r['id']),E(r['en']),r['p'],r['w'],r['l'],r['pts']))
+        e.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a><span class="tcn">%s</span></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
+                 %(i,team_slug(r['id']),E(r['en']),E(r['cen']),r['p'],r['w'],r['l'],r['pts']))
     e.append('</tbody></table></div>')
 e.append('</div>')
 e.append('<div class="wb-cm"><h3>First 6 games</h3><div class="wb-mrow">')
