@@ -117,7 +117,40 @@ for f in sorted(os.listdir(ROOT + '/p')):
         if k not in seen:
             bad.append((f, r['name_ar'], 'stored row missing from the page'))
 
+# stored tables that lag their own finished results (a round entered after the table was
+# computed, or a different points rule) - reported, not failed: the table may follow the
+# zone's published sheet, which is a decision for the owner, not for a build step.
+drift = []
+adj = set(r[0] for r in db.execute('select distinct group_id from standing_adjustments'))
+gp = set(r[0] for r in db.execute('select distinct group_id from group_points'))
+for gid in [r[0] for r in db.execute('select distinct group_id from standings')]:
+    if gid in adj or gid in gp:
+        continue
+    calc = {}
+    for r in db.execute("""select team_a_id a,team_b_id b,score_a x,score_b y,is_walkover w from matches
+                           where group_id=? and status='finished' and score_a is not null and score_b is not null""", (gid,)):
+        a, b, x, y = r['a'], r['b'], r['x'], r['y']
+        for t in (a, b):
+            calc.setdefault(t, {'played': 0, 'wins': 0, 'losses': 0, 'pts': 0})['played'] += 1
+        if x == y:
+            continue
+        win, los = (a, b) if x > y else (b, a)
+        calc[win]['wins'] += 1; calc[win]['pts'] += 2
+        calc[los]['losses'] += 1; calc[los]['pts'] += (0 if r['w'] else 1)
+    diffs = 0
+    for r in db.execute('select team_id,played,wins,losses,pts from standings where group_id=?', (gid,)):
+        c = calc.get(r['team_id'])
+        if not c:
+            continue
+        for k in ('played', 'wins', 'losses', 'pts'):
+            if (r[k] or 0) != c[k]:
+                diffs += 1
+    if diffs:
+        drift.append((gid, diffs))
 print('standings check: %d group tables, %d rows compared, %d problem(s), %d noted' % (pages, compared, len(bad), len(warn)))
+if drift:
+    print('  note: %d stored table(s) lag their own finished results: %s'
+          % (len(drift), ', '.join('g-%d (%d diffs)' % d for d in drift)))
 for b in bad:
     print('  %s | %s | %s' % b)
 for w in warn:
