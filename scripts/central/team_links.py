@@ -113,8 +113,8 @@ def proc(sub,f):
         b=max(sc.values())
         if b<=0: return None
         top=[t_ for t_,v in sc.items() if v==b]
-        if len({team_club[t_] for t_ in top})!=1: return None
-        rest=[v for t_,v in sc.items() if team_club[t_]!=team_club[top[0]]]
+        if len({team_club.get(t_) for t_ in top})!=1: return None
+        rest=[v for t_,v in sc.items() if team_club.get(t_)!=team_club.get(top[0])]
         if rest and max(rest)*2>b: return None
         return {top[0]}
     base_mid=int(re.match(r'(?:en-)?m-(\d+)\.html$',f).group(1)) if re.match(r'(?:en-)?m-(\d+)\.html$',f) else None
