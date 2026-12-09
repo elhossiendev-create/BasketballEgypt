@@ -57,7 +57,7 @@ for p in sorted(glob.glob(os.path.join(ROOT, 'p', 'c-*.html'))):
         new = card
         if 'mc done' not in new[:40]:
             new = new.replace('<div class="mc" data-mu=', '<div class="mc done" data-mu=', 1)
-        score = '<span class="sc">%d - %d</span>' % (row[0], row[1])
+        score = '<span class="sc" dir="ltr">%d - %d</span>' % (row[0], row[1])
         # separator between the two team blocks: "×" (with or without spaces)
         if re.search(r'\s*×\s*', new):
             new = re.sub(r'\s*×\s*', ' ' + score + ' ', new, count=1)

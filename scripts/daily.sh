@@ -185,6 +185,9 @@ $RUN2 && python3 $S/ga_add.py >&2 || true
 if $RUN2; then
   python3 $S/central/normalize_seo_og.py /tmp/gm >&2
   python3 $S/central/check_seo_og.py /tmp/gm >&2 || { echo "BUILD FAILED: SEO meta mismatch (og/twitter != page title/description)" >&2; exit 1; }
+  python3 $S/central/normalize_hreflang.py /tmp/gm >&2
+  python3 $S/central/normalize_hreflang.py /tmp/gm --check >&2 || { echo "BUILD FAILED: hreflang mismatch (an alternate points at another page)" >&2; exit 1; }
+  python3 $S/central/check_scores.py /tmp/gm >&2 || { echo "BUILD FAILED: a match page score or winner disagrees with the database" >&2; exit 1; }
 fi
 $RUN2 && git status --short | wc -l
 $RUN2 && bash $S/subcheck.sh

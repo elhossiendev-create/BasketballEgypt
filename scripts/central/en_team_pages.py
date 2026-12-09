@@ -74,7 +74,7 @@ for slug in slugs:
     cards=re.findall(r'<div class="mc([^"]*)"[^>]*>(.*?)</div>\s*(?=<div class="mc|</div>)',h,re.S)
     res=[];ups=[]
     for cls,body in cards:
-        sc=re.findall(r'<span class="sc">(.*?)</span>',body,re.S)
+        sc=re.findall(r'<span class="sc" dir="ltr">(.*?)</span>',body,re.S)
         tls=[clean(x) for x in re.findall(r'<a class="tl"[^>]*>(.*?)</a>',body,re.S)]
         dt=re.findall(r'<a[^>]*>(.*?)</a>',body,re.S)
         stage=(tr(dt[0]) or '') if dt else ''

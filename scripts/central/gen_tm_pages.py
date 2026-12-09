@@ -82,7 +82,7 @@ def build(tid):
             s='<div class="mc%s" data-mu="m-%d.html"><small>%s</small>'%(' done' if done else '',m['id'],dcell)
             a=team_link(m['team_a_id'],trid,m['an']); b=team_link(m['team_b_id'],trid,m['bn'])
             if done:
-                s+='<div class="vs">%s <span class="sc">%d - %d</span> %s</div>'%(a,m['score_a'],m['score_b'],b)
+                s+='<div class="vs">%s <span class="sc" dir="ltr">%d - %d</span> %s</div>'%(a,m['score_a'],m['score_b'],b)
                 fin='انتهت' + (' (انسحاب)' if m['is_walkover'] else '')
             else:
                 s+='<div class="vs">%s × %s</div>'%(a,b); fin=None
