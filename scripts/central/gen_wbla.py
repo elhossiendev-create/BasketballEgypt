@@ -50,6 +50,18 @@ try:
             NEWS.append((r['slug'], r['title_ar'], r['title_ar']))
 except Exception as ex:
     print('news lookup skipped:', ex)
+# published WBLA news pages that have no news row: take the headline from the page itself
+try:
+    import glob
+    _seen = set(sl for sl, _a, _b in NEWS)
+    for _f in sorted(glob.glob(R + 'p/news-wbla-*.html'), key=os.path.getmtime, reverse=True):
+        _sl = os.path.basename(_f)[5:-5]
+        if _sl in _seen: continue
+        _h = re.search(r'<h1[^>]*>(.*?)</h1>', open(_f, encoding='utf-8').read(), re.S)
+        _t = re.sub(r'<[^>]+>', '', _h.group(1)).strip() if _h else ''
+        if _t: NEWS.append((_sl, _t, _t))
+except Exception as ex:
+    print('news file scan skipped:', ex)
 FIRST = SCHED[:8]
 
 b=['<div dir="rtl" style="text-align:right">',CSS]
