@@ -47,7 +47,7 @@ def table(rows):
 
 
 body = ('<p>الدور الثاني لناشئات تحت 16 سنة بمنطقة القاهرة، الثلاثاء 8 ديسمبر 2026: 8 مباريات على أربع مجموعات، '
-        'مباراتين في كل مجموعة، بمواعيد 06:00 و07:30. المواعيد والمجموعات والملاعب كلها من بوسترات منطقة القاهرة لكرة السلة.</p>'
+        'مباراتين في كل مجموعة، بمواعيد 06:00 و07:30. المواعيد والمجموعات والملاعب كلها مسجلة في قاعدة بيانات الموقع.</p>'
         '<div style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0">%s</div>' % ''.join(
             '<figure style="margin:0;flex:1 1 220px;max-width:320px"><img src="../img/%s" width="959" height="1198" alt="%s" style="width:100%%;height:auto;border-radius:8px;border:1px solid #eee">'
             '<figcaption style="font-size:.85em;color:#555;margin-top:4px">%s (بوستر رسمي من منطقة القاهرة)</figcaption></figure>' % (f, cap, cap)
