@@ -74,14 +74,16 @@ HIST = [
     ('2015', 'FIBA Africa Champions Cup for Women', 'Angola', 'Clube Desportivo 1° de Agosto', 'Inter Clube', '9705'),
     ('2014', "FIBA Africa Cup for Women's Clubs", 'Tunisia', 'Inter Clube', 'Clube Desportivo 1° de Agosto', '9009'),
     ('2013', "FIBA Africa Cup for Women's Clubs", 'Morocco', 'Inter Clube', 'Clube Desportivo 1° de Agosto', '7747'),
-    ('2012', 'FIBA Africa Champions Cup for Women', "Cote d'Ivoire", '', 'Inter Clube', '7100'),
-    ('2011', 'FIBA Africa Champions Cup for Women', '', '', 'First Bank Basketball Club', '6678'),
-    ('2010', 'FIBA Africa Champions Cup for Women', 'Tunisia', '', 'Desportivo de Maputo', '6264'),
+    ('2012', 'FIBA Africa Champions Cup for Women', "Cote d'Ivoire", 'Liga Muçulmana', 'Inter Clube', '7100'),
+    ('2011', 'FIBA Africa Champions Cup for Women', 'Nigeria', 'Inter Clube', 'First Bank Basketball Club', '6678'),
+    ('2010', 'FIBA Africa Champions Cup for Women', 'Tunisia', 'Inter Clube', 'Desportivo de Maputo', '6264'),
     ('2009', 'FIBA Africa Champions Cup for Women', 'Benin', 'First Bank Basketball Club', 'Abidjan Basket Club', '5608'),
     ('2008', "FIBA Africa Cup for Women's Clubs", 'Kenya', 'Grupo Desportivo', 'Clube Desportivo 1° de Agosto', '3337'),
     ('2007', "FIBA Africa Cup for Women's Clubs", '', 'Grupo Desportivo', 'Clube Desportivo 1° de Agosto', '3312'),
     ('2006', "African Cup for Women's Champion Clubs", 'Gabon', 'Clube Desportivo 1° de Agosto', 'Ferroviario Maputo', '4124'),
     ('2005', "African Cup for Women's Champion Clubs", 'Mali', 'Djoliba AC', 'Clube Desportivo 1° de Agosto', '2935'),
+    ('2003', "African Cup for Women's Champion Clubs", 'Mozambique', 'First Bank Basketball Club', 'Clube Desportivo 1° de Agosto', ''),
+    ('2001', "African Cup for Women's Champion Clubs", "Cote d'Ivoire", 'Academica de Maputo', 'Clube Desportivo 1° de Agosto', ''),
     ('1993', "African Cup for Women's Champion Clubs", '', '', '', '2574'),
 ]
 MEDALS = [
@@ -95,14 +97,15 @@ CLUB_AR = {'Al Ahly Sporting Club': 'الأهلي المصري (Al Ahly SC)', 'F
            'Inter Clube': 'إنتر كلوب', 'APR WOMEN BBC': 'نادي الجيش الوطني الرواندي (APR)',
            'Abidjan Basket Club': 'أبيدجان باسكت كلوب', 'Desportivo de Maputo': 'ديسبورتيفو دي مابوتو',
            'First Bank Basketball Club': 'فيرست بانك', 'Costa do Sol': 'كوستا دو سول',
-           'KPA': 'هيئة الموانئ الكينية (KPA)'}
+           'KPA': 'هيئة الموانئ الكينية (KPA)', 'Academica de Maputo': 'أكاديميكا دي مابوتو',
+           'Liga Muçulmana': 'ليغا مسلمانا (Liga Muçulmana)'}
 CLUB_EN = {'Al Ahly Sporting Club':'Al Ahly SC','Ferroviario Maputo':'Ferroviário de Maputo',
            'Clube Desportivo 1\u00b0 de Agosto':'Primeiro de Agosto','APR WOMEN BBC':'APR',
            'Abidjan Basket Club':'Abidjan Basket Club','Desportivo de Maputo':'Desportivo de Maputo',
-           'First Bank Basketball Club':'First Bank Basketball Club','Costa do Sol':'Costa do Sol','KPA':'KPA'}
+           'First Bank Basketball Club':'First Bank Basketball Club','Costa do Sol':'Costa do Sol','KPA':'KPA','Academica de Maputo':'Académica de Maputo','Liga Muçulmana':'Liga Muçulmana'}
 HOST_AR = {'Egypt': 'مصر', 'Senegal': 'السنغال', 'Mozambique': 'موزمبيق', 'Angola': 'أنجولا',
            'Tunisia': 'تونس', 'Morocco': 'المغرب', "Cote d'Ivoire": 'كوت ديفوار', 'Benin': 'بنين',
-           'Kenya': 'كينيا', 'Gabon': 'الجابون', 'Mali': 'مالي'}
+           'Kenya': 'كينيا', 'Gabon': 'الجابون', 'Mali': 'مالي', 'Nigeria': 'نيجيريا'}
 
 def ar_day(iso):
     if not iso: return ''
