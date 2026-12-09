@@ -2,7 +2,7 @@
 #  A) "نتائج" items: group leaders per stage (age group) from DB standings, verified against matches.
 #  B) "المباريات القادمة" items: upcoming fixtures per stage from DB matches.
 #  Both: AR rows in the news table (rendered by news_pages.py with the auto-link rule), EN pages under en/p/,
-#  SEO fields (meta keywords + JSON-LD), and the homepage news grid = latest 5 news + pinned murtabit card
+#  SEO fields (meta keywords + JSON-LD), and the homepage news grid = latest 6 news + pinned murtabit card
 #  (6 cards = 3 rows, the display rule). AR + EN homepages.
 #  Rules: real DB data only; age groups with results_allowed=0 (U13 and younger) never appear in leaders items;
 #  provisional 'مجموعة تقديرية' groups are excluded from leaders; walkover = winner 2 / loser 0.
@@ -52,6 +52,13 @@ def en_age(code):
     a,g=code.split('-',1); return a.upper()+' '+('Boys' if g=='boys' else 'Girls')
 notes=[]
 ENT={}  # slug -> EN title
+# English twins (data/en-twins/*.json, built by en_twin_news.py): the EN homepage grid shows the EN title and EN page when the twin page exists
+import glob as _g,json as _j,os as _o
+for _f in _g.glob(ROOT+'/data/en-twins/news-*.json'):
+    try: _d=_j.load(open(_f,encoding='utf8'))
+    except Exception: continue
+    _sl=_d['slug'][5:]
+    if _o.path.exists('%s/en/p/en-news-%s.html'%(ROOT,_sl)): ENT[_sl]=_d['en_title']
 
 def leaders_for(agid):
     out=[]
@@ -226,7 +233,9 @@ def card(slug,title,sm,img,alt,pd,label,src,lang):
     if img: imh='<div class="ni" style="padding:0"><img src="%simg/%s" alt="%s" style="width:100%%;height:100%%;object-fit:cover;display:block"></div>'%(ip,img,E(alt or tt))
     smx=sm if len(sm or '')<=110 else (sm or '')[:107]+'...'
     return '<div class="nw">%s<small>%s</small><h3><a href="%s">%s</a></h3><p>%s</p>%s</div>'%(imh,E(dts),href,E(tt),E(smx),nl.share_row(url,tt,lang))
-rows=c.execute("select slug,title_ar,summary_ar,image,image_alt,published_on,label,source_note from news where status='published' order by published_on desc,rowid desc limit 5").fetchall()
+rows=c.execute("select slug,title_ar,summary_ar,image,image_alt,published_on,label,source_note from news where status='published' and slug not like 'preview-%' and slug not like 'leader-%' and slug not like 'match-%' order by published_on desc,rowid desc limit 6").fetchall()
+# AR homepage: home_latest_news.py (<!--NWL-->, newest 6) runs after this and already shows the newest 6, so this grid starts after them (no duplicate cards)
+rows_ar=c.execute("select slug,title_ar,summary_ar,image,image_alt,published_on,label,source_note from news where status='published' and slug not like 'preview-%' and slug not like 'leader-%' and slug not like 'match-%' order by published_on desc,rowid desc limit 5 offset 6").fetchall()
 for f,lang in (('index.html','ar'),('en/index.html','en')):
     p=ROOT+'/'+f
     try: s=open(p,encoding='utf8').read()
@@ -244,7 +253,7 @@ for f,lang in (('index.html','ar'),('en/index.html','en')):
                 if not u.startswith('http'): u='https://egybasketball.com/'+('' if lang=='ar' else 'en/')+u
                 tx=re.sub(r'<[^>]+>','',m.group(2)).strip()
                 mcard=mcard[:-len('</div>')]+nl.share_row(u,tx,lang)+'</div>'
-    cards=''.join(card(*r,lang) for r in rows)
+    cards=''.join(card(*r,lang) for r in (rows if lang=='en' else rows_ar))
     ge=bal(s,gi)
     s=s[:gi]+'<div class="news"><!--NH6-->'+cards+mcard+'<!--/NH6--></div>'+s[ge:]
     if 'window.__nsh' not in s: s=s.replace('</body>',nl.SHARE_JS+'</body>',1)

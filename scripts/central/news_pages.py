@@ -62,6 +62,9 @@ def mk(slug,title,desc,body,img=None,iw=1200,ih=630,kw=None,jl=None,pd_=None,ogi
     h=re.sub(r"(<h1 class='post-title entry-title'>)(.*?)(</h1>)",lambda m:m.group(1)+nl.linkify(m.group(2),ROOT)+m.group(3),h,flags=re.S)
     h=re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">','',h)
     h=h.replace('coach-ali-samir.html',slug)
+    _en='en/p/en-'+slug
+    if not os.path.exists(ROOT+'/'+_en):
+        h=re.sub(r'<link rel="alternate" hreflang="en" href="[^"]*"/>','',h)
     h=h.replace('og-coach-ali-samir.jpg',ogimg or img or 'og-default-ar.jpg')
     h=h.replace("https://egybasketball.com/img/"+(ogimg or img or 'og-default-ar.jpg'),"https://egybasketball.com/img/"+(ogimg or img or 'og-default-ar.jpg'))
     if not ogimg:
