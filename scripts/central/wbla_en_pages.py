@@ -89,11 +89,7 @@ hub = ("<p>The Women's Basketball League Africa 2026 (WBLA) is the continental c
        "official schedule yet, so treat them as unconfirmed.</p>"
        "<h2>Links</h2><p><a href='en-wbla-2026-ahly-women-basketball-schedule.html'>Al Ahly match schedule</a></p>"
        "<p class='src'>Sources: <a href='https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/teams' rel='noopener nofollow'>FIBA WBLA 2026 team list</a>.</p>")
-made.append(page('en-wbla-2026.html',
-                 "WBLA 2026 in Cairo: the 12 clubs and Al Ahly fixtures | Egy Basketball",
-                 "Women's Basketball League Africa 2026 in Cairo: all 12 clubs with their official FIBA names, countries, cities and Al Ahly's fixtures.",
-                 "Women's Basketball League Africa 2026 (WBLA) in Cairo",
-                 hub, B + '/p/wbla-2026.html'))
+# the old standalone English tournament page is now a stub redirecting to /en/p/wbla-2026.html
 
 # ---- clubs ----
 for cl in CLUBS:
@@ -116,7 +112,7 @@ for cl in CLUBS:
             + "<p style='background:#FFF4E8;border:1px solid #E2C4A0;border-radius:8px;padding:10px 12px;line-height:1.9'>"
               "Names, country and city come from the official FIBA team list and the championship's “Meet the Team” "
               "pages (December 2026).</p>"
-            + "<h2>Links</h2><p><a href='en-wbla-2026.html'>WBLA 2026 hub: clubs, groups and fixtures</a> — "
+            + "<h2>Links</h2><p><a href='wbla-2026.html'>WBLA 2026 hub: clubs, groups and fixtures</a> — "
               "<a href='en-wbla-2026-ahly-women-basketball-schedule.html'>Al Ahly match schedule</a></p>"
             + "<p class='src'>Source: <a href='https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/teams' rel='noopener nofollow'>FIBA WBLA 2026 team list</a>.</p>")
     made.append(page(slug, "%s — WBLA 2026: official name and details | Egy Basketball" % cl['en'],
@@ -135,7 +131,7 @@ sched = ("<p>Al Ahly Sporting Club (AHL) represent Egypt at the Women's Basketba
          "<p style='background:#FFF4E8;border:1px solid #E2C4A0;border-radius:8px;padding:10px 12px;line-height:1.9'>"
          "Single source: these times were published by El Watan Sport on 8 December 2026. FIBA has not released the "
          "official schedule, so they are shown as unconfirmed.</p>"
-         "<h2>Links</h2><p><a href='en-wbla-2026.html'>WBLA 2026 hub</a> — "
+         "<h2>Links</h2><p><a href='wbla-2026.html'>WBLA 2026 hub</a> — "
          "<a href='en-wbla-club-al-ahly.html'>Al Ahly Sporting Club</a></p>")
 made.append(page('en-wbla-2026-ahly-women-basketball-schedule.html',
                  "Al Ahly at WBLA 2026: match schedule | Egy Basketball",
