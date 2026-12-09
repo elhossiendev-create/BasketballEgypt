@@ -168,6 +168,10 @@ HUB_CARD_CSS = ('<style>'
  '.wb-mt{order:1;white-space:nowrap}.wb-mg{order:2;margin:0}'
  '.stt td.t .tcn{font-size:9px;color:#8a6d3b;font-weight:400;white-space:normal;word-break:normal}'
  '.wb-cn{font-size:10px;color:#8a6d3b;font-weight:400;white-space:nowrap}'
+ '.wb-cm h3{padding:0}'
+ '.wb-cm h3 a.wb-h3a{display:block;padding:6px 10px;color:#fff;text-decoration:none;border-radius:8px}'
+ '.wb-cm h3 a.wb-h3a:hover,.wb-cm h3 a.wb-h3a:active{background:#2c4a6b}'
+ '.wb-cm h3 a.wb-h3a .wb-h3ar{color:#FFF4E8;opacity:.85;font-weight:400}'
  '.wb-mn{order:3;flex:0 0 100%;margin-top:4px}'
  '</style>')
 HUB_CARD_CSS_EN = HUB_CARD_CSS.replace('.wb-grid{grid-template-columns:minmax(0,1fr) 340px}',
@@ -217,12 +221,11 @@ for gid,gn,rows in GROUP_TABLES:
                  %(i,team_slug(r['id']),E(r['ar']),E(r['car']),r['p'],r['w'],r['l'],r['pts']))
     b.append('</tbody></table></div>')
 b.append('</div>')
-b.append('<div class="wb-cm"><h3>أول ٦ مباريات</h3><div class="wb-mrow">')
+b.append('<div class="wb-cm"><h3><a class="wb-h3a" href="wbla-2026-matches.html">المباريات <span class="wb-h3ar">←</span></a></h3><div class="wb-mrow">')
 for m in FIRST:
     b.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · القاهرة</span><span class="wb-mg">المجموعة %s</span><span class="wb-mn">%s <span class="wb-cn">(%s)</span> <b>×</b> %s <span class="wb-cn">(%s)</span></span></a>'
              %(m['id'],ar_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(m['a']),E(C_AR.get(m['a'],'')),E(m['b']),E(C_AR.get(m['b'],''))))
 b.append('</div>')
-b.append('<p style="margin:8px 0 0"><a class="wb-a" href="wbla-2026-matches.html">كل مباريات البطولة (١٨) والمواعيد وصفحة لكل مباراة</a></p>')
 b.append('</div></div>')
 # news: our own stories first, then FIBA's official feed
 b.append('<h3>أخبار البطولة</h3>')
@@ -286,12 +289,11 @@ for gid,gn,rows in GROUP_TABLES:
                  %(i,team_slug(r['id']),E(r['en']),E(r['cen']),r['p'],r['w'],r['l'],r['pts']))
     e.append('</tbody></table></div>')
 e.append('</div>')
-e.append('<div class="wb-cm"><h3>First 6 games</h3><div class="wb-mrow">')
+e.append('<div class="wb-cm"><h3><a class="wb-h3a" href="wbla-2026-matches.html">Matches <span class="wb-h3ar">→</span></a></h3><div class="wb-mrow">')
 for m in FIRST:
     e.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · Cairo</span><span class="wb-mg">Group %s</span><span class="wb-mn">%s <span class="wb-cn">(%s)</span> <b>vs</b> %s <span class="wb-cn">(%s)</span></span></a>'
              %(m['id'],en_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(EN_NAME.get(m['a'],m['a'])),E(C_EN.get(m['a'],'')),E(EN_NAME.get(m['b'],m['b'])),E(C_EN.get(m['b'],''))))
 e.append('</div>')
-e.append('<p style="margin:8px 0 0"><a class="wb-a" href="wbla-2026-matches.html">All 18 tournament games, times and a page per game</a></p>')
 e.append('</div></div>')
 e.append('<h3>Tournament news</h3><div class="wb-news">')
 for it in OURS:
