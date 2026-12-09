@@ -1,16 +1,16 @@
 jersey,position,name_en,name_ar,birth_date,nationality,height_cm,team_ar,tournament,source_url,publish
-1,PG,Jonathan Devante Jordan,غير متاح,1992-07-10,الولايات المتحدة,178,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
-4,PG,Youssef Mohamed Elghayesh,غير متاح,2005-12-31,مصر,186,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
-7,SF,Alaaeldin Ibrahim Zahran Amr,غير متاح,2001-06-10,مصر,غير متاح,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
-10,SG,Ehab Amin Saleh,غير متاح,1995-08-01,مصر,193,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
-11,SG,Zachary Matthew Lofton,غير متاح,1992-11-18,الولايات المتحدة,193,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
-12,SF,Ibrahim Alaaeldin Zahran,غير متاح,2004-03-13,مصر,194,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
-13,SF,محجوب — تحت ١٨ سنة (الاسم في الداتابيز فقط),غير متاح,2009-05-02,نيجيريا,205,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,لا
-14,SF,Osayimwen Olugbenga Osifo,غير متاح,2000-04-06,جنوب أفريقيا,205,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
-15,F,Nuni Omot,غير متاح,1994-10-03,جنوب السودان,206,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
-22,PG,Amr Sherif Abdelhalim,غير متاح,1991-06-14,مصر,193,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
-24,PF,Malek Yasser Abdelgowad,غير متاح,2002-07-11,مصر,206,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
-33,SF,Kevin Marquis Murphy,غير متاح,1990-03-06,الولايات المتحدة,198,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
-41,C,Omar Tarek Oraby,غير متاح,1991-09-08,مصر,218,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
-45,C,Seif Said,غير متاح,1993-06-05,مصر,203,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
-50,C,Moursi Mohamed Khalaf,غير متاح,1999-02-24,مصر,212,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+1,PG,Jonathan Devante Jordan,جوناثان جوردان,1992-07-10,الولايات المتحدة,178,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+4,PG,Youssef Mohamed Elghayesh,يوسف محمد الغايش,2005-12-31,مصر,186,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+7,SF,Alaaeldin Ibrahim Zahran Amr,علاء الدين إبراهيم زهران,2001-06-10,مصر,غير متاح,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+10,SG,Ehab Amin Saleh,إيهاب أمين صالح,1995-08-01,مصر,193,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+11,SG,Zachary Matthew Lofton,زاكاري لوفتون,1992-11-18,الولايات المتحدة,193,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+12,SF,Ibrahim Alaaeldin Zahran,إبراهيم علاء الدين زهران,2004-03-13,مصر,194,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+13,SF,محجوب — تحت ١٨ سنة (الاسم في الداتابيز فقط),محجوب — تحت ١٨ سنة (الاسم في الداتابيز فقط),2009-05-02,نيجيريا,205,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,لا
+14,SF,Osayimwen Olugbenga Osifo,أوساييموين أوسيفو,2000-04-06,جنوب أفريقيا,205,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+15,F,Nuni Omot,نوني أوموت,1994-10-03,جنوب السودان,206,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+22,PG,Amr Sherif Abdelhalim,عمرو شريف عبد الحليم,1991-06-14,مصر,193,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+24,PF,Malek Yasser Abdelgowad,مالك ياسر عبد الجواد,2002-07-11,مصر,206,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+33,SF,Kevin Marquis Murphy,كيفن ميرفي,1990-03-06,الولايات المتحدة,198,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+41,C,Omar Tarek Oraby,عمر طارق عرابي,1991-09-08,مصر,218,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+45,C,Seif Said,سيف سعيد,1993-06-05,مصر,203,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
+50,C,Moursi Mohamed Khalaf,مرسي محمد خلف,1999-02-24,مصر,212,الأهلي,BAL 2026,https://bal.nba.com/teams/al-ahly-egypt,نعم
