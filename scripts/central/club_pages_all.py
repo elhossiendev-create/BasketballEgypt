@@ -122,7 +122,7 @@ def build(cid):
     foot=('<p><a href="%s">تابع النتائج والترتيب في منطقة %s</a></p>'%(rl,E(rname))) if rl else ''
     body='<div class="nw">'+intro+teams+resb+upb+geo+foot+safety+'</div>'
     h=HEAD+body+TAIL
-    title='%s | Egy Basketball'%name
+    title='%s: النتائج والفرق والبطولات | Egy Basketball'%name
     desc='%s: نتائج وفرق وبطولات نادي %s في كرة السلة المصرية موسم 2026/2027 على Egy Basketball.'%(name,name)
     h=re.sub(r'<title>.*?</title>','<title>%s</title>'%E(title),h,count=1,flags=re.S)
     h=re.sub(r"<h1 class='post-title entry-title'>[^<]*",'<h1 class=\'post-title entry-title\'>%s'%E(name),h,count=1)
