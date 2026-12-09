@@ -1,3 +1,4 @@
+from match_state import state_label
 # -*- coding: utf-8 -*-
 """Regenerate the senior-league blocks (Premier B women, First Division men) in the live pages FROM THE CENTRAL DB.
 usage: gen_senior.py DBPATH ROOT [--before]   --before: ignore the matches added on 2026-11-29 (used to prove the generator reproduces the live pages).
@@ -139,7 +140,7 @@ def women_blocks(lang):
     for a,bb,sa,sb,notes in db.execute("select team_a_id,team_b_id,score_a,score_b,notes from matches where tournament_id=? and status='finished'",(TW,)).fetchall():
         isnew='new_' in (notes or '')
         (an,_),(bn,_)=link(a,lang,'main'),link(bb,lang,'main')
-        if BEFORE and isnew: st_=('لم تُلعب بعد' if ar else 'Not played yet')
+        if BEFORE and isnew: st_=state_label('scheduled','1970-01-01',False,not ar)
         else: st_=('انتهت: %s %d - %d %s'%(an,sa,sb,bn)) if ar else ('Finished: %s %d - %d %s'%(an,sa,sb,bn))
         pat=re.compile(r'(<td>'+re.escape(cell(a,lang,'main'))+r' × '+re.escape(cell(bb,lang,'main'))+r'</td><td>)[^<]*(</td>)')
         nbm,n=pat.subn(lambda q:q.group(1)+st_+q.group(2),nbm); assert n==1,(an,bn)

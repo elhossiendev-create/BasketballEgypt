@@ -1,3 +1,4 @@
+from match_state import state_label
 # -*- coding: utf-8 -*-
 """Dossier page for the Egyptian Super Cup (men), Ahly vs Zamalek: p/super-cup-ahly-zamalek.html.
 Match block comes from the DB (match 2907), so it updates by itself after the game. Previous meetings
@@ -48,7 +49,7 @@ else:
     tlabel = 'يُعلن لاحقاً'
 done = st == 'finished' and sa is not None and sb is not None
 mid_txt = '<span class="sc" style="font-size:22px">%d - %d</span>' % (sa, sb) if done else '<span class="sc">×</span>'
-status = '<b>انتهت المباراة</b>' if done else 'لم تُلعب بعد'
+status = '<b>انتهت المباراة</b>' if done else state_label(st, None, done, False)
 if done:
     w = na if sa > sb else nb
     status += ' | الفائز بكأس السوبر: <b>%s</b>' % E(w)

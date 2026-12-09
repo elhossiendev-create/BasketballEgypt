@@ -1,3 +1,4 @@
+from match_state import state_label
 # -*- coding: utf-8 -*-
 """Rebuild the body of the legacy Alexandria youth results+standings pages (alex/p/<N>_<k>.html) from the DB so they never go stale.
 Keeps the page shell, CSS and the final note. Per stage: group standings + results tables (upcoming stage open first). Idempotent. Usage: alex_legacy_pages.py ROOT"""
@@ -29,7 +30,9 @@ def results(ms):
             lbl='%d - %d'%(m['score_a'],m['score_b'])+(' (انسحاب)' if m['is_walkover'] else '')
             sc='<a class="tl" href="../../p/m-%d.html">%s</a>'%(m['id'],lbl) if os.path.exists(ROOT+'/p/m-%d.html'%m['id']) else lbl
         elif m['status']=='postponed': sc='مؤجلة'
-        else: sc=('<a class="tl" href="../../p/m-%d.html">لم تُلعب بعد</a>'%m['id']) if os.path.exists(ROOT+'/p/m-%d.html'%m['id']) else 'لم تُلعب بعد'
+        else:
+            _lbl=state_label(m['status'], m['match_date'] if 'match_date' in m.keys() else None, m['score_a'] is not None, False)
+            sc=('<a class="tl" href="../../p/m-%d.html">%s</a>'%(m['id'],_lbl)) if os.path.exists(ROOT+'/p/m-%d.html'%m['id']) else _lbl
         h+='<tr><td style="%s;background:%s">%s</td><td style="%s;background:%s;text-align:center">%s</td><td style="%s;background:%s">%s</td></tr>'%(TD,bg,tl(m['team_a_id'],m['an']),TD,bg,sc,TD,bg,tl(m['team_b_id'],m['bn']))
     return h+'</tbody></table></div>'
 def standing(gid):

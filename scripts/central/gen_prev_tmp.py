@@ -1,3 +1,4 @@
+from match_state import state_label
 """Phase 1: venues directory (filters, rental state, share) + one page per venue (matches, clubs). From DB only.
 usage: gen_venue_pages_p1.py ROOT  -> writes p/match-venues.html, en/p/en-match-venues.html, p/v-<id>.html, en/p/en-v-<id>.html"""
 import re,sqlite3,sys,html,collections,json,glob,os,urllib.parse,datetime
@@ -97,9 +98,9 @@ def build_venue(lang,p):
     cl=' · '.join((f'<a href="{pg if not en else pg}" style="color:#E8590C!important;font-weight:700">{E(n)}</a>' if pg else E(n)) for n,pg in sorted(clubs.items())) or NAx
     if en: cl=cl.replace('href="club-','href="club-')
     def mr(m):
-        if m['st']=='finished':
+        if m['st']=='finished' and m['sa'] is not None:
             sc=f'<span dir="{"ltr" if en else "rtl"}">{m["sa"]} - {m["sb"]}</span>'+(f' <small>({L("walkover","انسحاب")})</small>' if m['wo'] else '')
-        else:sc={'scheduled':L('Scheduled','لم تُلعب بعد'),'postponed':L('Postponed','مؤجلة'),'cancelled':L('Cancelled','ملغاة')}[m['st']]
+        else:sc=state_label(m['st'],m['d'],m['sa'] is not None,en)
         return f'<tr><td style="white-space:nowrap!important">{dfmt(m["d"])}<br><small>{m["tm"] or ""}</small></td><td>{E(m["na"])}</td><td>{sc}</td><td>{E(m["nb"])}</td><td><small>{E(m["tn"])}</small></td></tr>'
     hdr=L('<th>Date</th><th>Team 1</th><th>Result</th><th>Team 2</th><th>Competition</th>','<th>التاريخ</th><th>الفريق الأول</th><th>النتيجة</th><th>الفريق الثاني</th><th>المسابقة</th>')
     mt=f'<div class="tw"><table class="vn"><tr>{hdr}</tr>{"".join(mr(m) for m in ms)}</table></div>' if ms else f'<p>{L("No matches recorded at this venue yet.","لا توجد مباريات مسجلة في هذا الملعب بعد.")}</p>'
