@@ -235,7 +235,7 @@ e.append('<p style="margin:2px 0 0"><a class="wb-a" href="wbla-2026-matches.html
 e.append('</div></div>')
 e.append('<h3>Tournament news</h3><div class="wb-news">')
 for it in OURS:
-    href = 'en-news-%s.html'%it['slug'] if it['has_en'] else 'news-%s.html'%it['slug']
+    href = 'en-news-%s.html'%it['slug'] if it['has_en'] else '../p/news-%s.html'%it['slug']
     e.append('<a href="%s"><span class="wb-nt">%s</span><span class="wb-nd">%s</span></a>'%(href,E(it['en']),en_day(it['date'])))
 e.append('</div>')
 e.append('<h4 class="wb-h4">FIBA official news</h4><div class="wb-news">')
