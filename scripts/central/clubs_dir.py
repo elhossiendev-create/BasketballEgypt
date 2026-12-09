@@ -8,6 +8,9 @@ db=sqlite3.connect('/tmp/central/multi_v3.db'); db.row_factory=sqlite3.Row
 RN={r[0]:r[1] for r in db.execute("select id,name_ar from regions")}
 def NK(x):
     x=en_names.N(x); x=re.sub(r'\(.*?\)','',x); x=re.sub(r'\b(ا|ب|1|2)$','',x.strip()); x=re.sub(r'\bال','',x); return re.sub(r'\s+',' ',x).strip()
+NAT={r[0] for r in db.execute("""select distinct cl.id from clubs cl join teams t on t.club_id=cl.id
+      join tournament_teams tt on tt.team_id=t.id join tournaments tn on tn.id=tt.tournament_id
+      where cl.region_id is null and tn.region_id=16""")}
 clubs=db.execute("select * from clubs").fetchall()
 G=collections.OrderedDict()
 for c in clubs:
@@ -35,7 +38,12 @@ for g in G.values():
     q=','.join('?'*len(g['ids']))
     r=db.execute("select l.page_slug from team_page_link l join teams t on t.id=l.team_id where l.lang='ar' and l.ctx='main' and t.club_id in (%s) order by (select count(*) from matches m where m.team_a_id=t.id or m.team_b_id=t.id) desc,t.id limit 1"%q,g['ids']).fetchone()
     g['href']=r[0] if r else ''
-L=sorted(G.values(),key=lambda g:g['name'])
+    if not g['href']:
+        for cid in g['ids']:
+            if 'club-c%d.html'%cid in set(__import__('os').listdir(ROOT+'/p')): g['href']='club-c%d.html'%cid; break
+L=[g for g in G.values() if not (set(g['ids']) & NAT)]
+NATS=sorted([g for g in G.values() if set(g['ids']) & NAT],key=lambda g:g['name'])
+L=sorted(L,key=lambda g:g['name'])
 nteam=db.execute("select count(*) from teams").fetchone()[0]
 zones=collections.Counter(g['zone'] for g in L if g['zone'] and g['zone'] not in (8,13))
 nz=len([z for z in zones])
@@ -57,6 +65,10 @@ letters=sorted({letter(g['name']) for g in L})
 body='<div class="cp">'+CSS+'<div class="hero"><h1>دليل أندية كرة السلة المصرية</h1><p>اكتشف الأندية والفرق والبطولات في جميع أنحاء مصر</p><input id="sb" class="sb" type="search" placeholder="ابحث عن نادي..."><div class="st"><div><b>%d</b>الأندية</div><div><b>%d</b>الفرق</div><div><b>%d</b>المناطق</div></div></div>'%(len(L),nteam,nz)
 body+=''.join('<span id="cz-%d"></span>'%i for i in range(5))+'<h2>الأندية حسب المنطقة</h2><div class="zg">%s</div>'%zonecards
 if nat: body+='<span id="cz-5"></span><h2>أندية الدوريات الوطنية</h2><div class="cg">%s</div>'%''.join(card(g) for g in nat)
+nr=[g for g in L if not g['zone']]
+if nr: body+='<h2 id="nozone">من غير منطقة</h2><p class="mt">أندية عندنا باسمها وفرقها بس من غير منطقة مسجلة لحد الآن، وبنضيف منطقتها أول ما نتأكد منها.</p><div class="cg">%s</div>'%''.join(card(g) for g in nr)
+if NATS: body+='<h2 id="nats">منتخبات</h2><p class="mt">منتخبات وطنية مشاركة في البطولات الدولية، مش أندية.</p><div class="cg">%s</div>'%''.join(
+    '<a class="cc" href="club-c%d.html"><b>%s</b><small>منتخب وطني</small></a>'%(g['ids'][0],E_('منتخب '+g['name'])) for g in NATS)
 body+='<h2 id="all">كل الأندية (<span id="cnt">%d</span>)</h2><div class="ft"><select data-f="z"><option value="">كل المناطق</option>%s</select><select data-f="t"><option value="">كل أنواع المشاركة</option>%s</select><button data-f="s" data-v="بنين">بنين</button><button data-f="s" data-v="بنات">بنات</button></div>'%(len(L),''.join('<option value="%d">%s</option>'%(z,E_(RN[z])) for z in sorted(zones) if z in RN),''.join('<option>%s</option>'%t for t in ('الممتاز','الممتاز ب','الدرجة الأولى','مراحل سنية')))
 body+='<div class="lt" style="margin:10px 0">%s</div><div class="cg">%s</div>'%(''.join('<button data-f="l" data-v="%s">%s</button>'%(l,l) for l in letters),''.join(card(g) for g in L))
 body+='<p class="mt">الأرقام من قاعدة بيانات الموقع وتتحدث تلقائياً، ولا توجد شعارات لأن الشعارات غير مسجلة. الضغط على النادي يفتح صفحة فريقه.</p></div>'+JS
