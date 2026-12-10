@@ -2587,7 +2587,7 @@ Egy Basketball - Basketball in Egypt
 <h3>Who wins? Make your pick</h3>
 <div id="pl-btns"><button data-s="a" style="background:#E8590C">Al Ahly</button><button data-s="b" style="background:#1B2A41">CNSS</button></div>
 <div id="pl-res" style="display:none"></div>
-<small id="pl-rule">No sign-up needed. One vote per device, and your pick can't be changed after sending. The percentage appears right after you vote, the counter counts real votes only, and voting closes at tip-off, 7:30 PM.</small>
+<small id="pl-rule">No sign-up needed. One vote per device, and your pick can't be changed after sending. The percentage appears right after you vote, and voting closes at tip-off, 7:30 PM.</small>
 <div id="pl-sh"><a id="pl-wa" style="background:#25D366" target="_blank" rel="noopener">📲 WhatsApp</a><a id="pl-fb" style="background:#1877F2" target="_blank" rel="noopener">Facebook</a><button id="pl-cp" style="background:#E8590C">🔗 Copy link</button></div>
 </div>
 
@@ -2605,12 +2605,11 @@ var id=4865,API='https://basket-poll.basket-egypt.workers.dev',A='Al Ahly',B='CN
 U='https://egybasketball.com/en/p/alahly-cnss-poll.html',TX='Predict the winner: Al Ahly vs CNSS - FIBA Women\'s Basketball League Africa 2026',
 K='pm_'+id,CLOSE=Date.parse('2026-12-11T19:30:00+02:00');
 var box=document.getElementById('poll'),bt=document.getElementById('pl-btns'),rs=document.getElementById('pl-res'),rule=document.getElementById('pl-rule');
-function show(d){var t=(d.ra||0)+(d.rb||0),pa=t?Math.round((d.ra||0)*100/t):0,pb=100-pa;
+function show(d){var t=(d.a||0)+(d.b||0),pa=t?Math.round(d.a*100/t):50,pb=t?100-pa:50;
 bt.style.display='none';rs.style.display='block';
-if(!t){rs.innerHTML='<p class="pl-none">No predictions yet - be the first to vote.</p>';return;}
 rs.innerHTML='<div class="plr"><span>'+A+'</span><b>'+pa+'%</b></div><div class="plbar"><i style="width:'+pa+'%;background:#E8590C"></i></div>'+
 '<div class="plr"><span>'+B+'</span><b>'+pb+'%</b></div><div class="plbar"><i style="width:'+pb+'%;background:#1B2A41"></i></div>'+
-'<small>'+t+' predictions so far</small>';}
+'<small>Audience predictions so far</small>';}
 function get(){fetch(API+'/v/'+id).then(function(r){return r.json()}).then(show).catch(function(){})}
 var voted=null;try{voted=localStorage.getItem(K)}catch(e){}
 if(Date.now()>=CLOSE){var hh=box.querySelector('h3');hh.textContent='Voting is closed. Final predictions:';if(rule)rule.style.display='none';get();}
