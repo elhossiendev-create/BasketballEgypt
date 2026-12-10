@@ -34,7 +34,7 @@ db.row_factory = sqlite3.Row
 st = db.execute("select id from stages where tournament_id=9 and name_ar='نهائيات دوري السوبر'").fetchone()
 SID = st['id']
 rows = db.execute("""select m.id,m.match_date,m.match_time,m.group_id,g.name_ar band,
-                            ta.name_ar a,tb.name_ar b
+                            ta.name_ar a,tb.name_ar b,m.score_a,m.score_b,m.status
                      from matches m join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id
                      join groups g on g.id=m.group_id
                      where m.stage_id=? and m.status!='cancelled'
@@ -59,20 +59,42 @@ TH = '<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">%
 TD = '<td style="padding:6px;border-bottom:1px solid #eee">%s</td>'
 
 def standings(band, teams):
+    rec = {t: {'p': 0, 'w': 0, 'l': 0, 'pf': 0, 'pa': 0, 'pts': 0} for t in teams}
+    for r in rows:
+        if r['band'] != band or r['status'] != 'finished' or r['score_a'] is None:
+            continue
+        a, b = nm(r['a']), nm(r['b'])
+        if a not in rec or b not in rec:
+            continue
+        for t, f, ag in ((a, 1, r['score_a']), (b, 0, r['score_b'])):
+            rec[t]['p'] += 1
+            rec[t]['w'] += f
+            rec[t]['l'] += 1 - f
+            rec[t]['pf'] += ag
+            rec[t]['pa'] += r['score_b'] if f else r['score_a']
+            rec[t]['pts'] += 2 if f else 1
+    order = sorted(teams, key=lambda t: (-rec[t]['pts'], -(rec[t]['pf'] - rec[t]['pa']), -rec[t]['pf']))
     out = ['<table style="width:100%;border-collapse:collapse;margin:8px 0">',
            '<thead><tr>' + ''.join(TH % h for h in ('#', 'الفريق', 'لعب', 'فوز', 'خسارة', 'نقاط')) + '</tr></thead><tbody>']
-    for i, t in enumerate(teams, 1):
-        out.append('<tr>' + TD % i + TD % E(t) + TD % '0' + TD % '0' + TD % '0' + TD % '<b>0</b>' + '</tr>')
+    for i, t in enumerate(order, 1):
+        x = rec[t]
+        out.append('<tr>' + TD % i + TD % E(t) + TD % x['p'] + TD % x['w'] + TD % x['l']
+                   + TD % ('<b>%d</b>' % x['pts']) + '</tr>')
     out.append('</tbody></table>')
     return ''.join(out)
 
 def fixtures(day):
     out = ['<table style="width:100%;border-collapse:collapse;margin:8px 0">',
-           '<thead><tr>' + ''.join(TH % h for h in ('الوقت', 'المباراة', 'المجموعة', 'الملعب')) + '</tr></thead><tbody>']
+           '<thead><tr>' + ''.join(TH % h for h in ('الوقت', 'المباراة', 'المجموعة', 'النتيجة', 'الملعب')) + '</tr></thead><tbody>']
     for r in day:
+        if r['status'] == 'finished' and r['score_a'] is not None:
+            res = ('<b>%s</b> <span dir="ltr" style="display:inline-block">%d - %d</span> <b>%s</b>'
+                   % (E(nm(r['a'])), r['score_a'], r['score_b'], E(nm(r['b']))))
+        else:
+            res = 'لسه'
         out.append('<tr>' + TD % ('<span dir="ltr" style="display:inline-block">%s</span>' % E(hm(r['match_time'])))
                    + TD % ('%s × %s' % (E(nm(r['a'])), E(nm(r['b']))))
-                   + TD % E(r['band']) + TD % E(VENUE) + '</tr>')
+                   + TD % E(r['band']) + TD % res + TD % E(VENUE) + '</tr>')
     out.append('</tbody></table>')
     return ''.join(out)
 
@@ -99,10 +121,17 @@ body = ('<p>نهائيات منطقة القاهرة لكرة السلة، نه�
 for d in sorted(days):
     body += '<h2>%s</h2>' % E(ar_date(d)) + fixtures(days[d])
 
+played = [r for r in rows if r['status'] == 'finished' and r['score_a'] is not None]
+if played:
+    note = ('اتلعبت %d مباراة في النهائيات لحد دلوقتي، والترتيب في الجدولين محسوب من نتائجها '
+            '(فوز بنقطتين وخسارة بنقطة). باقي المباريات مواعيدها زي ما هي في الجداول فوق، '
+            'وبنضيف نتيجتها هنا أول ما تُنشر.' % len(played))
+else:
+    note = ('الترتيب في الجدولين لسه على صفر لأن مفيش مباراة اتلعبت في النهائيات لحد دلوقتي. '
+            'المواعيد والتقسيم مأخوذة من جداول رسمية لمنطقة القاهرة لكرة السلة (10 و12 و14 ديسمبر 2026)، '
+            'وبنضيف النتائج هنا أول ما تُنشر.')
 body += ('<p style="background:#FFF4E8;border:1px solid #E2C4A0;border-radius:8px;padding:10px 12px;line-height:1.9">'
-         'الترتيب في الجدولين لسه على صفر لأن مفيش مباراة اتلعبت في النهائيات لحد دلوقتي. '
-         'المواعيد والتقسيم مأخوذة من جداول رسمية لمنطقة القاهرة لكرة السلة (10 و12 و14 ديسمبر 2026)، '
-         'وبنضيف النتائج هنا أول ما تُنشر.</p>'
+         + note + '</p>'
          '<p style="font-size:.9em;color:#555">المصدر: جداول اتحاد كرة السلة – منطقة القاهرة</p>'
          '<p class="dt">إعداد: الحسين محمود محمد</p>')
 
