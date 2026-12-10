@@ -99,8 +99,21 @@ for gid, gname in groups:
         inner = ''
         for mid, dd, tm, stt, sa, sb, na, nb, vn, ia, ib in days[d]:
             done = sa is not None and sb is not None
-            sc = '<span class="sc">%d - %d</span>' % (sa, sb) if done else '<span class="sc">%s</span>' % time_ar(tm)
-            stat = '<span class="fin">انتهت</span>' if done else ('<span class="pst">مؤجلة</span>' if stt == 'postponed' else 'قادمة')
+            missing = (not done) and stt == 'finished'
+            if done:
+                sc = '<span class="sc">%d - %d</span>' % (sa, sb)
+            elif missing:
+                sc = '<span class="sc">\u2014</span>'
+            else:
+                sc = '<span class="sc">%s</span>' % time_ar(tm)
+            if done:
+                stat = '<span class="fin">انتهت</span>'
+            elif missing:
+                stat = '<span class="fin">انتهت \u2014 النتيجة مش متاحة</span>'
+            elif stt == 'postponed':
+                stat = '<span class="pst">مؤجلة</span>'
+            else:
+                stat = 'قادمة'
             inner += ('<div class="mc done" data-mu="m-%d.html"><small><a href="m-%d.html">%s | %s</a></small>'
                       '<div class="vs"><span class="tl">%s</span> %s <span class="tl">%s</span></div>'
                       '<small>%s | %s | 📍 %s</small></div>') % (

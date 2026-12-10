@@ -65,7 +65,8 @@ def build(tid):
     last_played=None
     for (trid,trn),ms in sorted(bytr.items(),key=lambda kv:kv[0][1]):
         played=[m for m in ms if m['score_a'] is not None and m['score_b'] is not None]
-        up=[m for m in ms if m['score_a'] is None or m['score_b'] is None]
+        nosult=[m for m in ms if (m['score_a'] is None or m['score_b'] is None) and m['status']=='finished']
+        up=[m for m in ms if (m['score_a'] is None or m['score_b'] is None) and m['status']!='finished']
         w=sum(1 for m in played if (m['score_a']>m['score_b'])==(m['team_a_id']==tid))
         l=len(played)-w
         if played:
@@ -75,15 +76,18 @@ def build(tid):
         parts.append('<h2>%s%s</h2>'%(('<a href="%s">%s</a>'%(tpage,trn)) if tpage else trn,
             (' <small>(%d فوز، %d خسارة)</small>'%(w,l)) if played else ''))
         parts.append('<style>%s</style>'%MCSS)
-        def card(m,done):
+        def card(m,mode='up'):
             ml='m-%d.html'%m['id']
             dtxt=ardate(m['match_date']) if m['match_date'] else 'موعد يُحدد لاحقا'
             dcell=('<a href="%s">%s</a>'%(ml,dtxt)) if ml in pfiles else dtxt
-            s='<div class="mc%s" data-mu="m-%d.html"><small>%s</small>'%(' done' if done else '',m['id'],dcell)
+            s='<div class="mc%s" data-mu="m-%d.html"><small>%s</small>'%(' done' if mode!='up' else '',m['id'],dcell)
             a=team_link(m['team_a_id'],trid,m['an']); b=team_link(m['team_b_id'],trid,m['bn'])
-            if done:
+            if mode=='done':
                 s+='<div class="vs">%s <span class="sc">%d - %d</span> %s</div>'%(a,m['score_a'],m['score_b'],b)
                 fin='انتهت' + (' (انسحاب)' if m['is_walkover'] else '')
+            elif mode=='nosult':
+                s+='<div class="vs">%s <span class="sc">\u2014</span> %s</div>'%(a,b)
+                fin='انتهت \u2014 النتيجة مش متاحة'
             else:
                 s+='<div class="vs">%s × %s</div>'%(a,b); fin=None
             tail=[]
@@ -92,9 +96,10 @@ def build(tid):
             if m['vn']: tail.append('📍 %s'%m['vn'])
             s+='<small>%s</small></div>'%' | '.join(tail)
             return s
-        for m in played: parts.append(card(m,True))
+        for m in played: parts.append(card(m,'done'))
+        for m in nosult: parts.append(card(m,'nosult'))
         if up: parts.append('<h3>المباريات القادمة</h3>')
-        for m in up: parts.append(card(m,False))
+        for m in up: parts.append(card(m,'up'))
     if last_played:
         d=datetime.date.fromisoformat(last_played)
         parts.append('<p style="margin:4px 0"><small>آخر تحديث للبيانات (آخر نتيجة مسجلة): <b>%d/%d/%d</b></small></p>'%(d.day,d.month,d.year))
