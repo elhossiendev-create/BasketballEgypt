@@ -177,6 +177,7 @@ Egy Basketball - كرة السلة في مصر
 .plbar{background:#fff;border-radius:6px;height:12px;overflow:hidden;border:1px solid #f2d9bf}
 .plbar i{display:block;height:100%}
 #pl-res small{display:block;margin-top:8px;color:#555}
+.pl-none{margin:0;font-weight:700;color:#1B2A41}
 #pl-rule{display:block;margin-top:10px;color:#555;line-height:1.6}
 #pl-sh{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 #pl-sh a,#pl-sh button{font-size:12px;padding:6px 11px;border-radius:12px;color:#fff!important;text-decoration:none!important;font-weight:700;border:0;font-family:inherit;cursor:pointer}
@@ -202,7 +203,7 @@ Egy Basketball - كرة السلة في مصر
 <h3>مين هيكسب؟ اختار توقعك</h3>
 <div id="pl-btns"><button data-s="a" style="background:#E8590C">الأهلي</button><button data-s="b" style="background:#1B2A41">سي إن إس إس (CNSS)</button></div>
 <div id="pl-res" style="display:none"></div>
-<small id="pl-rule">تصويت بدون تسجيل. صوت واحد لكل جهاز، ومش هتقدر تغيّر تصويتك بعد الإرسال. النسبة تظهر بعد ما تصوّت، والتصويت بيقفل مع بداية المباراة ٧:٣٠ م.</small>
+<small id="pl-rule">تصويت بدون تسجيل. صوت واحد لكل جهاز، ومش هتقدر تغيّر تصويتك بعد الإرسال. النسبة تظهر بعد ما تصوّت، والعداد بيحسب التصويتات الحقيقية بس، والتصويت بيقفل مع بداية المباراة ٧:٣٠ م.</small>
 <div id="pl-sh"><a id="pl-wa" style="background:#25D366" target="_blank" rel="noopener">📲 واتساب</a><a id="pl-fb" style="background:#1877F2" target="_blank" rel="noopener">فيسبوك</a><button id="pl-cp" style="background:#E8590C">🔗 نسخ الرابط</button></div>
 </div>
 
@@ -220,8 +221,9 @@ var id=4865,API='https://basket-poll.basket-egypt.workers.dev',A='الأهلي',
 U='https://egybasketball.com/p/alahly-cnss-poll.html',TX='توقع الفائز في مباراة الأهلي × سي إن إس إس (CNSS) - بطولة إفريقيا للأندية سيدات 2026',
 K='pm_'+id,CLOSE=Date.parse('2026-12-11T19:30:00+02:00');
 var box=document.getElementById('poll'),bt=document.getElementById('pl-btns'),rs=document.getElementById('pl-res'),rule=document.getElementById('pl-rule');
-function show(d){var t=(d.a||0)+(d.b||0),pa=t?Math.round(d.a*100/t):50,pb=t?100-pa:50;
+function show(d){var t=(d.ra||0)+(d.rb||0),pa=t?Math.round((d.ra||0)*100/t):0,pb=100-pa;
 bt.style.display='none';rs.style.display='block';
+if(!t){rs.innerHTML='<p class="pl-none">لسه مفيش توقعات — كن أول واحد يصوّت.</p>';return;}
 rs.innerHTML='<div class="plr"><span>'+A+'</span><b>'+pa+'%</b></div><div class="plbar"><i style="width:'+pa+'%;background:#E8590C"></i></div>'+
 '<div class="plr"><span>'+B+'</span><b>'+pb+'%</b></div><div class="plbar"><i style="width:'+pb+'%;background:#1B2A41"></i></div>'+
 '<small>'+t+' توقع حتى دلوقتي</small>';}

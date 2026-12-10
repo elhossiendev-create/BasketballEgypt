@@ -2561,6 +2561,7 @@ Egy Basketball - Basketball in Egypt
 .plbar{background:#fff;border-radius:6px;height:12px;overflow:hidden;border:1px solid #f2d9bf}
 .plbar i{display:block;height:100%}
 #pl-res small{display:block;margin-top:8px;color:#555}
+.pl-none{margin:0;font-weight:700;color:#1B2A41}
 #pl-rule{display:block;margin-top:10px;color:#555;line-height:1.6}
 #pl-sh{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 #pl-sh a,#pl-sh button{font-size:12px;padding:6px 11px;border-radius:12px;color:#fff!important;text-decoration:none!important;font-weight:700;border:0;font-family:inherit;cursor:pointer}
@@ -2586,7 +2587,7 @@ Egy Basketball - Basketball in Egypt
 <h3>Who wins? Make your pick</h3>
 <div id="pl-btns"><button data-s="a" style="background:#E8590C">Al Ahly</button><button data-s="b" style="background:#1B2A41">CNSS</button></div>
 <div id="pl-res" style="display:none"></div>
-<small id="pl-rule">No sign-up needed. One vote per device, and your pick can't be changed after sending. The percentage appears right after you vote, and voting closes at tip-off, 7:30 PM.</small>
+<small id="pl-rule">No sign-up needed. One vote per device, and your pick can't be changed after sending. The percentage appears right after you vote, the counter counts real votes only, and voting closes at tip-off, 7:30 PM.</small>
 <div id="pl-sh"><a id="pl-wa" style="background:#25D366" target="_blank" rel="noopener">📲 WhatsApp</a><a id="pl-fb" style="background:#1877F2" target="_blank" rel="noopener">Facebook</a><button id="pl-cp" style="background:#E8590C">🔗 Copy link</button></div>
 </div>
 
@@ -2604,8 +2605,9 @@ var id=4865,API='https://basket-poll.basket-egypt.workers.dev',A='Al Ahly',B='CN
 U='https://egybasketball.com/en/p/alahly-cnss-poll.html',TX='Predict the winner: Al Ahly vs CNSS - FIBA Women\'s Basketball League Africa 2026',
 K='pm_'+id,CLOSE=Date.parse('2026-12-11T19:30:00+02:00');
 var box=document.getElementById('poll'),bt=document.getElementById('pl-btns'),rs=document.getElementById('pl-res'),rule=document.getElementById('pl-rule');
-function show(d){var t=(d.a||0)+(d.b||0),pa=t?Math.round(d.a*100/t):50,pb=t?100-pa:50;
+function show(d){var t=(d.ra||0)+(d.rb||0),pa=t?Math.round((d.ra||0)*100/t):0,pb=100-pa;
 bt.style.display='none';rs.style.display='block';
+if(!t){rs.innerHTML='<p class="pl-none">No predictions yet - be the first to vote.</p>';return;}
 rs.innerHTML='<div class="plr"><span>'+A+'</span><b>'+pa+'%</b></div><div class="plbar"><i style="width:'+pa+'%;background:#E8590C"></i></div>'+
 '<div class="plr"><span>'+B+'</span><b>'+pb+'%</b></div><div class="plbar"><i style="width:'+pb+'%;background:#1B2A41"></i></div>'+
 '<small>'+t+' predictions so far</small>';}
