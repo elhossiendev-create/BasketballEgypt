@@ -85,16 +85,19 @@ def standings(band, teams):
 
 def fixtures(day):
     out = ['<table style="width:100%;border-collapse:collapse;margin:8px 0">',
-           '<thead><tr>' + ''.join(TH % h for h in ('الوقت', 'المباراة', 'المجموعة', 'النتيجة', 'الملعب')) + '</tr></thead><tbody>']
+           '<thead><tr>' + ''.join(TH % h for h in ('الوقت', 'المباراة', 'المجموعة', 'الملعب')) + '</tr></thead><tbody>']
     for r in day:
         if r['status'] == 'finished' and r['score_a'] is not None:
-            res = ('<b>%s</b> <span dir="ltr" style="display:inline-block">%d - %d</span> <b>%s</b>'
-                   % (E(nm(r['a'])), r['score_a'], r['score_b'], E(nm(r['b']))))
+            wa, wb = nm(r['a']), nm(r['b'])
+            if r['score_b'] > r['score_a']:
+                wa, wb = wb, wa
+            sa, sb = max(r['score_a'], r['score_b']), min(r['score_a'], r['score_b'])
+            match = ('<b>%s</b> <span dir="ltr" style="display:inline-block">%d - %d</span> <b>%s</b>'
+                     % (E(wa), sa, sb, E(wb)))
         else:
-            res = 'لسه'
+            match = '%s × %s' % (E(nm(r['a'])), E(nm(r['b'])))
         out.append('<tr>' + TD % ('<span dir="ltr" style="display:inline-block">%s</span>' % E(hm(r['match_time'])))
-                   + TD % ('%s × %s' % (E(nm(r['a'])), E(nm(r['b']))))
-                   + TD % E(r['band']) + TD % res + TD % E(VENUE) + '</tr>')
+                   + TD % match + TD % E(r['band']) + TD % E(VENUE) + '</tr>')
     out.append('</tbody></table>')
     return ''.join(out)
 
