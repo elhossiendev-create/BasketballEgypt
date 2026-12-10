@@ -21,7 +21,9 @@ def norm(x):
     x = html.unescape(x or '')
     x = x.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ى', 'ي').replace('ة', 'ه')
     x = re.sub(r'[\u064B-\u065F\u200e\u200f\u2066-\u2069]', '', x)
-    x = re.sub(r'[\(\)\[\]\{\}<>«»"\'\-–—]', ' ', x)
+    x = re.sub(r'[\(\)\[\]\{\}<>«»"\'\-–—\.]', ' ', x)
+    # the site's own abbreviation for a youth centre (same map the zone sheets use)
+    x = re.sub(r'\b\u0645\s+\u0634\b', '\u0645\u0631\u0643\u0632 \u0634\u0628\u0627\u0628', x)
     return re.sub(r'\s+', ' ', x).strip()
 
 
@@ -58,15 +60,28 @@ for r in rows:
         continue
     card = m.group(1)
     sm = re.search(r'<span class="sc"([^>]*)>(\d+)\s*-\s*(\d+)</span>', card)
-    if not sm:
-        bad.append((r['id'], 'no numeric score in card'))
-        continue
-    if 'dir="ltr"' not in sm.group(1):
-        bad.append((r['id'], 'card score has no dir="ltr"'))
-    ca, cb = int(sm.group(2)), int(sm.group(3))
+    if sm:
+        # legacy layout: one score span for the whole card, must be dir="ltr"
+        if 'dir="ltr"' not in sm.group(1):
+            bad.append((r['id'], 'card score has no dir="ltr"'))
+        ca, cb = int(sm.group(2)), int(sm.group(3))
+        tls = re.findall(r'<a class="tl"[^>]*>(.*?)</a>', card, re.S)
+    else:
+        # block layout (blocks_score_cards.py): each team's score sits inside its own
+        # <span class="tb"> block, so the pairing and the order are structural and
+        # cannot be flipped by RTL. Read the two blocks in document order.
+        blocks = re.findall(r'<span class="tb">(.*?)<b class="sv">(\d+)</b>', card, re.S)
+        names = []
+        for blk, _n in blocks:
+            nm = re.search(r'<a class="tl"[^>]*>(.*?)</a>', blk, re.S)
+            names.append(nm.group(1) if nm else blk)
+        if len(blocks) != 2:
+            bad.append((r['id'], 'no numeric score in card'))
+            continue
+        ca, cb = int(blocks[0][1]), int(blocks[1][1])
+        tls = names
     if (ca, cb) != (r['score_a'], r['score_b']):
         bad.append((r['id'], 'card score %d-%d != DB %d-%d' % (ca, cb, r['score_a'], r['score_b'])))
-    tls = re.findall(r'<a class="tl"[^>]*>(.*?)</a>', card, re.S)
     if len(tls) >= 2:
         if not same(tls[0], r['a']) or not same(tls[1], r['b']):
             bad.append((r['id'], 'card team order %s / %s != DB %s / %s' % (norm(tls[0]), norm(tls[1]), norm(r['a']), norm(r['b']))))
