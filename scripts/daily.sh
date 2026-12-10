@@ -205,6 +205,8 @@ if $RUN2; then
   # standings tables follow the database: rewrite the numbers first, then fail if anything is still off
   python3 $S/central/sync_group_standings.py /tmp/gm >&2
   python3 $S/central/check_standings.py /tmp/gm >&2 || { echo "BUILD FAILED: a standings table disagrees with the database" >&2; exit 1; }
+  # a link must never go through a doubled path segment (p/p/tm-00006.html was a 404 on the day pages)
+  python3 $S/central/check_links.py /tmp/gm >&2 || { echo "BUILD FAILED: a page links through a doubled path (p/p/...); run scripts/central/check_links.py to list them" >&2; exit 1; }
 fi
 $RUN2 && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/news_guard.py /tmp/gm >&2 || true

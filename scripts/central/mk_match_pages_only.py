@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """Build p/m-<id>.html for a whitelist of match ids using the site's own seo_pages.py machinery
 (so titles/SEO match the rest of the site) without touching any other page.
+Every page it builds also gets the site's share row (WhatsApp, Facebook, X, Telegram, copy link),
+the same one the older match pages carry (owner via Main 2026-12-10).
 Usage: mk_match_pages_only.py ROOT id1 id2 ...
 """
-import os, sys, subprocess
+import os, sys, subprocess, re, io, importlib.util
 ROOT = sys.argv[1]
 ids = [x for x in sys.argv[2:] if x.isdigit()]
 src = open('/tmp/central/seo_pages.py', encoding='utf8').read()
@@ -21,3 +23,36 @@ print((r.stdout or '').strip()[-800:])
 if r.returncode:
     print('STDERR', (r.stderr or '').strip()[-1200:])
 print('rc', r.returncode)
+
+
+def share_row(url, text, lang='ar'):
+    """The site's share row, built by the same function the news pages use."""
+    sp = importlib.util.spec_from_file_location('nl', os.path.join(ROOT, 'scripts', 'central', 'news_links.py'))
+    nl = importlib.util.module_from_spec(sp)
+    try:
+        sp.loader.exec_module(nl)
+    except SystemExit:
+        pass
+    return nl.share_row(url, text, lang)
+
+
+# owner via Main 2026-12-10: a match page must carry the share row, like the older ones do
+added = 0
+for mid in ids:
+    f = os.path.join(ROOT, 'p', 'm-%s.html' % mid)
+    if not os.path.exists(f):
+        continue
+    s = io.open(f, encoding='utf8').read()
+    if '<!--SHR-->' in s or 'class="nsh"' in s:
+        continue
+    t = re.search(r'<meta property="og:title" content="([^"]*)"', s) or re.search(r'<title>(.*?)</title>', s, re.S)
+    if not t:
+        continue
+    url = 'https://egybasketball.com/p/m-%s.html' % mid
+    block = '<!--SHR-->' + share_row(url, t.group(1).strip())
+    i = s.find("<div class='post-bottom'>")
+    if i < 0:
+        continue
+    io.open(f, 'w', encoding='utf8').write(s[:i] + block + s[i:])
+    added += 1
+print('share rows added', added)
