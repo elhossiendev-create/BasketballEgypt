@@ -27,9 +27,10 @@ def title(path):
 
 def card(href, date, head):
     return ('<a href="%s" style="background:#FFF4E8;border-radius:12px;padding:10px 12px;color:#1B2A41;'
-            'text-decoration:none;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">'
+            'text-decoration:none;display:block">'
             '<small style="display:block;color:#E8590C;font-weight:800;font-size:12px">%s</small>'
-            '<span style="display:block;margin-top:4px;font-weight:700;font-size:15px;line-height:1.5">%s</span></a>'
+            '<span style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;'
+            'margin-top:4px;font-weight:700;font-size:15px;line-height:1.5">%s</span></a>'
             % (href, date, head))
 
 
