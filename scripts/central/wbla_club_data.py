@@ -178,6 +178,16 @@ def apply(page_path, page_id, lang):
     f = DATA[page_id].get('founded')
     if f:
         label = 'سنة التأسيس' if lang == 'ar' else 'Founded'
+        # an older founded cell may carry a founder parenthetical (or Arabic text on the English
+        # page): the sheet value is the plain year, so rewrite it and mark the row as ours
+        year = f[0 if lang == 'ar' else 1]
+        pat = re.compile(r'<tr(\s[^>]*)?><th([^>]*)>%s</th><td>[^<]*</td></tr>' % label)
+        m = pat.search(s)
+        if m:
+            attr = m.group(1) or ''
+            if 'data-wb' not in attr:
+                attr += ' data-wb="1"'
+            s = s[:m.start()] + '<tr%s><th%s>%s</th><td>%s</td></tr>' % (attr, m.group(2), label, year) + s[m.end():]
         if ('>%s</th>' % label) not in s:
             j = s.find('</tbody></table>')
             s = s[:j] + ((ROW_AR if lang == 'ar' else ROW_EN) % (label, f[0 if lang == 'ar' else 1])) + s[j:]
