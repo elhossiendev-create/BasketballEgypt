@@ -28,15 +28,19 @@ body{background:#1B2A41;font-family:'Noto Kufi Arabic',sans-serif;color:#FFF4E8;
 .vs{display:flex;align-items:center;font-size:44px;font-weight:900;color:#E8590C}
 .meta{position:relative;margin-top:40px;font-size:36px;font-weight:800;line-height:1.55}
 .meta i{color:#E8590C;font-style:normal}
-.stars{position:relative;width:100%;margin-top:34px;background:rgba(255,244,232,.07);
+.star{position:relative;width:100%;margin-top:24px;display:flex;align-items:center;justify-content:center;gap:18px;background:rgba(232,89,12,.16);border:3px solid #E8590C;border-radius:20px;padding:16px 24px;flex-wrap:wrap}
+.star .lbl{font-size:26px;font-weight:800;color:#FFC9A8}
+.star .who{font-size:40px;font-weight:900}
+.star .rt{font-size:34px;font-weight:900;color:#fff;background:#E8590C;border-radius:14px;padding:6px 18px;direction:ltr}
+.stars{position:relative;width:100%;margin-top:20px;background:rgba(255,244,232,.07);
   border:3px solid rgba(232,89,12,.35);border-radius:24px;padding:22px 26px}
 .stars h3{font-size:32px;font-weight:900;color:#FFC9A8;margin-bottom:12px}
 .stars table{width:100%;border-collapse:collapse;font-size:30px}
 .stars th{font-size:24px;font-weight:800;opacity:.8;padding:6px 4px}
-.stars td{padding:9px 4px;border-top:1px solid rgba(255,244,232,.14);font-weight:700}
+.stars td{padding:6px 4px;border-top:1px solid rgba(255,244,232,.14);font-weight:700}
 .stars td.n{text-align:right}
 .stars td.v{color:#FFC9A8;font-weight:900;direction:ltr}
-.foot{position:absolute;bottom:44px;left:0;right:0;text-align:center;font-size:30px;font-weight:800;color:#E8590C}
+.foot{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:30px;font-weight:800;color:#E8590C}
 </style></head><body>
 <div class="bg"></div><div class="speed"></div><div class="arc"></div><div class="arc2"></div>
 <div class="edge t"></div><div class="edge b"></div>
@@ -48,6 +52,7 @@ body{background:#1B2A41;font-family:'Noto Kufi Arabic',sans-serif;color:#FFF4E8;
   <div class="side"><div class="ar">{{b_ar}}</div><div class="en">{{b_en}}</div><div class="num">{{b_score}}</div></div>
 </div>
 <div class="meta">{{status}} <i>·</i> {{date}}<br>{{venue}}</div>
+<div class="star"><span class="lbl">نجمة المباراة بتقييم الموقع</span><span class="who">{{star_name}}</span><span class="rt">{{star_rating}}</span></div>
 <div class="stars"><h3>{{stars_title}}</h3>
 <table><thead><tr><th class="n">اللاعبة</th>{{cols}}</tr></thead><tbody>{{rows}}</tbody></table></div>
 <div class="foot">egybasketball.com</div>

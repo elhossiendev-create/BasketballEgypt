@@ -25,6 +25,20 @@ out = sys.argv[2]
 here = os.path.dirname(os.path.abspath(__file__))
 tpl = open(os.path.join(here, 'reels/wbla_2026/result_card.html'), encoding='utf-8').read()
 
+# the site's own star of the match: the same formula the leaders page uses
+star = data.pop('star', None)
+if star:
+    minutes = star.get('minutes') or 0
+    if isinstance(minutes, str) and ':' in minutes:
+        a, b_ = minutes.split(':')[:2]
+        minutes = int(a) + int(b_) / 60.0
+    rating = star['pts'] + 1.2 * star['reb'] + 1.5 * star['ast'] + 0.1 * float(minutes)
+    data['star_name'] = star['name']
+    data['star_rating'] = '%.1f' % rating
+else:
+    data['star_name'] = ''
+    data['star_rating'] = ''
+
 cols = ''.join('<th class="v">%s</th>' % c for c in data['cols'])
 rows = ''.join('<tr><td class="n">%s</td>%s</tr>'
                % (r[0], ''.join('<td class="v">%s</td>' % v for v in r[1:])) for r in data['rows'])
@@ -35,6 +49,8 @@ for k, v in data.items():
         continue
     html = html.replace('{{%s}}' % k, str(v))
 html = html.replace('{{cols}}', cols).replace('{{rows}}', rows)
+if not data.get('star_name'):
+    html = html.replace('<div class="star">', '<div class="star" style="display:none">')
 
 tmp = tempfile.mkdtemp()
 hp = os.path.join(tmp, 'card.html')
