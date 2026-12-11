@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """Nightly missing-results watch (owner duty via Main, 2026-12-11).
+Excluded per owner decision 2026-12-11: الشرقية and قنا region competitions that publish fixtures only
+(no results source) - they are not counted as missing results.
 Compares per competition+stage recorded results against the previous snapshot and
 prints only what changed. Silent when nothing changed.
 Usage: python3 check_missing_results.py [--reset]
@@ -21,6 +23,7 @@ rows=list(c.execute("""
  join matches m on m.tournament_id=t.id and (m.status is null or m.status<>'cancelled')
  join stages s on s.id=m.stage_id
  where a.results_allowed=1 and t.name_ar not like '%مهرجان%'
+   and t.id not in (select id from tournaments where name_ar like '%الشرقية%' or name_ar like '%قنا%')
  group by t.id, s.id
  having count(m.id)>0
 """))
