@@ -450,40 +450,81 @@ DESC_EN=("WBLA 2026, the FIBA Women's Basketball League Africa, in Cairo, Egypt,
 print('ar',shell(R+'p/z-dk-u20-girls.html',R+'p/wbla-2026.html',BODY_AR,'بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) | Egy Basketball',DESC_AR,'https://egybasketball.com/p/wbla-2026.html','https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/p/wbla-2026.html',LD_AR))
 print('en',shell(R+'en/p/en-c-u20-girls.html',R+'en/p/wbla-2026.html',BODY_EN,"FIBA Women's Basketball League Africa 2026 (WBLA) | Egy Basketball",DESC_EN,'https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/p/wbla-2026.html',LD_EN))
 from wbla_team_data import DATA
-def facts_ar(tm,d):
+def facts_ar(tm,d,x=None):
     rows=[('الاسم الرسمي',d['en']),('الاسم العربي',tm['ar']),('المدينة',d['city_ar']),('البلد',d['country_ar'])]
     if d['founded']: rows.append(('سنة التأسيس',d['founded']))
     if d['owner_ar']: rows.append(('الجهة المالكة / التابعة',d['owner_ar']))
     if d['arena']: rows.append(('الملعب',d['arena']))
     if d['coach_ar']: rows.append(('المدير الفني',d['coach_ar']))
     if d['history_ar']: rows.append(('المشاركة في البطولة',d['history_ar']))
+    if x:
+        rows.insert(0,('الاسم المحلي',x['local']))
+        rows.append(('الدوري المحلي',x['league_ar']))
     rows.append(('المجموعة','المجموعة %s'%tm['letter']))
     return '<div class="tw"><table class="wb-t"><tbody>'+''.join('<tr><th style="text-align:right;width:34%%">%s</th><td>%s</td></tr>'%(E(k),E(v)) for k,v in rows)+'</tbody></table></div>'
-def facts_en(tm,d):
+def facts_en(tm,d,x=None):
     rows=[('Official name',d['en']),('Arabic name',tm['ar']),('City',d['city_en']),('Country',d['country_en'])]
     if d['founded']: rows.append(('Founded',d['founded']))
     if d['owner_en']: rows.append(('Owner / parent body',d['owner_en']))
     if d['arena']: rows.append(('Arena',d['arena']))
     if d['coach_en']: rows.append(('Head coach',d['coach_en']))
     if d['history_en']: rows.append(('WBLA record',d['history_en']))
+    if x:
+        rows.insert(0,('Local name',x['local']))
+        rows.append(('Domestic league',x['league_en']))
     rows.append(('Group','Group %s'%tm['letter']))
     return '<div class="tw"><table class="wb-t"><tbody>'+''.join('<tr><th style="text-align:left;width:34%%">%s</th><td>%s</td></tr>'%(E(k),E(v)) for k,v in rows)+'</tbody></table></div>'
+from wbla_team_extra import EXTRA
+def _cut(t,n=155):
+    return t if len(t)<=n else t[:t.rfind(' ',0,n)].rstrip('،,.;')+'.'
+_ORDER=[t['id'] for t in sorted(teams,key=lambda x:(x['letter'],x['ar']))]
+def others_ar(tid):
+    return '<ul>'+''.join('<li><a class="wb-a" href="%s">%s</a></li>'%(team_slug(o),E(SHORT_AR.get(NAME_OF[o],NAME_OF[o]))) for o in _ORDER if o!=tid)+'</ul>'
+def others_en(tid):
+    return '<ul>'+''.join('<li><a class="wb-a" href="%s">%s</a></li>'%(team_slug(o),E(EN_NAME.get(NAME_OF[o],NAME_OF[o]))) for o in _ORDER if o!=tid)+'</ul>'
+NAME_OF={t['id']:t['ar'] for t in teams}
+def team_ld(tid,d,x,lang):
+    o={"@context":"https://schema.org","@type":"SportsTeam","name":x['local'],"alternateName":d['ar'],
+       "sport":"Basketball","url":"https://egybasketball.com/%sp/wbla-team-%d.html"%('en/' if lang=='en' else '',tid),
+       "homeLocation":{"@type":"Place","name":x['local'] and ("%s, %s"%(d['city_en'],d['country_en']))}}
+    if d['founded']: o["foundingDate"]=d['founded']
+    o["memberOf"]={"@type":"SportsOrganization","name":x['league_en']}
+    o["address"]={"@type":"PostalAddress","addressLocality":d['city_en'],"addressCountry":d['country_en']}
+    return _ld(o)
 for tm in teams:
-    sl=team_slug(tm['id']); d=DATA[tm['id']]
-    ar=['<div dir="rtl" style="text-align:right">',CSS,'<div class="wb-h"><h1>%s</h1><div class="sub">%s · المجموعة %s · بطولة إفريقيا للأندية لكرة السلة سيدات 2026</div></div>'%(E(d['ar']),E(d['country_ar']),tm['letter'])]
-    ar.append(facts_ar(tm,d))
+    sl=team_slug(tm['id']); d=DATA[tm['id']]; x=EXTRA[tm['id']]
+    ar=['<div dir="rtl" style="text-align:right">',CSS,
+        '<div class="wb-h"><h1>%s</h1><div class="sub">%s · المجموعة %s · بطولة إفريقيا للأندية لكرة السلة سيدات 2026</div></div>'%(E(d['ar']),E(d['country_ar']),tm['letter']),
+        '<p>%s</p>'%E(x['desc_ar']),
+        '<h2>بيانات النادي</h2>']
+    ar.append(facts_ar(tm,d,x))
     if d['players_ar']:
-        ar.append('<h3>لاعبات بارزات حسب فيبا</h2><ul>'+''.join('<li>%s%s</li>'%(E(n),(' — '+E(r)) if r else '') for n,r in d['players_ar'])+'</ul>')
+        ar.append('<h2>لاعبات بارزات حسب فيبا</h2><ul>'+''.join('<li>%s%s</li>'%(E(n),(' — '+E(r)) if r else '') for n,r in d['players_ar'])+'</ul>')
         ar.append('<p style="font-size:13px;color:#555">الأسماء والمراكز زي ما ذكرتها فيبا في مقال Meet the Team. من غير أرقام قمصان.</p>')
     if d['note_ar']: ar.append('<div class="wb-note">%s</div>'%E(d['note_ar']))
-    ar.append('<p><a class="wb-a" href="wbla-2026.html">كل البطولة: الفرق والمجموعات وجدول المباريات</a></p></div>')
-    shell(R+'p/z-dk-u20-girls.html',R+'p/'+sl,''.join(ar),'%s | بطولة إفريقيا للأندية لكرة السلة سيدات 2026 | Egy Basketball'%d['ar'],'%s في بطولة إفريقيا للأندية لكرة السلة سيدات 2026 بالقاهرة: البيانات والمدرب واللاعبات البارزات.'%(d['ar']),'https://egybasketball.com/p/'+sl,'https://egybasketball.com/en/p/'+sl,'https://egybasketball.com/p/'+sl)
-    en2=['<div dir="ltr" style="text-align:left">',CSS,'<div class="wb-h"><h1>%s</h1><div class="sub">%s · Group %s · FIBA Women\'s Basketball League Africa 2026</div></div>'%(E(d['en']),E(d['country_en']),tm['letter'])]
-    en2.append(facts_en(tm,d))
+    ar.append('<h2>أندية أخرى في البطولة</h2>'+others_ar(tm['id']))
+    ar.append('<p><a class="wb-a" href="wbla-2026.html">كل البطولة: الفرق والمجموعات وجدول المباريات</a></p>')
+    ar.append('<p style="font-size:12px;color:#777">المصادر: %s</p></div>'%E(' · '.join(x['src'])))
+    _short=re.sub(r'\s*\(.*?\)\s*','',d['ar']).strip()
+    _loc_short=x['local'].split(' (')[0]
+    _ta='%s (%s) — كرة السلة في %s، %s | WBLA 2026'%(_short,_loc_short,d['city_ar'],d['country_ar'])
+    _loc_short=x['local'].split(' (')[0]
+    _nm=_short if _loc_short in _short else '%s (%s)'%(_short,_loc_short)
+    _td=_cut('%s — كرة السلة في %s، %s. %s. %s.'%(_nm,d['city_ar'],d['country_ar'],x['league_ar'],d['history_ar']))
+    shell(R+'p/z-dk-u20-girls.html',R+'p/'+sl,''.join(ar),_ta,_td,'https://egybasketball.com/p/'+sl,'https://egybasketball.com/en/p/'+sl,'https://egybasketball.com/p/'+sl,team_ld(tm['id'],d,x,'ar'))
+    en2=['<div dir="ltr" style="text-align:left">',CSS,
+        '<div class="wb-h"><h1>%s</h1><div class="sub">%s · Group %s · FIBA Women\'s Basketball League Africa 2026</div></div>'%(E(d['en']),E(d['country_en']),tm['letter']),
+        '<p>%s</p>'%E(x['desc_en']),
+        '<h2>Club facts</h2>']
+    en2.append(facts_en(tm,d,x))
     if d['players_en']:
-        en2.append('<h3>Notable players named by FIBA</h2><ul>'+''.join('<li>%s%s</li>'%(E(n),(' - '+E(r)) if r else '') for n,r in d['players_en'])+'</ul>')
+        en2.append('<h2>Notable players named by FIBA</h2><ul>'+''.join('<li>%s%s</li>'%(E(n),(' - '+E(r)) if r else '') for n,r in d['players_en'])+'</ul>')
         en2.append('<p style="font-size:13px;color:#555">Names and positions as listed in FIBA\'s Meet the Team article. No shirt numbers.</p>')
     if d['note_en']: en2.append('<div class="wb-note">%s</div>'%E(d['note_en']))
-    en2.append('<p><a class="wb-a" href="wbla-2026.html">Full tournament: teams, groups and schedule</a></p></div>')
-    shell(R+'en/p/en-c-u20-girls.html',R+'en/p/'+sl,''.join(en2),'%s | WBLA 2026 | Egy Basketball'%d['en'],'%s at the FIBA Women\'s Basketball League Africa 2026 in Cairo: club facts, coach and notable players.'%d['en'],'https://egybasketball.com/en/p/'+sl,'https://egybasketball.com/en/p/'+sl,'https://egybasketball.com/p/'+sl)
+    en2.append('<h2>Other clubs in the tournament</h2>'+others_en(tm['id']))
+    en2.append('<p><a class="wb-a" href="wbla-2026.html">Full tournament: teams, groups and schedule</a></p>')
+    en2.append('<p style="font-size:12px;color:#777">Sources: %s</p></div>'%E(' · '.join(x['src'])))
+    _te='%s — %s in %s, %s | WBLA 2026'%(x['local'],x['basket_local'],d['city_en'],d['country_en'])
+    _tde=_cut('%s — %s club in %s, %s. %s. %s.'%(x['local'],x['basket_local'],d['city_en'],d['country_en'],x['league_en'],d['history_en']))
+    shell(R+'en/p/en-c-u20-girls.html',R+'en/p/'+sl,''.join(en2),_te,_tde,'https://egybasketball.com/en/p/'+sl,'https://egybasketball.com/en/p/'+sl,'https://egybasketball.com/p/'+sl,team_ld(tm['id'],d,x,'en'))
 print('team pages',len(teams)*2)
