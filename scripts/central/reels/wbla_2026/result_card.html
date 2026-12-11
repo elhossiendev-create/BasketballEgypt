@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#1B2A41;font-family:'Noto Kufi Arabic',sans-serif;color:#FFF4E8;position:relative;
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:64px 60px}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(circle at 50% -10%, rgba(232,89,12,.34), transparent 52%),
+  radial-gradient(circle at 50% 112%, rgba(232,89,12,.18), transparent 50%),
+  linear-gradient(158deg,#101d2d 0%,#1B2A41 46%,#243a55 100%)}
+.speed{position:absolute;inset:0;opacity:.45;background:
+  repeating-linear-gradient(28deg, rgba(255,244,232,.05) 0 3px, transparent 3px 46px),
+  repeating-linear-gradient(-28deg, rgba(255,244,232,.03) 0 3px, transparent 3px 72px)}
+.arc{position:absolute;width:1180px;height:1180px;border-radius:50%;border:26px solid rgba(232,89,12,.20);
+  right:-560px;bottom:-660px}
+.arc2{position:absolute;width:640px;height:640px;border-radius:50%;border:18px solid rgba(232,89,12,.13);
+  left:-300px;top:-300px}
+.edge{position:absolute;left:0;right:0;height:14px;background:#E8590C;z-index:9}
+.edge.t{top:0}.edge.b{bottom:0}
+.pill{position:relative;background:#E8590C;color:#fff;font-size:34px;font-weight:800;
+  padding:12px 34px;border-radius:60px;line-height:1.3}
+.brand{position:absolute;top:34px;left:40px;font-size:26px;font-weight:800;color:#FFF4E8;opacity:.9;direction:ltr}
+.board{position:relative;display:flex;align-items:stretch;gap:26px;width:100%;margin-top:64px}
+.side{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(255,244,232,.06);border:3px solid rgba(232,89,12,.35);border-radius:28px;padding:26px 14px}
+.side .ar{font-size:52px;font-weight:900;line-height:1.15}
+.side .en{font-size:28px;font-weight:700;opacity:.85;direction:ltr;margin-top:6px}
+.side .num{font-size:104px;font-weight:900;color:#FFC9A8;line-height:1.05;margin-top:14px}
+.vs{display:flex;align-items:center;font-size:44px;font-weight:900;color:#E8590C}
+.meta{position:relative;margin-top:40px;font-size:36px;font-weight:800;line-height:1.55}
+.meta i{color:#E8590C;font-style:normal}
+.stars{position:relative;width:100%;margin-top:34px;background:rgba(255,244,232,.07);
+  border:3px solid rgba(232,89,12,.35);border-radius:24px;padding:22px 26px}
+.stars h3{font-size:32px;font-weight:900;color:#FFC9A8;margin-bottom:12px}
+.stars table{width:100%;border-collapse:collapse;font-size:30px}
+.stars th{font-size:24px;font-weight:800;opacity:.8;padding:6px 4px}
+.stars td{padding:9px 4px;border-top:1px solid rgba(255,244,232,.14);font-weight:700}
+.stars td.n{text-align:right}
+.stars td.v{color:#FFC9A8;font-weight:900;direction:ltr}
+.foot{position:absolute;bottom:44px;left:0;right:0;text-align:center;font-size:30px;font-weight:800;color:#E8590C}
+</style></head><body>
+<div class="bg"></div><div class="speed"></div><div class="arc"></div><div class="arc2"></div>
+<div class="edge t"></div><div class="edge b"></div>
+<div class="brand">Egy Basketball</div>
+<div class="pill">{{comp}}</div>
+<div class="board">
+  <div class="side"><div class="ar">{{a_ar}}</div><div class="en">{{a_en}}</div><div class="num">{{a_score}}</div></div>
+  <div class="vs">×</div>
+  <div class="side"><div class="ar">{{b_ar}}</div><div class="en">{{b_en}}</div><div class="num">{{b_score}}</div></div>
+</div>
+<div class="meta">{{status}} <i>·</i> {{date}}<br>{{venue}}</div>
+<div class="stars"><h3>{{stars_title}}</h3>
+<table><thead><tr><th class="n">اللاعبة</th>{{cols}}</tr></thead><tbody>{{rows}}</tbody></table></div>
+<div class="foot">egybasketball.com</div>
+</body></html>

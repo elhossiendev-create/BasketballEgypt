@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Render the WBLA result card (1080x1350) for a finished game.
+
+Everything on the card comes from the caller's JSON: the two teams, the score, the round,
+the venue and the performers as read from the official scoresheet. Nothing is inferred, and a
+stat the sheet does not carry is simply not put on the card.
+
+Usage: wbla_result_card.py data.json out.png
+  data.json: {"comp": "...", "a_ar": "...", "a_en": "...", "a_score": 93,
+              "b_ar": "...", "b_en": "...", "b_score": 64,
+              "status": "انتهت", "date": "الجمعة ١١ ديسمبر ٢٠٢٦", "venue": "صالة الأمير عبد الله الفيصل — القاهرة",
+              "stars_title": "أفضل اللاعبات في المباراة",
+              "cols": ["نقاط", "متابعات", "تمريرات"],
+              "rows": [["دجينيبا نديابي", "24", "5", "3"], ...]}
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+data = json.load(open(sys.argv[1], encoding='utf-8'))
+out = sys.argv[2]
+here = os.path.dirname(os.path.abspath(__file__))
+tpl = open(os.path.join(here, 'reels/wbla_2026/result_card.html'), encoding='utf-8').read()
+
+cols = ''.join('<th class="v">%s</th>' % c for c in data['cols'])
+rows = ''.join('<tr><td class="n">%s</td>%s</tr>'
+               % (r[0], ''.join('<td class="v">%s</td>' % v for v in r[1:])) for r in data['rows'])
+
+html = tpl
+for k, v in data.items():
+    if k in ('cols', 'rows'):
+        continue
+    html = html.replace('{{%s}}' % k, str(v))
+html = html.replace('{{cols}}', cols).replace('{{rows}}', rows)
+
+tmp = tempfile.mkdtemp()
+hp = os.path.join(tmp, 'card.html')
+open(hp, 'w', encoding='utf-8').write(html)
+subprocess.run(['google-chrome', '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
+                '--force-device-scale-factor=1', '--window-size=1080,1350', '--screenshot=' + out,
+                'file://' + hp], check=True, capture_output=True)
+from PIL import Image
+im = Image.open(out)
+if im.size != (1080, 1350):
+    im = im.resize((1080, 1350), Image.LANCZOS)
+    im.save(out)
+print('wrote', out, im.size)
