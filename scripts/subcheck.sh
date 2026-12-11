@@ -4,7 +4,7 @@
 # If the admin API does not answer with {"items": [...]} (a rejected key, an expired
 # token, a worker error) it says so in one line and exits 1 instead of dying in a
 # traceback. Seen-files are left untouched on a bad answer, so nothing is skipped later.
-A=$(cat "${VAULT:-$HOME/.vault}/basket-directory-admin-workers-dev-59f982/password")
+A=$(cat "${VAULT:-$HOME/.vault}/egy-basketball-admin-api-egybasketball-com-e4a00f/password")
 BASE=https://basket-dir.basket-egypt.workers.dev/api/admin
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
