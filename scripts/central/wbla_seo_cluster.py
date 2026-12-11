@@ -80,6 +80,7 @@ SCHED = 'wbla-2026-schedule.html'
 RESULTS = 'wbla-2026-results.html'
 TEAMS_PAGE = 'wbla-2026-teams.html'
 WATCH = 'wbla-2026-watch.html'
+LEADERS = 'wbla-2026-leaders.html'
 VENUE = 'صالة الأمير عبد الله الفيصل بالجزيرة، القاهرة'
 KNOCKOUT = [
     ('مباريات تصنيف المراكز ٩-١٢', '١٧ ديسمبر ٢٠٢٦', 'مباراتان'),
@@ -213,7 +214,8 @@ def nav(active, en=False):
              ('sched', SCHED, 'جدول المباريات' if not en else 'Schedule'),
              ('res', RESULTS, 'النتائج' if not en else 'Results'),
              ('teams', TEAMS_PAGE, 'الفرق' if not en else 'Teams'),
-             ('watch', WATCH, 'أين تشاهد' if not en else 'Where to watch')]
+             ('watch', WATCH, 'أين تشاهد' if not en else 'Where to watch'),
+             ('leaders', LEADERS, 'الهدافات' if not en else 'Leaders')]
     out = ['<div class="wbn">']
     for key, href, label in items:
         if en:
@@ -744,6 +746,112 @@ for slug, (title, desc, h1, body) in EN.items():
     ld = ld_event('en', url) + ld_webpage(url, title, desc, 'en')
     n = shell(SHELL_EN, 'en/p/en-' + slug, body, title, desc, url, url, ar_url, ld)
     print('en', slug, n)
+
+
+# ---------------------------------------------------------------- leaders page (from the stored box scores)
+MIN_GAMES = 2
+LROWS = [dict(r) for r in db.execute(
+    "select b.name_en name, b.team_id team, count(distinct b.match_id) g, sum(b.pts) pts, "
+    "sum(b.trb) trb, sum(b.ast) ast, max(b.match_id) last from box_scores b "
+    "join matches m on m.id = b.match_id where m.tournament_id = 115 and b.row_type = 'player' "
+    "group by b.name_en, b.team_id").fetchall()]
+QUAL = [r for r in LROWS if r['g'] >= MIN_GAMES]
+
+
+def ltable(rows, key, ar_label, en_label, en=False):
+    out = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>%s</th><th>%s</th>'
+           '<th>%s</th><th>%s</th></tr></thead><tbody>'
+           % ('Player' if en else 'اللاعبة', 'Team' if en else 'الفريق',
+              'GP' if en else 'مباريات', ar_label if not en else en_label)]
+    ranked = sorted(rows, key=lambda r: (-r[key], -r['g'], r['name']))[:10]
+    for i, r in enumerate(ranked, 1):
+        avg = '%.1f' % (r[key] / r['g']) if r['g'] else '0.0'
+        out.append('<tr><td>%d</td><td class="l">%s</td><td class="l"><a class="wb-a" href="%s">%s</a></td>'
+                   '<td>%d</td><td><b>%d</b> <span style="font-size:11px;color:#8a6d3b">(%s)</span></td></tr>'
+                   % (i, E(r['name']), team_slug(r['team']), E(team_en(r['team'])), r['g'], r[key], avg))
+    out.append('</tbody></table></div>')
+    return ''.join(out)
+
+
+b = ['<div class="wbs" dir="rtl">', CSS,
+     '<div class="wb-h"><h1>هدافات وإحصاءات لاعبات بطولة إفريقيا للأندية لكرة السلة سيدات 2026</h1>'
+     '<div class="sub2">WBLA 2026 · القاهرة · ١١ – ٢٠ ديسمبر ٢٠٢٦</div>'
+     '<div class="sub">النقاط والمتابعات والتمريرات · المتوسط لكل مباراة · من الشيت الرسمي</div></div>',
+     nav('leaders'),
+     '<p>%s الأرقام هنا محسوبة من جداول اللاعبات اللي بتتنقل من الشيت الرسمي لكل مباراة، '
+     'وبتتحدث بعد كل مباراة. القائمة الرئيسية بتشمل اللاعبات اللي لعبت %d مباريات على الأقل، '
+     'عشان مباراة واحدة ما تتصدرش الجدول.</p>' % (NAMES_AR, MIN_GAMES)]
+if QUAL:
+    b.append('<h2>الهدافات</h2>')
+    b.append(ltable(QUAL, 'pts', 'النقاط', 'PTS'))
+    b.append('<h2>أكثر متابعات</h2>')
+    b.append(ltable(QUAL, 'trb', 'المتابعات', 'REB'))
+    b.append('<h2>أكثر تمريرات حاسمة</h2>')
+    b.append(ltable(QUAL, 'ast', 'التمريرات', 'AST'))
+else:
+    b.append('<div class="wb-note">أول ما تخلص مباراتين لكل لاعبة يظهر الترتيب الرسمي هنا. '
+             'لحد دلوقتي اتلعب %d مباراة في البطولة، وده ترتيب أفضل الأرقام في المباريات '
+             'اللي اتلعبت (مش ترتيب تراكمي).</div>' % len(PLAYED))
+    if LROWS:
+        b.append('<h2>أفضل أرقام في المباريات الملعوبة</h2>')
+        b.append(ltable(LROWS, 'pts', 'النقاط', 'PTS'))
+        b.append(ltable(LROWS, 'trb', 'المتابعات', 'REB'))
+        b.append(ltable(LROWS, 'ast', 'التمريرات', 'AST'))
+b.append('<p>كل مباراة وصفحتها وإحصاءات فريقها: <a class="wb-a" href="%s">النتائج</a> · '
+         '<a class="wb-a" href="%s">جدول المباريات</a> · <a class="wb-a" href="%s">الترتيب</a>.</p>'
+         % (RESULTS, SCHED, STAND))
+b.append('<div class="wb-note">الأرقام المنشورة هي اللي في الشيت: النقاط والمتابعات والتمريرات '
+         'والدقايق. مفيش أرقام للسرقات أو الصدّ أو نسب التسديد على الصفحة لحد ما تتوفر في الشيت.</div>')
+b.append('</div>')
+AR[LEADERS] = ('هدافات وإحصاءات لاعبات بطولة إفريقيا للأندية لكرة السلة سيدات 2026 | Egy Basketball',
+               'ترتيب هدافات بطولة إفريقيا للأندية للسيدات 2026: النقاط والمتابعات والتمريرات '
+               'لكل لاعبة، ومتوسطها لكل مباراة وعدد مبارياتها، محسوبة من الشيت الرسمي لكل مباراة.',
+               'هدافات وإحصاءات لاعبات البطولة', ''.join(b))
+
+b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS,
+     '<div class="wb-h"><h1>WBLA 2026 player stats: scoring, rebounds and assists</h1>'
+     '<div class="sub2">Women\'s Basketball League Africa 2026 · Cairo · 11-20 December 2026</div>'
+     '<div class="sub">Totals and per-game averages, from the official scoresheet of every game</div></div>',
+     nav('leaders', en=True),
+     '<p>%s Every line below comes from the player table of an official scoresheet, and the page moves '
+     'after each game. The main tables only include players with at least %d games, so one big game '
+     'cannot top the list.</p>' % (NAMES_EN, MIN_GAMES)]
+if QUAL:
+    b.append('<h2>Scoring</h2>')
+    b.append(ltable(QUAL, 'pts', 'النقاط', 'Points', en=True))
+    b.append('<h2>Rebounding</h2>')
+    b.append(ltable(QUAL, 'trb', 'المتابعات', 'Rebounds', en=True))
+    b.append('<h2>Assists</h2>')
+    b.append(ltable(QUAL, 'ast', 'التمريرات', 'Assists', en=True))
+else:
+    b.append('<div class="wb-note">The ranked tables open once each player has two games. So far %d game '
+             'has been played, so this is the best single-game line from the games played, not a season '
+             'ranking.</div>' % len(PLAYED))
+    if LROWS:
+        b.append('<h2>Best single-game lines</h2>')
+        b.append(ltable(LROWS, 'pts', 'النقاط', 'Points', en=True))
+        b.append(ltable(LROWS, 'trb', 'المتابعات', 'Rebounds', en=True))
+        b.append(ltable(LROWS, 'ast', 'التمريرات', 'Assists', en=True))
+b.append('<p><a class="wb-a" href="%s">Results</a> · <a class="wb-a" href="%s">Schedule</a> · '
+         '<a class="wb-a" href="%s">Standings</a></p>' % (EL(RESULTS), EL(SCHED), EL(STAND)))
+b.append('<div class="wb-note">Only what the sheet carries is published: points, rebounds, assists and '
+         'minutes. Steals, blocks and shooting splits appear once a sheet that carries them is stored.</div>')
+b.append('</div>')
+EN[LEADERS] = ('WBLA 2026 player stats: points, rebounds and assists | Egy Basketball',
+               'Player stats at the Women\'s Basketball League Africa 2026: scoring, rebounds and assists '
+               'with per-game averages and games played, built from the official scoresheet of every game.',
+               'WBLA 2026 player stats', ''.join(b))
+
+
+for _slug in (LEADERS,):
+    _url = '%s/p/%s' % (BASE, _slug)
+    _en = '%s/en/p/en-%s' % (BASE, _slug)
+    _t, _d, _h, _b = AR[_slug]
+    print('ar', _slug, shell(SHELL_AR, 'p/' + _slug, _b, _t, _d, _url, _en, _url,
+                             ld_event('ar', _url) + ld_webpage(_url, _t, _d, 'ar')))
+    _t, _d, _h, _b = EN[_slug]
+    print('en', _slug, shell(SHELL_EN, 'en/p/en-' + _slug, _b, _t, _d, _en, _en, _url,
+                             ld_event('en', _en) + ld_webpage(_en, _t, _d, 'en')))
 
 # ---------------------------------------------------------------- link the hub to the cluster
 LAST_AR = LAST_EN = ''
