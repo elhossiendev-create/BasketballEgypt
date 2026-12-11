@@ -97,7 +97,7 @@ CSS = ('<style>.wm-h{background:#1B2A41;color:#fff;border-radius:14px;padding:16
        '.wm-bar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}'
        '.wm-bar input,.wm-bar select{font:inherit;font-size:14px;padding:9px 11px;border:1px solid #E8590C;border-radius:10px;background:#fff;color:#1B2A41;min-width:0}'
        '.wm-bar input{flex:1 1 220px}'
-       '.wm-day h3{background:#FFF4E8;color:#1B2A41;border-radius:10px;padding:8px 12px;margin:14px 0 8px;font-size:15px}'
+       '.wm-day h3{background:#FFF4E8!important;color:#1B2A41!important;border-radius:10px;padding:8px 12px;margin:14px 0 8px;font-size:15px}'
        '.wm-mc{border:1px solid #f2d9bf;border-radius:12px;padding:10px 12px;margin:0 0 8px;background:#fff}'
        '.wm-mc a.wm-mt{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1B2A41;font-weight:700;flex-wrap:wrap}'
        '.wm-mc .wm-tm{background:#1B2A41;color:#fff;border-radius:8px;padding:4px 9px;font-size:13px}'
