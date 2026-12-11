@@ -291,22 +291,44 @@ def ld_event(lang, url):
 # ---------------------------------------------------------------- Arabic pages
 def ar_group_table(gid, full=True):
     rows = [r for gid2, _, rr in TABLES if gid2 == gid for r in rr]
-    h = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th><th>لعب</th>'
-         '<th>فاز</th><th>خسر</th>']
+    h = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th>'
+         '<th><span class="lg">لعب</span><span class="sm">لع</span></th>'
+         '<th><span class="lg">فاز</span><span class="sm">ف</span></th>'
+         '<th><span class="lg">خسر</span><span class="sm">خ</span></th>']
     if full:
-        h.append('<th>له</th><th>عليه</th><th>الفارق</th>')
-    h.append('<th>النقاط</th></tr></thead><tbody>')
+        h.append('<th>له</th><th>عليه</th>'
+                 '<th><span class="lg">الفارق</span><span class="sm">+/-</span></th>')
+    h.append('<th><span class="lg">النقاط</span><span class="sm">ن</span></th></tr></thead><tbody>')
     for i, r in enumerate(rows, 1):
-        h.append('<tr><td>%d</td><td class="l"><a class="wb-a" href="%s">%s</a> '
-                 '<span style="font-size:11px;color:#8a6d3b">· %s</span></td>'
+        h.append('<tr><td class="n">%d</td><td class="l"><a class="wb-a" href="%s">%s</a>'
+                 '<span class="tmm">· %s</span></td>'
                  % (i, team_slug(r['id']), E(team_short(r['id'])), E(country_ar(r['id']))))
-        h.append('<td>%d</td><td>%d</td><td>%d</td>' % (r['p'], r['w'], r['l']))
+        h.append('<td class="n">%d</td><td class="n">%d</td><td class="n">%d</td>'
+                 % (r['p'], r['w'], r['l']))
         if full:
-            h.append('<td>%d</td><td>%d</td><td>%d</td>' % (r['pf'], r['pa'], r['diff']))
-        h.append('<td><b>%d</b></td></tr>' % r['pts'])
+            h.append('<td class="n">%d</td><td class="n">%d</td><td class="n">%d</td>'
+                     % (r['pf'], r['pa'], r['diff']))
+        h.append('<td class="n"><b>%d</b></td></tr>' % r['pts'])
     h.append('</tbody></table></div>')
     return ''.join(h)
 
+
+
+STD_CSS = ('<style>'
+           '.sm{display:none}'
+           '.tmm{font-size:11px;color:#8a6d3b;font-weight:400;display:inline;margin-right:4px}'
+           '.wb-t td.n{white-space:nowrap}'
+           '@media(max-width:600px){'
+           '.wb-t{font-size:11.5px}'
+           '.wb-t th{padding:4px 3px;font-size:10px;white-space:nowrap}'
+           '.wb-t td{padding:4px 3px;white-space:nowrap}'
+           '.wb-t td.l{white-space:normal;overflow-wrap:anywhere;min-width:0;font-size:11.5px;'
+           'padding:4px 5px}'
+           '.lg{display:none}.sm{display:inline}'
+           '.tmm{display:inline;font-size:10px;line-height:1.3;margin:0}'
+           '.wb-t td.l{line-height:1.4}'
+           '}'
+           '</style>')
 
 NAMES_AR = ('بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA 2026)، اللي بتتكتب كمان '
             '«بطولة أفريقيا للأندية للسيدات» و«دوري إفريقيا لكرة السلة للسيدات» و'
@@ -315,7 +337,7 @@ NAMES_AR = ('بطولة إفريقيا للأندية لكرة السلة سيد
 AR = {}
 
 # ---- 1. standings ----
-b = ['<div class="wbs" dir="rtl">', CSS,
+b = ['<div class="wbs" dir="rtl">', CSS, STD_CSS,
      '<div class="wb-h"><h1>ترتيب مجموعات بطولة إفريقيا للأندية لكرة السلة سيدات 2026</h1>'
      '<div class="sub2">WBLA 2026 · القاهرة · ١١ – ٢٠ ديسمبر ٢٠٢٦</div>'
      '<div class="sub">ثلاث مجموعات · أربعة فرق في كل مجموعة · دوري من دور واحد</div></div>',
@@ -541,20 +563,28 @@ def EL(u):
 
 def en_group_table(gid):
     rows = [r for gid2, _, rr in TABLES if gid2 == gid for r in rr]
-    h = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Team</th><th>P</th>'
-         '<th>W</th><th>L</th><th>PF</th><th>PA</th><th>Diff</th><th>Pts</th></tr></thead><tbody>']
+    h = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Team</th>'
+         '<th><span class="lg">P</span><span class="sm">P</span></th>'
+         '<th><span class="lg">W</span><span class="sm">W</span></th>'
+         '<th><span class="lg">L</span><span class="sm">L</span></th>'
+         '<th><span class="lg">PF</span><span class="sm">PF</span></th>'
+         '<th><span class="lg">PA</span><span class="sm">PA</span></th>'
+         '<th><span class="lg">Diff</span><span class="sm">+/-</span></th>'
+         '<th><span class="lg">Pts</span><span class="sm">Pts</span></th></tr></thead><tbody>']
     for i, r in enumerate(rows, 1):
-        h.append('<tr><td>%d</td><td class="l"><a class="wb-a" href="%s">%s</a> '
-                 '<span style="font-size:11px;color:#8a6d3b">· %s</span></td>'
+        h.append('<tr><td class="n">%d</td><td class="l"><a class="wb-a" href="%s">%s</a>'
+                 '<span class="tmm">· %s</span></td>'
                  % (i, team_slug(r['id']), E(team_en(r['id'])), E(country_en(r['id']))))
-        h.append('<td>%d</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td><td><b>%d</b></td></tr>'
+        h.append('<td class="n">%d</td><td class="n">%d</td><td class="n">%d</td>'
+                 '<td class="n">%d</td><td class="n">%d</td><td class="n">%d</td>'
+                 '<td class="n"><b>%d</b></td></tr>'
                  % (r['p'], r['w'], r['l'], r['pf'], r['pa'], r['diff'], r['pts']))
     h.append('</tbody></table></div>')
     return ''.join(h)
 
 
 # ---- 1. standings ----
-b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS,
+b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS, STD_CSS,
      '<div class="wb-h"><h1>WBLA 2026 standings: the three groups</h1>'
      '<div class="sub2">Women\'s Basketball League Africa 2026 · Cairo · 11-20 December 2026</div>'
      '<div class="sub">Three groups of four · single round-robin · every table updates with each result</div></div>',
@@ -797,7 +827,7 @@ def ltable(rows, key, ar_label, en_label, en=False):
     ranked = sorted(rows, key=lambda r: (-r[key], -r['g'], r['name']))[:10]
     for i, r in enumerate(ranked, 1):
         avg = '%.1f' % (r[key] / r['g']) if r['g'] else '0.0'
-        out.append('<tr><td>%d</td><td class="l">%s<span class="tmm">%s</span></td>'
+        out.append('<tr><td>%d</td><td class="l">%s<span class="tmm">· %s</span></td>'
                    '<td class="l tc"><a class="wb-a" href="%s">%s</a></td>'
                    '<td class="gp">%d</td><td><b>%d</b> <span style="font-size:11px;color:#8a6d3b">(%s)</span></td></tr>'
                    % (i, E(r['name']), E(team_en(r['team'])), team_slug(r['team']),
@@ -815,7 +845,7 @@ def ltable_rate(rows, en=False):
               'AST' if en else 'التمريرات')]
     ranked = sorted(rows, key=lambda r: (-r['rate'], -r['mins'], r['name']))[:10]
     for i, r in enumerate(ranked, 1):
-        out.append('<tr><td>%d</td><td class="l">%s<span class="tmm">%s</span></td>'
+        out.append('<tr><td>%d</td><td class="l">%s<span class="tmm">· %s</span></td>'
                    '<td class="l tc"><a class="wb-a" href="%s">%s</a></td><td class="gp">%d</td>'
                    '<td><b>%.1f</b></td><td>%.1f</td><td>%.1f</td><td>%.1f</td></tr>'
                    % (i, E(r['name']), E(team_en(r['team'])), team_slug(r['team']),
