@@ -28,7 +28,7 @@ def ar_date(d):
     y,mo,dd=d.split('-'); return '%d ديسمبر %d'%(int(dd),int(y))
 def en_date(d):
     y,mo,dd=d.split('-'); return '%d December %d'%(int(dd),int(y))
-CSS='<style>.wb-h{background:#1B2A41;color:#fff;border-radius:14px;padding:18px 16px;margin:6px 0 14px}.wb-h h1{margin:0 0 6px;font-size:24px;line-height:1.35}.wb-h .sub{color:#FFF4E8;font-size:14px;opacity:.95}.wb-t{width:100%;border-collapse:collapse;font-size:14px}.wb-t th{background:#FFF4E8;color:#1B2A41;border:1px solid #f2d9bf;padding:6px}.wb-t td{border:1px solid #f2d9bf;padding:6px}.tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.wb-t th,.wb-t td{white-space:nowrap;word-break:normal;overflow-wrap:normal}.wb-g{display:flex;gap:10px;flex-wrap:wrap}.wb-g>div{flex:1 1 240px;border:1px solid #f2d9bf;border-radius:12px;padding:10px 12px;background:#FFF4E8}.wb-g h4{margin:0 0 6px;color:#1B2A41}.wb-note{background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px;color:#1B2A41;font-size:14px}a.wb-a{color:#E8590C;font-weight:700}</style>'
+CSS='<style>.wb-h{background:#1B2A41;color:#fff;border-radius:14px;padding:18px 16px;margin:6px 0 14px}.wb-h h1{margin:0 0 6px;font-size:24px;line-height:1.35}.wb-h .sub{color:#FFF4E8;font-size:14px;opacity:.95}.wb-h .sub2{color:#FFF4E8;font-size:13px;opacity:.85;margin:0 0 4px}.wb-t{width:100%;border-collapse:collapse;font-size:14px}.wb-t th{background:#FFF4E8;color:#1B2A41;border:1px solid #f2d9bf;padding:6px}.wb-t td{border:1px solid #f2d9bf;padding:6px}.tw{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:0;-webkit-overflow-scrolling:touch}.wb-t{min-width:100%;margin:0}.wb-t th,.wb-t td{white-space:nowrap;word-break:normal;overflow-wrap:normal}.wb-t td.l{white-space:normal;word-break:normal;overflow-wrap:break-word;min-width:9em}.wb-g{display:flex;gap:10px;flex-wrap:wrap}.wb-g>div{flex:1 1 240px;border:1px solid #f2d9bf;border-radius:12px;padding:10px 12px;background:#FFF4E8}.wb-g h4{margin:0 0 6px;color:#1B2A41}.wb-note{background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px;color:#1B2A41;font-size:14px}a.wb-a{color:#E8590C;font-weight:700}</style>'
 def team_slug(i): return 'wbla-team-%d.html'%i
 tid_of={t['ar']:t['id'] for t in teams}
 C_AR={t['ar']:TDATA[t['id']]['country_ar'] for t in teams}
@@ -247,7 +247,7 @@ GROUP_TABLES = [(gid, gn, group_table(gid)) for gid, gn in GROUPS]
 FIRST = SCHED[:6]
 
 b=['<div dir="rtl" style="text-align:right;max-width:1000px;margin:0 auto">',CSS,HUB_CARD_CSS]
-b.append('<div class="wb-h"><h1>بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA)</h1><div class="sub">القاهرة، مصر · ١١ – ٢٠ ديسمبر ٢٠٢٦ · الأهلي المستضيف وحامل لقب 2025 · ١٢ فريق</div></div>')
+b.append('<div class="wb-h"><h1>WBLA 2026</h1><div class="sub2">بطولة إفريقيا للأندية لكرة السلة سيدات 2026</div><div class="sub">القاهرة، مصر · ١١ – ٢٠ ديسمبر ٢٠٢٦ · الأهلي المستضيف وحامل لقب 2025 · ١٢ فريق</div></div>')
 b.append('<p>بطولة إفريقيا للأندية لكرة السلة للسيدات (WBLA) تقام في القاهرة من ١١ إلى ٢٠ ديسمبر ٢٠٢٦ بمشاركة ١٢ فريق: فريقان متأهلان تلقائياً (حامل اللقب والمستضيف) وعشرة فرق تأهلت من تصفيات المناطق. الأهلي المصري مستضيف البطولة وحامل لقب 2025.</p>')
 b.append('<div class="wb-grid">')
 b.append('<div class="wb-cg"><h2>الترتيب</h2>')
@@ -287,7 +287,7 @@ for yr,name,host,win,run,eid in HIST:
     nm = '<span dir="ltr">%s</span>'%E(name) if not name.startswith('Women') else E(name)
     url = '%s/%s'%(HIST_URL,eid) if eid else ''
     yc = '<a class="wb-a" href="%s">%s</a>'%(url,yr) if url else yr
-    hb.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,nm,E(HOST_AR.get(host,host)),club_cell(win),club_cell(run)))
+    hb.append('<tr><td>%s</td><td class="l">%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,nm,E(HOST_AR.get(host,host)),club_cell(win),club_cell(run)))
 hb.append('</tbody></table></div>')
 hb.append('<h3 class="wb-h4">الأكثر تتويجًا</h3><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th><th>ذهبية</th><th>فضية</th><th>برونزية</th><th>مشاركات</th></tr></thead><tbody>')
 for i,(c,g,s,br,p) in enumerate(MEDALS,1):
@@ -328,7 +328,7 @@ b.append('<p style="font-size:13px;color:#555">المصدر: صفحات فيبا
 BODY_AR=''.join(b)
 
 e=['<div dir="ltr" style="text-align:left">',CSS_EN,HUB_CARD_CSS_EN]
-e.append('<div class="wb-h"><h1>FIBA Women\'s Basketball League Africa 2026 (WBLA)</h1><div class="sub">Cairo, Egypt · 11-20 December 2026 · Al Ahly SC host and 2025 champion · 12 teams</div></div>')
+e.append('<div class="wb-h"><h1>WBLA 2026</h1><div class="sub2">FIBA Women\'s Basketball League Africa 2026</div><div class="sub">Cairo, Egypt · 11-20 December 2026 · Al Ahly SC host and 2025 champion · 12 teams</div></div>')
 e.append('<p>The FIBA Women\'s Basketball League Africa 2026 is played in Cairo from 11 to 20 December 2026 with 12 clubs: two automatically qualified teams (the defending champion and the host) and ten teams from the zone qualifiers. Al Ahly SC of Egypt are the host club and the 2025 champions.</p>')
 e.append('<div class="wb-grid">')
 e.append('<div class="wb-cg"><h2>Standings</h2>')
@@ -360,7 +360,7 @@ he.append('<div class="tw"><table class="wb-t"><thead><tr><th>Season</th><th>Com
 for yr,name,host,win,run,eid in HIST:
     url = '%s/%s'%(HIST_URL,eid) if eid else ''
     yc = '<a class="wb-a" href="%s">%s</a>'%(url,yr) if url else yr
-    he.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,E(name),E(host),club_cell_en(win),club_cell_en(run)))
+    he.append('<tr><td>%s</td><td class="l">%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,E(name),E(host),club_cell_en(win),club_cell_en(run)))
 he.append('</tbody></table></div>')
 he.append('<h3 class="wb-h4">Most decorated</h3><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Club</th><th>Gold</th><th>Silver</th><th>Bronze</th><th>Played</th></tr></thead><tbody>')
 for i,(c,g,s,br,p) in enumerate(MEDALS,1):
@@ -453,8 +453,8 @@ _wp_ar={"@context":"https://schema.org","@type":"WebPage","name":"تاريخ ب�
         "about":{"@type":"SportsOrganization","name":"FIBA Africa"}}
 _wp_en=dict(_wp_ar); _wp_en["name"]="FIBA Women's Basketball League Africa history"; _wp_en["inLanguage"]="en"
 _wp_en["url"]="https://egybasketball.com/en/p/wbla-history.html"
-HIST_AR='<div dir="rtl" style="text-align:right;max-width:1000px;margin:0 auto">'+CSS+'<div class="wb-h"><h1>تاريخ بطولة إفريقيا للأندية لكرة السلة سيدات</h1><div class="sub">كل النسخ من 2005 لحد 2026 · المستضيف والبطل والوصيف · وأكثر الأندية تتويجًا</div></div>'+''.join(hb)+'<p><a class="wb-a" href="wbla-2026.html">بطولة 2026: الفرق الاثنا عشر والمجموعات وجدول المباريات</a></p></div>'
-HIST_EN='<div dir="ltr" style="text-align:left;max-width:1000px;margin:0 auto">'+CSS_EN+'<div class="wb-h"><h1>FIBA Women\'s Basketball League Africa history</h1><div class="sub">Every edition from 2005 to 2026 · host, winner and runner-up · most decorated clubs</div></div>'+''.join(he)+'<p><a class="wb-a" href="wbla-2026.html">WBLA 2026: the twelve clubs, the groups and the schedule</a></p></div>'
+HIST_AR='<div dir="rtl" style="text-align:right;max-width:1000px;margin:0 auto">'+CSS+'<div class="wb-h"><h1>تاريخ WBLA</h1><div class="sub2">بطولة إفريقيا للأندية لكرة السلة سيدات</div><div class="sub">كل النسخ من 2005 لحد 2026 · المستضيف والبطل والوصيف · وأكثر الأندية تتويجًا</div></div>'+''.join(hb)+'<p><a class="wb-a" href="wbla-2026.html">بطولة 2026: الفرق الاثنا عشر والمجموعات وجدول المباريات</a></p></div>'
+HIST_EN='<div dir="ltr" style="text-align:left;max-width:1000px;margin:0 auto">'+CSS_EN+'<div class="wb-h"><h1>WBLA history</h1><div class="sub2">FIBA Women\'s Basketball League Africa</div><div class="sub">Every edition from 2005 to 2026 · host, winner and runner-up · most decorated clubs</div></div>'+''.join(he)+'<p><a class="wb-a" href="wbla-2026.html">WBLA 2026: the twelve clubs, the groups and the schedule</a></p></div>'
 _T_AR='تاريخ بطولة إفريقيا للأندية لكرة السلة سيدات: كل الأبطال من 2005 | Egy Basketball'
 _D_AR='سجل نسخ بطولة إفريقيا للأندية لكرة السلة سيدات من 2005 لحد 2026: المستضيف والبطل والوصيف كل موسم، وأكثر الأندية تتويجًا حسب فيبا.'
 _T_EN="FIBA Women's Basketball League Africa history: every champion since 2005 | Egy Basketball"
