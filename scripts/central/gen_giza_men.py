@@ -49,6 +49,25 @@ TD = 'style="border:1px solid #f2d9bf;padding:7px 9px"'
 CHIP = '<span style="background:#E8590C;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;margin-inline-start:6px">البطل</span>'
 
 
+
+def _award_card(img, alt, label, name):
+    return ('<figure style="margin:0;border:1px solid #f2d9bf;border-radius:12px;overflow:hidden;background:#FFF4E8">'
+            '<img src="/img/%s" alt="%s" loading="lazy" style="width:100%%;height:auto;display:block">'
+            '<figcaption style="padding:10px 12px">'
+            '<b style="color:#E8590C;display:block;font-size:14px">%s</b>'
+            '<span style="color:#1B2A41;font-weight:700;font-size:17px">%s</span>'
+            '</figcaption></figure>') % (img, alt, label, name)
+
+AWARDS_HTML = (
+    '<h2 style="color:#1B2A41;margin:22px 0 8px">جوائز الأفراد — مرحلة أولى درجة أولى رجال</h2>'
+    '<p style="font-size:15px;color:#333;margin:0 0 10px">أعلنت منطقة الجيزة لكرة السلة جوائز الدور النهائي من مرحلة أولى درجة أولى رجال كالتالي:</p>'
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0 6px">'
+    + _award_card('giza-awards-2026-mvp-mahmoud-saad.jpg','بوستر تكريم منطقة الجيزة لكرة السلة: أفضل لاعب MVP محمود سعد','أفضل لاعب (MVP)','محمود سعد')
+    + _award_card('giza-awards-2026-three-points-fouad-saad.jpg','بوستر تكريم منطقة الجيزة لكرة السلة: هداف الرمية الثلاثية فؤاد سعد','هداف الرمية الثلاثية','فؤاد سعد')
+    + _award_card('giza-awards-2026-top-scorer-hassan-yasser.jpg','بوستر تكريم منطقة الجيزة لكرة السلة: هداف البطولة حسن ياسر','هداف البطولة','حسن ياسر')
+    + '</div>'
+)
+
 def content_for(tid, name, with_standings):
     b = ['<h1 style="color:#1B2A41;font-size:26px;line-height:1.4;margin:6px 0 10px">%s</h1>' % E(name)]
     b.append('<p>%s، موسم 2026/2027.</p>' % E(name))
@@ -75,7 +94,10 @@ def content_for(tid, name, with_standings):
                      '<td %s><b>%s مقابل %s</b></td><td %s>%s</td></tr>'
                      % (TD, m['match_date'], TD, m['id'], E(m['a']), E(m['b']), E(m['sn'] or ''), TD, m['score_a'], m['score_b'], TD, E(m['vn'] or '')))
         b.append('</tbody></table></div>')
-    b.append('<p style="font-size:13px;color:#555;margin-top:14px">المصدر: كروت وإعلانات منطقة الجيزة لكرة السلة (ديسمبر 2026).</p>')
+    if with_standings:
+        # جوائز الأفراد — من بوستر التكريم الرسمي اللي بعته المستخدم (Main، 11 ديسمبر 2026 3:38 م)
+        b.append(AWARDS_HTML)
+    b.append('<p style="font-size:13px;color:#555;margin-top:14px">المصادر: كروت وإعلانات منطقة الجيزة لكرة السلة (ديسمبر 2026)' + ('، ومنطقة الجيزة لكرة السلة — بوستر التكريم الرسمي (جوائز الأفراد)' if with_standings else '') + '.</p>')
     return ''.join(b)
 
 
