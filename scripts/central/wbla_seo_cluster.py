@@ -1,0 +1,806 @@
+# -*- coding: utf-8 -*-
+"""WBLA 2026 as a standing SEO topic: the tournament pages split by the question people search for.
+
+Builds five focused pages, Arabic and English, from the database plus the published
+schedule, and links them from the tournament hub and from each other:
+
+  p/wbla-2026-standings.html   ترتيب المجموعات والتأهل
+  p/wbla-2026-schedule.html    جدول المباريات ومواعيد الأدوار الإقصائية والنهائي
+  p/wbla-2026-results.html     النتائج
+  p/wbla-2026-teams.html       الفرق والأندية المشاركة
+  p/wbla-2026-watch.html       أين تُشاهد البطولة (الموقع لا ينقل البث)
+
+Each page carries the tournament's other names in the intro so the search variants land
+somewhere real, and each is paired with its English twin (hreflang is normalised by
+normalize_hreflang.py). Idempotent: rewrites the same ten files and the same hub block.
+
+Usage: wbla_seo_cluster.py ROOT
+"""
+import datetime
+import html
+import json
+import os
+import re
+import sqlite3
+import sys
+
+ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
+DB = os.environ.get('DB', '/tmp/central/multi_v3.db')
+BASE = 'https://egybasketball.com'
+TID = 115
+E = html.escape
+TODAY = datetime.date.today()
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from wbla_team_data import DATA as TDATA  # noqa: E402
+
+db = sqlite3.connect(DB)
+db.row_factory = sqlite3.Row
+
+# ---------------------------------------------------------------- data
+GROUPS = [(r['id'], r['name_ar']) for r in db.execute(
+    'select g.id, g.name_ar from groups g join stages s on s.id = g.stage_id '
+    'where s.tournament_id = ? order by g.ordinal, g.id', (TID,))]
+LETTER = {gid: 'ABC'[i] for i, (gid, _) in enumerate(GROUPS)}
+
+TEAMS = {}
+for gid, _ in GROUPS:
+    for r in db.execute(
+            'select t.id, t.name_ar from group_teams gt join teams t on t.id = gt.team_id '
+            'where gt.group_id = ? order by gt.rowid', (gid,)):
+        TEAMS[r['id']] = dict(id=r['id'], ar=r['name_ar'], gid=gid, letter=LETTER[gid])
+
+SHORT_AR = {
+    'الأهلي المصري (Al Ahly SC)': 'الأهلي (Al Ahly SC)',
+    'سي إن إس إس (CNSS)': 'سي إن إس إس (CNSS)',
+    'فريندز باسكت بول أسوسييشن (FBA)': 'فريندز (FBA)',
+    'بريف هارتس (Bravehearts)': 'بريف هارتس (Bravehearts)',
+    'فيروفياريو دي مابوتو (Ferroviário de Maputo)': 'فيروفياريو (Ferroviário)',
+    'فاير بول أتلتيك (FireBall Athletic)': 'فاير بول (FireBall)',
+    'هيئة الموانئ الكينية (KPA)': 'الموانئ الكينية (KPA)',
+    'مجموعة رواندا للطاقة (REG)': 'رواندا للطاقة (REG)',
+    'نادي الجيش الوطني الرواندي (APR)': 'الجيش الرواندي (APR)',
+    'بريميرو دي أجوستو (Primeiro de Agosto)': 'بريميرو (Primeiro)',
+    'القوات المسلحة والشرطة (FAP)': 'القوات المسلحة (FAP)',
+    'إم إف إم كوينز (MFM Queens)': 'إم إف إم كوينز (MFM)',
+}
+
+MATCHES = [dict(r) for r in db.execute(
+    'select m.id, m.match_date, m.match_time, m.group_id, m.team_a_id a, m.team_b_id b, '
+    'm.score_a, m.score_b, m.status from matches m where m.tournament_id = ? '
+    'order by m.match_date, m.match_time, m.id', (TID,))]
+
+AHLY = 615
+AHLY_SLUG = 'wbla-2026-ahly-women-basketball-schedule.html'
+HUB = 'wbla-2026.html'
+HIST = 'wbla-history.html'
+MATCHES_PAGE = 'wbla-2026-matches.html'
+STAND = 'wbla-2026-standings.html'
+SCHED = 'wbla-2026-schedule.html'
+RESULTS = 'wbla-2026-results.html'
+TEAMS_PAGE = 'wbla-2026-teams.html'
+WATCH = 'wbla-2026-watch.html'
+VENUE = 'صالة الأمير عبد الله الفيصل بالجزيرة، القاهرة'
+KNOCKOUT = [
+    ('مباريات تصنيف المراكز ٩-١٢', '١٧ ديسمبر ٢٠٢٦', 'مباراتان'),
+    ('ربع النهائي', '١٨ ديسمبر ٢٠٢٦', 'أربع مباريات'),
+    ('تصفية المراكز ٥-٨', '١٩ ديسمبر ٢٠٢٦', 'مباراتان'),
+    ('نصف النهائي', '١٩ ديسمبر ٢٠٢٦', 'مباراتان'),
+    ('تصفية المركزين ٧-٨ والمركزين ٥-٦', '٢٠ ديسمبر ٢٠٢٦', 'مباراتان'),
+    ('مباراة المركز الثالث', '٢٠ ديسمبر ٢٠٢٦', 'مباراة واحدة'),
+    ('النهائي', '٢٠ ديسمبر ٢٠٢٦', 'مباراة واحدة'),
+]
+KNOCKOUT_EN = [
+    ('9th-12th classification', '17 December 2026', 'two games'),
+    ('Quarter-finals', '18 December 2026', 'four games'),
+    ('5th-8th classification', '19 December 2026', 'two games'),
+    ('Semi-finals', '19 December 2026', 'two games'),
+    ('7th-8th and 5th-6th classification', '20 December 2026', 'two games'),
+    ('Third-place game', '20 December 2026', 'one game'),
+    ('Final', '20 December 2026', 'one game'),
+]
+
+
+def ar_date(d):
+    y, mo, dd = d.split('-')
+    months = ['', 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
+              'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+    return '%d %s %s' % (int(dd), months[int(mo)], y)
+
+
+def en_date(d):
+    y, mo, dd = d.split('-')
+    months = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July',
+              'August', 'September', 'October', 'November', 'December']
+    return '%d %s %s' % (int(dd), months[int(mo)], y)
+
+
+def team_ar(tid):
+    return TEAMS[tid]['ar']
+
+
+def team_short(tid):
+    return SHORT_AR.get(TEAMS[tid]['ar'], TEAMS[tid]['ar'])
+
+
+def team_en(tid):
+    return TDATA[tid]['en']
+
+
+def team_slug(tid):
+    return 'wbla-team-%d.html' % tid
+
+
+def country_ar(tid):
+    return TDATA[tid]['country_ar']
+
+
+def country_en(tid):
+    return TDATA[tid]['country_en']
+
+
+def table(gid):
+    """win 2 points, loss 1, then point difference, then points scored (same rule as the hub)."""
+    rows = {}
+    for t in TEAMS.values():
+        if t['gid'] != gid:
+            continue
+        rows[t['id']] = dict(id=t['id'], p=0, w=0, l=0, pf=0, pa=0)
+    for m in MATCHES:
+        if m['group_id'] != gid or m['status'] != 'finished':
+            continue
+        if m['score_a'] is None or m['score_b'] is None:
+            continue
+        A, B = rows.get(m['a']), rows.get(m['b'])
+        if not A or not B:
+            continue
+        A['p'] += 1
+        B['p'] += 1
+        A['pf'] += m['score_a']
+        A['pa'] += m['score_b']
+        B['pf'] += m['score_b']
+        B['pa'] += m['score_a']
+        if m['score_a'] > m['score_b']:
+            A['w'] += 1
+            B['l'] += 1
+        else:
+            B['w'] += 1
+            A['l'] += 1
+    out = list(rows.values())
+    for r in out:
+        r['pts'] = r['w'] * 2 + r['l']
+        r['diff'] = r['pf'] - r['pa']
+    out.sort(key=lambda r: (-r['pts'], -r['diff'], -r['pf'], r['id']))
+    return out
+
+
+TABLES = [(gid, gn, table(gid)) for gid, gn in GROUPS]
+PLAYED = [m for m in MATCHES if m['status'] == 'finished' and m['score_a'] is not None]
+AHLY_GAMES = [m for m in MATCHES if AHLY in (m['a'], m['b'])]
+
+CSS = ('<style>'
+       '.wbs{max-width:1000px;margin:0 auto}'
+       '.wb-h{background:#1B2A41;color:#fff;border-radius:14px;padding:18px 16px;margin:6px 0 14px}'
+       '.wb-h h1{margin:0 0 6px;font-size:23px;line-height:1.35}'
+       '.wb-h .sub{color:#FFF4E8;font-size:14px;opacity:.95}'
+       '.wb-h .sub2{color:#FFF4E8;font-size:13px;opacity:.85;margin:0 0 4px}'
+       '.wb-t{width:100%;border-collapse:collapse;font-size:14px}'
+       '.wb-t th{background:#FFF4E8;color:#1B2A41;border:1px solid #f2d9bf;padding:6px}'
+       '.wb-t td{border:1px solid #f2d9bf;padding:6px}'
+       '.tw{overflow-x:auto;overflow-y:hidden;max-width:100%;-webkit-overflow-scrolling:touch}'
+       '.wb-t th,.wb-t td{white-space:nowrap;overflow-wrap:normal}'
+       '.wb-t td.l{white-space:normal;overflow-wrap:break-word;min-width:9em}'
+       '.wb-note{background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px;'
+       'color:#1B2A41;font-size:14px;margin:10px 0}'
+       'a.wb-a{color:#E8590C;font-weight:700}'
+       '.wbn{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}'
+       '.wbn a{background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:7px 11px;'
+       'color:#1B2A41;font-weight:700;text-decoration:none;font-size:14px}'
+       '.wbn a.on{background:#1B2A41;color:#fff;border-color:#1B2A41}'
+       '.res{border:1px solid #f2d9bf;border-radius:12px;padding:10px 12px;margin:0 0 10px;background:#fff}'
+       '.rh{font-size:12px;color:#8a6d3b;margin:0 0 6px}'
+       '.rb{display:flex;gap:10px}'
+       '.rt{flex:1;border-radius:10px;background:#FFF4E8;padding:8px 10px;text-align:center}'
+       '.rt b{display:block;font-size:22px;color:#1B2A41;line-height:1.1}'
+       '.rt span{display:block;font-size:13px;font-weight:700;color:#1B2A41}'
+       '.rt em{display:block;font-size:11px;color:#8a6d3b;font-style:normal}'
+       '</style>')
+
+
+def nav(active, en=False):
+    items = [('hub', HUB, 'صفحة البطولة' if not en else 'Tournament hub'),
+             ('stand', STAND, 'الترتيب' if not en else 'Standings'),
+             ('sched', SCHED, 'جدول المباريات' if not en else 'Schedule'),
+             ('res', RESULTS, 'النتائج' if not en else 'Results'),
+             ('teams', TEAMS_PAGE, 'الفرق' if not en else 'Teams'),
+             ('watch', WATCH, 'أين تشاهد' if not en else 'Where to watch')]
+    out = ['<div class="wbn">']
+    for key, href, label in items:
+        if en:
+            if href == AHLY_SLUG:
+                href = 'en-' + href
+            elif href not in (HUB, HIST):
+                href = 'en-' + href
+        cls = ' class="on"' if key == active else ''
+        out.append('<a href="%s"%s>%s</a>' % (href, cls, E(label)))
+    out.append('<a href="%s">%s</a>' % (HIST, 'تاريخ البطولة' if not en else 'History'))
+    out.append('<a href="%s">%s</a>' % (AHLY_SLUG if not en else 'en-' + AHLY_SLUG,
+                                          'مباريات الأهلي' if not en else "Al Ahly's games"))
+    out.append('</div>')
+    return ''.join(out)
+
+
+def shell(src, dst, body, title, desc, canon, en_href, ar_href, ld=''):
+    s = open(src, encoding='utf-8').read()
+    a = s.find('<article')
+    a = s.find('>', a) + 1
+    z = s.find('</article>')
+    out = s[:a] + body + s[z:]
+    out = re.sub(r'<title>.*?</title>', '<title>%s</title>' % E(title), out, count=1, flags=re.S)
+    out = re.sub(r'(<meta data-seo="1" name="description" content=")[^"]*',
+                 lambda m: m.group(1) + E(desc), out, count=1)
+    out = re.sub(r'(<meta data-seo="1" property="og:title" content=")[^"]*',
+                 lambda m: m.group(1) + E(title), out, count=1)
+    out = re.sub(r'(<meta name="twitter:title" content=")[^"]*',
+                 lambda m: m.group(1) + E(title), out, count=1)
+    out = re.sub(r'(<meta name="twitter:description" content=")[^"]*',
+                 lambda m: m.group(1) + E(desc), out, count=1)
+    out = re.sub(r'(<meta property="og:description" content=")[^"]*',
+                 lambda m: m.group(1) + E(desc), out, count=1)
+    out = re.sub(r'(<link data-seo="1" rel="canonical" href=")[^"]*',
+                 lambda m: m.group(1) + canon, out, count=1)
+    out = re.sub(r'(<meta data-seo="1" property="og:url" content=")[^"]*',
+                 lambda m: m.group(1) + canon, out, count=1)
+    out = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*"\s*/?>', '', out)
+    alt = ('<link rel="alternate" hreflang="ar" href="%s"/>'
+           '<link rel="alternate" hreflang="en" href="%s"/>'
+           '<link rel="alternate" hreflang="x-default" href="%s"/>' % (ar_href, en_href, ar_href))
+    out = out.replace('</head>', alt + ld + '</head>', 1)
+    open(os.path.join(ROOT, dst), 'w', encoding='utf-8').write(out)
+    return len(out)
+
+
+def ld_webpage(url, name, desc, lang):
+    o = {"@context": "https://schema.org", "@type": "WebPage", "name": name,
+         "description": desc, "inLanguage": lang, "url": url,
+         "isPartOf": {"@type": "WebSite", "name": "Egy Basketball",
+                      "url": "https://egybasketball.com/"}}
+    return '<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False)
+
+
+def ld_event(lang, url):
+    o = {"@context": "https://schema.org", "@type": "SportsEvent",
+         "name": ("بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA)" if lang == 'ar'
+                  else "Women's Basketball League Africa 2026 (WBLA)"),
+         "alternateName": "WBLA 2026",
+         "startDate": "2026-12-11", "endDate": "2026-12-20", "sport": "Basketball",
+         "eventStatus": "https://schema.org/EventScheduled",
+         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+         "location": {"@type": "Place",
+                      "name": "صالة الأمير عبد الله الفيصل بالجزيرة، القاهرة" if lang == 'ar'
+                      else "Prince Abdallah Al Faisal Sports Hall, Cairo",
+                      "address": {"@type": "PostalAddress",
+                                  "addressLocality": "القاهرة" if lang == 'ar' else "Cairo",
+                                  "addressCountry": "EG"}},
+         "url": url}
+    return '<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False)
+
+
+# ---------------------------------------------------------------- Arabic pages
+def ar_group_table(gid, full=True):
+    rows = [r for gid2, _, rr in TABLES if gid2 == gid for r in rr]
+    h = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th><th>لعب</th>'
+         '<th>فاز</th><th>خسر</th>']
+    if full:
+        h.append('<th>له</th><th>عليه</th><th>الفارق</th>')
+    h.append('<th>النقاط</th></tr></thead><tbody>')
+    for i, r in enumerate(rows, 1):
+        h.append('<tr><td>%d</td><td class="l"><a class="wb-a" href="%s">%s</a> '
+                 '<span style="font-size:11px;color:#8a6d3b">· %s</span></td>'
+                 % (i, team_slug(r['id']), E(team_short(r['id'])), E(country_ar(r['id']))))
+        h.append('<td>%d</td><td>%d</td><td>%d</td>' % (r['p'], r['w'], r['l']))
+        if full:
+            h.append('<td>%d</td><td>%d</td><td>%d</td>' % (r['pf'], r['pa'], r['diff']))
+        h.append('<td><b>%d</b></td></tr>' % r['pts'])
+    h.append('</tbody></table></div>')
+    return ''.join(h)
+
+
+NAMES_AR = ('بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA 2026)، اللي بتتكتب كمان '
+            '«بطولة أفريقيا للأندية للسيدات» و«دوري إفريقيا لكرة السلة للسيدات» و'
+            '«دوري أبطال إفريقيا لكرة السلة للسيدات» و«كأس إفريقيا للأندية للسيدات كرة سلة»،')
+
+AR = {}
+
+# ---- 1. standings ----
+b = ['<div class="wbs" dir="rtl">', CSS,
+     '<div class="wb-h"><h1>ترتيب مجموعات بطولة إفريقيا للأندية لكرة السلة سيدات 2026</h1>'
+     '<div class="sub2">WBLA 2026 · القاهرة · ١١ – ٢٠ ديسمبر ٢٠٢٦</div>'
+     '<div class="sub">ثلاث مجموعات · أربعة فرق في كل مجموعة · دوري من دور واحد</div></div>',
+     nav('stand'),
+     '<p>%s بتقام في %s من ١١ إلى ٢٠ ديسمبر ٢٠٢٦ بمشاركة ١٢ نادي. '
+     'الجدول ده بيجمع ترتيب المجموعات الثلاث بنقاط كل فريق، وبيتحدث بعد كل مباراة بتنتهي.</p>'
+     % (NAMES_AR, VENUE)]
+for gid, gn, rows in TABLES:
+    b.append('<h2>المجموعة %s</h2>' % LETTER[gid])
+    b.append(ar_group_table(gid))
+b.append('<div class="wb-note"><b>إزاي بنحسب النقاط:</b> الفوز بنقطتين، الخسارة بنقطة واحدة، '
+         'والانسحاب صفر. لو فريقين اتساووا في النقاط، الأفضل فارق النقاط، وبعده الأكثر تسجيلًا. '
+         'أول وثاني كل مجموعة وأفضل فريقين من أصحاب المركز الثالث بيتأهلوا لربع النهائي.</div>')
+thirds = []
+for gid, gn, rows in TABLES:
+    if rows:
+        thirds.append(rows[2] if len(rows) > 2 else rows[-1])
+thirds.sort(key=lambda r: (-r['pts'], -r['diff'], -r['pf']))
+b.append('<h2>ترتيب أصحاب المركز الثالث</h2>')
+b.append('<p>أفضل فريقين من أصحاب المركز الثالث في المجموعات الثلاث بيكملوا الثمانية المتأهلين '
+         'لربع النهائي، والترتيب هنا بيفصل بينهم.</p>')
+b.append('<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th><th>المجموعة</th>'
+         '<th>لعب</th><th>فاز</th><th>خسر</th><th>الفارق</th><th>النقاط</th></tr></thead><tbody>')
+for i, r in enumerate(thirds, 1):
+    b.append('<tr><td>%d</td><td class="l"><a class="wb-a" href="%s">%s</a></td><td>%s</td>'
+             '<td>%d</td><td>%d</td><td>%d</td><td>%d</td><td><b>%d</b></td></tr>'
+             % (i, team_slug(r['id']), E(team_short(r['id'])), LETTER[TEAMS[r['id']]['gid']],
+                r['p'], r['w'], r['l'], r['diff'], r['pts']))
+b.append('</tbody></table></div>')
+b.append('<p>كل المباريات ونتائجها: <a class="wb-a" href="%s">نتائج البطولة</a> · '
+         '<a class="wb-a" href="%s">جدول المباريات</a> · '
+         '<a class="wb-a" href="%s">الفرق المشاركة</a> · '
+         '<a class="wb-a" href="%s">مباريات الأهلي</a>.</p>'
+         % (RESULTS, SCHED, TEAMS_PAGE, AHLY_SLUG))
+b.append('</div>')
+AR[STAND] = ('ترتيب مجموعات بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) | Egy Basketball',
+             'ترتيب المجموعات الثلاث في بطولة إفريقيا للأندية للسيدات 2026 بالقاهرة: النقاط '
+             'والفوز والخسارة وفارق النقاط لكل فريق، وترتيب أصحاب المركز الثالث، وقاعدة التأهل '
+             'لربع النهائي.',
+             'ترتيب مجموعات بطولة إفريقيا للأندية لكرة السلة سيدات 2026', ''.join(b))
+
+# ---- 2. schedule ----
+b = ['<div class="wbs" dir="rtl">', CSS,
+     '<div class="wb-h"><h1>جدول مباريات بطولة إفريقيا للأندية لكرة السلة سيدات 2026</h1>'
+     '<div class="sub2">WBLA 2026 · من ١١ إلى ٢٠ ديسمبر ٢٠٢٦ · المواعيد بتوقيت القاهرة</div>'
+     '<div class="sub">١٨ مباراة في دور المجموعات · الأدوار الإقصائية من ١٧ إلى ٢٠ ديسمبر</div></div>',
+     nav('sched'),
+     '<p>%s بتقام في %s. كل مباريات دور المجموعات (١١ – ١٦ ديسمبر) مواعيدها ثابتة وبتوقيت القاهرة، '
+     'والأدوار الإقصائية بتلعب من ١٧ إلى ٢٠ ديسمبر، والنهائي يوم ٢٠ ديسمبر ٢٠٢٦.</p>'
+     % (NAMES_AR, VENUE)]
+b.append('<h2>مواعيد مباريات الأهلي</h2>')
+b.append('<div class="tw"><table class="wb-t"><thead><tr><th>المباراة</th><th>التاريخ</th>'
+         '<th>التوقيت</th><th>المجموعة</th></tr></thead><tbody>')
+for m in AHLY_GAMES:
+    opp = m['b'] if m['a'] == AHLY else m['a']
+    b.append('<tr><td class="l"><a class="wb-a" href="wbla-match-%d.html">الأهلي × %s</a></td>'
+             '<td>%s</td><td>%s</td><td>%s</td></tr>'
+             % (m['id'], E(team_short(opp)), ar_date(m['match_date']), m['match_time'],
+                LETTER[m['group_id']]))
+b.append('</tbody></table></div>')
+b.append('<h2>مباريات دور المجموعات يوم بيوم</h2>')
+days = []
+for m in MATCHES:
+    if m['match_date'] not in days:
+        days.append(m['match_date'])
+for d in days:
+    b.append('<h3>%s</h3>' % ar_date(d))
+    b.append('<div class="tw"><table class="wb-t"><thead><tr><th>الوقت</th><th>المجموعة</th>'
+             '<th>المباراة</th><th>النتيجة</th></tr></thead><tbody>')
+    for m in [x for x in MATCHES if x['match_date'] == d]:
+        score = ('%d – %d' % (m['score_a'], m['score_b'])) if m['status'] == 'finished' and m['score_a'] is not None else '—'
+        b.append('<tr><td>%s</td><td>%s</td><td class="l">'
+                 '<a class="wb-a" href="wbla-match-%d.html">%s</a> × '
+                 '<a class="wb-a" href="wbla-match-%d.html">%s</a></td>'
+                 '<td dir="ltr">%s</td></tr>'
+                 % (m['match_time'], LETTER[m['group_id']], m['id'], E(team_short(m['a'])),
+                    m['id'], E(team_short(m['b'])), score))
+    b.append('</tbody></table></div>')
+b.append('<h2>الأدوار الإقصائية وموعد النهائي</h2>')
+b.append('<div class="tw"><table class="wb-t"><thead><tr><th>الدور</th><th>التاريخ</th>'
+         '<th>عدد المباريات</th></tr></thead><tbody>')
+for rnd, d, n in KNOCKOUT:
+    b.append('<tr><td class="l">%s</td><td>%s</td><td>%s</td></tr>' % (E(rnd), d, n))
+b.append('</tbody></table></div>')
+b.append('<div class="wb-note">النهائي يوم ٢٠ ديسمبر ٢٠٢٦ في القاهرة. أطراف الأدوار الإقصائية '
+         'بتتحدد بعد آخر مباريات دور المجموعات يوم ١٦ ديسمبر، وبنضيف كل مباراة بصفحتها وموعدها '
+         'أول ما تتعلن. متابعة الترتيب: <a class="wb-a" href="%s">ترتيب المجموعات</a>.</div>' % STAND)
+b.append('</div>')
+AR[SCHED] = ('جدول مباريات بطولة إفريقيا للأندية لكرة السلة سيدات 2026 وموعد النهائي | Egy Basketball',
+             'جدول مباريات بطولة إفريقيا للأندية للسيدات 2026 بالقاهرة: كل مباريات دور المجموعات '
+             'يوم بيوم بتوقيت القاهرة، ومواعيد ربع النهائي ونصف النهائي والنهائي يوم ٢٠ ديسمبر، '
+             'ومواعيد مباريات الأهلي الثلاثة.',
+             'جدول مباريات بطولة إفريقيا للأندية لكرة السلة سيدات 2026', ''.join(b))
+
+# ---- 3. results ----
+b = ['<div class="wbs" dir="rtl">', CSS,
+     '<div class="wb-h"><h1>نتائج مباريات بطولة إفريقيا للأندية لكرة السلة سيدات 2026</h1>'
+     '<div class="sub2">WBLA 2026 · القاهرة · ١١ – ٢٠ ديسمبر ٢٠٢٦</div>'
+     '<div class="sub">كل نتيجة بتتضاف بعد نهاية المباراة مباشرة</div></div>',
+     nav('res'),
+     '<p>%s بتقام في %s. الصفحة دي بتجمع نتائج كل مباراة انتهت، بالنتيجة وتاريخ المباراة '
+     'ولينك صفحة المباراة اللي فيها بيانات الفريقين وإحصاءات اللاعبات من الشيت الرسمي.</p>'
+     % (NAMES_AR, VENUE)]
+if PLAYED:
+    b.append('<h2>النتائج</h2>')
+    for m in PLAYED:
+        b.append('<div class="res"><div class="rh">%s · المجموعة %s · %s</div><div class="rb">'
+                 % (ar_date(m['match_date']), LETTER[m['group_id']], m['match_time']))
+        for tid, sc in ((m['a'], m['score_a']), (m['b'], m['score_b'])):
+            b.append('<div class="rt"><span>%s</span><em>%s</em><b>%d</b></div>'
+                     % (E(team_short(tid)), E(country_ar(tid)), sc))
+        b.append('</div><p style="margin:8px 0 0;font-size:13px">'
+                 '<a class="wb-a" href="wbla-match-%d.html">صفحة المباراة والإحصاءات</a></p></div>'
+                 % m['id'])
+else:
+    b.append('<div class="wb-note">أول مباراة في البطولة يوم ١١ ديسمبر ٢٠٢٦، وكل نتيجة بتتضاف هنا '
+             'بعد نهايتها. جدول المواعيد كامل على <a class="wb-a" href="%s">صفحة جدول المباريات</a>.</div>'
+             % SCHED)
+b.append('<h2>ملخص النتائج</h2>')
+b.append('<p>عدد المباريات المنتهية لحد دلوقتي: <b>%d</b> من ١٨ في دور المجموعات. '
+         'الترتيب بعد النتائج: <a class="wb-a" href="%s">ترتيب المجموعات</a>. '
+         'المباريات الجاية: <a class="wb-a" href="%s">جدول المباريات</a>.</p>'
+         % (len(PLAYED), STAND, SCHED))
+b.append('</div>')
+AR[RESULTS] = ('نتائج مباريات بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) | Egy Basketball',
+               'نتائج مباريات بطولة إفريقيا للأندية للسيدات 2026 بالقاهرة: كل مباراة انتهت '
+               'بنتيجتها وتاريخها، مع لينكات صفحات المباريات وإحصاءات اللاعبات، ونتائج الأهلي.',
+               'نتائج مباريات بطولة إفريقيا للأندية لكرة السلة سيدات 2026', ''.join(b))
+
+# ---- 4. teams ----
+b = ['<div class="wbs" dir="rtl">', CSS,
+     '<div class="wb-h"><h1>الفرق المشاركة في بطولة إفريقيا للأندية لكرة السلة سيدات 2026</h1>'
+     '<div class="sub2">WBLA 2026 · ١٢ نادياً من ١١ دولة · القاهرة</div>'
+     '<div class="sub">الأهلي المصري هو النادي المصري الوحيد في البطولة</div></div>',
+     nav('teams'),
+     '<p>%s بيشارك فيها ١٢ نادي من ١١ دولة، موزعين على ثلاث مجموعات. '
+     'الأهلي المصري مستضف البطولة وحامل لقب ٢٠٢٥ وممثل مصر الوحيد فيها.</p>' % NAMES_AR]
+for gid, gn, rows in TABLES:
+    b.append('<h2>المجموعة %s</h2>' % LETTER[gid])
+    b.append('<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th>'
+             '<th>الاسم الرسمي</th><th>البلد</th><th>المدينة</th></tr></thead><tbody>')
+    for i, r in enumerate(rows, 1):
+        d = TDATA[r['id']]
+        b.append('<tr><td>%d</td><td class="l"><a class="wb-a" href="%s">%s</a></td>'
+                 '<td dir="ltr" class="l">%s</td><td>%s</td><td>%s</td></tr>'
+                 % (i, team_slug(r['id']), E(TEAMS[r['id']]['ar']), E(d['en']),
+                    E(d['country_ar']), E(d['city_ar'])))
+    b.append('</tbody></table></div>')
+b.append('<h2>الأندية المشاركة</h2>')
+b.append('<p>كل نادي من الاثنا عشر له صفحة على الموقع فيها بياناته ومدربه ولاعباته ومبارياته في '
+         'البطولة: <a class="wb-a" href="%s">الأهلي</a> · <a class="wb-a" href="%s">فيروفياريو</a> · '
+         '<a class="wb-a" href="%s">بريميرو دي أجوستو</a> · <a class="wb-a" href="%s">CNSS</a> · '
+         'والباقي من <a class="wb-a" href="%s">صفحة البطولة</a>.</p>'
+         % (team_slug(615), team_slug(619), team_slug(624), team_slug(616), HUB))
+b.append('</div>')
+AR[TEAMS_PAGE] = ('الفرق المشاركة في بطولة إفريقيا للأندية لكرة السلة سيدات 2026 | Egy Basketball',
+                  'الأندية الاثنا عشر المشاركة في بطولة إفريقيا للأندية للسيدات 2026 بالقاهرة، '
+                  'بأسمائها الرسمية وبلدها ومجموعتها، مع صفحة لكل فريق وبياناته ولاعباته.',
+                  'الفرق المشاركة في بطولة إفريقيا للأندية لكرة السلة سيدات 2026', ''.join(b))
+
+# ---- 5. watch ----
+b = ['<div class="wbs" dir="rtl">', CSS,
+     '<div class="wb-h"><h1>أين تشاهد بطولة إفريقيا للأندية لكرة السلة سيدات 2026</h1>'
+     '<div class="sub2">WBLA 2026 · القاهرة · ١١ – ٢٠ ديسمبر ٢٠٢٦</div>'
+     '<div class="sub">القنوات والمنصات اللي بتنقل البطولة</div></div>',
+     nav('watch'),
+     '<p>%s بتقام في %s. الصفحة دي بتقول البطولة بتتشاف فين. '
+     '<b>الموقع مش بينقل المباريات ومش بيوفر بث مباشر</b>، وكل اللي بيعرضه هو المواعيد والنتائج '
+     'والترتيب وإحصاءات المباريات.</p>' % (NAMES_AR, VENUE)]
+b.append('<h2>البث الرسمي أونلاين</h2>')
+b.append('<div class="tw"><table class="wb-t"><thead><tr><th>المنصة</th><th>إيه اللي بتقدمه</th>'
+         '<th>الرابط</th></tr></thead><tbody>')
+b.append('<tr><td class="l"><b>Okapi Sports Network (OSN)</b></td>'
+         '<td class="l">الشريك الرسمي لنقل البطولة: بث مباشر لكل مباريات WBLA 2026، '
+         'ومباريات كاملة معادة بعد نهايتها.</td>'
+         '<td dir="ltr" class="l"><a class="wb-a" href="https://watch.okapisports.com/" '
+         'target="_blank" rel="noopener">watch.okapisports.com</a></td></tr>')
+b.append('<tr><td class="l"><b>يوتيوب</b></td>'
+         '<td class="l">مباريات البطولة بتتنشر على يوتيوب، وروباي سبورت بتجمع لينك البث لكل '
+         'مباراة في صفحة البث عندها.</td>'
+         '<td dir="ltr" class="l"><a class="wb-a" href="https://www.rubaisport.com/broadcasts" '
+         'target="_blank" rel="noopener">rubaisport.com/broadcasts</a></td></tr>')
+b.append('</tbody></table></div>')
+b.append('<h2>حضور المباريات في الصالة</h2>')
+b.append('<p>مباريات دور المجموعات بتتلعب في %s، وهي صالة النادي الأهلي في الجزيرة. '
+         'مواعيد كل يوم على <a class="wb-a" href="%s">صفحة جدول المباريات</a>، '
+         'ومواعيد الأهلي على <a class="wb-a" href="%s">صفحة مباريات الأهلي</a>.</p>'
+         % (VENUE, SCHED, AHLY_SLUG))
+b.append('<h2>النتائج أول بأول</h2>')
+b.append('<p>بنحدّث <a class="wb-a" href="%s">صفحة النتائج</a> بعد نهاية كل مباراة، '
+         'و<a class="wb-a" href="%s">ترتيب المجموعات</a> بيتحرك مع كل نتيجة. '
+         'صفحة كل مباراة فيها بيانات الفريقين وإحصاءات اللاعبات من الشيت الرسمي.</p>'
+         % (RESULTS, STAND))
+b.append('<div class="wb-note">الصفحة دي بتتحدث لو اتغيرت منصة النقل. الموقع مش بيعرض أي بث '
+         'أو فيديو للمباريات، ومش مسؤول عن أي مشكلة في البث على المنصات التانية.</div>')
+b.append('</div>')
+AR[WATCH] = ('أين تشاهد بطولة إفريقيا للأندية لكرة السلة سيدات 2026: القنوات الناقلة والبث المباشر | Egy Basketball',
+             'البطولة بتتذاع فين؟ البث الرسمي لمباريات بطولة إفريقيا للأندية للسيدات 2026 على '
+             'Okapi Sports Network، مع لينك يوتيوب لكل مباراة، وحضور المباريات في صالة الأهلي '
+             'بالجزيرة. الموقع مش بينقل البث.',
+             'أين تشاهد بطولة إفريقيا للأندية لكرة السلة سيدات 2026', ''.join(b))
+
+SHELL_AR = ROOT + '/p/wbla-2026.html'
+for slug, (title, desc, h1, body) in AR.items():
+    url = '%s/p/%s' % (BASE, slug)
+    en_url = '%s/en/p/en-%s' % (BASE, slug)
+    ld = ld_event('ar', url) + ld_webpage(url, title, desc, 'ar')
+    n = shell(SHELL_AR, 'p/' + slug, body, title, desc, url, en_url, url, ld)
+    print('ar', slug, n)
+# ---------------------------------------------------------------- English pages
+EN = {}
+
+NAMES_EN = ("The Women's Basketball League Africa 2026 (WBLA 2026), also searched as "
+            "\"Africa Women's Basketball League\" and \"African women's basketball club championship\",")
+
+
+def EL(u):
+    """English twin of a cluster link (the English pages sit in en/p/)."""
+    if u in (HUB, HIST) or u.startswith('wbla-team-') or u.startswith('wbla-match-'):
+        return u
+    return 'en-' + u
+
+
+def en_group_table(gid):
+    rows = [r for gid2, _, rr in TABLES if gid2 == gid for r in rr]
+    h = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Team</th><th>P</th>'
+         '<th>W</th><th>L</th><th>PF</th><th>PA</th><th>Diff</th><th>Pts</th></tr></thead><tbody>']
+    for i, r in enumerate(rows, 1):
+        h.append('<tr><td>%d</td><td class="l"><a class="wb-a" href="%s">%s</a> '
+                 '<span style="font-size:11px;color:#8a6d3b">· %s</span></td>'
+                 % (i, team_slug(r['id']), E(team_en(r['id'])), E(country_en(r['id']))))
+        h.append('<td>%d</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td><td><b>%d</b></td></tr>'
+                 % (r['p'], r['w'], r['l'], r['pf'], r['pa'], r['diff'], r['pts']))
+    h.append('</tbody></table></div>')
+    return ''.join(h)
+
+
+# ---- 1. standings ----
+b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS,
+     '<div class="wb-h"><h1>WBLA 2026 standings: the three groups</h1>'
+     '<div class="sub2">Women\'s Basketball League Africa 2026 · Cairo · 11-20 December 2026</div>'
+     '<div class="sub">Three groups of four · single round-robin · every table updates with each result</div></div>',
+     nav('stand', en=True),
+     '<p>%s is played at the Prince Abdallah Al Faisal Sports Hall in Cairo from 11 to 20 December 2026 '
+     'with 12 clubs. The three group tables below carry every team\'s points, and they move as soon as a '
+     'game finishes.</p>' % NAMES_EN]
+for gid, gn, rows in TABLES:
+    b.append('<h2>Group %s</h2>' % LETTER[gid])
+    b.append(en_group_table(gid))
+b.append('<div class="wb-note"><b>How points work:</b> a win is worth two points, a loss one, a withdrawal '
+         'none. Ties are broken by point differential, then by points scored. The top two in each group plus '
+         'the two best third-placed teams reach the quarter-finals.</div>')
+b.append('<h2>Ranking of the third-placed teams</h2>')
+b.append('<p>The two best third-placed teams complete the quarter-final line-up; this table is how they are separated.</p>')
+b.append('<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Team</th><th>Group</th>'
+         '<th>P</th><th>W</th><th>L</th><th>Diff</th><th>Pts</th></tr></thead><tbody>')
+for i, r in enumerate(thirds, 1):
+    b.append('<tr><td>%d</td><td class="l"><a class="wb-a" href="%s">%s</a></td><td>%s</td>'
+             '<td>%d</td><td>%d</td><td>%d</td><td>%d</td><td><b>%d</b></td></tr>'
+             % (i, team_slug(r['id']), E(team_en(r['id'])), LETTER[TEAMS[r['id']]['gid']],
+                r['p'], r['w'], r['l'], r['diff'], r['pts']))
+b.append('</tbody></table></div>')
+b.append('<p><a class="wb-a" href="%s">Results</a> · <a class="wb-a" href="%s">Schedule</a> · '
+         '<a class="wb-a" href="%s">Teams</a> · <a class="wb-a" href="%s">Al Ahly\'s games</a></p>'
+         % (EL(RESULTS), EL(SCHED), EL(TEAMS_PAGE), EL(AHLY_SLUG)))
+b.append('</div>')
+EN[STAND] = ('WBLA 2026 standings: the three groups | Egy Basketball',
+             'The three group tables at the Women\'s Basketball League Africa 2026 in Cairo: points, wins, '
+             'losses and point differential for every club, the ranking of the third-placed teams and how '
+             'the quarter-final places are decided.',
+             'WBLA 2026 standings: the three groups', ''.join(b))
+
+# ---- 2. schedule ----
+b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS,
+     '<div class="wb-h"><h1>WBLA 2026 schedule: every game and the final</h1>'
+     '<div class="sub2">Women\'s Basketball League Africa 2026 · 11-20 December 2026 · Cairo time</div>'
+     '<div class="sub">18 group games · knockout rounds 17-20 December</div></div>',
+     nav('sched', en=True),
+     '<p>%s is played at the Prince Abdallah Al Faisal Sports Hall in Cairo. All times are Cairo time '
+     '(UTC+2). The group phase runs 11-16 December, the knockout rounds 17-20 December, and the final is on '
+     '20 December 2026.</p>' % NAMES_EN]
+b.append('<h2>Al Ahly\'s three group games</h2>')
+b.append('<div class="tw"><table class="wb-t"><thead><tr><th>Game</th><th>Date</th><th>Time</th>'
+         '<th>Group</th></tr></thead><tbody>')
+for m in AHLY_GAMES:
+    opp = m['b'] if m['a'] == AHLY else m['a']
+    b.append('<tr><td class="l"><a class="wb-a" href="wbla-match-%d.html">Al Ahly v %s</a></td>'
+             '<td>%s</td><td>%s</td><td>%s</td></tr>'
+             % (m['id'], E(team_en(opp)), en_date(m['match_date']), m['match_time'],
+                LETTER[m['group_id']]))
+b.append('</tbody></table></div>')
+b.append('<h2>Group phase, day by day</h2>')
+for d in days:
+    b.append('<h3>%s</h3>' % en_date(d))
+    b.append('<div class="tw"><table class="wb-t"><thead><tr><th>Time</th><th>Group</th>'
+             '<th>Game</th><th>Score</th></tr></thead><tbody>')
+    for m in [x for x in MATCHES if x['match_date'] == d]:
+        score = ('%d - %d' % (m['score_a'], m['score_b'])) if m['status'] == 'finished' and m['score_a'] is not None else '-'
+        b.append('<tr><td>%s</td><td>%s</td><td class="l">'
+                 '<a class="wb-a" href="wbla-match-%d.html">%s</a> v '
+                 '<a class="wb-a" href="wbla-match-%d.html">%s</a></td>'
+                 '<td dir="ltr">%s</td></tr>'
+                 % (m['match_time'], LETTER[m['group_id']], m['id'], E(team_en(m['a'])),
+                    m['id'], E(team_en(m['b'])), score))
+    b.append('</tbody></table></div>')
+b.append('<h2>Knockout rounds and the final</h2>')
+b.append('<div class="tw"><table class="wb-t"><thead><tr><th>Round</th><th>Date</th>'
+         '<th>Games</th></tr></thead><tbody>')
+for rnd, d, n in KNOCKOUT_EN:
+    b.append('<tr><td class="l">%s</td><td>%s</td><td>%s</td></tr>' % (E(rnd), d, n))
+b.append('</tbody></table></div>')
+b.append('<div class="wb-note">The final is on 20 December 2026 in Cairo. Knockout pairings follow the last '
+         'group games on 16 December, and each game is added here with its own page and tip-off time as soon '
+         'as it is set. Standings: <a class="wb-a" href="%s">the three groups</a>.</div>' % EL(STAND))
+b.append('</div>')
+EN[SCHED] = ('WBLA 2026 schedule: fixtures, times and the final | Egy Basketball',
+             'Every game at the Women\'s Basketball League Africa 2026 in Cairo: the group phase day by day '
+             'in Cairo time, the quarter-final, semi-final and final dates in December 2026, and Al Ahly\'s '
+             'three group games.',
+             'WBLA 2026 schedule: every game and the final', ''.join(b))
+
+# ---- 3. results ----
+b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS,
+     '<div class="wb-h"><h1>WBLA 2026 results</h1>'
+     '<div class="sub2">Women\'s Basketball League Africa 2026 · Cairo · 11-20 December 2026</div>'
+     '<div class="sub">Every score is added when the game ends</div></div>',
+     nav('res', en=True),
+     '<p>%s runs at the Prince Abdallah Al Faisal Sports Hall in Cairo. This page lists every finished game '
+     'with its score, date and a link to the game page, which carries both rosters and the player stats from '
+     'the official scoresheet.</p>' % NAMES_EN]
+if PLAYED:
+    b.append('<h2>Results</h2>')
+    for m in PLAYED:
+        b.append('<div class="res"><div class="rh">%s · Group %s · %s</div><div class="rb">'
+                 % (en_date(m['match_date']), LETTER[m['group_id']], m['match_time']))
+        for tid, sc in ((m['a'], m['score_a']), (m['b'], m['score_b'])):
+            b.append('<div class="rt"><span>%s</span><em>%s</em><b>%d</b></div>'
+                     % (E(team_en(tid)), E(country_en(tid)), sc))
+        b.append('</div><p style="margin:8px 0 0;font-size:13px">'
+                 '<a class="wb-a" href="wbla-match-%d.html">Game page and stats</a></p></div>' % m['id'])
+else:
+    b.append('<div class="wb-note">The first game is on 11 December 2026; every result is added here when it '
+             'ends. The full fixture list is on the <a class="wb-a" href="%s">schedule page</a>.</div>' % EL(SCHED))
+b.append('<h2>Results at a glance</h2>')
+b.append('<p><b>%d</b> of the 18 group games have finished. Standings after those results: '
+         '<a class="wb-a" href="%s">the three groups</a>. Upcoming games: '
+         '<a class="wb-a" href="%s">schedule</a>.</p>' % (len(PLAYED), EL(STAND), EL(SCHED)))
+b.append('</div>')
+EN[RESULTS] = ('WBLA 2026 results: every score | Egy Basketball',
+               'Results from the Women\'s Basketball League Africa 2026 in Cairo: every finished game with its '
+               'score and date, links to the game pages with player stats, and Al Ahly\'s results.',
+               'WBLA 2026 results', ''.join(b))
+
+# ---- 4. teams ----
+b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS,
+     '<div class="wb-h"><h1>WBLA 2026 teams: the twelve clubs</h1>'
+     '<div class="sub2">Women\'s Basketball League Africa 2026 · 12 clubs from 11 countries</div>'
+     '<div class="sub">Al Ahly SC are the only Egyptian club in the field</div></div>',
+     nav('teams', en=True),
+     '<p>%s brings 12 clubs from 11 countries to Cairo, drawn into three groups of four. Al Ahly SC are the '
+     'hosts, the 2025 champions and Egypt\'s only representative.</p>' % NAMES_EN]
+for gid, gn, rows in TABLES:
+    b.append('<h2>Group %s</h2>' % LETTER[gid])
+    b.append('<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Club</th><th>Country</th>'
+             '<th>City</th></tr></thead><tbody>')
+    for i, r in enumerate(rows, 1):
+        d = TDATA[r['id']]
+        b.append('<tr><td>%d</td><td class="l"><a class="wb-a" href="%s">%s</a></td>'
+                 '<td>%s</td><td>%s</td></tr>'
+                 % (i, team_slug(r['id']), E(d['en']), E(d['country_en']), E(d['city_en'])))
+    b.append('</tbody></table></div>')
+b.append('<h2>The clubs</h2>')
+b.append('<p>Each of the twelve has its own page with the club data, its coach, its players and its games in '
+         'the tournament: <a class="wb-a" href="%s">Al Ahly</a> · <a class="wb-a" href="%s">Ferroviário de '
+         'Maputo</a> · <a class="wb-a" href="%s">Primeiro de Agosto</a> · <a class="wb-a" href="%s">CNSS</a> · '
+         'the rest from the <a class="wb-a" href="%s">tournament hub</a>.</p>'
+         % (team_slug(615), team_slug(619), team_slug(624), team_slug(616), HUB))
+b.append('</div>')
+EN[TEAMS_PAGE] = ('WBLA 2026 teams: the twelve clubs | Egy Basketball',
+                  'The twelve clubs at the Women\'s Basketball League Africa 2026 in Cairo, with their official '
+                  'names, countries and groups, and a page for each club with its roster and games.',
+                  'WBLA 2026 teams: the twelve clubs', ''.join(b))
+
+# ---- 5. watch ----
+b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS,
+     '<div class="wb-h"><h1>Where to watch WBLA 2026</h1>'
+     '<div class="sub2">Women\'s Basketball League Africa 2026 · Cairo · 11-20 December 2026</div>'
+     '<div class="sub">The streams and platforms carrying the tournament</div></div>',
+     nav('watch', en=True),
+     '<p>%s is played at the Prince Abdallah Al Faisal Sports Hall in Cairo. This page says where the games '
+     'can be watched. <b>This site does not stream games and has no live video of its own</b>; it carries the '
+     'fixtures, results, standings and game stats.</p>' % NAMES_EN]
+b.append('<h2>Official online coverage</h2>')
+b.append('<div class="tw"><table class="wb-t"><thead><tr><th>Platform</th><th>What it carries</th>'
+         '<th>Link</th></tr></thead><tbody>')
+b.append('<tr><td class="l"><b>Okapi Sports Network (OSN)</b></td>'
+         '<td class="l">The tournament\'s official broadcast partner: live coverage of every WBLA 2026 game, '
+         'plus full-game replays.</td>'
+         '<td dir="ltr" class="l"><a class="wb-a" href="https://watch.okapisports.com/" target="_blank" '
+         'rel="noopener">watch.okapisports.com</a></td></tr>')
+b.append('<tr><td class="l"><b>YouTube</b></td>'
+         '<td class="l">Tournament games are published on YouTube; RubaiSport collects the live link for each '
+         'game on its broadcasts page.</td>'
+         '<td dir="ltr" class="l"><a class="wb-a" href="https://www.rubaisport.com/broadcasts" target="_blank" '
+         'rel="noopener">rubaisport.com/broadcasts</a></td></tr>')
+b.append('</tbody></table></div>')
+b.append('<h2>Watching in the arena</h2>')
+b.append('<p>Group games are played at the Prince Abdallah Al Faisal Sports Hall, Al Ahly\'s hall in Gezira, '
+         'Cairo. Daily tip-off times are on the <a class="wb-a" href="%s">schedule page</a>, and Al Ahly\'s '
+         'games on <a class="wb-a" href="%s">their own page</a>.</p>' % (EL(SCHED), EL(AHLY_SLUG)))
+b.append('<h2>Scores as they land</h2>')
+b.append('<p>We update the <a class="wb-a" href="%s">results page</a> when each game ends, and the '
+         '<a class="wb-a" href="%s">group tables</a> move with every result. Each game page carries both '
+         'rosters and the player stats from the official scoresheet.</p>' % (EL(RESULTS), EL(STAND)))
+b.append('<div class="wb-note">This page is updated if the broadcast arrangements change. This site shows no '
+         'stream and no game video, and is not responsible for playback problems on the platforms above.</div>')
+b.append('</div>')
+EN[WATCH] = ('Where to watch WBLA 2026: TV, streaming and the arena | Egy Basketball',
+             'How to watch the Women\'s Basketball League Africa 2026: official live coverage on Okapi Sports '
+             'Network, the YouTube feed for each game, and the arena in Cairo. This site does not stream the '
+             'tournament.',
+             'Where to watch WBLA 2026', ''.join(b))
+
+SHELL_EN = ROOT + '/en/p/wbla-2026.html'
+for slug, (title, desc, h1, body) in EN.items():
+    url = '%s/en/p/en-%s' % (BASE, slug)
+    ar_url = '%s/p/%s' % (BASE, slug)
+    ld = ld_event('en', url) + ld_webpage(url, title, desc, 'en')
+    n = shell(SHELL_EN, 'en/p/en-' + slug, body, title, desc, url, url, ar_url, ld)
+    print('en', slug, n)
+
+# ---------------------------------------------------------------- link the hub to the cluster
+LAST_AR = LAST_EN = ''
+if PLAYED:
+    lm = sorted(PLAYED, key=lambda m: (m['match_date'], m['match_time'] or ''))[-1]
+    LAST_AR = ('<div class="wb-note" style="margin:10px 0 4px"><b>آخر نتيجة:</b> '
+               '<a class="wb-a" href="wbla-match-%d.html">%s <span dir="ltr">%d – %d</span> %s</a> '
+               '· %s · <a class="wb-a" href="%s">كل النتائج</a></div>'
+               % (lm['id'], E(team_short(lm['a'])), lm['score_a'], lm['score_b'],
+                  E(team_short(lm['b'])), ar_date(lm['match_date']), RESULTS))
+    LAST_EN = ('<div class="wb-note" style="margin:10px 0 4px"><b>Latest result:</b> '
+               '<a class="wb-a" href="wbla-match-%d.html">%s <span dir="ltr">%d - %d</span> %s</a> '
+               '· %s · <a class="wb-a" href="%s">all results</a></div>'
+               % (lm['id'], E(team_en(lm['a'])), lm['score_a'], lm['score_b'],
+                  E(team_en(lm['b'])), en_date(lm['match_date']), EL(RESULTS)))
+
+BLOCK_AR = ('<!--wblac-->' + LAST_AR +
+            '<div class="wb-note" style="margin:10px 0 4px"><b>دليل البطولة:</b> '
+            '<a class="wb-a" href="%s">الترتيب</a> · <a class="wb-a" href="%s">جدول المباريات '
+            'وموعد النهائي</a> · <a class="wb-a" href="%s">النتائج</a> · '
+            '<a class="wb-a" href="%s">الفرق المشاركة</a> · '
+            '<a class="wb-a" href="%s">أين تشاهد البطولة</a> · '
+            '<a class="wb-a" href="%s">تاريخ البطولة</a> · '
+            '<a class="wb-a" href="%s">مباريات الأهلي</a></div><!--/wblac-->'
+            % (STAND, SCHED, RESULTS, TEAMS_PAGE, WATCH, HIST, AHLY_SLUG))
+BLOCK_EN = ('<!--wblac-->' + LAST_EN +
+            '<div class="wb-note" style="margin:10px 0 4px"><b>Tournament guide:</b> '
+            '<a class="wb-a" href="en-%s">standings</a> · <a class="wb-a" href="en-%s">schedule and final</a> · '
+            '<a class="wb-a" href="en-%s">results</a> · <a class="wb-a" href="en-%s">teams</a> · '
+            '<a class="wb-a" href="en-%s">where to watch</a> · <a class="wb-a" href="%s">history</a> · '
+            '<a class="wb-a" href="%s">Al Ahly\'s games</a></div><!--/wblac-->'
+            % (STAND, SCHED, RESULTS, TEAMS_PAGE, WATCH, HIST, 'en-' + AHLY_SLUG))
+
+
+def insert_block(path, block, anchor):
+    s = open(path, encoding='utf-8').read()
+    s = re.sub(r'<!--wblac-->.*?<!--/wblac-->', '', s, flags=re.S)
+    if anchor in s:
+        s = s.replace(anchor, block + anchor, 1)
+    else:
+        s = s.replace('</article>', block + '</article>', 1)
+    open(path, 'w', encoding='utf-8').write(s)
+
+
+insert_block(ROOT + '/p/wbla-2026.html', BLOCK_AR, '<h2>الترتيب</h2>')
+insert_block(ROOT + '/en/p/wbla-2026.html', BLOCK_EN, '<h2>Standings</h2>')
+print('hub blocks inserted')
+
+# ---------------------------------------------------------------- sitemap
+SM = ROOT + '/sitemap-pages.xml'
+sm = open(SM, encoding='utf-8').read()
+added = []
+for slug in AR:
+    for url in ('%s/p/%s' % (BASE, slug), '%s/en/p/en-%s' % (BASE, slug)):
+        if '<loc>%s</loc>' % url not in sm:
+            block = '<url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (url, TODAY.isoformat())
+            sm = sm.replace('</urlset>', block + '</urlset>')
+            added.append(url)
+open(SM, 'w', encoding='utf-8').write(sm)
+print('sitemap: added %d urls' % len(added))
