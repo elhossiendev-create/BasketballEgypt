@@ -28,7 +28,7 @@ def ar_date(d):
     y,mo,dd=d.split('-'); return '%d ديسمبر %d'%(int(dd),int(y))
 def en_date(d):
     y,mo,dd=d.split('-'); return '%d December %d'%(int(dd),int(y))
-CSS='<style>.wb-h{background:#1B2A41;color:#fff;border-radius:14px;padding:18px 16px;margin:6px 0 14px}.wb-h h1{margin:0 0 6px;font-size:24px;line-height:1.35}.wb-h .sub{color:#FFF4E8;font-size:14px;opacity:.95}.wb-t{width:100%;border-collapse:collapse;font-size:14px}.wb-t th{background:#FFF4E8;color:#1B2A41;border:1px solid #f2d9bf;padding:6px}.wb-t td{border:1px solid #f2d9bf;padding:6px}.wb-g{display:flex;gap:10px;flex-wrap:wrap}.wb-g>div{flex:1 1 240px;border:1px solid #f2d9bf;border-radius:12px;padding:10px 12px;background:#FFF4E8}.wb-g h4{margin:0 0 6px;color:#1B2A41}.wb-note{background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px;color:#1B2A41;font-size:14px}a.wb-a{color:#E8590C;font-weight:700}</style>'
+CSS='<style>.wb-h{background:#1B2A41;color:#fff;border-radius:14px;padding:18px 16px;margin:6px 0 14px}.wb-h h1{margin:0 0 6px;font-size:24px;line-height:1.35}.wb-h .sub{color:#FFF4E8;font-size:14px;opacity:.95}.wb-t{width:100%;border-collapse:collapse;font-size:14px}.wb-t th{background:#FFF4E8;color:#1B2A41;border:1px solid #f2d9bf;padding:6px}.wb-t td{border:1px solid #f2d9bf;padding:6px}.tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.wb-t th,.wb-t td{white-space:nowrap;word-break:normal;overflow-wrap:normal}.wb-g{display:flex;gap:10px;flex-wrap:wrap}.wb-g>div{flex:1 1 240px;border:1px solid #f2d9bf;border-radius:12px;padding:10px 12px;background:#FFF4E8}.wb-g h4{margin:0 0 6px;color:#1B2A41}.wb-note{background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px;color:#1B2A41;font-size:14px}a.wb-a{color:#E8590C;font-weight:700}</style>'
 def team_slug(i): return 'wbla-team-%d.html'%i
 tid_of={t['ar']:t['id'] for t in teams}
 C_AR={t['ar']:TDATA[t['id']]['country_ar'] for t in teams}
@@ -274,26 +274,27 @@ b.append('<h3 class="wb-h4">أخبار فيبا الرسمية</h3><div class="w
 for dt,ti,sl in FIBA_NEWS:
     b.append('<a href="%s%s" target="_blank" rel="noopener"><bdi class="wb-nt">%s</bdi><span class="wb-nd">%s · فيبا</span></a>'%(FIBA_NEWS_BASE,sl,E(ti),ar_day(dt)))
 b.append('</div>')
+hb=[]
 # tournament history
-b.append('<h2>تاريخ البطولة</h2>')
+hb.append('<h2>تاريخ البطولة</h2>')
 def club_cell(c):
     if not c: return ''
     if c not in CLUB_AR: return '<span dir="ltr">%s</span>' % E(c)
     lab = CLUB_AR[c]; h = CLUB_HREF_AR.get(lab)
     return ('<a class="wb-a" href="%s">%s</a>'%(h,E(lab))) if h else E(lab)
-b.append('<div class="tw"><table class="wb-t"><thead><tr><th>الموسم</th><th>اسم البطولة وقتها</th><th>المستضيف</th><th>البطل</th><th>الوصيف</th></tr></thead><tbody>')
+hb.append('<div class="tw"><table class="wb-t"><thead><tr><th>الموسم</th><th>اسم البطولة وقتها</th><th>المستضيف</th><th>البطل</th><th>الوصيف</th></tr></thead><tbody>')
 for yr,name,host,win,run,eid in HIST:
     nm = '<span dir="ltr">%s</span>'%E(name) if not name.startswith('Women') else E(name)
     url = '%s/%s'%(HIST_URL,eid) if eid else ''
     yc = '<a class="wb-a" href="%s">%s</a>'%(url,yr) if url else yr
-    b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,nm,E(HOST_AR.get(host,host)),club_cell(win),club_cell(run)))
-b.append('</tbody></table></div>')
-b.append('<h3 class="wb-h4">أكثر الأندية تتويجًا حسب فيبا</h3><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th><th>ذهبية</th><th>فضية</th><th>برونزية</th><th>مشاركات</th></tr></thead><tbody>')
+    hb.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,nm,E(HOST_AR.get(host,host)),club_cell(win),club_cell(run)))
+hb.append('</tbody></table></div>')
+hb.append('<h3 class="wb-h4">أكثر الأندية تتويجًا حسب فيبا</h3><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th><th>ذهبية</th><th>فضية</th><th>برونزية</th><th>مشاركات</th></tr></thead><tbody>')
 for i,(c,g,s,br,p) in enumerate(MEDALS,1):
     cn = club_cell(c)
-    b.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td></tr>'%(i,cn,g,s,br,p))
-b.append('</tbody></table></div>')
-b.append('<ul>'
+    hb.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td></tr>'%(i,cn,g,s,br,p))
+hb.append('</tbody></table></div>')
+hb.append('<ul>'
  '<li>البطولة اتنقلت بين أسماء مختلفة: من «African Cup for Women\'s Champion Clubs» في 2005-2006، لـ«FIBA Africa Cup for Women\'s Clubs» و«FIBA Africa Champions Cup for Women»، وبعدين «FIBA Africa Champions Cup Women»، ولحد اسم WBLA الحالي. عمود «اسم البطولة وقتها» فوق من صفحة فيبا لكل نسخة.</li>'
  '<li>فيبا بتقول إن جائحة كورونا وقّفت البطولة في 2020 و2021، ونسخة 2022 في مابوتو كانت أول نسخة بعد الجائحة.</li>'
  '<li>نسخة 2022 كانت النسخة 26، وكسبها سبورتنج الإسكندرية لأول مرة، وجاء بعده كوستا دو سول وفييروفياريو.</li>'
@@ -301,7 +302,8 @@ b.append('<ul>'
  '<li>نسخة 2024 في داكار بسنغال شارك فيها 12 فريق من 8 دول، وكسب فيروفياريو دي مابوتو (Ferroviário de Maputo) النهائي على الأهلي المصري (Al Ahly SC) 81-72.</li>'
  '<li>نسخة 2025 في القاهرة كسبها الأهلي.</li>'
  '</ul>')
-b.append('<p style="font-size:13px;color:#555">المصادر: <a class="wb-a" href="%s">سجل نسخ البطولة على فيبا</a> · <a class="wb-a" href="%s">جدول الميداليات</a> · <a class="wb-a" href="%s">أرقام نسخ 2022-2024</a>.</p>'%(HIST_URL,MEDAL_URL,RECORDS_URL))
+hb.append('<p style="font-size:13px;color:#555">المصادر: <a class="wb-a" href="%s">سجل نسخ البطولة على فيبا</a> · <a class="wb-a" href="%s">جدول الميداليات</a> · <a class="wb-a" href="%s">أرقام نسخ 2022-2024</a>.</p>'%(HIST_URL,MEDAL_URL,RECORDS_URL))
+b.append('<p><a class="wb-a" href="wbla-history.html">تاريخ البطولة وأكثر الأندية تتويجًا</a></p>')
 b.append('<h2>نظام البطولة</h2><ul><li>الفرق الـ١٢ موزعة على ثلاث مجموعات، كل مجموعة أربعة فرق.</li><li>كل مجموعة تُلعب بدوري من دور واحد (كل فريق يلعب مع الباقي مرة واحدة).</li><li>يتأهل الأول والثاني من كل مجموعة، وأفضل فريقين من أصحاب المركز الثالث حسب فارق النقاط، إلى ربع النهائي.</li><li>الفرق الأربعة الخارجة تلعب مباريات تصنيف لتحديد المراكز من التاسع إلى الثاني عشر.</li><li>الفائزون في ربع النهائي إلى نصف النهائي، والخاسرون يلعبون تصفية المراكز من الخامس إلى الثامن.</li><li>الفائزان في نصف النهائي يلعبان النهائي، والخاسران مباراة تحديد المركز الثالث.</li><li>ترتيب الفرق: فرق المركز الأول تُرتّب من ١ إلى ٣ حسب الانتصارات وفارق النقاط، وفرق المركز الثاني من ٤ إلى ٦، وأفضل فريقين من أصحاب المركز الثالث من ٧ إلى ٨.</li></ul>')
 b.append('<h2>الأدوار الإقصائية</h2><div class="tw"><table class="wb-t"><thead><tr><th>الدور</th><th>التاريخ</th></tr></thead><tbody>'
  '<tr><td>مباريات تصنيف المراكز ٩-١٢</td><td>١٧ ديسمبر ٢٠٢٦</td></tr>'
@@ -352,18 +354,19 @@ e.append('<h3 class="wb-h4">FIBA official news</h3><div class="wb-news">')
 for dt,ti,sl in FIBA_NEWS:
     e.append('<a href="%s%s" target="_blank" rel="noopener"><span class="wb-nt">%s</span><span class="wb-nd">%s · FIBA</span></a>'%(FIBA_NEWS_BASE,sl,E(ti),en_day(dt)))
 e.append('</div>')
-e.append('<h2>Tournament history</h2>')
-e.append('<div class="tw"><table class="wb-t"><thead><tr><th>Season</th><th>Competition name that season</th><th>Host</th><th>Winner</th><th>Runner-up</th></tr></thead><tbody>')
+he=[]
+he.append('<h2>Tournament history</h2>')
+he.append('<div class="tw"><table class="wb-t"><thead><tr><th>Season</th><th>Competition name that season</th><th>Host</th><th>Winner</th><th>Runner-up</th></tr></thead><tbody>')
 for yr,name,host,win,run,eid in HIST:
     url = '%s/%s'%(HIST_URL,eid) if eid else ''
     yc = '<a class="wb-a" href="%s">%s</a>'%(url,yr) if url else yr
-    e.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,E(name),E(host),club_cell_en(win),club_cell_en(run)))
-e.append('</tbody></table></div>')
-e.append('<h3 class="wb-h4">Most decorated clubs, per FIBA</h3><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Club</th><th>Gold</th><th>Silver</th><th>Bronze</th><th>Played</th></tr></thead><tbody>')
+    he.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,E(name),E(host),club_cell_en(win),club_cell_en(run)))
+he.append('</tbody></table></div>')
+he.append('<h3 class="wb-h4">Most decorated clubs, per FIBA</h3><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Club</th><th>Gold</th><th>Silver</th><th>Bronze</th><th>Played</th></tr></thead><tbody>')
 for i,(c,g,s,br,p) in enumerate(MEDALS,1):
-    e.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td></tr>'%(i,club_cell_en(c),g,s,br,p))
-e.append('</tbody></table></div>')
-e.append('<ul>'
+    he.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td></tr>'%(i,club_cell_en(c),g,s,br,p))
+he.append('</tbody></table></div>')
+he.append('<ul>'
  '<li>The competition has carried several names: African Cup for Women\'s Champion Clubs in 2005-2006, then FIBA Africa Cup for Women\'s Clubs and FIBA Africa Champions Cup for Women, later FIBA Africa Champions Cup Women, up to today\'s Women\'s Basketball League Africa (WBLA). The name in each row above is the one FIBA uses on that season\'s page.</li>'
  '<li>FIBA states that the COVID-19 pandemic stalled the event in 2020 and 2021, and that the 2022 edition in Maputo was the first one after the pandemic.</li>'
  '<li>The 2022 edition was the 26th, and Sporting Alexandria won their first title, with Costa do Sol and Ferroviário de Maputo second and third.</li>'
@@ -371,7 +374,8 @@ e.append('<ul>'
  '<li>The 2024 edition in Dakar, Senegal, had 12 teams from 8 countries, and Ferroviário de Maputo beat Al Ahly SC 81-72 in the final.</li>'
  '<li>The 2025 edition in Cairo was won by Al Ahly SC.</li>'
  '</ul>')
-e.append('<p style="font-size:13px;color:#555">Sources: <a class="wb-a" href="%s">FIBA editions record</a> · <a class="wb-a" href="%s">medal count</a> · <a class="wb-a" href="%s">records of the 2022-2024 editions</a>.</p>'%(HIST_URL,MEDAL_URL,RECORDS_URL))
+he.append('<p style="font-size:13px;color:#555">Sources: <a class="wb-a" href="%s">FIBA editions record</a> · <a class="wb-a" href="%s">medal count</a> · <a class="wb-a" href="%s">records of the 2022-2024 editions</a>.</p>'%(HIST_URL,MEDAL_URL,RECORDS_URL))
+e.append('<p><a class="wb-a" href="wbla-history.html">Tournament history and the most decorated clubs</a></p>')
 e.append('<h2>Competition system</h2><ul><li>The twelve clubs are divided into three groups of four teams each.</li><li>Each group is played in a single round-robin format.</li><li>The teams ranked 1st and 2nd in each group and the two best 3rd-placed teams on point differential qualify for the quarter-finals.</li><li>The four eliminated teams play classification games for 9th-12th place.</li><li>The four quarter-final winners reach the semi-finals; the four losers play classification games for 5th-8th place.</li><li>The two semi-final winners play the final; the two losers play for 3rd place.</li><li>Ranking: group winners 1st-3rd by wins and point differential, second-placed teams 4th-6th, and the two best third-placed teams 7th-8th.</li></ul>')
 e.append('<h2>Knockout rounds</h2><div class="tw"><table class="wb-t"><thead><tr><th>Round</th><th>Date</th></tr></thead><tbody>'
  '<tr><td>Classification games, 9th-12th place</td><td>17 December 2026</td></tr>'
@@ -443,6 +447,20 @@ DESC_AR='بطولة إفريقيا للأندية لكرة السلة سيدات
 DESC_EN="WBLA 2026 in Cairo, 11-20 December: Al Ahly defend the title at home against Ferroviário de Maputo, 1º de Agosto and 10 more clubs."
 print('ar',shell(R+'p/z-dk-u20-girls.html',R+'p/wbla-2026.html',BODY_AR,'بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) | Egy Basketball',DESC_AR,'https://egybasketball.com/p/wbla-2026.html','https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/p/wbla-2026.html',LD_AR))
 print('en',shell(R+'en/p/en-c-u20-girls.html',R+'en/p/wbla-2026.html',BODY_EN,"FIBA Women's Basketball League Africa 2026 (WBLA) | Egy Basketball",DESC_EN,'https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/p/wbla-2026.html',LD_EN))
+# ---- history page (moved out of the tournament page) ----
+_wp_ar={"@context":"https://schema.org","@type":"WebPage","name":"تاريخ بطولة إفريقيا للأندية لكرة السلة سيدات",
+        "inLanguage":"ar","url":"https://egybasketball.com/p/wbla-history.html",
+        "about":{"@type":"SportsOrganization","name":"FIBA Africa"}}
+_wp_en=dict(_wp_ar); _wp_en["name"]="FIBA Women's Basketball League Africa history"; _wp_en["inLanguage"]="en"
+_wp_en["url"]="https://egybasketball.com/en/p/wbla-history.html"
+HIST_AR='<div dir="rtl" style="text-align:right;max-width:1000px;margin:0 auto">'+CSS+'<div class="wb-h"><h1>تاريخ بطولة إفريقيا للأندية لكرة السلة سيدات</h1><div class="sub">كل النسخ من 2005 لحد 2026 · المستضيف والبطل والوصيف · وأكثر الأندية تتويجًا</div></div>'+''.join(hb)+'<p><a class="wb-a" href="wbla-2026.html">بطولة 2026: الفرق الاثنا عشر والمجموعات وجدول المباريات</a></p></div>'
+HIST_EN='<div dir="ltr" style="text-align:left;max-width:1000px;margin:0 auto">'+CSS_EN+'<div class="wb-h"><h1>FIBA Women\'s Basketball League Africa history</h1><div class="sub">Every edition from 2005 to 2026 · host, winner and runner-up · most decorated clubs</div></div>'+''.join(he)+'<p><a class="wb-a" href="wbla-2026.html">WBLA 2026: the twelve clubs, the groups and the schedule</a></p></div>'
+_T_AR='تاريخ بطولة إفريقيا للأندية لكرة السلة سيدات: كل الأبطال من 2005 | Egy Basketball'
+_D_AR='سجل نسخ بطولة إفريقيا للأندية لكرة السلة سيدات من 2005 لحد 2026: المستضيف والبطل والوصيف كل موسم، وأكثر الأندية تتويجًا حسب فيبا.'
+_T_EN="FIBA Women's Basketball League Africa history: every champion since 2005 | Egy Basketball"
+_D_EN="Every WBLA edition since 2005: the host, the winner and the runner-up season by season, plus the most decorated clubs according to FIBA."
+print('hist-ar',shell(R+'p/z-dk-u20-girls.html',R+'p/wbla-history.html',HIST_AR,_T_AR,_D_AR,'https://egybasketball.com/p/wbla-history.html','https://egybasketball.com/en/p/wbla-history.html','https://egybasketball.com/p/wbla-history.html',_ld(_wp_ar)))
+print('hist-en',shell(R+'en/p/en-c-u20-girls.html',R+'en/p/wbla-history.html',HIST_EN,_T_EN,_D_EN,'https://egybasketball.com/en/p/wbla-history.html','https://egybasketball.com/en/p/wbla-history.html','https://egybasketball.com/p/wbla-history.html',_ld(_wp_en)))
 from wbla_team_data import DATA
 def facts_ar(tm,d,x=None):
     rows=[('الاسم الرسمي',d['en']),('الاسم العربي',tm['ar']),('المدينة',d['city_ar']),('البلد',d['country_ar'])]
