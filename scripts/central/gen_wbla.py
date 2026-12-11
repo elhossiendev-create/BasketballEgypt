@@ -439,14 +439,8 @@ _list_en = {"@context":"https://schema.org","@type":"ItemList","name":"Clubs at 
 def _ld(*objs):
     return ''.join('<script type="application/ld+json">%s</script>'%_json.dumps(o,ensure_ascii=False) for o in objs)
 LD_AR=_ld(_event_ar,_list_ar); LD_EN=_ld(_event_en,_list_en)
-_club_names_ar='، '.join(c['ar'] for c in _clubs_ar[:6])
-_club_names_en=', '.join(EN_NAME.get(c['ar'],c['ar']) for c in _clubs_ar[:6])
-DESC_AR=('بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) في القاهرة، مصر، من ١١ إلى ٢٠ ديسمبر ٢٠٢٦: '
-         'الأهلي المصري المستضيف وحامل لقب ٢٠٢٥ مع أندية من موزمبيق ونيجيريا والسنغال وأنغولا والكونغو وغيرها، '
-         'منها %s. المجموعات والنتائج ومواعيد المباريات.'%_club_names_ar)
-DESC_EN=("WBLA 2026, the FIBA Women's Basketball League Africa, in Cairo, Egypt, 11-20 December 2026: "
-         "hosts and 2025 champions Al Ahly SC of Egypt with clubs from Mozambique, Nigeria, Senegal, Angola and Congo, "
-         "including %s. Groups, results and fixture dates."%_club_names_en)
+DESC_AR='بطولة إفريقيا للأندية لكرة السلة سيدات 2026 بالقاهرة ١١-٢٠ ديسمبر: الأهلي حامل اللقب والمستضيف مع فيروفياريو مابوتو وبريميرو دي أجوستو و١١ نادياً آخر.'
+DESC_EN="WBLA 2026 in Cairo, 11-20 December: Al Ahly defend the title at home against Ferroviário de Maputo, 1º de Agosto and 10 more clubs."
 print('ar',shell(R+'p/z-dk-u20-girls.html',R+'p/wbla-2026.html',BODY_AR,'بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) | Egy Basketball',DESC_AR,'https://egybasketball.com/p/wbla-2026.html','https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/p/wbla-2026.html',LD_AR))
 print('en',shell(R+'en/p/en-c-u20-girls.html',R+'en/p/wbla-2026.html',BODY_EN,"FIBA Women's Basketball League Africa 2026 (WBLA) | Egy Basketball",DESC_EN,'https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/p/wbla-2026.html',LD_EN))
 from wbla_team_data import DATA
@@ -458,7 +452,7 @@ def facts_ar(tm,d,x=None):
     if d['coach_ar']: rows.append(('المدير الفني',d['coach_ar']))
     if d['history_ar']: rows.append(('المشاركة في البطولة',d['history_ar']))
     if x:
-        rows.insert(0,('الاسم المحلي',x['local']))
+        if x['local'].split(' (')[0] not in d['en']: rows.insert(0,('الاسم المحلي',x['local']))
         rows.append(('الدوري المحلي',x['league_ar']))
     rows.append(('المجموعة','المجموعة %s'%tm['letter']))
     return '<div class="tw"><table class="wb-t"><tbody>'+''.join('<tr><th style="text-align:right;width:34%%">%s</th><td>%s</td></tr>'%(E(k),E(v)) for k,v in rows)+'</tbody></table></div>'
@@ -470,7 +464,7 @@ def facts_en(tm,d,x=None):
     if d['coach_en']: rows.append(('Head coach',d['coach_en']))
     if d['history_en']: rows.append(('WBLA record',d['history_en']))
     if x:
-        rows.insert(0,('Local name',x['local']))
+        if x['local'].split(' (')[0] not in d['en']: rows.insert(0,('Local name',x['local']))
         rows.append(('Domestic league',x['league_en']))
     rows.append(('Group','Group %s'%tm['letter']))
     return '<div class="tw"><table class="wb-t"><tbody>'+''.join('<tr><th style="text-align:left;width:34%%">%s</th><td>%s</td></tr>'%(E(k),E(v)) for k,v in rows)+'</tbody></table></div>'

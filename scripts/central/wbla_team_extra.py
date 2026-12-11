@@ -68,11 +68,11 @@ EXTRA = {
   src=['https://guineematin.com/2026/09/15/basketball-finale-dames-fire-ball-dompte-mbc-et-soffre-le-titre-de-champion-de-guinee-2026/']),
 621: dict(local='Kenya Ports Authority (KPA)', local_ar='هيئة الموانئ الكينية (KPA)', basket='كرة السلة', basket_local='basketball',
   league_ar='الدوري الكيني الممتاز', league_en='Kenya Premier League',
-  desc_ar='هيئة الموانئ الكينية فريق من مومباسا في كينيا، مملوك لهيئة موانئ كينيا ويلقبه جمهوره Lady Dockers. '
+  desc_ar='هيئة الموانئ الكينية فريق من مومباسا في كينيا، تابع للهيئة الوطنية للموانئ ويلقبه جمهوره Lady Dockers. '
           'يلعب في الدوري الكيني الممتاز وتوّج بلقبه الحادي والعشرين في نوفمبر ٢٠٢٦ بعد فوزه على Equity Hawks في النهائي. '
           'كان وصيف البطولة سنة ٢٠٢٣، وحل سادساً في ٢٠٢٥، وتأهل ببطاقة wildcard. '
           'يدربه صامويل أويلي ويلعب في صالة ماكاندي.',
-  desc_en="Kenya Ports Authority, known as the Lady Dockers, are a Mombasa club owned by the Kenya Ports Authority. "
+  desc_en="Kenya Ports Authority, known as the Lady Dockers, are a Mombasa club run by the national ports body. "
           "They play in the Kenya Premier League and claimed a 21st league title in November 2026 by sweeping Equity Hawks in the final. "
           "They were WBLA finalists in 2023, finished sixth in 2025 and qualified on a wildcard. "
           "Samuel Owili coaches the side at the KPA Makande Gymnasium.",
