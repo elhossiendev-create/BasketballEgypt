@@ -39,9 +39,9 @@ else:
     data['star_name'] = ''
     data['star_rating'] = ''
 
-cols = ''.join('<th class="v">%s</th>' % c for c in data['cols'])
+cols = ''.join('<th class="v">%s</th>' % c for c in data.get('cols', []))
 rows = ''.join('<tr><td class="n">%s</td>%s</tr>'
-               % (r[0], ''.join('<td class="v">%s</td>' % v for v in r[1:])) for r in data['rows'])
+               % (r[0], ''.join('<td class="v">%s</td>' % v for v in r[1:])) for r in data.get('rows', []))
 
 html = tpl
 for k, v in data.items():
@@ -51,6 +51,11 @@ for k, v in data.items():
 html = html.replace('{{cols}}', cols).replace('{{rows}}', rows)
 if not data.get('star_name'):
     html = html.replace('<div class="star">', '<div class="star" style="display:none">')
+if not data.get('rows'):
+    # no performers yet: the card carries the result only, with no empty table on the image
+    html = html.replace('<div class="stars">', '<div class="stars" style="display:none">')
+    # and the block sits centred instead of leaving the lower half empty
+    html = html.replace('justify-content:flex-start', 'justify-content:center')
 
 tmp = tempfile.mkdtemp()
 hp = os.path.join(tmp, 'card.html')
