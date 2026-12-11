@@ -297,16 +297,17 @@ def ar_group_table(gid, full=True):
          '<th><span class="lg">خسر</span><span class="sm">خ</span></th>']
     if full:
         h.append('<th>له</th><th>عليه</th>'
-                 '<th><span class="lg">الفارق</span><span class="sm">+/-</span></th>')
+                 '<th><span class="lg">الفارق</span><span class="sm">فرق</span></th>')
     h.append('<th><span class="lg">النقاط</span><span class="sm">ن</span></th></tr></thead><tbody>')
     for i, r in enumerate(rows, 1):
         h.append('<tr><td class="n">%d</td><td class="l"><a class="wb-a" href="%s">%s</a>'
-                 '<span class="tmm">· %s</span></td>'
+                 '<span class="tmm">%s</span></td>'
                  % (i, team_slug(r['id']), E(team_short(r['id'])), E(country_ar(r['id']))))
         h.append('<td class="n">%d</td><td class="n">%d</td><td class="n">%d</td>'
                  % (r['p'], r['w'], r['l']))
         if full:
-            h.append('<td class="n">%d</td><td class="n">%d</td><td class="n">%d</td>'
+            h.append('<td class="n">%d</td><td class="n">%d</td>'
+                     '<td class="n"><span dir="ltr">%d</span></td>'
                      % (r['pf'], r['pa'], r['diff']))
         h.append('<td class="n"><b>%d</b></td></tr>' % r['pts'])
     h.append('</tbody></table></div>')
@@ -317,15 +318,17 @@ def ar_group_table(gid, full=True):
 STD_CSS = ('<style>'
            '.sm{display:none}'
            '.tmm{font-size:11px;color:#8a6d3b;font-weight:400;display:inline;margin-right:4px}'
-           '.wb-t td.n{white-space:nowrap}'
+           '.wb-t td.n{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}'
            '@media(max-width:600px){'
            '.wb-t{font-size:11.5px}'
-           '.wb-t th{padding:4px 3px;font-size:10px;white-space:nowrap}'
-           '.wb-t td{padding:4px 3px;white-space:nowrap}'
-           '.wb-t td.l{white-space:normal;overflow-wrap:anywhere;min-width:0;font-size:11.5px;'
-           'padding:4px 5px}'
+           '.wb-t th{padding:4px 3px;font-size:10px;white-space:nowrap!important;'
+           'word-break:normal!important;overflow-wrap:normal!important}'
+           '.wb-t td{padding:4px 3px;white-space:nowrap!important;word-break:normal!important;'
+           'overflow-wrap:normal!important}'
+           '.wb-t td.l{white-space:normal!important;word-break:break-word!important;'
+           'overflow-wrap:anywhere!important;min-width:0;font-size:11.5px;padding:4px 5px}'
            '.lg{display:none}.sm{display:inline}'
-           '.tmm{display:inline;font-size:10px;line-height:1.3;margin:0}'
+           '.tmm{display:block;font-size:10px;line-height:1.3;margin:1px 0 0}'
            '.wb-t td.l{line-height:1.4}'
            '}'
            '</style>')
@@ -573,7 +576,7 @@ def en_group_table(gid):
          '<th><span class="lg">Pts</span><span class="sm">Pts</span></th></tr></thead><tbody>']
     for i, r in enumerate(rows, 1):
         h.append('<tr><td class="n">%d</td><td class="l"><a class="wb-a" href="%s">%s</a>'
-                 '<span class="tmm">· %s</span></td>'
+                 '<span class="tmm">%s</span></td>'
                  % (i, team_slug(r['id']), E(team_en(r['id'])), E(country_en(r['id']))))
         h.append('<td class="n">%d</td><td class="n">%d</td><td class="n">%d</td>'
                  '<td class="n">%d</td><td class="n">%d</td><td class="n">%d</td>'
