@@ -535,7 +535,7 @@ for tm in teams:
         en2.append('<p style="font-size:13px;color:#555">Names and positions as listed in FIBA\'s Meet the Team article. No shirt numbers.</p>')
     if d['note_en']: en2.append('<div class="wb-note">%s</div>'%E(d['note_en']))
     en2.append('<h2>Other clubs in the tournament</h2>'+others_en(tm['id']))
-    en2.append('<p><a class="wb-a" href="wbla-2026.html">Full tournament: teams, groups and schedule</a> · <a class="wb-a" href="en-club-c%d.html">Club page on the site</a></p>'%CLUB_OF.get(tm['id'],0))
+    en2.append('<p><a class="wb-a" href="wbla-2026.html">Full tournament: teams, groups and schedule</a> · <a class="wb-a" href="club-c%d.html">Club page on the site</a></p>'%CLUB_OF.get(tm['id'],0))
     en2.append('<p style="font-size:12px;color:#777">Sources: %s</p></div>'%E(' · '.join(x['src'])))
     _te='%s — %s in %s, %s | WBLA 2026'%(x['local'],x['basket_local'],d['city_en'],d['country_en'])
     _tde=_cut('%s — %s club in %s, %s. %s. %s.'%(x['local'],x['basket_local'],d['city_en'],d['country_en'],x['league_en'],d['history_en']))
