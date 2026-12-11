@@ -322,7 +322,7 @@ b.append('<h2>المباريات</h2>')
 if VEN: b.append('<p style="font-size:14px;color:#1B2A41">الملعب: %s · التوقيت: القاهرة</p>'%E(VEN))
 b.append('<div class="tw"><table class="wb-t"><thead><tr><th>التاريخ</th><th>الوقت</th><th>المجموعة</th><th>المباراة</th></tr></thead><tbody>')
 for m in SCHED:
-    b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a> × <a class="wb-a" href="%s">%s</a></td></tr>'%(ar_date(m['match_date']),m['match_time'],LETTER[m['group_id']],m['id'],E(m['a']),team_slug(tid_of[m['b']]),E(m['b'])))
+    b.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> × <a class="wb-a" href="%s">%s</a></td></tr>'%(ar_date(m['match_date']),m['id'],m['match_time'],LETTER[m['group_id']],team_slug(tid_of[m['a']]),E(m['a']),team_slug(tid_of[m['b']]),E(m['b'])))
 b.append('</tbody></table></div>')
 b.append('<p style="font-size:13px;color:#555">المصدر: صفحات فيبا الرسمية لبطولة WBLA 2026 (نظام البطولة وقائمة الفرق الـ١٢).</p></div>')
 BODY_AR=''.join(b)
@@ -394,7 +394,7 @@ e.append('<h2>Schedule</h2>')
 if VEN: e.append('<p style="font-size:14px;color:#1B2A41">Venue: %s · Times are Cairo local</p>'%E(VEN))
 e.append('<div class="tw"><table class="wb-t"><thead><tr><th>Date</th><th>Time</th><th>Group</th><th>Game</th></tr></thead><tbody>')
 for m in SCHED:
-    e.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a> vs <a class="wb-a" href="%s">%s</a></td></tr>'%(en_date(m['match_date']),m['match_time'],LETTER[m['group_id']],m['id'],E(EN_NAME.get(m['a'],m['a'])),team_slug(tid_of[m['b']]),E(EN_NAME.get(m['b'],m['b']))))
+    e.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> vs <a class="wb-a" href="%s">%s</a></td></tr>'%(en_date(m['match_date']),m['id'],m['match_time'],LETTER[m['group_id']],team_slug(tid_of[m['a']]),E(EN_NAME.get(m['a'],m['a'])),team_slug(tid_of[m['b']]),E(EN_NAME.get(m['b'],m['b']))))
 e.append('</tbody></table></div>')
 e.append('<p style="font-size:13px;color:#555">Source: official FIBA WBLA 2026 pages (competition system and the 12-team line-up).</p></div>')
 BODY_EN=''.join(e)
@@ -487,6 +487,7 @@ def facts_en(tm,d,x=None):
     rows.append(('Group','Group %s'%tm['letter']))
     return '<div class="tw"><table class="wb-t"><tbody>'+''.join('<tr><th style="text-align:left;width:34%%">%s</th><td>%s</td></tr>'%(E(k),E(v)) for k,v in rows)+'</tbody></table></div>'
 from wbla_team_extra import EXTRA
+CLUB_OF={r[0]:r[1] for r in db.execute('select id,club_id from teams where id between 600 and 700')}
 def _cut(t,n=155):
     return t if len(t)<=n else t[:t.rfind(' ',0,n)].rstrip('،,.;')+'.'
 _ORDER=[t['id'] for t in sorted(teams,key=lambda x:(x['letter'],x['ar']))]
@@ -515,7 +516,7 @@ for tm in teams:
         ar.append('<p style="font-size:13px;color:#555">الأسماء والمراكز زي ما ذكرتها فيبا في مقال Meet the Team. من غير أرقام قمصان.</p>')
     if d['note_ar']: ar.append('<div class="wb-note">%s</div>'%E(d['note_ar']))
     ar.append('<h2>أندية أخرى في البطولة</h2>'+others_ar(tm['id']))
-    ar.append('<p><a class="wb-a" href="wbla-2026.html">كل البطولة: الفرق والمجموعات وجدول المباريات</a></p>')
+    ar.append('<p><a class="wb-a" href="wbla-2026.html">كل البطولة: الفرق والمجموعات وجدول المباريات</a> · <a class="wb-a" href="club-c%d.html">صفحة النادي على الموقع</a></p>'%CLUB_OF.get(tm['id'],0))
     ar.append('<p style="font-size:12px;color:#777">المصادر: %s</p></div>'%E(' · '.join(x['src'])))
     _short=re.sub(r'\s*\(.*?\)\s*','',d['ar']).strip()
     _loc_short=x['local'].split(' (')[0]
@@ -534,7 +535,7 @@ for tm in teams:
         en2.append('<p style="font-size:13px;color:#555">Names and positions as listed in FIBA\'s Meet the Team article. No shirt numbers.</p>')
     if d['note_en']: en2.append('<div class="wb-note">%s</div>'%E(d['note_en']))
     en2.append('<h2>Other clubs in the tournament</h2>'+others_en(tm['id']))
-    en2.append('<p><a class="wb-a" href="wbla-2026.html">Full tournament: teams, groups and schedule</a></p>')
+    en2.append('<p><a class="wb-a" href="wbla-2026.html">Full tournament: teams, groups and schedule</a> · <a class="wb-a" href="en-club-c%d.html">Club page on the site</a></p>'%CLUB_OF.get(tm['id'],0))
     en2.append('<p style="font-size:12px;color:#777">Sources: %s</p></div>'%E(' · '.join(x['src'])))
     _te='%s — %s in %s, %s | WBLA 2026'%(x['local'],x['basket_local'],d['city_en'],d['country_en'])
     _tde=_cut('%s — %s club in %s, %s. %s. %s.'%(x['local'],x['basket_local'],d['city_en'],d['country_en'],x['league_en'],d['history_en']))
