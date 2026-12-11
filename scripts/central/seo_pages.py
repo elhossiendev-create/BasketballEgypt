@@ -34,8 +34,8 @@ DEF={('match','title_scheduled'):'موعد ومكان مباراة {a} × {b} {d
 ('match','title_finished'):'موعد ونتيجة ومكان مباراة {a} {sa}-{sb} {b} {date} | {tour} {season}',
 ('match','title_finished_winner'):'موعد ونتيجة ومكان مباراة {a} {sa}-{sb} {b} {date} | {tour} {season} - بطل المباراة: {winner}',
 ('match','desc_scheduled'):'موعد مباراة {a} و{b} يوم {longdate} في {tour} {season}. مكان المباراة: {venue}. الوقت: {time}.',
-('match','desc_finished'):'نتيجة مباراة {a} و{b} يوم {longdate} في {tour} {season}: {a} {sa} - {sb} {b}. بطل المباراة: {winner}. مكان المباراة: {venue}.',
-('match','desc_finished_noscore'):'انتهت مباراة {a} و{b} يوم {longdate} في {tour} {season}. مكان المباراة: {venue}.',
+('match','desc_finished'):'نتيجة مباراة {a} و{b} يوم {longdate} في {tour} {season}: {a} {sa} - {sb} {b}.',
+('match','desc_finished_noscore'):'انتهت مباراة {a} و{b} يوم {longdate} في {tour} {season}.',
 ('group','title'):'ترتيب ونتائج {group} | {tour} {season}',
 ('group','title_stage'):'ترتيب ونتائج {group} - {stage} | {tour} {season}',
 ('group','desc'):'ترتيب ونتائج ومباريات {group} في {tour} {season}: {n} فرق. {teams}.',
@@ -147,8 +147,8 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
     h1='%s × %s'%(na,nb)
     sc=((None,None,False) if nos else (sa,sb,bool(wo))) if fin else ((None,None,False) if miss else None)
     cd=card(tourn,d,tm,na,TL.get(ROOT,tid,ia,slug.get(ia)),nb,TL.get(ROOT,tid,ib,slug.get(ib)),vn,vmu or PLACE.get(vid),stt=='postponed',pref='',score=sc,mid=mid,tids=(ia,ib))
-    lines=['<p>%s</p>'%E('موعد ومكان مباراة %s و%s في %s %s: %s، %s.'%(na,nb,tourn,sea,longdate(d),timetxt(tm)))]
-    if fin and not nos and not wo: lines.append('<p>نتيجة المباراة: %s %s - %s %s.%s</p>'%(E(na),sa,sb,E(nb),(' بطل المباراة: <b>%s</b>.'%E(win)) if win else ''))
+    lines=['<p>%s</p>'%E('موعد ومكان مباراة %s و%s في %s %s: %s%s.'%(na,nb,tourn,sea,longdate(d),('، '+timetxt(tm)) if tm else ''))]
+    if fin and not nos and not wo: lines.append('<p>نتيجة المباراة: %s %s - %s %s.</p>'%(E(na),sa,sb,E(nb)))
     elif fin: lines.append('<p>انتهت المباراة%s.</p>'%(' بانسحاب أحد الفريقين' if (wo and not nos) else ''))
     elif miss: lines.append('<p><b>انتهت المباراة — النتيجة مش متاحة.</b></p>')
     if nos: lines.append('<p><b>ملحوظة: مباريات تأسيس، لا تُحسب نتيجة في هذه المباراة.</b></p>')
@@ -166,7 +166,7 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
         _vok=_vp and os.path.exists(ROOT+'/p/v-%d.html'%_vp)
         _vl.append('<b>مكان المباراة:</b> '+(('<a href="v-%d.html">%s</a>'%(_vp,E(vn))) if _vok else E(vn)))
         if _mp: _vl.append('<a href="%s" target="_blank" rel="noopener">الموقع على الخريطة</a>'%E(_mp,quote=True))
-    else: _vl.append('<b>مكان المباراة:</b> يُعلن لاحقاً')
+    # venue unknown: omit the line
     lines.append('<p>'+' | '.join(_vl)+'</p>')
     if gid: lines.append('<p><a href="g-%d.html">%s: الترتيب والنتائج</a> | المرحلة: %s</p>'%(gid,E(gn),E(stn)))
     pb=poll_block.poll(mid,na,nb,B.rstrip('/')+'/p/m-%d.html?s=2#poll'%mid,int(__import__('datetime').datetime.fromisoformat(d+'T'+hm(tm)+':00+02:00').timestamp()*1000) if tm else None,tourn,closed=bool(fin),tt=(timetxt(tm) if tm else '')) if (os.environ.get('POLL_LIVE')=='1' and ((not fin) or d>='2026-11-30') and not nos and stt!='postponed') else ''
