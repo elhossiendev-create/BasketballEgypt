@@ -60,6 +60,7 @@ $RUN1 && python3 $S/central/gen_dakahlia.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/gen_zone_hubs.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/gen_assiut.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/zone_home.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/gen_giza_men.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/portsaid_fixtures.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/add_ebf_links.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/add_rent_venues.py /tmp/gm >&2 || true
