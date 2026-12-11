@@ -790,39 +790,56 @@ QUAL = [r for r in LROWS if r['g'] >= MIN_GAMES]
 
 
 def ltable(rows, key, ar_label, en_label, en=False):
-    out = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>%s</th><th>%s</th>'
+    out = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>%s</th><th class="tc">%s</th>'
            '<th>%s</th><th>%s</th></tr></thead><tbody>'
            % ('Player' if en else 'اللاعبة', 'Team' if en else 'الفريق',
               'GP' if en else 'مباريات', ar_label if not en else en_label)]
     ranked = sorted(rows, key=lambda r: (-r[key], -r['g'], r['name']))[:10]
     for i, r in enumerate(ranked, 1):
         avg = '%.1f' % (r[key] / r['g']) if r['g'] else '0.0'
-        out.append('<tr><td>%d</td><td class="l">%s</td><td class="l"><a class="wb-a" href="%s">%s</a></td>'
+        out.append('<tr><td>%d</td><td class="l">%s<span class="tmm">%s</span></td>'
+                   '<td class="l tc"><a class="wb-a" href="%s">%s</a></td>'
                    '<td>%d</td><td><b>%d</b> <span style="font-size:11px;color:#8a6d3b">(%s)</span></td></tr>'
-                   % (i, E(r['name']), team_slug(r['team']), E(team_en(r['team'])), r['g'], r[key], avg))
+                   % (i, E(r['name']), E(team_en(r['team'])), team_slug(r['team']),
+                      E(team_en(r['team'])), r['g'], r[key], avg))
     out.append('</tbody></table></div>')
     return ''.join(out)
 
 
 def ltable_rate(rows, en=False):
     """The site's own best-player table: rating per game, then the three stats behind it."""
-    out = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>%s</th><th>%s</th>'
+    out = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>%s</th><th class="tc">%s</th>'
            '<th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>'
            % ('Player' if en else 'اللاعبة', 'Team' if en else 'الفريق', 'GP' if en else 'مباريات',
               'Rating' if en else 'التقييم', 'PTS' if en else 'النقاط', 'REB' if en else 'المتابعات',
               'AST' if en else 'التمريرات')]
     ranked = sorted(rows, key=lambda r: (-r['rate'], -r['mins'], r['name']))[:10]
     for i, r in enumerate(ranked, 1):
-        out.append('<tr><td>%d</td><td class="l">%s</td>'
-                   '<td class="l"><a class="wb-a" href="%s">%s</a></td><td>%d</td>'
+        out.append('<tr><td>%d</td><td class="l">%s<span class="tmm">%s</span></td>'
+                   '<td class="l tc"><a class="wb-a" href="%s">%s</a></td><td>%d</td>'
                    '<td><b>%.1f</b></td><td>%.1f</td><td>%.1f</td><td>%.1f</td></tr>'
-                   % (i, E(r['name']), team_slug(r['team']), E(team_en(r['team'])), r['g'],
+                   % (i, E(r['name']), E(team_en(r['team'])), team_slug(r['team']),
+                      E(team_en(r['team'])), r['g'],
                       r['rate'], r['pts'] / r['g'], r['trb'] / r['g'], r['ast'] / r['g']))
     out.append('</tbody></table></div>')
     return ''.join(out)
 
 
-b = ['<div class="wbs" dir="rtl">', CSS,
+LEA_CSS = ('<style>'
+           '.tmm{display:none}'
+           '@media(max-width:600px){'
+           '.wb-t{font-size:11.5px}'
+           '.wb-t th{padding:3px 2px;font-size:10px}'
+           '.wb-t td{padding:3px 3px}'
+           '.wb-t td.l{font-size:11.5px;padding:3px 4px;white-space:normal;'
+           'overflow-wrap:anywhere;min-width:0}'
+           '.wb-t td.tc,.wb-t th.tc{display:none}'
+           '.tmm{display:block;font-size:10px;color:#8a6d3b;line-height:1.25;font-weight:400}'
+           '}'
+           '</style>')
+
+
+b = ['<div class="wbs" dir="rtl">', CSS, LEA_CSS,
      '<div class="wb-h"><h1>هدافات وإحصاءات لاعبات بطولة إفريقيا للأندية لكرة السلة سيدات 2026</h1>'
      '<div class="sub2">WBLA 2026 · القاهرة · ١١ – ٢٠ ديسمبر ٢٠٢٦</div>'
      '<div class="sub">النقاط والمتابعات والتمريرات · المتوسط لكل مباراة · من الشيت الرسمي</div></div>',
@@ -865,14 +882,15 @@ AR[LEADERS] = ('هدافات وإحصاءات لاعبات بطولة إفريق
                'لكل لاعبة، ومتوسطها لكل مباراة وعدد مبارياتها، محسوبة من الشيت الرسمي لكل مباراة.',
                'هدافات وإحصاءات لاعبات البطولة', ''.join(b))
 
-b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS,
+b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS, LEA_CSS,
      '<div class="wb-h"><h1>WBLA 2026 player stats: scoring, rebounds and assists</h1>'
      '<div class="sub2">Women\'s Basketball League Africa 2026 · Cairo · 11-20 December 2026</div>'
      '<div class="sub">Totals and per-game averages, from the official scoresheet of every game</div></div>',
      nav('leaders', en=True),
-     '<p>%s Every line below comes from the player table of an official scoresheet, and the page moves '
+     '<p>The Women\'s Basketball League Africa 2026 (WBLA 2026) is the tournament behind this table. '
+     'Every line below comes from the player table of an official scoresheet, and the page moves '
      'after each game. The main tables only include players with at least %d games, so one big game '
-     'cannot top the list.</p>' % (NAMES_EN, MIN_GAMES)]
+     'cannot top the list.</p>' % MIN_GAMES]
 b.append('<h2>Best player so far</h2>')
 if QUAL:
     b.append(ltable_rate(QUAL, en=True))
