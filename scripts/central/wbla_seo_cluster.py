@@ -750,11 +750,42 @@ for slug, (title, desc, h1, body) in EN.items():
 
 # ---------------------------------------------------------------- leaders page (from the stored box scores)
 MIN_GAMES = 2
-LROWS = [dict(r) for r in db.execute(
-    "select b.name_en name, b.team_id team, count(distinct b.match_id) g, sum(b.pts) pts, "
-    "sum(b.trb) trb, sum(b.ast) ast, max(b.match_id) last from box_scores b "
-    "join matches m on m.id = b.match_id where m.tournament_id = 115 and b.row_type = 'player' "
-    "group by b.name_en, b.team_id").fetchall()]
+
+
+def _mins(t):
+    if not t:
+        return 0.0
+    if ':' in str(t):
+        a, b = str(t).split(':')[:2]
+        return int(a) + int(b) / 60.0
+    try:
+        return float(t)
+    except ValueError:
+        return 0.0
+
+
+_agg = {}
+for _r in db.execute(
+        "select b.name_en name, b.team_id team, b.match_id mid, b.pts, b.trb, b.ast, b.minutes "
+        "from box_scores b join matches m on m.id = b.match_id "
+        "where m.tournament_id = 115 and b.row_type = 'player'"):
+    k = (_r['name'], _r['team'])
+    a = _agg.setdefault(k, dict(name=_r['name'], team=_r['team'], games=set(), pts=0, trb=0,
+                                ast=0, mins=0.0, last=0))
+    a['games'].add(_r['mid'])
+    a['pts'] += _r['pts'] or 0
+    a['trb'] += _r['trb'] or 0
+    a['ast'] += _r['ast'] or 0
+    a['mins'] += _mins(_r['minutes'])
+    a['last'] = max(a['last'], _r['mid'])
+LROWS = []
+for a in _agg.values():
+    g = len(a['games']) or 1
+    a['g'] = g
+    a['mpg'] = a['mins'] / g
+    # the site's own rating: points, rebounds, assists and minutes per game (stated on the page)
+    a['rate'] = (a['pts'] + 1.2 * a['trb'] + 1.5 * a['ast'] + 0.1 * a['mins']) / g
+    LROWS.append(a)
 QUAL = [r for r in LROWS if r['g'] >= MIN_GAMES]
 
 
@@ -773,6 +804,24 @@ def ltable(rows, key, ar_label, en_label, en=False):
     return ''.join(out)
 
 
+def ltable_rate(rows, en=False):
+    """The site's own best-player table: rating per game, then the three stats behind it."""
+    out = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>%s</th><th>%s</th>'
+           '<th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>'
+           % ('Player' if en else 'اللاعبة', 'Team' if en else 'الفريق', 'GP' if en else 'مباريات',
+              'Rating' if en else 'التقييم', 'PTS' if en else 'النقاط', 'REB' if en else 'المتابعات',
+              'AST' if en else 'التمريرات')]
+    ranked = sorted(rows, key=lambda r: (-r['rate'], -r['mins'], r['name']))[:10]
+    for i, r in enumerate(ranked, 1):
+        out.append('<tr><td>%d</td><td class="l">%s</td>'
+                   '<td class="l"><a class="wb-a" href="%s">%s</a></td><td>%d</td>'
+                   '<td><b>%.1f</b></td><td>%.1f</td><td>%.1f</td><td>%.1f</td></tr>'
+                   % (i, E(r['name']), team_slug(r['team']), E(team_en(r['team'])), r['g'],
+                      r['rate'], r['pts'] / r['g'], r['trb'] / r['g'], r['ast'] / r['g']))
+    out.append('</tbody></table></div>')
+    return ''.join(out)
+
+
 b = ['<div class="wbs" dir="rtl">', CSS,
      '<div class="wb-h"><h1>هدافات وإحصاءات لاعبات بطولة إفريقيا للأندية لكرة السلة سيدات 2026</h1>'
      '<div class="sub2">WBLA 2026 · القاهرة · ١١ – ٢٠ ديسمبر ٢٠٢٦</div>'
@@ -781,6 +830,17 @@ b = ['<div class="wbs" dir="rtl">', CSS,
      '<p>%s الأرقام هنا محسوبة من جداول اللاعبات اللي بتتنقل من الشيت الرسمي لكل مباراة، '
      'وبتتحدث بعد كل مباراة. القائمة الرئيسية بتشمل اللاعبات اللي لعبت %d مباريات على الأقل، '
      'عشان مباراة واحدة ما تتصدرش الجدول.</p>' % (NAMES_AR, MIN_GAMES)]
+b.append('<h2>أفضل لاعبة حتى الآن</h2>')
+if QUAL:
+    b.append(ltable_rate(QUAL))
+else:
+    b.append('<div class="wb-note">الترتيب بيفتح لما كل لاعبة تلعب %d مباريات على الأقل. '
+             'لحد دلوقتي اتلعب %d مباراة في البطولة، فالجدول ده أفضل رقم في مباراة واحدة '
+             'لكل لاعبة، مش ترتيب تراكمي.</div>' % (MIN_GAMES, len(PLAYED)))
+    b.append(ltable_rate(LROWS))
+b.append('<div class="wb-note"><b>التقييم:</b> (النقاط + ١.٢ × المتابعات + ١.٥ × التمريرات + '
+         '٠.١ × الدقايق) ÷ عدد المباريات، ولو اتساوى تقييم لاعبتين الأكثر دقايق تسبق. '
+         'ده تقييم الموقع بنفسه، مش جايزة رسمية ولا ترتيب معتمد من البطولة.</div>')
 if QUAL:
     b.append('<h2>الهدافات</h2>')
     b.append(ltable(QUAL, 'pts', 'النقاط', 'PTS'))
@@ -789,9 +849,6 @@ if QUAL:
     b.append('<h2>أكثر تمريرات حاسمة</h2>')
     b.append(ltable(QUAL, 'ast', 'التمريرات', 'AST'))
 else:
-    b.append('<div class="wb-note">أول ما تخلص مباراتين لكل لاعبة يظهر الترتيب الرسمي هنا. '
-             'لحد دلوقتي اتلعب %d مباراة في البطولة، وده ترتيب أفضل الأرقام في المباريات '
-             'اللي اتلعبت (مش ترتيب تراكمي).</div>' % len(PLAYED))
     if LROWS:
         b.append('<h2>أفضل أرقام في المباريات الملعوبة</h2>')
         b.append(ltable(LROWS, 'pts', 'النقاط', 'PTS'))
@@ -816,6 +873,17 @@ b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS,
      '<p>%s Every line below comes from the player table of an official scoresheet, and the page moves '
      'after each game. The main tables only include players with at least %d games, so one big game '
      'cannot top the list.</p>' % (NAMES_EN, MIN_GAMES)]
+b.append('<h2>Best player so far</h2>')
+if QUAL:
+    b.append(ltable_rate(QUAL, en=True))
+else:
+    b.append('<div class="wb-note">The ranking opens once every player has %d games. Only %d game '
+             'has been played so far, so this table is the best single-game line per player, not a '
+             'cumulative ranking.</div>' % (MIN_GAMES, len(PLAYED)))
+    b.append(ltable_rate(LROWS, en=True))
+b.append('<div class="wb-note"><b>Rating:</b> (points + 1.2 x rebounds + 1.5 x assists + 0.1 x '
+         'minutes) / games played; if two players tie on rating, the one with more minutes goes first. '
+         'This is this site\'s own rating, not an official award and not a tournament ranking.</div>')
 if QUAL:
     b.append('<h2>Scoring</h2>')
     b.append(ltable(QUAL, 'pts', 'النقاط', 'Points', en=True))
@@ -824,9 +892,6 @@ if QUAL:
     b.append('<h2>Assists</h2>')
     b.append(ltable(QUAL, 'ast', 'التمريرات', 'Assists', en=True))
 else:
-    b.append('<div class="wb-note">The ranked tables open once each player has two games. So far %d game '
-             'has been played, so this is the best single-game line from the games played, not a season '
-             'ranking.</div>' % len(PLAYED))
     if LROWS:
         b.append('<h2>Best single-game lines</h2>')
         b.append(ltable(LROWS, 'pts', 'النقاط', 'Points', en=True))

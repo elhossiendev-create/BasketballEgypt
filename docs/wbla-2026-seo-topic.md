@@ -40,10 +40,20 @@ match and group name in them links to its own page.
   11 Dec) was entered into `matches` from the official match page so the hub, the standings and
   the results page all carry it; the match page already carried it by hand.
 
+## Player stats and the site's own rating (11 Dec 2026, owner-approved)
+
+`scripts/central/wbla_boxscores.py` reads the per-game player table off each finished match page
+into the database `box_scores` table (row_type='player'), and `wbla_seo_cluster.py` builds
+`p/wbla-2026-leaders.html` + `en/p/en-wbla-2026-leaders.html` from it. Only the fields the sheet
+block carries are stored: shirt number, name, position, minutes, points, rebounds, assists.
+Steals, blocks and shooting splits stay NULL until a sheet that carries them is stored.
+
+Rating (the site's own, not an official award): (points + 1.2 x rebounds + 1.5 x assists + 0.1 x
+minutes) / games played, minutes as the tie-break. The page states the formula and labels it as
+the site's rating; it is never called MVP. Ranked tables open at MIN_GAMES = 2 so one game cannot
+top them; below that the page says so and shows the best single-game lines, clearly labelled.
+
 ## Still open
 
-- Player leaderboards (هدافات / إحصاءات لاعبات): the per-game stats from the official sheets sit
-  in the match pages, not in the database, so an aggregated page would be built from one game.
-  Store the box scores in the database first, then the leaders page can grow by itself.
 - Knockout games (17-20 December) appear automatically on the schedule page as dates; each game
   gets its page and score once the pairing is known and the match row exists in the database.
