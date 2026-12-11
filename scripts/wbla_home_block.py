@@ -54,7 +54,7 @@ def build(items, d, h2, sub, cta, more, tour):
 
 BLOCKS = {
     'index.html': build(AR, 'rtl', 'بطولة إفريقيا للأندية سيدات 2026 (WBLA)',
-                        'تبدأ غدًا ١١ ديسمبر في صالة الأهلي بالجزيرة — آخر أخبار البطولة',
+                        '١١ إلى ٢٠ ديسمبر في صالة الأمير عبد الله الفيصل — آخر أخبار البطولة',
                         'صفحة البطولة ←', 'p/wbla-2026-matches.html', 'p/wbla-2026.html'),
     'en/index.html': build(EN, 'ltr', 'FIBA Women\'s Basketball League Africa 2026 (WBLA)',
                            'Starts tomorrow, 11 December, at Al Ahly Hall, Gezira — the latest WBLA news',
