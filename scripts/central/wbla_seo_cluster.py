@@ -790,7 +790,7 @@ QUAL = [r for r in LROWS if r['g'] >= MIN_GAMES]
 
 
 def ltable(rows, key, ar_label, en_label, en=False):
-    out = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>%s</th><th class="tc">%s</th>'
+    out = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th class="gp">%s</th><th class="tc">%s</th>'
            '<th>%s</th><th>%s</th></tr></thead><tbody>'
            % ('Player' if en else 'اللاعبة', 'Team' if en else 'الفريق',
               'GP' if en else 'مباريات', ar_label if not en else en_label)]
@@ -799,7 +799,7 @@ def ltable(rows, key, ar_label, en_label, en=False):
         avg = '%.1f' % (r[key] / r['g']) if r['g'] else '0.0'
         out.append('<tr><td>%d</td><td class="l">%s<span class="tmm">%s</span></td>'
                    '<td class="l tc"><a class="wb-a" href="%s">%s</a></td>'
-                   '<td>%d</td><td><b>%d</b> <span style="font-size:11px;color:#8a6d3b">(%s)</span></td></tr>'
+                   '<td class="gp">%d</td><td><b>%d</b> <span style="font-size:11px;color:#8a6d3b">(%s)</span></td></tr>'
                    % (i, E(r['name']), E(team_en(r['team'])), team_slug(r['team']),
                       E(team_en(r['team'])), r['g'], r[key], avg))
     out.append('</tbody></table></div>')
@@ -808,7 +808,7 @@ def ltable(rows, key, ar_label, en_label, en=False):
 
 def ltable_rate(rows, en=False):
     """The site's own best-player table: rating per game, then the three stats behind it."""
-    out = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>%s</th><th class="tc">%s</th>'
+    out = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th class="gp">%s</th><th class="tc">%s</th>'
            '<th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>'
            % ('Player' if en else 'اللاعبة', 'Team' if en else 'الفريق', 'GP' if en else 'مباريات',
               'Rating' if en else 'التقييم', 'PTS' if en else 'النقاط', 'REB' if en else 'المتابعات',
@@ -816,7 +816,7 @@ def ltable_rate(rows, en=False):
     ranked = sorted(rows, key=lambda r: (-r['rate'], -r['mins'], r['name']))[:10]
     for i, r in enumerate(ranked, 1):
         out.append('<tr><td>%d</td><td class="l">%s<span class="tmm">%s</span></td>'
-                   '<td class="l tc"><a class="wb-a" href="%s">%s</a></td><td>%d</td>'
+                   '<td class="l tc"><a class="wb-a" href="%s">%s</a></td><td class="gp">%d</td>'
                    '<td><b>%.1f</b></td><td>%.1f</td><td>%.1f</td><td>%.1f</td></tr>'
                    % (i, E(r['name']), E(team_en(r['team'])), team_slug(r['team']),
                       E(team_en(r['team'])), r['g'],
@@ -829,7 +829,8 @@ LEA_CSS = ('<style>'
            '.tmm{display:none}'
            '@media(max-width:600px){'
            '.wb-t{font-size:11.5px}'
-           '.wb-t th{padding:3px 2px;font-size:10px}'
+           '.wb-t th{padding:3px 2px;font-size:9.5px;white-space:nowrap}'
+           '.wb-t td.gp,.wb-t th.gp{display:none}'
            '.wb-t td{padding:3px 3px}'
            '.wb-t td.l{font-size:11.5px;padding:3px 4px;white-space:normal;'
            'overflow-wrap:anywhere;min-width:0}'
