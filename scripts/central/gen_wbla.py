@@ -303,6 +303,15 @@ b.append('<ul>'
  '</ul>')
 b.append('<p style="font-size:13px;color:#555">المصادر: <a class="wb-a" href="%s">سجل نسخ البطولة على فيبا</a> · <a class="wb-a" href="%s">جدول الميداليات</a> · <a class="wb-a" href="%s">أرقام نسخ 2022-2024</a>.</p>'%(HIST_URL,MEDAL_URL,RECORDS_URL))
 b.append('<h3>نظام البطولة</h3><ul><li>الفرق الـ١٢ موزعة على ثلاث مجموعات، كل مجموعة أربعة فرق.</li><li>كل مجموعة تُلعب بدوري من دور واحد (كل فريق يلعب مع الباقي مرة واحدة).</li><li>يتأهل الأول والثاني من كل مجموعة، وأفضل فريقين من أصحاب المركز الثالث حسب فارق النقاط، إلى ربع النهائي.</li><li>الفرق الأربعة الخارجة تلعب مباريات تصنيف لتحديد المراكز من التاسع إلى الثاني عشر.</li><li>الفائزون في ربع النهائي إلى نصف النهائي، والخاسرون يلعبون تصفية المراكز من الخامس إلى الثامن.</li><li>الفائزان في نصف النهائي يلعبان النهائي، والخاسران مباراة تحديد المركز الثالث.</li><li>ترتيب الفرق: فرق المركز الأول تُرتّب من ١ إلى ٣ حسب الانتصارات وفارق النقاط، وفرق المركز الثاني من ٤ إلى ٦، وأفضل فريقين من أصحاب المركز الثالث من ٧ إلى ٨.</li></ul>')
+b.append('<h3>الأدوار الإقصائية</h3><div class="tw"><table class="wb-t"><thead><tr><th>الدور</th><th>التاريخ</th></tr></thead><tbody>'
+ '<tr><td>مباريات تصنيف المراكز ٩-١٢</td><td>١٧ ديسمبر ٢٠٢٦</td></tr>'
+ '<tr><td>ربع النهائي</td><td>١٨ ديسمبر ٢٠٢٦</td></tr>'
+ '<tr><td>تصفية المراكز ٥-٨</td><td>١٩ ديسمبر ٢٠٢٦</td></tr>'
+ '<tr><td>نصف النهائي</td><td>١٩ ديسمبر ٢٠٢٦</td></tr>'
+ '<tr><td>تصفية المراكز ٧-٨ والمراكز ٥-٦</td><td>٢٠ ديسمبر ٢٠٢٦</td></tr>'
+ '<tr><td>مباراة المركز الثالث</td><td>٢٠ ديسمبر ٢٠٢٦</td></tr>'
+ '<tr><td>النهائي</td><td>٢٠ ديسمبر ٢٠٢٦</td></tr>'
+ '</tbody></table></div>')
 b.append('<h3>الفرق المشاركة</h3><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th><th>البلد</th><th>المجموعة</th></tr></thead><tbody>')
 for i,tm in enumerate(sorted(teams,key=lambda x:(x['letter'],x['ar'])),1):
     b.append('<tr><td>%d</td><td><a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(i,team_slug(tm['id']),E(tm['ar']),E(tm['country']),tm['letter']))
@@ -364,6 +373,15 @@ e.append('<ul>'
  '</ul>')
 e.append('<p style="font-size:13px;color:#555">Sources: <a class="wb-a" href="%s">FIBA editions record</a> · <a class="wb-a" href="%s">medal count</a> · <a class="wb-a" href="%s">records of the 2022-2024 editions</a>.</p>'%(HIST_URL,MEDAL_URL,RECORDS_URL))
 e.append('<h3>Competition system</h3><ul><li>The twelve clubs are divided into three groups of four teams each.</li><li>Each group is played in a single round-robin format.</li><li>The teams ranked 1st and 2nd in each group and the two best 3rd-placed teams on point differential qualify for the quarter-finals.</li><li>The four eliminated teams play classification games for 9th-12th place.</li><li>The four quarter-final winners reach the semi-finals; the four losers play classification games for 5th-8th place.</li><li>The two semi-final winners play the final; the two losers play for 3rd place.</li><li>Ranking: group winners 1st-3rd by wins and point differential, second-placed teams 4th-6th, and the two best third-placed teams 7th-8th.</li></ul>')
+e.append('<h3>Knockout rounds</h3><div class="tw"><table class="wb-t"><thead><tr><th>Round</th><th>Date</th></tr></thead><tbody>'
+ '<tr><td>Classification games, 9th-12th place</td><td>17 December 2026</td></tr>'
+ '<tr><td>Quarter-finals</td><td>18 December 2026</td></tr>'
+ '<tr><td>Classification games, 5th-8th place</td><td>19 December 2026</td></tr>'
+ '<tr><td>Semi-finals</td><td>19 December 2026</td></tr>'
+ '<tr><td>Classification games, 7th-8th and 5th-6th place</td><td>20 December 2026</td></tr>'
+ '<tr><td>Third-place game</td><td>20 December 2026</td></tr>'
+ '<tr><td>Final</td><td>20 December 2026</td></tr>'
+ '</tbody></table></div>')
 e.append('<h3>Teams</h3><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Team</th><th>Country</th><th>Group</th></tr></thead><tbody>')
 for i,tm in enumerate(sorted(teams,key=lambda x:(x['letter'],EN_NAME.get(x['ar'],x['ar']))),1):
     e.append('<tr><td>%d</td><td><a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(i,team_slug(tm['id']),E(EN_NAME.get(tm['ar'],tm['ar'])),E(EN_COUNTRY.get(tm['country'],tm['country'])),tm['letter']))
