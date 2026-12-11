@@ -205,10 +205,10 @@ HUB_CARD_CSS = ('<style>'
  '.wb-mt{order:1;white-space:nowrap}.wb-mg{order:2;margin:0}'
  '.stt td.t .tcn{font-size:9px;color:#8a6d3b;font-weight:400;white-space:normal;word-break:normal}'
  '.wb-cn{font-size:10px;color:#8a6d3b;font-weight:400;white-space:nowrap}'
- '.wb-cm h3{padding:0}'
- '.wb-cm h3 a.wb-h3a{display:block;padding:6px 10px;color:#fff;text-decoration:none;border-radius:8px}'
- '.wb-cm h3 a.wb-h3a:hover,.wb-cm h3 a.wb-h3a:active{background:#2c4a6b}'
- '.wb-cm h3 a.wb-h3a .wb-h3ar{color:#FFF4E8;opacity:.85;font-weight:400}'
+ '.wb-cm h2{padding:0}'
+ '.wb-cm h2 a.wb-h3a{display:block;padding:6px 10px;color:#fff;text-decoration:none;border-radius:8px}'
+ '.wb-cm h2 a.wb-h3a:hover,.wb-cm h2 a.wb-h3a:active{background:#2c4a6b}'
+ '.wb-cm h2 a.wb-h3a .wb-h3ar{color:#FFF4E8;opacity:.85;font-weight:400}'
  '.wb-mn{order:3;flex:0 0 100%;margin-top:4px}'
  '</style>')
 HUB_CARD_CSS_EN = HUB_CARD_CSS.replace('.wb-grid{grid-template-columns:minmax(0,1fr) 340px}',
@@ -250,32 +250,32 @@ b=['<div dir="rtl" style="text-align:right;max-width:1000px;margin:0 auto">',CSS
 b.append('<div class="wb-h"><h1>بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA)</h1><div class="sub">القاهرة، مصر · ١١ – ٢٠ ديسمبر ٢٠٢٦ · الأهلي المستضيف وحامل لقب 2025 · ١٢ فريق</div></div>')
 b.append('<p>بطولة إفريقيا للأندية لكرة السلة للسيدات (WBLA) تقام في القاهرة من ١١ إلى ٢٠ ديسمبر ٢٠٢٦ بمشاركة ١٢ فريق: فريقان متأهلان تلقائياً (حامل اللقب والمستضيف) وعشرة فرق تأهلت من تصفيات المناطق. الأهلي المصري مستضيف البطولة وحامل لقب 2025.</p>')
 b.append('<div class="wb-grid">')
-b.append('<div class="wb-cg"><h3>جدول ترتيب المجموعات</h3>')
+b.append('<div class="wb-cg"><h3>جدول ترتيب المجموعات</h2>')
 for gid,gn,rows in GROUP_TABLES:
-    b.append('<div class="wb-stand"><h4>المجموعة %s</h4><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>النقاط</th></tr></thead><tbody>'%LETTER[gid])
+    b.append('<div class="wb-stand"><h3>المجموعة %s</h3><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>النقاط</th></tr></thead><tbody>'%LETTER[gid])
     for i,r in enumerate(rows,1):
         b.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
                  %(i,team_slug(r['id']),E(SHORT_AR.get(r['ar'],r['ar'])),r['p'],r['w'],r['l'],r['pts']))
     b.append('</tbody></table></div>')
 b.append('</div>')
-b.append('<div class="wb-cm"><h3><a class="wb-h3a" href="wbla-2026-matches.html">المباريات <span class="wb-h3ar">←</span></a></h3><div class="wb-mrow">')
+b.append('<div class="wb-cm"><h3><a class="wb-h3a" href="wbla-2026-matches.html">المباريات <span class="wb-h3ar">←</span></a></h2><div class="wb-mrow">')
 for m in FIRST:
     b.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · القاهرة</span><span class="wb-mg">المجموعة %s</span><span class="wb-mn">%s <span class="wb-cn">· %s</span> <b>×</b> %s <span class="wb-cn">· %s</span></span></a>'
              %(m['id'],ar_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(m['a']),E(C_AR.get(m['a'],'')),E(m['b']),E(C_AR.get(m['b'],''))))
 b.append('</div>')
 b.append('</div></div>')
 # news: our own stories first, then FIBA's official feed
-b.append('<h3>أخبار البطولة</h3>')
+b.append('<h2>أخبار البطولة</h2>')
 b.append('<div class="wb-news">')
 for it in OURS:
     b.append('<a href="news-%s.html"><span class="wb-nt">%s</span><span class="wb-nd">%s</span></a>'%(it['slug'],E(it['ar']),ar_day(it['date'])))
 b.append('</div>')
-b.append('<h4 class="wb-h4">أخبار فيبا الرسمية</h4><div class="wb-news">')
+b.append('<h3 class="wb-h4">أخبار فيبا الرسمية</h3><div class="wb-news">')
 for dt,ti,sl in FIBA_NEWS:
     b.append('<a href="%s%s" target="_blank" rel="noopener"><bdi class="wb-nt">%s</bdi><span class="wb-nd">%s · فيبا</span></a>'%(FIBA_NEWS_BASE,sl,E(ti),ar_day(dt)))
 b.append('</div>')
 # tournament history
-b.append('<h3>تاريخ البطولة</h3>')
+b.append('<h2>تاريخ البطولة</h2>')
 def club_cell(c):
     if not c: return ''
     if c not in CLUB_AR: return '<span dir="ltr">%s</span>' % E(c)
@@ -288,7 +288,7 @@ for yr,name,host,win,run,eid in HIST:
     yc = '<a class="wb-a" href="%s">%s</a>'%(url,yr) if url else yr
     b.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,nm,E(HOST_AR.get(host,host)),club_cell(win),club_cell(run)))
 b.append('</tbody></table></div>')
-b.append('<h4 class="wb-h4">أكثر الأندية تتويجًا حسب فيبا</h4><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th><th>ذهبية</th><th>فضية</th><th>برونزية</th><th>مشاركات</th></tr></thead><tbody>')
+b.append('<h3 class="wb-h4">أكثر الأندية تتويجًا حسب فيبا</h3><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th><th>ذهبية</th><th>فضية</th><th>برونزية</th><th>مشاركات</th></tr></thead><tbody>')
 for i,(c,g,s,br,p) in enumerate(MEDALS,1):
     cn = club_cell(c)
     b.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td></tr>'%(i,cn,g,s,br,p))
@@ -302,8 +302,8 @@ b.append('<ul>'
  '<li>نسخة 2025 في القاهرة كسبها الأهلي.</li>'
  '</ul>')
 b.append('<p style="font-size:13px;color:#555">المصادر: <a class="wb-a" href="%s">سجل نسخ البطولة على فيبا</a> · <a class="wb-a" href="%s">جدول الميداليات</a> · <a class="wb-a" href="%s">أرقام نسخ 2022-2024</a>.</p>'%(HIST_URL,MEDAL_URL,RECORDS_URL))
-b.append('<h3>نظام البطولة</h3><ul><li>الفرق الـ١٢ موزعة على ثلاث مجموعات، كل مجموعة أربعة فرق.</li><li>كل مجموعة تُلعب بدوري من دور واحد (كل فريق يلعب مع الباقي مرة واحدة).</li><li>يتأهل الأول والثاني من كل مجموعة، وأفضل فريقين من أصحاب المركز الثالث حسب فارق النقاط، إلى ربع النهائي.</li><li>الفرق الأربعة الخارجة تلعب مباريات تصنيف لتحديد المراكز من التاسع إلى الثاني عشر.</li><li>الفائزون في ربع النهائي إلى نصف النهائي، والخاسرون يلعبون تصفية المراكز من الخامس إلى الثامن.</li><li>الفائزان في نصف النهائي يلعبان النهائي، والخاسران مباراة تحديد المركز الثالث.</li><li>ترتيب الفرق: فرق المركز الأول تُرتّب من ١ إلى ٣ حسب الانتصارات وفارق النقاط، وفرق المركز الثاني من ٤ إلى ٦، وأفضل فريقين من أصحاب المركز الثالث من ٧ إلى ٨.</li></ul>')
-b.append('<h3>الأدوار الإقصائية</h3><div class="tw"><table class="wb-t"><thead><tr><th>الدور</th><th>التاريخ</th></tr></thead><tbody>'
+b.append('<h2>نظام البطولة</h2><ul><li>الفرق الـ١٢ موزعة على ثلاث مجموعات، كل مجموعة أربعة فرق.</li><li>كل مجموعة تُلعب بدوري من دور واحد (كل فريق يلعب مع الباقي مرة واحدة).</li><li>يتأهل الأول والثاني من كل مجموعة، وأفضل فريقين من أصحاب المركز الثالث حسب فارق النقاط، إلى ربع النهائي.</li><li>الفرق الأربعة الخارجة تلعب مباريات تصنيف لتحديد المراكز من التاسع إلى الثاني عشر.</li><li>الفائزون في ربع النهائي إلى نصف النهائي، والخاسرون يلعبون تصفية المراكز من الخامس إلى الثامن.</li><li>الفائزان في نصف النهائي يلعبان النهائي، والخاسران مباراة تحديد المركز الثالث.</li><li>ترتيب الفرق: فرق المركز الأول تُرتّب من ١ إلى ٣ حسب الانتصارات وفارق النقاط، وفرق المركز الثاني من ٤ إلى ٦، وأفضل فريقين من أصحاب المركز الثالث من ٧ إلى ٨.</li></ul>')
+b.append('<h2>الأدوار الإقصائية</h2><div class="tw"><table class="wb-t"><thead><tr><th>الدور</th><th>التاريخ</th></tr></thead><tbody>'
  '<tr><td>مباريات تصنيف المراكز ٩-١٢</td><td>١٧ ديسمبر ٢٠٢٦</td></tr>'
  '<tr><td>ربع النهائي</td><td>١٨ ديسمبر ٢٠٢٦</td></tr>'
  '<tr><td>تصفية المراكز ٥-٨</td><td>١٩ ديسمبر ٢٠٢٦</td></tr>'
@@ -312,11 +312,11 @@ b.append('<h3>الأدوار الإقصائية</h3><div class="tw"><table class
  '<tr><td>مباراة المركز الثالث</td><td>٢٠ ديسمبر ٢٠٢٦</td></tr>'
  '<tr><td>النهائي</td><td>٢٠ ديسمبر ٢٠٢٦</td></tr>'
  '</tbody></table></div>')
-b.append('<h3>الفرق المشاركة</h3><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th><th>البلد</th><th>المجموعة</th></tr></thead><tbody>')
+b.append('<h2>الفرق المشاركة</h2><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th><th>البلد</th><th>المجموعة</th></tr></thead><tbody>')
 for i,tm in enumerate(sorted(teams,key=lambda x:(x['letter'],x['ar'])),1):
     b.append('<tr><td>%d</td><td><a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(i,team_slug(tm['id']),E(tm['ar']),E(tm['country']),tm['letter']))
 b.append('</tbody></table></div>')
-b.append('<h3>جدول المباريات</h3>')
+b.append('<h2>جدول المباريات</h2>')
 if VEN: b.append('<p style="font-size:14px;color:#1B2A41">الملعب: %s · التوقيت: القاهرة</p>'%E(VEN))
 b.append('<div class="tw"><table class="wb-t"><thead><tr><th>التاريخ</th><th>الوقت</th><th>المجموعة</th><th>المباراة</th></tr></thead><tbody>')
 for m in SCHED:
@@ -329,37 +329,37 @@ e=['<div dir="ltr" style="text-align:left">',CSS_EN,HUB_CARD_CSS_EN]
 e.append('<div class="wb-h"><h1>FIBA Women\'s Basketball League Africa 2026 (WBLA)</h1><div class="sub">Cairo, Egypt · 11-20 December 2026 · Al Ahly SC host and 2025 champion · 12 teams</div></div>')
 e.append('<p>The FIBA Women\'s Basketball League Africa 2026 is played in Cairo from 11 to 20 December 2026 with 12 clubs: two automatically qualified teams (the defending champion and the host) and ten teams from the zone qualifiers. Al Ahly SC of Egypt are the host club and the 2025 champions.</p>')
 e.append('<div class="wb-grid">')
-e.append('<div class="wb-cg"><h3>Group standings</h3>')
+e.append('<div class="wb-cg"><h3>Group standings</h2>')
 for gid,gn,rows in GROUP_TABLES:
-    e.append('<div class="wb-stand"><h4>Group %s</h4><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th></tr></thead><tbody>'%LETTER[gid])
+    e.append('<div class="wb-stand"><h3>Group %s</h3><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th></tr></thead><tbody>'%LETTER[gid])
     for i,r in enumerate(rows,1):
         e.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
                  %(i,team_slug(r['id']),E(r['en']),r['p'],r['w'],r['l'],r['pts']))
     e.append('</tbody></table></div>')
 e.append('</div>')
-e.append('<div class="wb-cm"><h3><a class="wb-h3a" href="wbla-2026-matches.html">Matches <span class="wb-h3ar">→</span></a></h3><div class="wb-mrow">')
+e.append('<div class="wb-cm"><h3><a class="wb-h3a" href="wbla-2026-matches.html">Matches <span class="wb-h3ar">→</span></a></h2><div class="wb-mrow">')
 for m in FIRST:
     e.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · Cairo</span><span class="wb-mg">Group %s</span><span class="wb-mn">%s <span class="wb-cn">· %s</span> <b>vs</b> %s <span class="wb-cn">· %s</span></span></a>'
              %(m['id'],en_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(EN_NAME.get(m['a'],m['a'])),E(C_EN.get(m['a'],'')),E(EN_NAME.get(m['b'],m['b'])),E(C_EN.get(m['b'],''))))
 e.append('</div>')
 e.append('</div></div>')
-e.append('<h3>Tournament news</h3><div class="wb-news">')
+e.append('<h2>Tournament news</h2><div class="wb-news">')
 for it in OURS:
     href = 'en-news-%s.html'%it['slug'] if it['has_en'] else '../p/news-%s.html'%it['slug']
     e.append('<a href="%s"><span class="wb-nt">%s</span><span class="wb-nd">%s</span></a>'%(href,E(it['en']),en_day(it['date'])))
 e.append('</div>')
-e.append('<h4 class="wb-h4">FIBA official news</h4><div class="wb-news">')
+e.append('<h3 class="wb-h4">FIBA official news</h3><div class="wb-news">')
 for dt,ti,sl in FIBA_NEWS:
     e.append('<a href="%s%s" target="_blank" rel="noopener"><span class="wb-nt">%s</span><span class="wb-nd">%s · FIBA</span></a>'%(FIBA_NEWS_BASE,sl,E(ti),en_day(dt)))
 e.append('</div>')
-e.append('<h3>Tournament history</h3>')
+e.append('<h2>Tournament history</h2>')
 e.append('<div class="tw"><table class="wb-t"><thead><tr><th>Season</th><th>Competition name that season</th><th>Host</th><th>Winner</th><th>Runner-up</th></tr></thead><tbody>')
 for yr,name,host,win,run,eid in HIST:
     url = '%s/%s'%(HIST_URL,eid) if eid else ''
     yc = '<a class="wb-a" href="%s">%s</a>'%(url,yr) if url else yr
     e.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(yc,E(name),E(host),club_cell_en(win),club_cell_en(run)))
 e.append('</tbody></table></div>')
-e.append('<h4 class="wb-h4">Most decorated clubs, per FIBA</h4><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Club</th><th>Gold</th><th>Silver</th><th>Bronze</th><th>Played</th></tr></thead><tbody>')
+e.append('<h3 class="wb-h4">Most decorated clubs, per FIBA</h3><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Club</th><th>Gold</th><th>Silver</th><th>Bronze</th><th>Played</th></tr></thead><tbody>')
 for i,(c,g,s,br,p) in enumerate(MEDALS,1):
     e.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td></tr>'%(i,club_cell_en(c),g,s,br,p))
 e.append('</tbody></table></div>')
@@ -372,8 +372,8 @@ e.append('<ul>'
  '<li>The 2025 edition in Cairo was won by Al Ahly SC.</li>'
  '</ul>')
 e.append('<p style="font-size:13px;color:#555">Sources: <a class="wb-a" href="%s">FIBA editions record</a> · <a class="wb-a" href="%s">medal count</a> · <a class="wb-a" href="%s">records of the 2022-2024 editions</a>.</p>'%(HIST_URL,MEDAL_URL,RECORDS_URL))
-e.append('<h3>Competition system</h3><ul><li>The twelve clubs are divided into three groups of four teams each.</li><li>Each group is played in a single round-robin format.</li><li>The teams ranked 1st and 2nd in each group and the two best 3rd-placed teams on point differential qualify for the quarter-finals.</li><li>The four eliminated teams play classification games for 9th-12th place.</li><li>The four quarter-final winners reach the semi-finals; the four losers play classification games for 5th-8th place.</li><li>The two semi-final winners play the final; the two losers play for 3rd place.</li><li>Ranking: group winners 1st-3rd by wins and point differential, second-placed teams 4th-6th, and the two best third-placed teams 7th-8th.</li></ul>')
-e.append('<h3>Knockout rounds</h3><div class="tw"><table class="wb-t"><thead><tr><th>Round</th><th>Date</th></tr></thead><tbody>'
+e.append('<h2>Competition system</h2><ul><li>The twelve clubs are divided into three groups of four teams each.</li><li>Each group is played in a single round-robin format.</li><li>The teams ranked 1st and 2nd in each group and the two best 3rd-placed teams on point differential qualify for the quarter-finals.</li><li>The four eliminated teams play classification games for 9th-12th place.</li><li>The four quarter-final winners reach the semi-finals; the four losers play classification games for 5th-8th place.</li><li>The two semi-final winners play the final; the two losers play for 3rd place.</li><li>Ranking: group winners 1st-3rd by wins and point differential, second-placed teams 4th-6th, and the two best third-placed teams 7th-8th.</li></ul>')
+e.append('<h2>Knockout rounds</h2><div class="tw"><table class="wb-t"><thead><tr><th>Round</th><th>Date</th></tr></thead><tbody>'
  '<tr><td>Classification games, 9th-12th place</td><td>17 December 2026</td></tr>'
  '<tr><td>Quarter-finals</td><td>18 December 2026</td></tr>'
  '<tr><td>Classification games, 5th-8th place</td><td>19 December 2026</td></tr>'
@@ -382,11 +382,11 @@ e.append('<h3>Knockout rounds</h3><div class="tw"><table class="wb-t"><thead><tr
  '<tr><td>Third-place game</td><td>20 December 2026</td></tr>'
  '<tr><td>Final</td><td>20 December 2026</td></tr>'
  '</tbody></table></div>')
-e.append('<h3>Teams</h3><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Team</th><th>Country</th><th>Group</th></tr></thead><tbody>')
+e.append('<h2>Teams</h2><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Team</th><th>Country</th><th>Group</th></tr></thead><tbody>')
 for i,tm in enumerate(sorted(teams,key=lambda x:(x['letter'],EN_NAME.get(x['ar'],x['ar']))),1):
     e.append('<tr><td>%d</td><td><a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(i,team_slug(tm['id']),E(EN_NAME.get(tm['ar'],tm['ar'])),E(EN_COUNTRY.get(tm['country'],tm['country'])),tm['letter']))
 e.append('</tbody></table></div>')
-e.append('<h3>Schedule</h3>')
+e.append('<h2>Schedule</h2>')
 if VEN: e.append('<p style="font-size:14px;color:#1B2A41">Venue: %s · Times are Cairo local</p>'%E(VEN))
 e.append('<div class="tw"><table class="wb-t"><thead><tr><th>Date</th><th>Time</th><th>Group</th><th>Game</th></tr></thead><tbody>')
 for m in SCHED:
@@ -394,7 +394,7 @@ for m in SCHED:
 e.append('</tbody></table></div>')
 e.append('<p style="font-size:13px;color:#555">Source: official FIBA WBLA 2026 pages (competition system and the 12-team line-up).</p></div>')
 BODY_EN=''.join(e)
-def shell(src,dst,body,title,desc,canon,en_href,ar_href):
+def shell(src,dst,body,title,desc,canon,en_href,ar_href,ld=''):
     s=open(src,encoding='utf-8').read()
     a=s.find('<article'); a=s.find('>',a)+1
     z=s.find('</article>')
@@ -412,11 +412,43 @@ def shell(src,dst,body,title,desc,canon,en_href,ar_href):
     # drop any hreflang inherited from the template page so the pair always matches this page
     out=re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*"\s*/?>','',out)
     alt='<link rel="alternate" hreflang="ar" href="%s"/><link rel="alternate" hreflang="en" href="%s"/><link rel="alternate" hreflang="x-default" href="%s"/>'%(ar_href,en_href,ar_href)
-    out=out.replace('</head>',alt+'</head>',1)
+    out=out.replace('</head>',alt+ld+'</head>',1)
     open(dst,'w',encoding='utf-8').write(out)
     return len(out)
-print('ar',shell(R+'p/z-dk-u20-girls.html',R+'p/wbla-2026.html',BODY_AR,'بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) | Egy Basketball','بطولة إفريقيا للأندية لكرة السلة سيدات 2026 في القاهرة ١١-٢٠ ديسمبر: الفرق الـ١٢ والمجموعات ونظام البطولة.','https://egybasketball.com/p/wbla-2026.html','https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/p/wbla-2026.html'))
-print('en',shell(R+'en/p/en-c-u20-girls.html',R+'en/p/wbla-2026.html',BODY_EN,"FIBA Women's Basketball League Africa 2026 (WBLA) | Egy Basketball",'WBLA 2026 in Cairo, 11-20 December: the 12 clubs, the groups and the competition system.','https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/p/wbla-2026.html'))
+import json as _json
+_clubs_ar = sorted(teams, key=lambda x: (x['letter'], x['ar']))
+_event_ar = {"@context":"https://schema.org","@type":"SportsEvent",
+  "name":"بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA)",
+  "alternateName":"FIBA Women's Basketball League Africa 2026",
+  "startDate":"2026-12-11","endDate":"2026-12-20","sport":"Basketball",
+  "eventStatus":"https://schema.org/EventScheduled",
+  "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+  "location":{"@type":"Place","name":"القاهرة، مصر","address":{"@type":"PostalAddress","addressLocality":"القاهرة","addressCountry":"EG"}},
+  "organizer":{"@type":"Organization","name":"FIBA Africa"},
+  "url":"https://egybasketball.com/p/wbla-2026.html"}
+_list_ar = {"@context":"https://schema.org","@type":"ItemList","name":"الأندية المشاركة في WBLA 2026",
+  "numberOfItems":len(_clubs_ar),
+  "itemListElement":[{"@type":"ListItem","position":i,"name":c['ar'],
+     "url":"https://egybasketball.com/p/wbla-team-%d.html"%c['id']} for i,c in enumerate(_clubs_ar,1)]}
+_event_en = dict(_event_ar); _event_en["name"]="FIBA Women's Basketball League Africa 2026 (WBLA)"
+_event_en["location"]={"@type":"Place","name":"Cairo, Egypt","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"}}
+_event_en["url"]="https://egybasketball.com/en/p/wbla-2026.html"
+_list_en = {"@context":"https://schema.org","@type":"ItemList","name":"Clubs at WBLA 2026","numberOfItems":len(_clubs_ar),
+  "itemListElement":[{"@type":"ListItem","position":i,"name":EN_NAME.get(c['ar'],c['ar']),
+     "url":"https://egybasketball.com/en/p/wbla-team-%d.html"%c['id']} for i,c in enumerate(_clubs_ar,1)]}
+def _ld(*objs):
+    return ''.join('<script type="application/ld+json">%s</script>'%_json.dumps(o,ensure_ascii=False) for o in objs)
+LD_AR=_ld(_event_ar,_list_ar); LD_EN=_ld(_event_en,_list_en)
+_club_names_ar='، '.join(c['ar'] for c in _clubs_ar[:6])
+_club_names_en=', '.join(EN_NAME.get(c['ar'],c['ar']) for c in _clubs_ar[:6])
+DESC_AR=('بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) في القاهرة، مصر، من ١١ إلى ٢٠ ديسمبر ٢٠٢٦: '
+         'الأهلي المصري المستضيف وحامل لقب ٢٠٢٥ مع أندية من موزمبيق ونيجيريا والسنغال وأنغولا والكونغو وغيرها، '
+         'منها %s. المجموعات والنتائج ومواعيد المباريات.'%_club_names_ar)
+DESC_EN=("WBLA 2026, the FIBA Women's Basketball League Africa, in Cairo, Egypt, 11-20 December 2026: "
+         "hosts and 2025 champions Al Ahly SC of Egypt with clubs from Mozambique, Nigeria, Senegal, Angola and Congo, "
+         "including %s. Groups, results and fixture dates."%_club_names_en)
+print('ar',shell(R+'p/z-dk-u20-girls.html',R+'p/wbla-2026.html',BODY_AR,'بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) | Egy Basketball',DESC_AR,'https://egybasketball.com/p/wbla-2026.html','https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/p/wbla-2026.html',LD_AR))
+print('en',shell(R+'en/p/en-c-u20-girls.html',R+'en/p/wbla-2026.html',BODY_EN,"FIBA Women's Basketball League Africa 2026 (WBLA) | Egy Basketball",DESC_EN,'https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/p/wbla-2026.html',LD_EN))
 from wbla_team_data import DATA
 def facts_ar(tm,d):
     rows=[('الاسم الرسمي',d['en']),('الاسم العربي',tm['ar']),('المدينة',d['city_ar']),('البلد',d['country_ar'])]
@@ -441,7 +473,7 @@ for tm in teams:
     ar=['<div dir="rtl" style="text-align:right">',CSS,'<div class="wb-h"><h1>%s</h1><div class="sub">%s · المجموعة %s · بطولة إفريقيا للأندية لكرة السلة سيدات 2026</div></div>'%(E(d['ar']),E(d['country_ar']),tm['letter'])]
     ar.append(facts_ar(tm,d))
     if d['players_ar']:
-        ar.append('<h3>لاعبات بارزات حسب فيبا</h3><ul>'+''.join('<li>%s%s</li>'%(E(n),(' — '+E(r)) if r else '') for n,r in d['players_ar'])+'</ul>')
+        ar.append('<h3>لاعبات بارزات حسب فيبا</h2><ul>'+''.join('<li>%s%s</li>'%(E(n),(' — '+E(r)) if r else '') for n,r in d['players_ar'])+'</ul>')
         ar.append('<p style="font-size:13px;color:#555">الأسماء والمراكز زي ما ذكرتها فيبا في مقال Meet the Team. من غير أرقام قمصان.</p>')
     if d['note_ar']: ar.append('<div class="wb-note">%s</div>'%E(d['note_ar']))
     ar.append('<p><a class="wb-a" href="wbla-2026.html">كل البطولة: الفرق والمجموعات وجدول المباريات</a></p></div>')
@@ -449,7 +481,7 @@ for tm in teams:
     en2=['<div dir="ltr" style="text-align:left">',CSS,'<div class="wb-h"><h1>%s</h1><div class="sub">%s · Group %s · FIBA Women\'s Basketball League Africa 2026</div></div>'%(E(d['en']),E(d['country_en']),tm['letter'])]
     en2.append(facts_en(tm,d))
     if d['players_en']:
-        en2.append('<h3>Notable players named by FIBA</h3><ul>'+''.join('<li>%s%s</li>'%(E(n),(' - '+E(r)) if r else '') for n,r in d['players_en'])+'</ul>')
+        en2.append('<h3>Notable players named by FIBA</h2><ul>'+''.join('<li>%s%s</li>'%(E(n),(' - '+E(r)) if r else '') for n,r in d['players_en'])+'</ul>')
         en2.append('<p style="font-size:13px;color:#555">Names and positions as listed in FIBA\'s Meet the Team article. No shirt numbers.</p>')
     if d['note_en']: en2.append('<div class="wb-note">%s</div>'%E(d['note_en']))
     en2.append('<p><a class="wb-a" href="wbla-2026.html">Full tournament: teams, groups and schedule</a></p></div>')
