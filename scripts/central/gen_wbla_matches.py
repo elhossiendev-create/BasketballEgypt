@@ -4,7 +4,7 @@ Source of truth: matches table rows with status='scheduled' for tournament 115 (
 group phase only). No scores, no standings, no lineups are invented: every section that has no
 published data says so explicitly.
 """
-import sqlite3, sys, html, re, datetime
+import os, sqlite3, sys, html, re, datetime
 R = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/') + '/'
 E = html.escape
 sys.path.insert(0, '/tmp/central')
@@ -20,8 +20,9 @@ for r in db.execute("""select t.id,t.name_ar from group_teams gt join teams t on
                        join groups g on g.id=gt.group_id join stages s on s.id=g.stage_id where s.tournament_id=?""", (TID,)):
     teams[r['id']] = r['name_ar']
 
-SCHED = db.execute("""select m.id,m.match_date,m.match_time,m.group_id,m.venue_id,m.team_a_id,m.team_b_id
-                      from matches m where m.tournament_id=? and m.status='scheduled'
+SCHED = db.execute("""select m.id,m.match_date,m.match_time,m.group_id,m.venue_id,m.team_a_id,m.team_b_id,
+                      m.status,m.score_a,m.score_b
+                      from matches m where m.tournament_id=? and m.status in ('scheduled','finished')
                       order by m.match_date,m.match_time,m.id""", (TID,)).fetchall()
 VEN_AR = 'صالة الأمير عبد الله الفيصل'
 VEN_EN = 'Prince Abdullah Al-Faisal Hall'
@@ -113,7 +114,19 @@ CSS = ('<style>.wm-h{background:#1B2A41;color:#fff;border-radius:14px;padding:16
        '@media(max-width:600px){.wm-team a{font-size:16px}.wm-sc b{font-size:19px}}</style>')
 
 
+def _has_published_result(path):
+    """A match page that already carries a score card or player tables was built by the results/boxscore
+    passes, not by this fixtures generator. Overwriting it would silently drop the result and the SEO title."""
+    if not os.path.exists(path):
+        return False
+    t = open(path, encoding='utf-8', errors='ignore').read()
+    m = re.search(r'<div class="wm-sc"><b>([^<]*)</b>', t)
+    return bool(m and re.search(r'\d', m.group(1))) or ('لاعب' in t)
+
+
 def shell(src, dst, body, title, desc, canon, en_href, ar_href):
+    if re.search(r'/wbla-match-\d+\.html$', dst) and _has_published_result(dst) and os.environ.get('WBLA_FORCE_MATCH') != '1':
+        return 0
     s = open(src, encoding='utf-8').read()
     a = s.find('<article'); a = s.find('>', a) + 1
     z = s.find('</article>')
@@ -288,14 +301,43 @@ for m in SCHED:
 dates.sort()
 
 
+CHIP = 'background:#E8590C;color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:800'
+SEP = 'margin:0 9px;font-weight:800'
+
+
+def has_result(m):
+    return m['status'] == 'finished' and m['score_a'] is not None and m['score_b'] is not None
+
+
+def score_chip_ar(m):
+    if has_result(m):
+        return '<span style="%s">%d مقابل %d</span>' % (CHIP, m['score_a'], m['score_b'])
+    return '<span style="%s">×</span>' % SEP
+
+
+def score_chip_en(m):
+    if has_result(m):
+        return '<span style="%s">%d - %d</span>' % (CHIP, m['score_a'], m['score_b'])
+    return '<span style="%s">v</span>' % SEP
+
+
+def done_ar(m):
+    return '<b style="color:#E8590C">انتهت</b> · ' if has_result(m) else ''
+
+
+def done_en(m):
+    return '<b style="color:#E8590C">Final</b> · ' if has_result(m) else ''
+
+
 def card_ar(m):
     g = LETTER[m['group_id']]
     a_ar, b_ar = teams[m['team_a_id']], teams[m['team_b_id']]
     k = ' '.join([a_ar, b_ar, en_name(m['team_a_id'], a_ar), en_name(m['team_b_id'], b_ar)])
+    sc = score_chip_ar(m)
     return ('<div class="wm-mc" data-g="%s" data-k="%s"><a class="wm-mt" href="%s">'
-            '<span class="wm-tm">%s</span><span>×</span><span class="wm-tm">%s</span>'
-            '<span class="wm-g">%s</span></a><div class="wm-v">📍 %s — %s · %s</div></div>' % (
-                g, E(k), mslug(m['id']), E(a_ar), E(b_ar), at_group_ar(g), VEN_AR, CITY_AR, ar_time(m['match_time'])))
+            '<span class="wm-tm">%s</span>%s<span class="wm-tm">%s</span>'
+            '<span class="wm-g">%s</span></a><div class="wm-v">%s📍 %s — %s · %s</div></div>' % (
+                g, E(k), mslug(m['id']), E(a_ar), sc, E(b_ar), at_group_ar(g), done_ar(m), VEN_AR, CITY_AR, ar_time(m['match_time'])))
 
 
 def at_group_ar(g):
@@ -306,10 +348,11 @@ def card_en(m):
     g = LETTER[m['group_id']]
     a_en, b_en = en_name(m['team_a_id'], teams[m['team_a_id']]), en_name(m['team_b_id'], teams[m['team_b_id']])
     k = ' '.join([a_en, b_en, teams[m['team_a_id']], teams[m['team_b_id']]])
+    sc = score_chip_en(m)
     return ('<div class="wm-mc" data-g="%s" data-k="%s"><a class="wm-mt" href="%s">'
-            '<span class="wm-tm">%s</span><span>v</span><span class="wm-tm">%s</span>'
-            '<span class="wm-g">Group %s</span></a><div class="wm-v">📍 %s — %s · %s</div></div>' % (
-                g, E(k), mslug(m['id']), E(a_en), E(b_en), g, VEN_EN, CITY_EN, en_time(m['match_time'])))
+            '<span class="wm-tm">%s</span>%s<span class="wm-tm">%s</span>'
+            '<span class="wm-g">Group %s</span></a><div class="wm-v">%s📍 %s — %s · %s</div></div>' % (
+                g, E(k), mslug(m['id']), E(a_en), sc, E(b_en), g, done_en(m), VEN_EN, CITY_EN, en_time(m['match_time'])))
 
 
 def listing_ar():
@@ -317,7 +360,7 @@ def listing_ar():
     b.append('<h1 style="margin:0 0 6px;font-size:23px;color:#1B2A41">مباريات %s</h1>' % COMP_AR)
     b.append('<p style="margin:0 0 10px;font-size:14px;color:#1B2A41">دور المجموعات في القاهرة من ١١ إلى ١٦ ديسمبر ٢٠٢٦ · ١٨ مباراة · المواعيد بتوقيت القاهرة. '
              '<a class="wm-a" href="wbla-2026.html">صفحة البطولة والفرق</a></p>')
-    b.append('<div class="wm-note">دي كل المباريات اللي فيبا نشرتها. ربع النهائي ونصف النهائي والنهائي ومباريات الترتيب (١٧-٢٠ ديسمبر) لسه مش منشورة، ومش مكتوبة هنا. مفيش نتايج ولا ترتيب قبل ما المباريات تبدأ.</div>')
+    b.append('<div class="wm-note">دي كل مباريات دور المجموعات المنشورة. الأدوار الإقصائية (١٧-٢٠ ديسمبر) أيامها وأرقام مبارياتها معروفة: تصنيف المراكز ٩-١٢ يوم ١٧، ربع النهائي يوم ١٨، تصفية ٥-٨ ونصف النهائي يوم ١٩، ومباريات النهائي والمركز الثالث يوم ٢٠ — لكن أطراف كل دور لسه بتتحدد بعد آخر مباريات المجموعات يوم ١٦ ديسمبر، وساعات البداية غير معلنة. الجدول كامل في <a class="wm-a" href="wbla-2026.html">صفحة البطولة</a> تحت «الأدوار الإقصائية».</div>')
     b.append('<div class="wm-bar" dir="rtl"><input type="search" id="wmq" placeholder="ابحث باسم فريق…" aria-label="بحث">'
              '<select id="wmg" aria-label="المجموعة"><option value="">كل المجموعات</option><option value="A">المجموعة A</option><option value="B">المجموعة B</option><option value="C">المجموعة C</option></select></div>')
     b.append('<div class="wm-chips" dir="rtl"><button type="button" class="on" data-d="all">كل الأيام</button>' +

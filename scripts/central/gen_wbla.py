@@ -9,7 +9,10 @@ LETTER={GROUPS[0][0]:'A',GROUPS[1][0]:'B',GROUPS[2][0]:'C'}
 teams=[]
 for gid,gn in GROUPS:
     for r in db.execute("""select t.id,t.name_ar,c.name_ar club,c.governorate country from group_teams gt join teams t on t.id=gt.team_id left join clubs c on c.id=t.club_id where gt.group_id=? order by gt.rowid""",(gid,)):
-        teams.append(dict(id=r['id'],ar=r['name_ar'],club=r['club'] or r['name_ar'],country=r['country'] or '',gid=gid,letter=LETTER[gid]))
+        _cd = TDATA.get(r['id']) or {}
+        teams.append(dict(id=r['id'],ar=r['name_ar'],club=r['club'] or r['name_ar'],
+                          country=_cd.get('country_ar') or r['country'] or '',
+                          country_en=_cd.get('country_en') or '',gid=gid,letter=LETTER[gid]))
 EN_NAME={'الأهلي المصري (Al Ahly SC)':'Al Ahly SC','سي إن إس إس (CNSS)':'CNSS','فريندز باسكت بول أسوسييشن (FBA)':'FBA','بريف هارتس (Bravehearts)':'Bravehearts','فيروفياريو دي مابوتو (Ferroviário de Maputo)':'Ferroviário de Maputo','فاير بول أتلتيك (FireBall Athletic)':'FireBall Athletic','هيئة الموانئ الكينية (KPA)':'KPA','مجموعة رواندا للطاقة (REG)':'REG','نادي الجيش الوطني الرواندي (APR)':'APR','بريميرو دي أجوستو (Primeiro de Agosto)':'Primeiro de Agosto','القوات المسلحة والشرطة (FAP)':'FAP','إم إف إم كوينز (MFM Queens)':'MFM Queens'}
 SHORT_AR={'الأهلي المصري (Al Ahly SC)':'الأهلي (Al Ahly SC)','سي إن إس إس (CNSS)':'سي إن إس إس (CNSS)',
 'فريندز باسكت بول أسوسييشن (FBA)':'فريندز (FBA)','بريف هارتس (Bravehearts)':'بريف هارتس (Bravehearts)',
@@ -17,7 +20,7 @@ SHORT_AR={'الأهلي المصري (Al Ahly SC)':'الأهلي (Al Ahly SC)','
 'هيئة الموانئ الكينية (KPA)':'الموانئ الكينية (KPA)','مجموعة رواندا للطاقة (REG)':'رواندا للطاقة (REG)',
 'نادي الجيش الوطني الرواندي (APR)':'الجيش الرواندي (APR)','بريميرو دي أجوستو (Primeiro de Agosto)':'بريميرو (Primeiro)',
 'القوات المسلحة والشرطة (FAP)':'القوات المسلحة (FAP)','إم إف إم كوينز (MFM Queens)':'إم إف إم كوينز (MFM)'}
-EN_COUNTRY={'مصر':'Egypt','الكونغو الديمقراطية':'DR Congo','كوت ديفوار':"Cote d'Ivoire",'مالاوي':'Malawi','موزمبيق':'Mozambique','غينيا':'Guinea','كينيا':'Kenya','رواندا':'Rwanda','أنغولا':'Angola','الكاميرون':'Cameroon','نيجيريا':'Nigeria'}
+EN_COUNTRY={'مصر':'Egypt','الكونغو الديمقراطية':'DR Congo','كوت ديفوار':"Cote d'Ivoire",'مالاوي':'Malawi','موزمبيق':'Mozambique','غينيا':'Guinea','كينيا':'Kenya','رواندا':'Rwanda','أنغولا':'Angola','أنجولا':'Angola','الكاميرون':'Cameroon','نيجيريا':'Nigeria'}
 # country spellings already used on the team pages (same source: FIBA's Meet the Team articles)
 from wbla_team_data import DATA as TDATA
 
@@ -388,7 +391,7 @@ e.append('<h2>Knockout</h2><div class="tw"><table class="wb-t"><thead><tr><th>Ro
  '</tbody></table></div>')
 e.append('<h2>Teams</h2><div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Team</th><th>Country</th><th>Group</th></tr></thead><tbody>')
 for i,tm in enumerate(sorted(teams,key=lambda x:(x['letter'],EN_NAME.get(x['ar'],x['ar']))),1):
-    e.append('<tr><td>%d</td><td><a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(i,team_slug(tm['id']),E(EN_NAME.get(tm['ar'],tm['ar'])),E(EN_COUNTRY.get(tm['country'],tm['country'])),tm['letter']))
+    e.append('<tr><td>%d</td><td><a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(i,team_slug(tm['id']),E(EN_NAME.get(tm['ar'],tm['ar'])),E(tm.get('country_en') or EN_COUNTRY.get(tm['country'],tm['country'])),tm['letter']))
 e.append('</tbody></table></div>')
 e.append('<h2>Schedule</h2>')
 if VEN: e.append('<p style="font-size:14px;color:#1B2A41">Venue: %s · Times are Cairo local</p>'%E(VEN))
