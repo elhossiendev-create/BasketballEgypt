@@ -36,8 +36,12 @@ for g in G.values():
         g['sex'].add('بنات' if ('girls' in r['code'] or 'women' in r['code']) else 'بنين')
 for g in G.values():
     q=','.join('?'*len(g['ids']))
-    r=db.execute("select l.page_slug from team_page_link l join teams t on t.id=l.team_id where l.lang='ar' and l.ctx='main' and t.club_id in (%s) order by (select count(*) from matches m where m.team_a_id=t.id or m.team_b_id=t.id) desc,t.id limit 1"%q,g['ids']).fetchone()
-    g['href']=r[0] if r else ''
+    import json as _j
+    try: _SM={int(k):v for k,v in _j.load(open('/tmp/central/club_slug_map.json')).items()}
+    except Exception: _SM={}
+    g['href']=''
+    for cid in g['ids']:
+        if cid in _SM: g['href']=_SM[cid]; break
     if not g['href']:
         for cid in g['ids']:
             if 'club-c%d.html'%cid in set(__import__('os').listdir(ROOT+'/p')): g['href']='club-c%d.html'%cid; break
@@ -71,13 +75,19 @@ if NATS: body+='<h2 id="nats">منتخبات</h2><p class="mt">منتخبات و
     '<a class="cc" href="club-c%d.html"><b>%s</b><small>منتخب وطني</small></a>'%(g['ids'][0],E_('منتخب '+g['name'])) for g in NATS)
 body+='<h2 id="all">كل الأندية (<span id="cnt">%d</span>)</h2><div class="ft"><select data-f="z"><option value="">كل المناطق</option>%s</select><select data-f="t"><option value="">كل أنواع المشاركة</option>%s</select><button data-f="s" data-v="بنين">بنين</button><button data-f="s" data-v="بنات">بنات</button></div>'%(len(L),''.join('<option value="%d">%s</option>'%(z,E_(RN[z])) for z in sorted(zones) if z in RN),''.join('<option>%s</option>'%t for t in ('الممتاز','الممتاز ب','الدرجة الأولى','مراحل سنية')))
 body+='<div class="lt" style="margin:10px 0">%s</div><div class="cg">%s</div>'%(''.join('<button data-f="l" data-v="%s">%s</button>'%(l,l) for l in letters),''.join(card(g) for g in L))
-body+='<p class="mt">الأرقام من قاعدة بيانات الموقع وتتحدث تلقائياً، ولا توجد شعارات لأن الشعارات غير مسجلة. الضغط على النادي يفتح صفحة فريقه.</p></div>'+JS
+body+='<p class="mt">الأرقام من قاعدة بيانات الموقع وتتحدث تلقائياً، ولا توجد شعارات لأن الشعارات غير مسجلة. الضغط على النادي يفتح صفحة النادي.</p></div>'+JS
 s=open('/tmp/central/z_shell.html',encoding='utf8').read()
 a=s.find('<div dir="rtl" style="text-align:right">'); e=s.rfind('</ol></div>')+len('</ol></div>')
 out=s[:a]+body+s[e:]
 out=re.sub(r'<title>[^<]*','<title>دليل أندية كرة السلة المصرية | Egy Basketball',out,count=1)
 out=re.sub(r'<link rel="alternate" hreflang="(ar-EG|x-default)" href="[^"]*">',lambda m:'<link rel="alternate" hreflang="%s" href="https://egybasketball.com/p/clubs.html">'%m.group(1),out)
 if 'hreflang="en"' not in out: out=out.replace('</head>','<link rel="alternate" hreflang="en" href="https://egybasketball.com/en/p/en-clubs.html">\n</head>',1)
-out=re.sub(r'<link rel="canonical"[^>]*>','<link rel="canonical" href="https://egybasketball.com/p/clubs.html">',out,count=1)
+out=re.sub(r'<link[^>]*rel="canonical"[^>]*>','<link rel="canonical" href="https://egybasketball.com/p/clubs.html">',out,count=1)
+DESC='دليل أندية كرة السلة المصرية: كل الأندية والفرق والمناطق والبطولات في مصر، مع صفحة لكل نادي فيها فرقه ونتائجه وملاعبه.'
+out=re.sub(r'<meta[^>]*name="description"[^>]*>','<meta name="description" content="%s">'%DESC,out,count=1)
+if 'name="description"' not in out: out=out.replace('</head>','<meta name="description" content="%s">\n</head>'%DESC,1)
+out=re.sub(r'<meta[^>]*property="og:description"[^>]*>','<meta property="og:description" content="%s">'%DESC,out,count=1)
+out=re.sub(r'<meta[^>]*name="twitter:description"[^>]*>','<meta name="twitter:description" content="%s">'%DESC,out,count=1)
+out=re.sub(r'<meta[^>]*property="og:title"[^>]*>','<meta property="og:title" content="دليل أندية كرة السلة المصرية | Egy Basketball">',out,count=1)
 open(ROOT+'/p/clubs.html','w',encoding='utf8').write(out)
 print(len(L),nteam,nz,len(nat),len(letters))
