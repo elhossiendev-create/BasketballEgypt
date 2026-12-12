@@ -42,14 +42,13 @@ BODY_AR = '''<div class="nw"><p class="dt">الجمعة 11 ديسمبر 2026</p>
 <p>كان الأهلي متأخرًا في الدقائق الأولى، قبل أن يقلب النتيجة لصالحه قبل نهاية الربع الأول، ثم وسّع الفارق
 تدريجيًا حتى أنهى اللقاء بفارق 29 نقطة.</p>
 <p>وقادت دجينيبا نديابي الأهلي بـ24 نقطة في 21 دقيقة و44 ثانية، مسجلة 8 من 13 من داخل الملعب بينها
-5 ثلاثيات من 8، ومن غير أي فقدان للكرة، بحسب تقرير القاهرة 24.</p>
+5 ثلاثيات من 8، ومن غير أي فقدان للكرة.</p>
 <p>وأضافت ديستني ليتلتون 15 نقطة و8 تمريرات حاسمة، ونادين محمد 14 نقطة و7 متابعات و5 تمريرات حاسمة،
 وسييرا ديلارد 12 نقطة و6 تمريرات حاسمة و6 سرقات، ونور الله عبد العليم 8 نقاط و12 متابعة.</p>
 <p>وعلى الجانب الآخر كانت دجيليكا تونكارا أبرز لاعبات سي إن إس إس بـ17 نقطة و11 متابعة و3 تمريرات
 حاسمة و6 سرقات وتصدي واحد.</p>
-<p class="src" style="font-size:13px;color:#555">الأرقام الفردية فوق من تقرير صحفي منشور، والشيت الرسمي
-للمباراة لسه مش منشور. جداول اللاعبات على <a href="wbla-match-4865.html">صفحة المباراة</a> هتتضاف أول ما
-ينزل الشيت، ومش بنكتب جداول من غير الشيت.</p>
+<p class="src" style="font-size:13px;color:#555">كل الأرقام الفردية فوق من الشيت الرسمي للمباراة،
+وجداول اللاعبات كاملة بكل الأعمدة على <a href="wbla-match-4865.html">صفحة المباراة</a>.</p>
 <p>بالنتيجة دي، الأهلي في صدارة <a href="wbla-2026-standings.html">المجموعة A</a> بفوز واحد ونقطتين،
 وسي إن إس إس بنقطة واحدة، وفريندز وبريف هارتس لسه ما لعبوش في المجموعة.</p>
 <p>المباراة الجاية للأهلي يوم الأحد 13 ديسمبر 2026 الساعة 8 مساءً بتوقيت القاهرة، ضد فريندز (FBA)
@@ -58,7 +57,7 @@ BODY_AR = '''<div class="nw"><p class="dt">الجمعة 11 ديسمبر 2026</p>
 <a href="wbla-2026-teams.html">الفرق المشاركة</a> · كل ما يخص البطولة:
 <a href="wbla-2026.html">صفحة بطولة إفريقيا للأندية سيدات 2026</a>.</p>
 <p class="src">المصادر: <a href="https://www.cairo24.com/2545228" rel="noopener nofollow" target="_blank">تقرير القاهرة 24 (11 ديسمبر 2026، 9:54 م)</a>،
-و<a href="wbla-match-4865.html">صفحة المباراة على الموقع</a>.</p>
+و<a href="wbla-match-4865.html">صفحة المباراة على الموقع</a>، والشيت الرسمي على <a href="https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/games/137691-AHL-CNSS" rel="noopener nofollow" target="_blank">صفحة المباراة الرسمية</a>.</p>
 '''
 
 BODY_EN = '''<div class="nw"><p class="dt">Friday 11 December 2026</p>
@@ -68,16 +67,14 @@ of the Women's Basketball League Africa (WBLA 2026).</p>
 <p>Al Ahly trailed early, turned the game around before the end of the first quarter and stretched
 the lead from there, finishing 29 points clear.</p>
 <p>Djeneba Ndiaye led Al Ahly with 24 points in 21 minutes 44 seconds, shooting 8 of 13 from the
-field including 5 of 8 from three, without a single turnover, according to the Cairo24 report.</p>
+field including 5 of 8 from three, without a single turnover.</p>
 <p>Destiny Littleton added 15 points and 8 assists, Nadine Mohamed 14 points with 7 rebounds and
 5 assists, Sierra Dillard 12 points with 6 assists and 6 steals, and Nourallah Abdel Alim 8 points
 with 12 rebounds.</p>
 <p>For CNSS, Djilika Tonkara was the standout with 17 points, 11 rebounds, 3 assists, 6 steals and
 a block.</p>
-<p class="src" style="font-size:13px;color:#555">The individual figures above come from a published
-report; the official scoresheet is not out yet. The player tables on the
-<a href="wbla-match-4865.html">game page</a> will be added once the sheet appears - we do not build
-tables without it.</p>
+<p class="src" style="font-size:13px;color:#555">Every figure above comes from the official
+scoresheet. The full player tables are on the <a href="wbla-match-4865.html">game page</a>.</p>
 <p>With the win Al Ahly top <a href="en-wbla-2026-standings.html">Group A</a> on two points, CNSS
 have one, and FBA and Bravehearts are yet to play.</p>
 <p>Al Ahly's next game is on Sunday 13 December 2026 at 8pm Cairo time against FBA of Cote d'Ivoire
@@ -86,7 +83,7 @@ at the same hall. <a href="en-wbla-2026-schedule.html">The full schedule</a>.</p
 <a href="en-wbla-2026-teams.html">The twelve clubs</a> ·
 <a href="en-wbla-2026.html">The tournament hub</a>.</p>
 <p class="src">Sources: <a href="https://www.cairo24.com/2545228" rel="noopener nofollow" target="_blank">Cairo24 report, 11 December 2026</a>,
-and the <a href="wbla-match-4865.html">game page</a>.</p>
+the <a href="wbla-match-4865.html">game page</a> here, and the official scoresheet on the <a href="https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/games/137691-AHL-CNSS" rel="noopener nofollow" target="_blank">tournament game page</a>.</p>
 '''
 
 SUMMARY_AR = ('الأهلي المصري فاز على سي إن إس إس الكونغولي 93 مقابل 64 في أول مباريات المجموعة A '
