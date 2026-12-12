@@ -6,7 +6,10 @@ ROOT=(sys.argv[1] if len(sys.argv)>1 else '/tmp/gm').rstrip('/')
 E=html.escape
 M={int(k):v for k,v in json.load(open('/tmp/central/club_slug_map.json')).items()}
 db=sqlite3.connect('/tmp/central/multi_v3.db'); db.row_factory=sqlite3.Row
-slug2team={r['page_slug']:r['team_id'] for r in db.execute("select team_id,page_slug from team_page_link where lang='ar' and page_slug is not null")}
+slug2team={r['page_slug']:r['team_id'] for r in db.execute("select team_id,page_slug from team_page_link where page_slug is not null")}
+for r in db.execute("select id,slug from teams where slug is not null and slug<>''"):
+    sl=r['slug']
+    slug2team.setdefault((sl if sl.startswith('t-') else 't-'+sl)+'.html', r['id'])
 info={}
 for r in db.execute("select t.id,t.club_id,c.name_ar from teams t join clubs c on c.id=t.club_id"):
     info[r['id']]=(r['club_id'],r['name_ar'])
