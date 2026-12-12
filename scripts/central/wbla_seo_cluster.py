@@ -809,7 +809,8 @@ def _mins(t):
 
 _agg = {}
 for _r in db.execute(
-        "select b.name_en name, b.team_id team, b.match_id mid, b.pts, b.trb, b.ast, b.minutes "
+        "select b.name_en name, b.team_id team, b.match_id mid, b.pts, b.trb, b.ast, b.minutes, "
+        "b.st, b.blk, b.fgm, b.fga, b.ftm, b.fta, b.tov, b.eff "
         "from box_scores b join matches m on m.id = b.match_id "
         "where m.tournament_id = 115 and b.row_type = 'player'"):
     k = (_r['name'], _r['team'])
@@ -821,15 +822,26 @@ for _r in db.execute(
     a['ast'] += _r['ast'] or 0
     a['mins'] += _mins(_r['minutes'])
     a['last'] = max(a['last'], _r['mid'])
+    # official efficiency: stored on the row when the sheet carried it, otherwise from its own terms
+    _eff = _r['eff']
+    if _eff is None and _r['fga'] is not None and _r['fta'] is not None:
+        _eff = ((_r['pts'] or 0) + (_r['trb'] or 0) + (_r['ast'] or 0) + (_r['st'] or 0)
+                + (_r['blk'] or 0) - ((_r['fga'] or 0) - (_r['fgm'] or 0))
+                - ((_r['fta'] or 0) - (_r['ftm'] or 0)) - (_r['tov'] or 0))
+    # a line without the shooting terms cannot be rated honestly - it is left out, not guessed
+    a['eff'] = (a.get('eff', 0) + _eff) if _eff is not None else None
+    if _eff is None:
+        a['partial'] = True
 LROWS = []
 for a in _agg.values():
     g = len(a['games']) or 1
     a['g'] = g
     a['mpg'] = a['mins'] / g
-    # the site's own rating: points, rebounds, assists and minutes per game (stated on the page)
-    a['rate'] = (a['pts'] + 1.2 * a['trb'] + 1.5 * a['ast'] + 0.1 * a['mins']) / g
+    # the site's own rating: official efficiency per 40 minutes, players under 10 minutes not ranked
+    a['rate'] = ((a['eff'] * 40.0 / a['mins'])
+                 if (a['eff'] is not None and not a.get('partial') and a['mins'] >= 10) else None)
     LROWS.append(a)
-QUAL = [r for r in LROWS if r['g'] >= MIN_GAMES]
+QUAL = [r for r in LROWS if r['rate'] is not None]
 
 
 def ltable(rows, key, ar_label, en_label, en=False):
@@ -899,9 +911,10 @@ else:
              'لحد دلوقتي اتلعب %d مباراة في البطولة، فالجدول ده أفضل رقم في مباراة واحدة '
              'لكل لاعبة، مش ترتيب تراكمي.</div>' % (MIN_GAMES, len(PLAYED)))
     b.append(ltable_rate(LROWS))
-b.append('<div class="wb-note"><b>التقييم:</b> (النقاط + ١.٢ × المتابعات + ١.٥ × التمريرات + '
-         '٠.١ × الدقايق) ÷ عدد المباريات، ولو اتساوى تقييم لاعبتين الأكثر دقايق تسبق. '
-         'ده تقييم الموقع بنفسه، مش جايزة رسمية ولا ترتيب معتمد من البطولة.</div>')
+b.append('<div class="wb-note"><b>التقييم:</b> الكفاءة الرسمية (النقاط + المتابعات + التمريرات + '
+         'السرقات + التصديات، ناقص الرميات الحرة والرميات من الملعب اللي ضاعت، وناقص فقدان الكرة) '
+         'لكل ٤٠ دقيقة لعب؛ واللاعبة لازم تكون لعبت ١٠ دقايق على الأقل علشان تتحسب. '
+         'ده تقييم الموقع، مش جائزة رسمية ولا ترتيب معتمد من البطولة.</div>')
 if QUAL:
     b.append('<h2>الهدافات</h2>')
     b.append(ltable(QUAL, 'pts', 'النقاط', 'PTS'))
@@ -943,9 +956,10 @@ else:
              'has been played so far, so this table is the best single-game line per player, not a '
              'cumulative ranking.</div>' % (MIN_GAMES, len(PLAYED)))
     b.append(ltable_rate(LROWS, en=True))
-b.append('<div class="wb-note"><b>Rating:</b> (points + 1.2 x rebounds + 1.5 x assists + 0.1 x '
-         'minutes) / games played; if two players tie on rating, the one with more minutes goes first. '
-         'This is this site\'s own rating, not an official award and not a tournament ranking.</div>')
+b.append('<div class="wb-note"><b>Rating:</b> the official efficiency (points + rebounds + assists '
+         '+ steals + blocks, minus missed field goals, missed free throws and turnovers) per 40 minutes; '
+         'a player needs at least 10 minutes on court to be ranked. This is this site\'s own rating, '
+         'not an official award and not a tournament ranking.</div>')
 if QUAL:
     b.append('<h2>Scoring</h2>')
     b.append(ltable(QUAL, 'pts', 'النقاط', 'Points', en=True))

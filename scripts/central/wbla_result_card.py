@@ -39,6 +39,8 @@ else:
     data['star_name'] = ''
     data['star_rating'] = ''
 
+data['tops'] = ('<p style="margin:10px 0 0;font-size:20px;color:#FFF4E8;text-align:center">%s</p>'
+               % data['tops']) if data.get('tops') else ''
 cols = ''.join('<th class="v">%s</th>' % c for c in data.get('cols', []))
 rows = ''.join('<tr><td class="n">%s</td>%s</tr>'
                % (r[0], ''.join('<td class="v">%s</td>' % v for v in r[1:])) for r in data.get('rows', []))
