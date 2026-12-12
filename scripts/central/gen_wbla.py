@@ -9,7 +9,11 @@ LETTER={GROUPS[0][0]:'A',GROUPS[1][0]:'B',GROUPS[2][0]:'C'}
 teams=[]
 for gid,gn in GROUPS:
     for r in db.execute("""select t.id,t.name_ar,c.name_ar club,c.governorate country from group_teams gt join teams t on t.id=gt.team_id left join clubs c on c.id=t.club_id where gt.group_id=? order by gt.rowid""",(gid,)):
-        _cd = TDATA.get(r['id']) or {}
+        try:
+            from wbla_team_data import DATA as _TD
+        except Exception:
+            _TD = {}
+        _cd = _TD.get(r['id']) or {}
         teams.append(dict(id=r['id'],ar=r['name_ar'],club=r['club'] or r['name_ar'],
                           country=_cd.get('country_ar') or r['country'] or '',
                           country_en=_cd.get('country_en') or '',gid=gid,letter=LETTER[gid]))
