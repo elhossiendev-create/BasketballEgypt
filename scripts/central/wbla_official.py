@@ -28,6 +28,7 @@ if '--db' in sys.argv:
     DB = sys.argv[sys.argv.index('--db') + 1]
 DB_ONLY = '--db-only' in sys.argv
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wbla_official.json')
+db = None  # set in main(); the page helpers read the same connection
 
 E = html.escape
 
@@ -132,6 +133,72 @@ def videoblock(lang):
 
 
 
+
+def group_table(mid, lang):
+    """The match's group table, computed from the finished games, so the page never says
+    'no standings published' while the standings page shows one."""
+    row = db.execute('select group_id from matches where id=?', (mid,)).fetchone()
+    if not row or not row[0]:
+        return None
+    gid = row[0]
+    letter = db.execute('select name_ar from groups where id=?', (gid,)).fetchone()
+    teams = [r[0] for r in db.execute(
+        'select team_id from group_teams where group_id=? order by rowid', (gid,))]
+    if not teams:
+        return None
+    st = {t: dict(p=0, w=0, l=0, pf=0, pa=0) for t in teams}
+    for m in db.execute("select team_a_id a, team_b_id b, score_a, score_b from matches"
+                        " where group_id=? and status='finished' and score_a is not null", (gid,)):
+        if m['a'] not in st or m['b'] not in st:
+            continue
+        st[m['a']]['p'] += 1
+        st[m['b']]['p'] += 1
+        st[m['a']]['pf'] += m['score_a']
+        st[m['a']]['pa'] += m['score_b']
+        st[m['b']]['pf'] += m['score_b']
+        st[m['b']]['pa'] += m['score_a']
+        if m['score_a'] > m['score_b']:
+            st[m['a']]['w'] += 1
+            st[m['b']]['l'] += 1
+        else:
+            st[m['b']]['w'] += 1
+            st[m['a']]['l'] += 1
+    order = sorted(teams, key=lambda t: (-(2 * st[t]['w'] + st[t]['l']),
+                                         -(st[t]['pf'] - st[t]['pa']), -st[t]['pf']))
+    head = (('Team', 'P', 'W', 'L', 'PF', 'PA', '+/-', 'Pts') if lang == 'en' else
+            ('الفريق', 'لعب', 'فاز', 'خسر', 'له', 'عليه', 'الفارق', 'النقاط'))
+    out = ['<div class="tw"><table class="wb-t"><thead><tr><th>#</th>'
+           + ''.join('<th>%s</th>' % h for h in head) + '</tr></thead><tbody>']
+    for i, t in enumerate(order, 1):
+        d = st[t]
+        pts = 2 * d['w'] + d['l']
+        out.append('<tr><td>%d</td><td class="l"><a class="wb-a" href="wbla-team-%d.html">%s</a></td>'
+                   '<td class="n">%d</td><td class="n">%d</td><td class="n">%d</td>'
+                   '<td class="n">%d</td><td class="n">%d</td>'
+                   '<td class="n"><span dir="ltr">%d</span></td><td class="n"><b>%d</b></td></tr>'
+                   % (i, t, E(team_name(db, t, lang)), d['p'], d['w'], d['l'], d['pf'], d['pa'],
+                      d['pf'] - d['pa'], pts))
+    out.append('</tbody></table></div>')
+    if lang == 'en':
+        out.append('<p style="font-size:13px;color:#555">Win 2 points, loss 1. '
+                   '<a href="en-wbla-2026-standings.html">All three groups</a>.</p>')
+    else:
+        out.append('<p style="font-size:13px;color:#555">الفوز بنقطتين والخسارة بنقطة. '
+                   '<a href="wbla-2026-standings.html">ترتيب المجموعات الثلاث</a>.</p>')
+    return ''.join(out)
+
+
+def replace_group_block(page, mid, lang):
+    tb = group_table(mid, lang)
+    if not tb:
+        return page, False
+    pat = re.compile(r'(<h3>[^<]*(?:ترتيب المجموعة|standings)[^<]*</h3>)\s*<div class="wm-note">.*?</div>',
+                     re.S)
+    if not pat.search(page):
+        return page, False
+    return pat.sub(lambda m: m.group(1) + tb, page, count=1), True
+
+
 def insert_video(page, lang):
     """Put the video block before the sources line, replacing any earlier copy."""
     page = re.sub(r'<!--WBLA-VIDEO-->.*?<!--/WBLA-VIDEO-->', '', page, flags=re.S)
@@ -154,7 +221,9 @@ def replace_note(page, heading, new_html):
 
 def main():
     data = json.load(open(SRC, encoding='utf-8'))
+    global db
     db = sqlite3.connect(DB)
+    db.row_factory = sqlite3.Row
     for m in data['matches']:
         mid = m['match_id']
         db.execute("update matches set score_a=?, score_b=?, status='finished', sheet_verified=1,"
@@ -199,6 +268,7 @@ def main():
             s = open(path, encoding='utf-8').read()
             s, a = replace_note(s, heads[0], statblock(rows_by_team, db, lang))
             s = insert_video(s, lang)
+            s, _g = replace_group_block(s, mid, lang)
             s, b = replace_note(s, heads[1], lineupblock(rows_by_team, db, lang))
             open(path, 'w', encoding='utf-8').write(s)
             print('  %s stats=%s lineups=%s' % (path, a, b))

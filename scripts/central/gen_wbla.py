@@ -516,6 +516,45 @@ def _fmt_date_en(d):
     except Exception:
         return d
 
+
+_AR_MON = ('يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر',
+           'أكتوبر', 'نوفمبر', 'ديسمبر')
+
+
+def _fmt_date_ar(d):
+    try:
+        y, m, day = [int(x) for x in d.split('-')]
+        return '%d %s %d' % (day, _AR_MON[m - 1], y)
+    except Exception:
+        return d
+
+
+def team_games_ar(tid, letter):
+    """This team's tournament games in Arabic: date, opponent, group, score or tip-off time."""
+    rows = db.execute("select id, match_date, match_time, team_a_id, team_b_id, score_a, score_b,"
+                      " status from matches where tournament_id = 115 and (team_a_id = ? or"
+                      " team_b_id = ?) order by match_date, match_time", (tid, tid)).fetchall()
+    if not rows:
+        return '<div class="wb-note">مفيش مباريات متسجلة للفريق ده لحد دلوقتي.</div>'
+    out = ['<div class="tw"><table class="wb-t"><thead><tr><th>التاريخ</th><th>الفريق المنافس</th>'
+           '<th>المجموعة</th><th>النتيجة</th></tr></thead><tbody>']
+    for r in rows:
+        opp = r['team_b_id'] if r['team_a_id'] == tid else r['team_a_id']
+        mine = r['score_a'] if r['team_a_id'] == tid else r['score_b']
+        theirs = r['score_b'] if r['team_a_id'] == tid else r['score_a']
+        if r['status'] == 'finished' and mine is not None:
+            res = '<b>%d-%d</b>' % (mine, theirs)
+        else:
+            res = (r['match_time'] or '-')
+        out.append('<tr><td>%s</td><td class="l"><a class="wb-a" href="wbla-match-%d.html">%s</a></td>'
+                   '<td>%s</td><td dir="ltr">%s</td></tr>'
+                   % (E(_fmt_date_ar(r['match_date'])), r['id'],
+                      E(SHORT_AR.get(NAME_OF[opp], NAME_OF[opp])), letter, res))
+    out.append('</tbody></table></div>')
+    out.append('<p style="font-size:13px;color:#555">المواعيد بتوقيت القاهرة، وكل مباراة ليها صفحة '
+               'فيها التشكيل والشيت الرسمي وترتيب المجموعة.</p>')
+    return ''.join(out)
+
 def team_games_en(tid, letter):
     """This team's tournament games in English: date, opponent, group, score or tip-off time."""
     rows = db.execute("select id, match_date, match_time, team_a_id, team_b_id, score_a, score_b,"
@@ -553,6 +592,7 @@ for tm in teams:
         ar.append('<h2>لاعبات بارزات حسب فيبا</h2><ul>'+''.join('<li>%s%s</li>'%(E(n),(' — '+E(r)) if r else '') for n,r in d['players_ar'])+'</ul>')
         ar.append('<p style="font-size:13px;color:#555">الأسماء والمراكز زي ما ذكرتها فيبا في مقال Meet the Team. من غير أرقام قمصان.</p>')
     if d['note_ar']: ar.append('<div class="wb-note">%s</div>'%E(d['note_ar']))
+    ar.append('<h2>النتايج والمواعيد</h2>'+team_games_ar(tm['id'], tm['letter']))
     ar.append('<h2>أندية أخرى في البطولة</h2>'+others_ar(tm['id']))
     ar.append('<p><a class="wb-a" href="wbla-2026.html">كل البطولة: الفرق والمجموعات وجدول المباريات</a> · <a class="wb-a" href="club-c%d.html">صفحة النادي على الموقع</a></p>'%CLUB_OF.get(tm['id'],0))
     ar.append('<p style="font-size:12px;color:#777">المصادر: %s</p></div>'%E(' · '.join(x['src'])))
