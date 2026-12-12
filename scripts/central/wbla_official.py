@@ -33,11 +33,17 @@ db = None  # set in main(); the page helpers read the same connection
 E = html.escape
 
 COLS = [('jersey', '#'), ('name', 'اللاعبة'), ('minutes', 'د'), ('pts', 'نقاط'),
-        ('fgm', 'FG'), ('p3m', '3PT'), ('ftm', 'FT'), ('trb', 'مت'),
+        ('fg', 'FG'), ('p3', '3PT'), ('ft', 'FT'), ('trb', 'مت'),
         ('ast', 'ح'), ('st', 'س'), ('blk', 'ص'), ('eff', 'EFF')]
 COLS_EN = [('jersey', '#'), ('name', 'Player'), ('minutes', 'MIN'), ('pts', 'PTS'),
-           ('fgm', 'FG'), ('p3m', '3PT'), ('ftm', 'FT'), ('trb', 'REB'),
+           ('fg', 'FG'), ('p3', '3PT'), ('ft', 'FT'), ('trb', 'REB'),
            ('ast', 'AST'), ('st', 'STL'), ('blk', 'BLK'), ('eff', 'EFF')]
+
+
+def _shoot(made, att):
+    if made is None and att is None:
+        return None
+    return '%s/%s' % ('-' if made is None else made, '-' if att is None else att)
 
 
 def team_name(db, tid, lang):
@@ -47,27 +53,49 @@ def team_name(db, tid, lang):
     return (r[1] or r[0]) if lang == 'en' else (r[0] or r[1])
 
 
-def table(rows, cols, title, sub):
-    h = ['<div class="wm-tmb"><h4>%s<small>%s</small></h4>' % (E(title), E(sub))]
-    h.append('<div class="tw"><table class="wm-t"><thead><tr>'
+BX_CSS = ('<style>@media(max-width:600px){'
+          '.wm-bx{display:block!important;width:100%!important;max-width:100%!important;'
+          'table-layout:auto!important}'
+          '.wm-bx thead{display:none!important}'
+          '.wm-bx tbody{display:block!important;width:100%!important}'
+          '.wm-bx tr{display:block!important;width:auto!important;border:1px solid #f2d9bf;'
+          'border-radius:10px;margin:8px 0;padding:8px 10px;background:#fff}'
+          '.wm-bx td{display:block!important;width:auto!important;border:0!important;'
+          'padding:1px 0!important;line-height:1.45;font-size:13.5px;text-align:start;'
+          'white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important}'
+          '.wm-bx td:before{content:attr(data-l) ": ";color:#8a6d3b;font-weight:700}'
+          '.wm-bx td.nm{font-weight:800;color:#1B2A41;font-size:15px;border-bottom:1px solid #f2d9bf;'
+          'margin-bottom:5px;padding-bottom:6px!important}'
+          '.wm-bx td.nm:before{content:""}'
+          '}</style>')
+
+
+def table(rows, cols, title, sub, lang='ar'):
+    rows = [dict(r, fg=_shoot(r.get('fgm'), r.get('fga')), p3=_shoot(r.get('p3m'), r.get('p3a')),
+                 ft=_shoot(r.get('ftm'), r.get('fta'))) for r in rows]
+    h = ['<div class="wm-tmb"><h4>%s<small>%s</small></h4>' % (E(title), E(sub)), BX_CSS]
+    h.append('<div class="tw"><table class="wm-t wm-bx"><thead><tr>'
              + ''.join('<th>%s</th>' % E(c[1]) for c in cols) + '</tr></thead><tbody>')
     for r in rows:
         if r.get('is_dnp'):
-            cells = ['<td>%s</td><td>%s</td><td colspan="%d">لم تلعب</td>'
-                     % (E(str(r.get('jersey') or '')), E(r.get('name') or ''), len(cols) - 2)]
+            cells = ['<td data-l="%s">%s</td><td class="nm" data-l="%s">%s</td>'
+                     '<td data-l="%s">%s</td>'
+                     % (E(cols[0][1]), E(str(r.get('jersey') or '')), E(cols[1][1]),
+                        E(r.get('name') or ''), E(cols[2][1]),
+                        ('Did not play' if lang == 'en' else 'لم تلعب'))]
             h.append('<tr>' + ''.join(cells) + '</tr>')
             continue
         cells = []
-        for key, _ in cols:
+        for key, label in cols:
             v = r.get(key)
             if key == 'name':
-                cells.append('<td>%s</td>' % E(v or ''))
+                cells.append('<td class="nm" data-l="%s">%s</td>' % (E(label), E(v or '')))
             elif key == 'minutes':
-                cells.append('<td>%s</td>' % E(v or '-'))
+                cells.append('<td data-l="%s">%s</td>' % (E(label), E(v or '-')))
             elif v is None:
-                cells.append('<td>-</td>')
+                cells.append('<td data-l="%s">-</td>' % E(label))
             else:
-                cells.append('<td>%s</td>' % E(str(v)))
+                cells.append('<td data-l="%s">%s</td>' % (E(label), E(str(v))))
         h.append('<tr>' + ''.join(cells) + '</tr>')
     h.append('</tbody></table></div></div>')
     return ''.join(h)
@@ -78,7 +106,7 @@ def statblock(rows_by_team, db, lang):
     out = ['<div class="wm-two">']
     for tid, rows in rows_by_team:
         out.append(table(rows, cols, team_name(db, tid, lang),
-                         'الشيت الرسمي' if lang != 'en' else 'Official scoresheet'))
+                         'الشيت الرسمي' if lang != 'en' else 'Official scoresheet', lang))
     out.append('</div>')
     src = ('<p style="font-size:13px;color:#555">الأرقام من الشيت الرسمي للمباراة على صفحة '
            'المباراة في بطولة إفريقيا للأندية سيدات 2026.</p>')
@@ -86,7 +114,7 @@ def statblock(rows_by_team, db, lang):
         src = ('<p style="font-size:13px;color:#555">Figures from the official scoresheet on the '
                'tournament game page.</p>')
     out.append(src)
-    return ''.join(out)
+    return '<!--WBLA-BOX-->' + ''.join(out) + '<!--/WBLA-BOX-->'
 
 
 def lineupblock(rows_by_team, db, lang):
@@ -266,7 +294,15 @@ def main():
             if not os.path.exists(path):
                 continue
             s = open(path, encoding='utf-8').read()
+            s = re.sub(r'<!--WBLA-BOX-->.*?<!--/WBLA-BOX-->', '', s, flags=re.S)
             s, a = replace_note(s, heads[0], statblock(rows_by_team, db, lang))
+            if not a:
+                # already replaced once: put the block back where the box marker used to be
+                i = s.find('<h3>%s</h3>' % heads[0])
+                if i > 0:
+                    j = s.find('</h3>', i) + 5
+                    s = s[:j] + statblock(rows_by_team, db, lang) + s[j:]
+                    a = True
             s = insert_video(s, lang)
             s, _g = replace_group_block(s, mid, lang)
             s, b = replace_note(s, heads[1], lineupblock(rows_by_team, db, lang))
