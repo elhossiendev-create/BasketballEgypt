@@ -868,7 +868,8 @@ def ltable_rate(rows, en=False):
            % ('Player' if en else 'اللاعبة', 'Team' if en else 'الفريق', 'GP' if en else 'مباريات',
               'Rating' if en else 'التقييم', 'PTS' if en else 'النقاط', 'REB' if en else 'المتابعات',
               'AST' if en else 'التمريرات')]
-    ranked = sorted(rows, key=lambda r: (-r['rate'], -r['mins'], r['name']))[:10]
+    rows = [r for r in rows if r['rate'] is not None]
+    ranked = sorted(rows, key=lambda r: (-r['rate'], -(r['mins'] or 0), r['name'] or ''))[:10]
     for i, r in enumerate(ranked, 1):
         out.append('<tr><td>%d</td><td class="l">%s<span class="tmm">· %s</span></td>'
                    '<td class="l tc"><a class="wb-a" href="%s">%s</a></td><td class="gp">%d</td>'
@@ -1196,3 +1197,93 @@ def _insert_results_page(path, en):
 
 _insert_results_page(ROOT + '/p/results.html', False)
 _insert_results_page(ROOT + '/en/p/en-results.html', True)
+
+
+# ---- results SEO: a correct breadcrumb on the cluster pages, one SportsEvent per match ----
+# The cluster pages inherit their head from a shell whose BreadcrumbList still named another
+# competition ("بطولة الدقهلية ودمياط ..." under "المدربين"), and the results pages carried no
+# per-match structured data at all. This rewrites the breadcrumb for the five cluster pages and
+# adds a SportsEvent with the score for every group-phase match. Idempotent: it rewrites the same
+# script tag each run, so a score entered in the DB shows up here on the next build.
+_PAGES = [(RESULTS, False), (SCHED, False), (STAND, False), (TEAMS_PAGE, False), (WATCH, False),
+          ('en-' + RESULTS, True), ('en-' + SCHED, True), ('en-' + STAND, True),
+          ('en-' + TEAMS_PAGE, True), ('en-' + WATCH, True)]
+_BC = {'ar': [('الرئيسية', '/'), ('بطولة إفريقيا للأندية لكرة السلة سيدات 2026', '/' + HUB)],
+       'en': [('Home', '/'), ("FIBA Women's Basketball League Africa 2026", '/en/' + HUB)]}
+_NAMES = {'ar': {'res': 'النتائج', 'sched': 'جدول المباريات', 'stand': 'ترتيب المجموعات',
+                 'teams': 'الفرق المشاركة', 'watch': 'أين تُشاهد البطولة'},
+          'en': {'res': 'Results', 'sched': 'Schedule', 'stand': 'Group standings',
+                 'teams': 'Teams', 'watch': 'Where to watch'}}
+_KEY = {'wbla-2026-results.html': 'res', 'wbla-2026-schedule.html': 'sched',
+        'wbla-2026-standings.html': 'stand', 'wbla-2026-teams.html': 'teams',
+        'wbla-2026-watch.html': 'watch'}
+
+
+def _breadcrumb(fn, en):
+    key = _KEY.get(fn.replace('en-', ''))
+    if not key:
+        return None
+    lang = 'en' if en else 'ar'
+    items = _BC[lang] + [(_NAMES[lang][key], '/' + ('en/p/' if en else 'p/') + fn)]
+    o = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+         "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n,
+                              "item": "https://egybasketball.com" + u}
+                             for i, (n, u) in enumerate(items)]}
+    return json.dumps(o, ensure_ascii=False)
+
+
+def _events_ld(en):
+    out = []
+    for m in MATCHES:
+        finished = m['status'] == 'finished' and m['score_a'] is not None and m['score_b'] is not None
+        a = team_en(m['a']) if en else team_short(m['a'])
+        b = team_en(m['b']) if en else team_short(m['b'])
+        sc = ('%d-%d' % (m['score_a'], m['score_b'])) if finished else None
+        name = ('%s %s %s' % (a, sc, b)) if finished else ('%s vs %s' % (a, b))
+        o = {"@context": "https://schema.org", "@type": "SportsEvent",
+             "name": name + (' | WBLA 2026' if en else ' | WBLA 2026'),
+             "startDate": '%sT%s:00+02:00' % (m['match_date'], m['match_time'] or '00:00'),
+             "eventStatus": "https://schema.org/EventScheduled",
+             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+             "url": "https://egybasketball.com/%sp/wbla-match-%d.html" % ('en/' if en else '', m['id']),
+             "location": {"@type": "Place", "name": "Prince Abdullah Al-Faisal Hall, Cairo" if en else VENUE,
+                          "address": {"@type": "PostalAddress", "addressLocality": "Cairo",
+                                      "addressCountry": "EG"}},
+             "competitor": [{"@type": "SportsTeam", "name": a}, {"@type": "SportsTeam", "name": b}],
+             "organizer": {"@type": "Organization",
+                           "name": "FIBA Africa" if en else "فيبا أفريقيا"}}
+        if finished:
+            o["description"] = ('Final score %s in the WBLA 2026 group phase, %s.'
+                                % (sc, m['match_date'])) if en else ('النتيجة النهائية %s في دور المجموعات، %s.'
+                                                                    % (sc, m['match_date']))
+            o["additionalProperty"] = [{"@type": "PropertyValue", "name": "final score", "value": sc}]
+        else:
+            o["description"] = ('WBLA 2026 group-phase game, not played yet.' if en else
+                                'مباراة في دور المجموعات، لسه ما اتلعبتش.')
+        out.append('<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False))
+    return ''.join(out)
+
+
+def _patch_seo_pages():
+    for fn, en in _PAGES:
+        path = ROOT + ('/en/p/' if en else '/p/') + fn
+        if not os.path.exists(path):
+            continue
+        s = open(path, encoding='utf-8').read()
+        bc = _breadcrumb(fn, en)
+        if bc:
+            new = '<script type=\'application/ld+json\'>%s</script>' % bc
+            s2, n = re.subn(r'<script type=\'application/ld\+json\'>\{"@context":"https://schema\.org","@type":"BreadcrumbList".*?</script>',
+                            lambda m: new, s, count=1, flags=re.S)
+            if n == 0:
+                s2 = s.replace('<link data-logo-icons', new + '<link data-logo-icons', 1)
+            s = s2
+        if fn.replace('en-', '') == RESULTS:
+            block = '<!--WBLA-EVENTS-->' + _events_ld(en) + '<!--/WBLA-EVENTS-->'
+            s = re.sub(r'<!--WBLA-EVENTS-->.*?<!--/WBLA-EVENTS-->', '', s, flags=re.S)
+            s = s.replace('</body>', block + '</body>', 1) if '</body>' in s else s + block
+        open(path, 'w', encoding='utf-8').write(s)
+        print('results SEO: %s' % fn)
+
+
+_patch_seo_pages()
