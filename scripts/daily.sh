@@ -185,6 +185,8 @@ $RUN2 && python3 $S/central/gen_wbla.py /tmp/gm >&2 || true   # WBLA hub + team 
 # WBLA as a standing topic: standings / schedule / results / teams / where-to-watch pages (ar+en)
 # plus the guide block that links them from the hub. Runs after the hub so the block survives.
 # The box-score step first: it stores each finished game's player lines, which the leaders page reads.
+# official results + player lines live in the repo, so no database state can drop them
+$RUN2 && python3 $S/central/wbla_official.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_boxscores.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_seo_cluster.py /tmp/gm >&2 || true
 # university basketball hub page (documented results only)

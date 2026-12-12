@@ -13,6 +13,7 @@ splits stay NULL until they are read from a sheet that carries them - nothing is
 Idempotent: the rows of each match it owns are deleted and rewritten. Usage:
   wbla_boxscores.py ROOT [--db PATH]
 """
+import json
 import os
 import re
 import sqlite3
@@ -80,6 +81,16 @@ db.row_factory = sqlite3.Row
 tids = {r[0] for r in db.execute('select id from teams')}
 matches = [r['id'] for r in db.execute(
     "select id from matches where tournament_id = 115 and status = 'finished'")]
+
+# matches whose official lines live in wbla_official.json are authoritative: never rebuild them
+# from the page tables, or a page-only parse would drop the columns the sheet carries
+try:
+    _off = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                       'wbla_official.json'), encoding='utf-8'))
+    OFFICIAL = {m['match_id'] for m in _off.get('matches', [])}
+except Exception:
+    OFFICIAL = set()
+matches = [m for m in matches if m not in OFFICIAL]
 
 written = 0
 for mid in matches:

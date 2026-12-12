@@ -1,0 +1,167 @@
+# -*- coding: utf-8 -*-
+"""Official WBLA 2026 results and player lines: apply them to the database and to the match pages.
+
+Why this exists: the site's database is a working copy, and a rebuild that starts from a database
+state without a manually recorded result wipes that result off every page (it happened to Al Ahly
+93-64 CNSS on the night of 11 December). The official record therefore lives in the repo, in
+wbla_official.json, and this script re-applies it before the WBLA generators run. Any build from
+any database state then reproduces the same results and the same player tables.
+
+What it does, idempotently:
+  1. upserts each match in the file: score, status, sheet_verified, and a note naming the source;
+  2. replaces that match's box_scores rows with the official player lines;
+  3. rewrites the "line-ups" and "match statistics" blocks on the match page (Arabic and English)
+     from the same rows, so the page never says the sheet is missing once it is in the file.
+
+Usage: wbla_official.py ROOT [--db PATH] [--db-only]
+"""
+import html
+import json
+import os
+import re
+import sqlite3
+import sys
+
+ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
+DB = os.environ.get('DB', '/tmp/central/multi_v3.db')
+if '--db' in sys.argv:
+    DB = sys.argv[sys.argv.index('--db') + 1]
+DB_ONLY = '--db-only' in sys.argv
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wbla_official.json')
+
+E = html.escape
+
+COLS = [('jersey', '#'), ('name', 'اللاعبة'), ('minutes', 'د'), ('pts', 'نقاط'),
+        ('fgm', 'FG'), ('p3m', '3PT'), ('ftm', 'FT'), ('trb', 'مت'),
+        ('ast', 'ح'), ('st', 'س'), ('blk', 'ص'), ('eff', 'EFF')]
+COLS_EN = [('jersey', '#'), ('name', 'Player'), ('minutes', 'MIN'), ('pts', 'PTS'),
+           ('fgm', 'FG'), ('p3m', '3PT'), ('ftm', 'FT'), ('trb', 'REB'),
+           ('ast', 'AST'), ('st', 'STL'), ('blk', 'BLK'), ('eff', 'EFF')]
+
+
+def team_name(db, tid, lang):
+    r = db.execute('select name_ar, name_en from teams where id=?', (tid,)).fetchone()
+    if not r:
+        return str(tid)
+    return (r[1] or r[0]) if lang == 'en' else (r[0] or r[1])
+
+
+def table(rows, cols, title, sub):
+    h = ['<div class="wm-tmb"><h4>%s<small>%s</small></h4>' % (E(title), E(sub))]
+    h.append('<div class="tw"><table class="wm-t"><thead><tr>'
+             + ''.join('<th>%s</th>' % E(c[1]) for c in cols) + '</tr></thead><tbody>')
+    for r in rows:
+        if r.get('is_dnp'):
+            cells = ['<td>%s</td><td>%s</td><td colspan="%d">لم تلعب</td>'
+                     % (E(str(r.get('jersey') or '')), E(r.get('name') or ''), len(cols) - 2)]
+            h.append('<tr>' + ''.join(cells) + '</tr>')
+            continue
+        cells = []
+        for key, _ in cols:
+            v = r.get(key)
+            if key == 'name':
+                cells.append('<td>%s</td>' % E(v or ''))
+            elif key == 'minutes':
+                cells.append('<td>%s</td>' % E(v or '-'))
+            elif v is None:
+                cells.append('<td>-</td>')
+            else:
+                cells.append('<td>%s</td>' % E(str(v)))
+        h.append('<tr>' + ''.join(cells) + '</tr>')
+    h.append('</tbody></table></div></div>')
+    return ''.join(h)
+
+
+def statblock(rows_by_team, db, lang):
+    cols = COLS_EN if lang == 'en' else COLS
+    out = ['<div class="wm-two">']
+    for tid, rows in rows_by_team:
+        out.append(table(rows, cols, team_name(db, tid, lang),
+                         'الشيت الرسمي' if lang != 'en' else 'Official scoresheet'))
+    out.append('</div>')
+    src = ('<p style="font-size:13px;color:#555">الأرقام من الشيت الرسمي للمباراة على صفحة '
+           'المباراة في بطولة إفريقيا للأندية سيدات 2026.</p>')
+    if lang == 'en':
+        src = ('<p style="font-size:13px;color:#555">Figures from the official scoresheet on the '
+               'tournament game page.</p>')
+    out.append(src)
+    return ''.join(out)
+
+
+def lineupblock(rows_by_team, db, lang):
+    out = ['<div class="wm-two">']
+    for tid, rows in rows_by_team:
+        st = [r for r in rows if r.get('is_starter')]
+        if not st:
+            continue
+        items = ''.join('<li>%s%s</li>' % (
+            E(r.get('name') or ''),
+            (' — %s د' % E(r['minutes'])) if r.get('minutes') else '')
+            for r in st)
+        out.append('<div class="wm-tmb"><h4>%s</h4><ul>%s</ul></div>'
+                   % (E(team_name(db, tid, lang)), items))
+    out.append('</div>')
+    return ''.join(out)
+
+
+def replace_note(page, heading, new_html):
+    """Replace the wm-note div that follows <h3>heading</h3>."""
+    pat = re.compile(r'(<h3>%s</h3>)\s*<div class="wm-note">.*?</div>' % re.escape(heading), re.S)
+    if not pat.search(page):
+        return page, False
+    return pat.sub(lambda m: m.group(1) + new_html, page, count=1), True
+
+
+def main():
+    data = json.load(open(SRC, encoding='utf-8'))
+    db = sqlite3.connect(DB)
+    for m in data['matches']:
+        mid = m['match_id']
+        db.execute("update matches set score_a=?, score_b=?, status='finished', sheet_verified=1,"
+                   " result_missing=0, notes=? where id=?",
+                   (m['score_a'], m['score_b'],
+                    'FIBA WBLA 2026 group phase, Cairo time; official scoresheet applied from '
+                    'wbla_official.json', mid))
+        db.execute('delete from box_scores where match_id=?', (mid,))
+        order = 0
+        for tid_s, rows in m.get('box', {}).items():
+            tid = int(tid_s)
+            for r in rows:
+                order += 1
+                db.execute(
+                    'insert into box_scores(match_id, team_id, row_type, sort_order, jersey,'
+                    ' name_ar, name_en, is_starter, is_dnp, minutes, fgm, fga, fg_pct, p2m, p2a,'
+                    ' p2_pct, p3m, p3a, p3_pct, ftm, fta, ft_pct, orb, drb, trb, ast, tov, st, blk,'
+                    ' pf, plus_minus, eff, pts)'
+                    ' values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                    (mid, tid, 'player', order, r.get('jersey'), r.get('name'), r.get('name'),
+                     int(bool(r.get('is_starter'))), int(bool(r.get('is_dnp'))), r.get('minutes'),
+                     r.get('fgm'), r.get('fga'), r.get('fg_pct'), r.get('p2m'), r.get('p2a'),
+                     r.get('p2_pct'), r.get('p3m'), r.get('p3a'), r.get('p3_pct'), r.get('ftm'),
+                     r.get('fta'), r.get('ft_pct'), r.get('orb'), r.get('drb'), r.get('trb'),
+                     r.get('ast'), r.get('tov'), r.get('st'), r.get('blk'), r.get('pf'),
+                     r.get('plus_minus'), r.get('eff'), r.get('pts')))
+        print('match %d: %d-%d, %d player rows' %
+              (mid, m['score_a'], m['score_b'], sum(len(v) for v in m.get('box', {}).values())))
+    db.commit()
+    if DB_ONLY:
+        return
+    for m in data['matches']:
+        mid = m['match_id']
+        rows_by_team = [(int(k), v) for k, v in m.get('box', {}).items()]
+        for path, lang, heads in (
+                (os.path.join(ROOT, 'p', 'wbla-match-%d.html' % mid), 'ar',
+                 ('إحصائيات المباراة', 'التشكيل')),
+                (os.path.join(ROOT, 'en', 'p', 'wbla-match-%d.html' % mid), 'en',
+                 ('Match statistics', 'Line-ups'))):
+            if not os.path.exists(path):
+                continue
+            s = open(path, encoding='utf-8').read()
+            s, a = replace_note(s, heads[0], statblock(rows_by_team, db, lang))
+            s, b = replace_note(s, heads[1], lineupblock(rows_by_team, db, lang))
+            open(path, 'w', encoding='utf-8').write(s)
+            print('  %s stats=%s lineups=%s' % (path, a, b))
+
+
+if __name__ == '__main__':
+    main()
