@@ -1039,3 +1039,69 @@ for slug in AR:
             added.append(url)
 open(SM, 'w', encoding='utf-8').write(sm)
 print('sitemap: added %d urls' % len(added))
+
+# ---- matches list: a WBLA 2026 block on p/matches.html and en/p/en-matches.html ----
+# The fixtures block on that page is built by fixtures_seo.py and only carries the Cairo youth
+# competitions, so the WBLA match pages were reachable only from the tournament pages. This adds
+# a marked section in front of it: finished games with their score, then the upcoming ones.
+def _mlist(en):
+    rows = sorted(MATCHES, key=lambda m: (m['match_date'], m['match_time'] or ''))
+    done = [m for m in rows if m['status'] == 'finished' and m['score_a'] is not None]
+    todo = [m for m in rows if not (m['status'] == 'finished' and m['score_a'] is not None)]
+    tname = (lambda t: E(team_en(t))) if en else (lambda t: E(team_short(t)))
+    b = ['<section id="wbla-matches" dir="%s" style="margin:18px 0">' % ('ltr' if en else 'rtl')]
+    b.append('<h2>%s</h2>' % ('WBLA 2026 matches' if en else 'مباريات بطولة إفريقيا للأندية سيدات 2026'))
+    b.append('<p>%s</p>' % (
+        'Every game of the tournament with its score and a link to the match page: line-ups, '
+        'statistics and the group table. Cairo time.' if en else
+        'كل مباريات البطولة بالنتيجة ولينك صفحة المباراة: التشكيل والإحصاءات وترتيب المجموعة. '
+        'المواعيد بتوقيت القاهرة.'))
+    head = ('<thead><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead>'
+            % (('Date' if en else 'التاريخ'), ('Match' if en else 'المباراة'),
+               ('Group' if en else 'المجموعة'), ('Score' if en else 'النتيجة')))
+    style = 'style="width:100%;border-collapse:collapse;font-size:14px"'
+    cell = 'style="border:1px solid #bbb;padding:5px 8px;background:#FFF3EA"'
+    if done:
+        b.append('<div class="tw"><table %s><caption style="text-align:start;font-weight:800;'
+                 'padding:6px 0">%s</caption>%s<tbody>' % (style, 'Results' if en else 'النتائج', head))
+        for m in done:
+            b.append('<tr><td %s>%s</td><td %s><a class="wb-a" href="wbla-match-%d.html">%s × %s</a></td>'
+                     '<td %s>%s</td><td %s dir="ltr"><b>%d - %d</b></td></tr>'
+                     % (cell, en_date(m['match_date']) if en else ar_date(m['match_date']), cell,
+                        m['id'], tname(m['a']), tname(m['b']), cell, LETTER[m['group_id']], cell,
+                        m['score_a'], m['score_b']))
+        b.append('</tbody></table></div>')
+    if todo:
+        b.append('<div class="tw"><table %s><caption style="text-align:start;font-weight:800;'
+                 'padding:6px 0">%s</caption>%s<tbody>' % (style, 'Fixtures' if en else 'المباريات القادمة', head))
+        for m in todo:
+            b.append('<tr><td %s>%s</td><td %s><a class="wb-a" href="wbla-match-%d.html">%s × %s</a></td>'
+                     '<td %s>%s</td><td %s>%s</td></tr>'
+                     % (cell, en_date(m['match_date']) if en else ar_date(m['match_date']), cell,
+                        m['id'], tname(m['a']), tname(m['b']), cell, LETTER[m['group_id']], cell,
+                        m['match_time'] or '-'))
+        b.append('</tbody></table></div>')
+    b.append('<p><a class="wb-a" href="%s">%s</a> · <a class="wb-a" href="%s">%s</a></p>'
+             % (('en-wbla-2026.html', 'The tournament hub', 'en-wbla-2026-standings.html', 'Standings')
+                if en else ('wbla-2026.html', 'صفحة البطولة', 'wbla-2026-standings.html', 'ترتيب المجموعات')))
+    b.append('</section>')
+    return '<!--WBLA-M-START-->' + ''.join(b) + '<!--WBLA-M-END-->'
+
+
+for _en, _f in ((False, ROOT + '/p/matches.html'), (True, ROOT + '/en/p/en-matches.html')):
+    if not os.path.exists(_f):
+        continue
+    _s = open(_f, encoding='utf-8').read()
+    _s = re.sub(r'<!--WBLA-M-START-->.*?<!--WBLA-M-END-->', '', _s, flags=re.S)
+    _k = _s.find('<script>(function(){try{var f=function(d)')
+    if _k <= 0:
+        _k = _s.find('<!--FX-START-->')
+    if _k <= 0:
+        _k = _s.find('</h1>')
+        _k = _k + 5 if _k > 0 else -1
+    if _k <= 0:
+        print('matches list: marker missing in', _f)
+        continue
+    _s = _s[:_k] + _mlist(_en) + _s[_k:]
+    open(_f, 'w', encoding='utf-8').write(_s)
+    print('matches list: WBLA block in', _f)
