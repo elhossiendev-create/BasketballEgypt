@@ -996,18 +996,30 @@ for _slug in (LEADERS,):
 
 # ---------------------------------------------------------------- link the hub to the cluster
 LAST_AR = LAST_EN = ''
-if PLAYED:
-    lm = sorted(PLAYED, key=lambda m: (m['match_date'], m['match_time'] or ''))[-1]
-    LAST_AR = ('<div class="wb-note" style="margin:10px 0 4px"><b>آخر نتيجة:</b> '
-               '<a class="wb-a" href="wbla-match-%d.html">%s <span dir="ltr">%d – %d</span> %s</a> '
-               '· %s · <a class="wb-a" href="%s">كل النتائج</a></div>'
-               % (lm['id'], E(team_short(lm['a'])), lm['score_a'], lm['score_b'],
-                  E(team_short(lm['b'])), ar_date(lm['match_date']), RESULTS))
-    LAST_EN = ('<div class="wb-note" style="margin:10px 0 4px"><b>Latest result:</b> '
-               '<a class="wb-a" href="wbla-match-%d.html">%s <span dir="ltr">%d - %d</span> %s</a> '
-               '· %s · <a class="wb-a" href="%s">all results</a></div>'
-               % (lm['id'], E(team_en(lm['a'])), lm['score_a'], lm['score_b'],
-                  E(team_en(lm['b'])), en_date(lm['match_date']), EL(RESULTS)))
+FIN = sorted([m for m in MATCHES if m['status'] == 'finished' and m['score_a'] is not None],
+             key=lambda m: (m['match_date'], m['match_time'] or ''))
+
+
+def _fin_lines(en):
+    out = []
+    for m in FIN:
+        a = E(team_en(m['a'])) if en else E(team_short(m['a']))
+        b = E(team_en(m['b'])) if en else E(team_short(m['b']))
+        d = en_date(m['match_date']) if en else ar_date(m['match_date'])
+        out.append('<li><a class="wb-a" href="wbla-match-%d.html">%s <span dir="ltr">%d – %d</span> '
+                   '%s</a> · %s</li>' % (m['id'], a, m['score_a'], m['score_b'], b, d))
+    return ''.join(out)
+
+
+if FIN:
+    LAST_AR = ('<div class="wb-note" style="margin:10px 0 4px"><b>نتائج البطولة حتى الآن:</b>'
+               '<ul style="margin:6px 0;padding-inline-start:20px">%s</ul>'
+               '<a class="wb-a" href="%s">كل النتائج وترتيب المجموعة</a></div>'
+               % (_fin_lines(False), RESULTS))
+    LAST_EN = ('<div class="wb-note" style="margin:10px 0 4px"><b>Tournament results so far:</b>'
+               '<ul style="margin:6px 0;padding-inline-start:20px">%s</ul>'
+               '<a class="wb-a" href="%s">All results and the group table</a></div>'
+               % (_fin_lines(True), EL(RESULTS)))
 
 BLOCK_AR = ('<!--wblac-->' + LAST_AR +
             '<div class="wb-note" style="margin:10px 0 4px"><b>دليل البطولة:</b> '
@@ -1139,3 +1151,48 @@ if os.path.exists(_hub_src):
                 '<link rel="alternate" hreflang="x-default" href="https://egybasketball.com/p/wbla-2026.html"/>', _h, count=1)
     open(_hub_dst, 'w', encoding='utf-8').write(_h)
     print('english hub at en-wbla-2026.html: %d bytes' % len(_h))
+
+
+# ---- the two finished games on the main results pages ----
+# p/results.html carries the Egyptian league tables only, so the tournament was invisible on the
+# page the front door links to. This puts a marked WBLA section at the top of the results list:
+# every finished game with its score and a link to its match page, then the WBLA results page.
+def _res_section(en):
+    b = ['<!--wbla-res-->',
+         '<section id="wbla-results" dir="%s" style="margin:18px 0">' % ('ltr' if en else 'rtl')]
+    b.append('<h2>%s</h2>' % ('WBLA 2026: results' if en else
+                              'بطولة إفريقيا للأندية لكرة السلة سيدات 2026: النتائج'))
+    b.append('<p>%s</p>' % ('The finished games of the tournament, each with a link to its match '
+                            'page. The rest of this page is the Egyptian league competitions.' if en else
+                            'مباريات البطولة اللي خلصت، ولينك صفحة كل مباراة فيها التشكيل والإحصاءات. '
+                            'باقي الصفحة دي نتائج المسابقات المصرية.'))
+    b.append('<ul style="margin:6px 0;padding-inline-start:20px">%s</ul>' % _fin_lines(en))
+    b.append('<p><a class="wb-a" href="%s">%s</a></p>' % (
+        ('en-wbla-2026-results.html', 'All WBLA results and the group table') if en else
+        ('wbla-2026-results.html', 'كل نتائج البطولة وترتيب المجموعة')))
+    b.append('</section>')
+    b.append('<!--/wbla-res-->')
+    return ''.join(b)
+
+
+def _insert_results_page(path, en):
+    if not os.path.exists(path) or not FIN:
+        return
+    s = open(path, encoding='utf-8').read()
+    s = re.sub(r'<!--wbla-res-->.*?<!--/wbla-res-->', '', s, flags=re.S)
+    sec = _res_section(en)
+    anchor = '<h2>Results</h2>' if en else '<h2>نتائج</h2>'
+    if anchor in s:
+        s = s.replace(anchor, sec + anchor, 1)
+    else:
+        m = re.search(r'</h1>', s)
+        if not m:
+            print('results page: no anchor in', path)
+            return
+        s = s[:m.end()] + sec + s[m.end():]
+    open(path, 'w', encoding='utf-8').write(s)
+    print('WBLA results section on', os.path.basename(path))
+
+
+_insert_results_page(ROOT + '/p/results.html', False)
+_insert_results_page(ROOT + '/en/p/en-results.html', True)
