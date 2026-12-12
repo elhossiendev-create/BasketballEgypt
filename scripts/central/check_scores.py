@@ -70,7 +70,7 @@ for r in rows:
         # block layout (blocks_score_cards.py): each team's score sits inside its own
         # <span class="tb"> block, so the pairing and the order are structural and
         # cannot be flipped by RTL. Read the two blocks in document order.
-        blocks = re.findall(r'<span class="tb">(.*?)<b class="sv">(\d+)</b>', card, re.S)
+        blocks = re.findall(r'<span class="tb">(.*?)<b class="sv"[^>]*>(\d+)</b>', card, re.S)
         names = []
         for blk, _n in blocks:
             nm = re.search(r'<a class="tl"[^>]*>(.*?)</a>', blk, re.S)

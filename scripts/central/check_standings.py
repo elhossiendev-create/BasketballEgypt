@@ -31,7 +31,10 @@ def norm(x):
     x = x.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ى', 'ي').replace('ة', 'ه')
     x = re.sub(r'[\u064B-\u065F\u200e\u200f\u2066-\u2069\u2066\u2069]', '', x)
     x = re.sub(r'[\(\)\[\]«»"\'\-–—]', ' ', x)
-    return re.sub(r'\s+', ' ', x).strip()
+    x = re.sub(r'\s+', ' ', x).strip()
+    # a standings cell may carry the club-page link label after the team name
+    if x.endswith(' النادي'): x = x[:-len(' النادي')].strip()
+    return x
 
 
 exc = {}
