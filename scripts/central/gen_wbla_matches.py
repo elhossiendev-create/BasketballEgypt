@@ -21,7 +21,7 @@ for r in db.execute("""select t.id,t.name_ar from group_teams gt join teams t on
     teams[r['id']] = r['name_ar']
 
 SCHED = db.execute("""select m.id,m.match_date,m.match_time,m.group_id,m.venue_id,m.team_a_id,m.team_b_id,
-                      m.status,m.score_a,m.score_b
+                      m.status,m.score_a,m.score_b,m.is_walkover
                       from matches m where m.tournament_id=? and m.status in ('scheduled','finished')
                       order by m.match_date,m.match_time,m.id""", (TID,)).fetchall()
 VEN_AR = 'صالة الأمير عبد الله الفيصل'
@@ -58,11 +58,13 @@ def score_chip_en(m):
 
 
 def done_ar(m):
-    return '<b style="color:#E8590C">انتهت</b> · ' if has_result(m) else ''
+    if not has_result(m): return ''
+    return '<b style="color:#E8590C">%s</b> · ' % ('فسخ (فورفيت)' if m['is_walkover'] else 'انتهت')
 
 
 def done_en(m):
-    return '<b style="color:#E8590C">Final</b> · ' if has_result(m) else ''
+    if not has_result(m): return ''
+    return '<b style="color:#E8590C">%s</b> · ' % ('Forfeit' if m['is_walkover'] else 'Final')
 
 
 def d_obj(d):
@@ -275,7 +277,7 @@ for m in SCHED:
     b.append('<div class="wm-team"><a href="%s">%s</a><small>%s</small></div>' % (tslug(m['team_a_id']), E(a_ar), E(a_en)))
     fin = has_result(m)
     if fin:
-        b.append('<div class="wm-sc"><b dir="ltr" style="unicode-bidi:isolate">%d - %d</b><span>%s</span><i>انتهت</i></div>' % (m['score_a'], m['score_b'], ad))
+        b.append('<div class="wm-sc"><b dir="ltr" style="unicode-bidi:isolate">%d - %d</b><span>%s</span><i>%s</i></div>' % (m['score_a'], m['score_b'], ad, 'فسخ (فورفيت)' if m['is_walkover'] else 'انتهت'))
     else:
         b.append('<div class="wm-sc"><b>%s</b><span>%s</span><i>لم تبدأ</i></div>' % (at, ad))
     b.append('<div class="wm-team"><a href="%s">%s</a><small>%s</small></div>' % (tslug(m['team_b_id']), E(b_ar), E(b_en)))
@@ -287,7 +289,7 @@ for m in SCHED:
              '<tr><th>التوقيت</th><td>القاهرة (UTC+2)</td></tr></tbody></table></div>' % (VEN_AR, CITY_AR, g))
     b.append('<h3>بيانات الفريقين</h3><div class="wm-two">%s%s</div>' % (tbox_ar(m['team_a_id'], g), tbox_ar(m['team_b_id'], g)))
     if fin:
-        b.append('<h3>النتيجة</h3><div class="wm-note">%s %d - %d %s. النتيجة من صفحة مباريات فيبا الرسمية.</div>' % (E(a_ar), m['score_a'], m['score_b'], E(b_ar)))
+        b.append('<h3>النتيجة</h3><div class="wm-note">%s %d - %d %s%s. النتيجة من صفحة مباريات فيبا الرسمية.</div>' % (E(a_ar), m['score_a'], m['score_b'], E(b_ar), ' — فسخ (فورفيت)' if m['is_walkover'] else ''))
         b.append('<h3>التشكيل</h3><div class="wm-note">مفيش تشكيل منشور من المصدر الرسمي.</div>')
         b.append('<h3>الأحداث</h3><div class="wm-note">مفيش أحداث نقطة بنقطة منشورة من المصدر الرسمي.</div>')
         b.append('<h3>إحصائيات المباراة</h3><div class="wm-note">إحصائيات اللاعبات بتظهر هنا بعد مراجعة ورقة المباراة الرسمية.</div>')
@@ -319,7 +321,7 @@ for m in SCHED:
     e.append('<div class="wm-h"><div class="wm-comp">%s · Group phase — Group %s</div><div class="wm-mid">' % (COMP_EN, g))
     e.append('<div class="wm-team"><a href="%s">%s</a><small>%s</small></div>' % (tslug(m['team_a_id']), E(a_en), E(a_ar)))
     if fin:
-        e.append('<div class="wm-sc"><b dir="ltr" style="unicode-bidi:isolate">%d - %d</b><span>%s</span><i>Final</i></div>' % (m['score_a'], m['score_b'], ed))
+        e.append('<div class="wm-sc"><b dir="ltr" style="unicode-bidi:isolate">%d - %d</b><span>%s</span><i>%s</i></div>' % (m['score_a'], m['score_b'], ed, 'Forfeit' if m['is_walkover'] else 'Final'))
     else:
         e.append('<div class="wm-sc"><b>%s</b><span>%s</span><i>Not started</i></div>' % (et, ed))
     e.append('<div class="wm-team"><a href="%s">%s</a><small>%s</small></div>' % (tslug(m['team_b_id']), E(b_en), E(b_ar)))
@@ -331,7 +333,7 @@ for m in SCHED:
              '<tr><th>Time zone</th><td>Cairo (UTC+2)</td></tr></tbody></table></div>' % (VEN_EN, CITY_EN, g))
     e.append('<h3>Both teams</h3><div class="wm-two">%s%s</div>' % (tbox_en(m['team_a_id'], g), tbox_en(m['team_b_id'], g)))
     if fin:
-        e.append('<h3>Result</h3><div class="wm-note">%s %d - %d %s. The result is from the official FIBA games page.</div>' % (E(a_en), m['score_a'], m['score_b'], E(b_en)))
+        e.append('<h3>Result</h3><div class="wm-note">%s %d - %d %s%s. The result is from the official FIBA games page.</div>' % (E(a_en), m['score_a'], m['score_b'], E(b_en), ' - forfeit' if m['is_walkover'] else ''))
         e.append('<h3>Line-ups</h3><div class="wm-note">No line-ups have been published by the official source.</div>')
         e.append('<h3>Events</h3><div class="wm-note">No play-by-play has been published by the official source.</div>')
         e.append('<h3>Match statistics</h3><div class="wm-note">Player statistics appear here once the official scoresheet is reviewed.</div>')

@@ -233,7 +233,8 @@ def group_table(gid):
         if t['gid'] != gid: continue
         rows[t['id']] = dict(id=t['id'], ar=t['ar'], en=EN_NAME.get(t['ar'], t['ar']), p=0, w=0, l=0, pf=0, pa=0,
                              car=TDATA[t['id']]['country_ar'], cen=TDATA[t['id']]['country_en'])
-    for m in db.execute("""select team_a_id a, team_b_id b, score_a sa, score_b sb from matches
+    walk_loss = set()
+    for m in db.execute("""select team_a_id a, team_b_id b, score_a sa, score_b sb, is_walkover wo from matches
                            where group_id=? and status='finished'
                              and score_a is not null and score_b is not null""", (gid,)):
         A, B = rows.get(m['a']), rows.get(m['b'])
@@ -241,11 +242,12 @@ def group_table(gid):
         A['p'] += 1; B['p'] += 1
         A['pf'] += m['sa']; A['pa'] += m['sb']
         B['pf'] += m['sb']; B['pa'] += m['sa']
-        if m['sa'] > m['sb']: A['w'] += 1; B['l'] += 1
-        else: B['w'] += 1; A['l'] += 1
+        if m['sa'] > m['sb']: A['w'] += 1; B['l'] += 1; walk_loss.add(B['id'] if m['wo'] else None)
+        else: B['w'] += 1; A['l'] += 1; walk_loss.add(A['id'] if m['wo'] else None)
     out = list(rows.values())
     for r in out:
-        r['pts'] = r['w'] * 2 + r['l']
+        # FIBA scores a forfeit loss 0 points, so the loser of a walkover does not get the loss point
+        r['pts'] = r['w'] * 2 + (r['l'] - (1 if r['id'] in walk_loss else 0))
         r['diff'] = r['pf'] - r['pa']
     out.sort(key=lambda r: (-r['pts'], -r['diff'], -r['pf'], r['id']))
     return out
