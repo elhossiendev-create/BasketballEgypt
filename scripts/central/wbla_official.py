@@ -188,7 +188,8 @@ def group_table(mid, lang):
     if not teams:
         return None
     st = {t: dict(p=0, w=0, l=0, pf=0, pa=0) for t in teams}
-    for m in db.execute("select team_a_id a, team_b_id b, score_a, score_b from matches"
+    walk_loss = set()
+    for m in db.execute("select team_a_id a, team_b_id b, score_a, score_b, is_walkover wo from matches"
                         " where group_id=? and status='finished' and score_a is not null", (gid,)):
         if m['a'] not in st or m['b'] not in st:
             continue
@@ -201,10 +202,12 @@ def group_table(mid, lang):
         if m['score_a'] > m['score_b']:
             st[m['a']]['w'] += 1
             st[m['b']]['l'] += 1
+            if m['wo']: walk_loss.add(m['b'])
         else:
             st[m['b']]['w'] += 1
             st[m['a']]['l'] += 1
-    order = sorted(teams, key=lambda t: (-(2 * st[t]['w'] + st[t]['l']),
+            if m['wo']: walk_loss.add(m['a'])
+    order = sorted(teams, key=lambda t: (-(2 * st[t]['w'] + st[t]['l'] - (1 if t in walk_loss else 0)),
                                          -(st[t]['pf'] - st[t]['pa']), -st[t]['pf']))
     head = (('Team', 'P', 'W', 'L', 'PF', 'PA', '+/-', 'Pts') if lang == 'en' else
             ('الفريق', 'لعب', 'فاز', 'خسر', 'له', 'عليه', 'الفارق', 'النقاط'))
@@ -212,7 +215,7 @@ def group_table(mid, lang):
            + ''.join('<th>%s</th>' % h for h in head) + '</tr></thead><tbody>']
     for i, t in enumerate(order, 1):
         d = st[t]
-        pts = 2 * d['w'] + d['l']
+        pts = 2 * d['w'] + d['l'] - (1 if t in walk_loss else 0)  # a forfeit loss scores 0, as FIBA has it
         out.append('<tr><td>%d</td><td class="l"><a class="wb-a" href="wbla-team-%d.html">%s</a></td>'
                    '<td class="n">%d</td><td class="n">%d</td><td class="n">%d</td>'
                    '<td class="n">%d</td><td class="n">%d</td>'

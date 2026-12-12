@@ -67,7 +67,7 @@ SHORT_AR = {
 
 MATCHES = [dict(r) for r in db.execute(
     'select m.id, m.match_date, m.match_time, m.group_id, m.team_a_id a, m.team_b_id b, '
-    'm.score_a, m.score_b, m.status from matches m where m.tournament_id = ? '
+    'm.score_a, m.score_b, m.status, m.is_walkover wo from matches m where m.tournament_id = ? '
     'order by m.match_date, m.match_time, m.id', (TID,))]
 
 AHLY = 615
@@ -147,6 +147,7 @@ def table(gid):
         if t['gid'] != gid:
             continue
         rows[t['id']] = dict(id=t['id'], p=0, w=0, l=0, pf=0, pa=0)
+    walk_loss = set()
     for m in MATCHES:
         if m['group_id'] != gid or m['status'] != 'finished':
             continue
@@ -164,12 +165,15 @@ def table(gid):
         if m['score_a'] > m['score_b']:
             A['w'] += 1
             B['l'] += 1
+            if m['wo']: walk_loss.add(B['id'])
         else:
             B['w'] += 1
             A['l'] += 1
+            if m['wo']: walk_loss.add(A['id'])
     out = list(rows.values())
     for r in out:
-        r['pts'] = r['w'] * 2 + r['l']
+        # FIBA scores a forfeit loss 0 points
+        r['pts'] = r['w'] * 2 + r['l'] - (1 if r['id'] in walk_loss else 0)
         r['diff'] = r['pf'] - r['pa']
     out.sort(key=lambda r: (-r['pts'], -r['diff'], -r['pf'], r['id']))
     return out
