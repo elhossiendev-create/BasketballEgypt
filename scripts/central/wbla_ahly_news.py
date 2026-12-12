@@ -35,11 +35,25 @@ T_EN = 'Al Ahly open their WBLA 2026 campaign with a 93-64 win over CNSS'
 D_EN = ("Al Ahly beat CNSS 93-64 in Group A of the Women's Basketball League Africa 2026 in Cairo "
         "on 11 December, led by Djeneba Ndiaye's 24 points.")
 
+VIDEO_AR = ("""<div class="wv" style="margin:14px 0"><h3 style="font-size:17px;color:#1B2A41;margin:0 0 8px">فيديو: أرقام المباراة</h3>
+<video controls preload="metadata" playsinline poster="/video/wbla-2026-ahly-cnss-2026-12-11-poster.jpg" width="100%" style="max-width:420px;border-radius:12px;background:#1B2A41;display:block">
+<source src="/video/wbla-2026-ahly-cnss-2026-12-11.mp4" type="video/mp4">
+متصفحك مش قادر يشغل الفيديو. <a href="/video/wbla-2026-ahly-cnss-2026-12-11.mp4">حمّل الفيديو</a>.</video>
+<p style="font-size:13px;color:#555;margin:6px 0 0">الأرقام في الفيديو من الشيت الرسمي للمباراة، والتقييم اللي ظاهر هو تقييم الموقع
+(كفاءة رسمية لكل ٤٠ دقيقة)، مش جائزة رسمية. <a href="/video/wbla-2026-ahly-cnss-2026-12-11.mp4">لو الفيديو مش شغال، افتحه من هنا</a>.</p></div>""")
+
+VIDEO_EN = ("""<div class="wv" style="margin:14px 0"><h3 style="font-size:17px;color:#1B2A41;margin:0 0 8px">Video: the numbers from this game</h3>
+<video controls preload="metadata" playsinline poster="/video/wbla-2026-ahly-cnss-2026-12-11-poster.jpg" width="100%" style="max-width:420px;border-radius:12px;background:#1B2A41;display:block">
+<source src="/video/wbla-2026-ahly-cnss-2026-12-11.mp4" type="video/mp4">
+Your browser cannot play this video. <a href="/video/wbla-2026-ahly-cnss-2026-12-11.mp4">Download it here</a>.</video>
+<p style="font-size:13px;color:#555;margin:6px 0 0">The figures in the video come from the official scoresheet. The rating shown is this site's own
+(official efficiency per 40 minutes), not an official award. <a href="/video/wbla-2026-ahly-cnss-2026-12-11.mp4">If the video does not play, open it here</a>.</p></div>""")
+
 BODY_AR = '''<div class="nw"><p class="dt">الجمعة 11 ديسمبر 2026</p>
 <p>فاز الأهلي المصري على سي إن إس إس (CNSS) الكونغولي بنتيجة 93 مقابل 64، اليوم الجمعة 11 ديسمبر 2026،
 في صالة الأمير عبد الله الفيصل بمقر النادي بالجزيرة في القاهرة، في أول مباريات الفريقين في المجموعة A
 ببطولة إفريقيا للأندية لكرة السلة سيدات (WBLA 2026).</p>
-<p>كان الأهلي متأخرًا في الدقائق الأولى، قبل أن يقلب النتيجة لصالحه قبل نهاية الربع الأول، ثم وسّع الفارق
+''' + VIDEO_AR + '''<p>كان الأهلي متأخرًا في الدقائق الأولى، قبل أن يقلب النتيجة لصالحه قبل نهاية الربع الأول، ثم وسّع الفارق
 تدريجيًا حتى أنهى اللقاء بفارق 29 نقطة.</p>
 <p>وقادت دجينيبا نديابي الأهلي بـ24 نقطة في 21 دقيقة و44 ثانية، مسجلة 8 من 13 من داخل الملعب بينها
 5 ثلاثيات من 8، ومن غير أي فقدان للكرة.</p>
@@ -64,7 +78,7 @@ BODY_EN = '''<div class="nw"><p class="dt">Friday 11 December 2026</p>
 <p>Al Ahly beat CNSS of DR Congo 93-64 on Friday 11 December 2026 at the Prince Abdallah Al Faisal
 Sports Hall at the club's Gezira headquarters in Cairo, in the first game for both teams in Group A
 of the Women's Basketball League Africa (WBLA 2026).</p>
-<p>Al Ahly trailed early, turned the game around before the end of the first quarter and stretched
+''' + VIDEO_EN + '''<p>Al Ahly trailed early, turned the game around before the end of the first quarter and stretched
 the lead from there, finishing 29 points clear.</p>
 <p>Djeneba Ndiaye led Al Ahly with 24 points in 21 minutes 44 seconds, shooting 8 of 13 from the
 field including 5 of 8 from three, without a single turnover.</p>
@@ -86,9 +100,11 @@ at the same hall. <a href="en-wbla-2026-schedule.html">The full schedule</a>.</p
 the <a href="wbla-match-4865.html">game page</a> here, and the official scoresheet on the <a href="https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/games/137691-AHL-CNSS" rel="noopener nofollow" target="_blank">tournament game page</a>.</p>
 '''
 
+
 SUMMARY_AR = ('الأهلي المصري فاز على سي إن إس إس الكونغولي 93 مقابل 64 في أول مباريات المجموعة A '
               'ببطولة إفريقيا للأندية لكرة السلة سيدات 2026، الجمعة 11 ديسمبر على صالة الأمير عبد الله '
               'الفيصل بالقاهرة. دجينيبا نديابي 24 نقطة، وليتلتون 15، ونادين محمد 14، وديلارد 12.')
+
 SUMMARY_EN = ("Al Ahly beat CNSS 93-64 in their opening Group A game at the Women's Basketball League "
               "Africa 2026 in Cairo on 11 December. Djeneba Ndiaye scored 24, Destiny Littleton 15, "
               "Nadine Mohamed 14 and Sierra Dillard 12.")

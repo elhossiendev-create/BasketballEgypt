@@ -104,6 +104,46 @@ def lineupblock(rows_by_team, db, lang):
     return ''.join(out)
 
 
+
+def videoblock(lang):
+    """The match video, playable, with a caption that says where the numbers come from."""
+    if lang == 'en':
+        cap = ("The figures in the video come from the official scoresheet. The rating shown is this "
+               "site's own (official efficiency per 40 minutes), not an official award.")
+        title = 'Video: the numbers from this game'
+        fallback = 'Your browser cannot play this video.'
+        link = 'Download it here'
+        again = 'If the video does not play, open it here'
+    else:
+        cap = ("الأرقام في الفيديو من الشيت الرسمي للمباراة، والتقييم اللي ظاهر هو تقييم الموقع "
+               "(كفاءة رسمية لكل ٤٠ دقيقة)، مش جائزة رسمية.")
+        title = 'فيديو: أرقام المباراة'
+        fallback = 'متصفحك مش قادر يشغل الفيديو.'
+        link = 'حمّل الفيديو'
+        again = 'لو الفيديو مش شغال، افتحه من هنا'
+    src = '/video/wbla-2026-ahly-cnss-2026-12-11.mp4'
+    return ('<div class="wv" style="margin:14px 0"><h3 style="font-size:17px;color:#1B2A41;'
+            'margin:0 0 8px">%s</h3>'
+            '<video controls preload="metadata" playsinline poster="/video/wbla-2026-ahly-cnss-2026-12-11-poster.jpg" width="100%%" style="max-width:420px;'
+            'border-radius:12px;background:#1B2A41;display:block">'
+            '<source src="%s" type="video/mp4">%s <a href="%s">%s</a>.</video>'
+            '<p style="font-size:13px;color:#555;margin:6px 0 0">%s '
+            '<a href="%s">%s</a>.</p></div>' % (title, src, fallback, src, link, cap, src, again))
+
+
+
+def insert_video(page, lang):
+    """Put the video block before the sources line, replacing any earlier copy."""
+    page = re.sub(r'<!--WBLA-VIDEO-->.*?<!--/WBLA-VIDEO-->', '', page, flags=re.S)
+    block = '<!--WBLA-VIDEO-->' + videoblock(lang) + '<!--/WBLA-VIDEO-->'
+    for marker in ('<p style="font-size:13px;color:#555">المصدر', '<p>المصدر', 'Sources:',
+                   'Source:', '</article>'):
+        i = page.find(marker)
+        if i > 0:
+            return page[:i] + block + page[i:]
+    return page
+
+
 def replace_note(page, heading, new_html):
     """Replace the wm-note div that follows <h3>heading</h3>."""
     pat = re.compile(r'(<h3>%s</h3>)\s*<div class="wm-note">.*?</div>' % re.escape(heading), re.S)
@@ -158,6 +198,7 @@ def main():
                 continue
             s = open(path, encoding='utf-8').read()
             s, a = replace_note(s, heads[0], statblock(rows_by_team, db, lang))
+            s = insert_video(s, lang)
             s, b = replace_note(s, heads[1], lineupblock(rows_by_team, db, lang))
             open(path, 'w', encoding='utf-8').write(s)
             print('  %s stats=%s lineups=%s' % (path, a, b))
