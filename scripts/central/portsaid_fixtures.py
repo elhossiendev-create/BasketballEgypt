@@ -15,12 +15,17 @@ db.row_factory = sqlite3.Row
 WD = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
 MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 
+TODAY = (datetime.datetime.utcnow() + datetime.timedelta(hours=2)).date().isoformat()
 rows = db.execute("""select m.id,m.match_date,m.match_time,m.court,ta.name_ar a,tb.name_ar b,
                             t.name_ar tour
                      from matches m join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id
                      join tournaments t on t.id=m.tournament_id
-                     where t.region_id=7 and m.status='scheduled'
-                     order by m.match_date,m.match_time""").fetchall()
+                     left join clubs ca on ca.id=ta.club_id
+                     left join clubs cb on cb.id=tb.club_id
+                     where m.status='scheduled'
+                       and (t.region_id=7 or ca.region_id=7 or cb.region_id=7)
+                       and m.match_date>=?
+                     order by m.match_date,m.match_time""",(TODAY,)).fetchall()
 
 def ar_date(d):
     x = datetime.date.fromisoformat(d)
@@ -47,8 +52,6 @@ for r in rows:
                + TD % ('%s × %s' % (E(r['a']), E(r['b']))) + TD % E(r['tour']) + TD % E(r['court'] or '') + '</tr>')
     last = r['match_date']
 out.append('</tbody></table></div>')
-out.append('<p style="font-size:.9em;color:#555">المصدر: جدول مباريات منطقة بورسعيد — '
-           '<a href="https://portsaidbasketball.neocities.org/dawri/" rel="noopener nofollow">portsaidbasketball.neocities.org</a></p>')
 BLOCK = '<!--PS-FIXTURES-->' + ''.join(out) + '<!--/PS-FIXTURES-->'
 
 p = ROOT + '/p/z-portsaid.html'
