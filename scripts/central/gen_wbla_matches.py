@@ -394,7 +394,7 @@ def card_en(m):
 def listing_ar():
     b = ['<div dir="rtl" style="text-align:right">', CSS]
     b.append('<h1 style="margin:0 0 6px;font-size:23px;color:#1B2A41">مباريات %s</h1>' % COMP_AR)
-    b.append('<p style="margin:0 0 10px;font-size:14px;color:#1B2A41">دور المجموعات في القاهرة من ١١ إلى ١٦ ديسمبر ٢٠٢٦ · ١٨ مباراة · المواعيد بتوقيت القاهرة. '
+    b.append(f'<p style="margin:0 0 10px;font-size:14px;color:#1B2A41">دور المجموعات في القاهرة من ١١ إلى ١٦ ديسمبر ٢٠٢٦ · {len(SCHED)} مباراة · المواعيد بتوقيت القاهرة. '
              '<a class="wm-a" href="wbla-2026.html">صفحة البطولة والفرق</a></p>')
     b.append('<div class="wm-note">دي كل مباريات دور المجموعات المنشورة. الأدوار الإقصائية (١٧-٢٠ ديسمبر) أيامها وأرقام مبارياتها معروفة: تصنيف المراكز ٩-١٢ يوم ١٧، ربع النهائي يوم ١٨، تصفية ٥-٨ ونصف النهائي يوم ١٩، ومباريات النهائي والمركز الثالث يوم ٢٠ — لكن أطراف كل دور لسه بتتحدد بعد آخر مباريات المجموعات يوم ١٦ ديسمبر، وساعات البداية غير معلنة. الجدول كامل في <a class="wm-a" href="wbla-2026.html">صفحة البطولة</a> تحت «الأدوار الإقصائية».</div>')
     b.append('<div class="wm-bar" dir="rtl"><input type="search" id="wmq" placeholder="ابحث باسم فريق…" aria-label="بحث">'
@@ -420,7 +420,7 @@ def listing_ar():
 def listing_en():
     b = ['<div dir="ltr" style="text-align:left">', CSS]
     b.append('<h1 style="margin:0 0 6px;font-size:23px;color:#1B2A41">%s matches</h1>' % COMP_EN)
-    b.append('<p style="margin:0 0 10px;font-size:14px;color:#1B2A41">Group phase in Cairo, 11-16 December 2026 · 18 games · all times Cairo local. '
+    b.append(f'<p style="margin:0 0 10px;font-size:14px;color:#1B2A41">Group phase in Cairo, 11-16 December 2026 · {len(SCHED)} games · all times Cairo local. '
              '<a class="wm-a" href="wbla-2026.html">Tournament and teams</a></p>')
     b.append('<div class="wm-note">These are all the games FIBA has published. The quarter-finals, semi-finals, final and classification games (17-20 December) are not published and are not listed here. No results or standings before the games are played.</div>')
     b.append('<div class="wm-bar" dir="ltr"><input type="search" id="wmq" placeholder="Search a team…" aria-label="Search">'
@@ -445,13 +445,13 @@ def listing_en():
 
 print('list ar', shell(R + 'p/z-dk-u20-girls.html', R + 'p/wbla-2026-matches.html', listing_ar(),
                        'مباريات %s — المواعيد | Egy Basketball' % COMP_AR,
-                       'مواعيد مباريات دور المجموعات في %s بالقاهرة ١١-١٦ ديسمبر ٢٠٢٦: ١٨ مباراة بتوقيت القاهرة، بالمجموعات والصالة.' % COMP_AR,
+                       'مواعيد مباريات دور المجموعات في %s بالقاهرة ١١-١٦ ديسمبر ٢٠٢٦: %d مباراة بتوقيت القاهرة، بالمجموعات والصالة.' % (COMP_AR, len(SCHED)),
                        'https://egybasketball.com/p/wbla-2026-matches.html',
                        'https://egybasketball.com/en/p/wbla-2026-matches.html',
                        'https://egybasketball.com/p/wbla-2026-matches.html'))
 print('list en', shell(R + 'en/p/en-c-u20-girls.html', R + 'en/p/wbla-2026-matches.html', listing_en(),
                        '%s fixtures — schedule | Egy Basketball' % COMP_EN,
-                       'Group-phase schedule for %s in Cairo, 11-16 December 2026: 18 games in Cairo time, with groups and venue.' % COMP_EN,
+                       'Group-phase schedule for %s in Cairo, 11-16 December 2026: %d games in Cairo time, with groups and venue.' % (COMP_EN, len(SCHED)),
                        'https://egybasketball.com/en/p/wbla-2026-matches.html',
                        'https://egybasketball.com/en/p/wbla-2026-matches.html',
                        'https://egybasketball.com/p/wbla-2026-matches.html'))

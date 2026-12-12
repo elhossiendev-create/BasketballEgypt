@@ -541,7 +541,7 @@ def _fmt_date_ar(d):
 def team_games_ar(tid, letter):
     """This team's tournament games in Arabic: date, opponent, group, score or tip-off time."""
     rows = db.execute("select id, match_date, match_time, team_a_id, team_b_id, score_a, score_b,"
-                      " status from matches where tournament_id = 115 and (team_a_id = ? or"
+                      " status from matches where tournament_id = 115 and status in ('scheduled','finished') and (team_a_id = ? or"
                       " team_b_id = ?) order by match_date, match_time", (tid, tid)).fetchall()
     if not rows:
         return '<div class="wb-note">مفيش مباريات متسجلة للفريق ده لحد دلوقتي.</div>'
@@ -567,7 +567,7 @@ def team_games_ar(tid, letter):
 def team_games_en(tid, letter):
     """This team's tournament games in English: date, opponent, group, score or tip-off time."""
     rows = db.execute("select id, match_date, match_time, team_a_id, team_b_id, score_a, score_b,"
-                      " status from matches where tournament_id = 115 and (team_a_id = ? or"
+                      " status from matches where tournament_id = 115 and status in ('scheduled','finished') and (team_a_id = ? or"
                       " team_b_id = ?) order by match_date, match_time", (tid, tid)).fetchall()
     if not rows:
         return '<div class="wb-note">No fixtures have been listed for this club yet.</div>'

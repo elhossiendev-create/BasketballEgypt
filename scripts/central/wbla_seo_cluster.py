@@ -67,7 +67,7 @@ SHORT_AR = {
 
 MATCHES = [dict(r) for r in db.execute(
     'select m.id, m.match_date, m.match_time, m.group_id, m.team_a_id a, m.team_b_id b, '
-    'm.score_a, m.score_b, m.status, m.is_walkover wo from matches m where m.tournament_id = ? '
+    "m.score_a, m.score_b, m.status, m.is_walkover wo from matches m where m.tournament_id = ? and m.status in ('scheduled','finished') "
     'order by m.match_date, m.match_time, m.id', (TID,))]
 
 AHLY = 615
@@ -365,7 +365,7 @@ for gid, gn, rows in TABLES:
 thirds.sort(key=lambda r: (-r['pts'], -r['diff'], -r['pf']))
 b.append('<h2>ترتيب أصحاب المركز الثالث</h2>')
 b.append('<p>أفضل فريقين من أصحاب المركز الثالث في المجموعات الثلاث بيكملوا الثمانية المتأهلين '
-         'لربع النهائي، والترتيب هنا بيفصل بينهم.</p>')
+         'لربع النهائي. الجدول الحالي مؤقت ومحسوب من النتائج المسجلة، ومش تصنيف تأهل نهائي من فيبا.</p>')
 b.append('<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>الفريق</th><th>المجموعة</th>'
          '<th>لعب</th><th>فاز</th><th>خسر</th><th>الفارق</th><th>النقاط</th></tr></thead><tbody>')
 for i, r in enumerate(thirds, 1):
@@ -390,9 +390,9 @@ AR[STAND] = ('ترتيب مجموعات بطولة إفريقيا للأندية
 b = ['<div class="wbs" dir="rtl">', CSS,
      '<div class="wb-h"><h1>جدول مباريات بطولة إفريقيا للأندية لكرة السلة سيدات 2026</h1>'
      '<div class="sub2">WBLA 2026 · من ١١ إلى ٢٠ ديسمبر ٢٠٢٦ · المواعيد بتوقيت القاهرة</div>'
-     '<div class="sub">١٨ مباراة في دور المجموعات · الأدوار الإقصائية من ١٧ إلى ٢٠ ديسمبر</div></div>',
+     f'<div class="sub">{len(MATCHES)} مباراة في دور المجموعات · الأدوار الإقصائية من ١٧ إلى ٢٠ ديسمبر</div></div>',
      nav('sched'),
-     '<p>%s بتقام في %s. كل مباريات دور المجموعات (١١ – ١٦ ديسمبر) مواعيدها ثابتة وبتوقيت القاهرة، '
+     '<p>%s بتقام في %s. كل مباريات دور المجموعات (١١ – ١٦ ديسمبر) بحسب آخر جدول منشور من فيبا وبتوقيت القاهرة، '
      'والأدوار الإقصائية بتلعب من ١٧ إلى ٢٠ ديسمبر، والنهائي يوم ٢٠ ديسمبر ٢٠٢٦.</p>'
      % (NAMES_AR, VENUE)]
 b.append('<h2>مواعيد مباريات الأهلي</h2>')
@@ -612,7 +612,7 @@ b.append('<div class="wb-note"><b>How points work:</b> a win is worth two points
          'none. Ties are broken by point differential, then by points scored. The top two in each group plus '
          'the two best third-placed teams reach the quarter-finals.</div>')
 b.append('<h2>Ranking of the third-placed teams</h2>')
-b.append('<p>The two best third-placed teams complete the quarter-final line-up; this table is how they are separated.</p>')
+b.append('<p>The two best third-placed teams complete the quarter-final line-up. This table is provisional, based on results recorded so far, and is not FIBA’s final qualification ranking.</p>')
 b.append('<div class="tw"><table class="wb-t"><thead><tr><th>#</th><th>Team</th><th>Group</th>'
          '<th>P</th><th>W</th><th>L</th><th>Diff</th><th>Pts</th></tr></thead><tbody>')
 for i, r in enumerate(thirds, 1):
