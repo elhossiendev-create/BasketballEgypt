@@ -1119,3 +1119,23 @@ for _en, _f in ((False, ROOT + '/p/matches.html'), (True, ROOT + '/en/p/en-match
     _s = _s[:_k] + _mlist(_en) + _s[_k:]
     open(_f, 'w', encoding='utf-8').write(_s)
     print('matches list: WBLA block in', _f)
+
+
+# ---- the English hub under its twin name: a real page, not a "this page moved" stub ----
+# The tournament hub is generated at en/p/wbla-2026.html and the English cluster links to
+# en-wbla-2026.html. Rather than leave that URL as a 1.5 KB redirect, it carries the same page,
+# with canonical and hreflang kept on the hub so search engines see one page, not two.
+_hub_src = ROOT + '/en/p/wbla-2026.html'
+_hub_dst = ROOT + '/en/p/en-wbla-2026.html'
+if os.path.exists(_hub_src):
+    _h = open(_hub_src, encoding='utf-8').read()
+    _h = re.sub(r'<link[^>]*rel=["\']canonical["\'][^>]*>',
+                '<link rel="canonical" href="https://egybasketball.com/en/p/wbla-2026.html"/>', _h, count=1)
+    _h = re.sub(r'(<meta[^>]*(?:property|name)=["\']og:url["\'][^>]*content=["\'])[^"\']*(["\'])',
+                lambda m: m.group(1) + 'https://egybasketball.com/en/p/wbla-2026.html' + m.group(2), _h, count=1)
+    _h = re.sub(r'<link[^>]*hreflang=["\']en["\'][^>]*>',
+                '<link rel="alternate" hreflang="en" href="https://egybasketball.com/en/p/wbla-2026.html"/>', _h, count=1)
+    _h = re.sub(r'<link[^>]*hreflang=["\']x-default["\'][^>]*>',
+                '<link rel="alternate" hreflang="x-default" href="https://egybasketball.com/p/wbla-2026.html"/>', _h, count=1)
+    open(_hub_dst, 'w', encoding='utf-8').write(_h)
+    print('english hub at en-wbla-2026.html: %d bytes' % len(_h))

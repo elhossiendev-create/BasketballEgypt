@@ -504,6 +504,44 @@ def team_ld(tid,d,x,lang):
     o["memberOf"]={"@type":"SportsOrganization","name":x['league_en']}
     o["address"]={"@type":"PostalAddress","addressLocality":d['city_en'],"addressCountry":d['country_en']}
     return _ld(o)
+
+
+_MON = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
+
+
+def _fmt_date_en(d):
+    try:
+        y, m, day = [int(x) for x in d.split('-')]
+        return '%d %s %d' % (day, _MON[m - 1], y)
+    except Exception:
+        return d
+
+def team_games_en(tid, letter):
+    """This team's tournament games in English: date, opponent, group, score or tip-off time."""
+    rows = db.execute("select id, match_date, match_time, team_a_id, team_b_id, score_a, score_b,"
+                      " status from matches where tournament_id = 115 and (team_a_id = ? or"
+                      " team_b_id = ?) order by match_date, match_time", (tid, tid)).fetchall()
+    if not rows:
+        return '<div class="wb-note">No fixtures have been listed for this club yet.</div>'
+    out = ['<div class="tw"><table class="wb-t"><thead><tr><th>Date</th><th>Opponent</th>'
+           '<th>Group</th><th>Result</th></tr></thead><tbody>']
+    for r in rows:
+        opp = r['team_b_id'] if r['team_a_id'] == tid else r['team_a_id']
+        mine = r['score_a'] if r['team_a_id'] == tid else r['score_b']
+        theirs = r['score_b'] if r['team_a_id'] == tid else r['score_a']
+        if r['status'] == 'finished' and mine is not None:
+            res = '<b>%d-%d</b>' % (mine, theirs)
+        else:
+            res = (r['match_time'] or '-')
+        out.append('<tr><td>%s</td><td class="l"><a class="wb-a" href="wbla-match-%d.html">%s</a></td>'
+                   '<td>%s</td><td dir="ltr">%s</td></tr>'
+                   % (_fmt_date_en(r['match_date']), r['id'], E(EN_NAME.get(NAME_OF[opp], NAME_OF[opp])),
+                      letter, res))
+    out.append('</tbody></table></div>')
+    out.append('<p style="font-size:13px;color:#555">Cairo time. Every match links to its own page '
+               'with the line-ups, the official box score and the group table.</p>')
+    return ''.join(out)
+
 for tm in teams:
     sl=team_slug(tm['id']); d=DATA[tm['id']]; x=EXTRA[tm['id']]
     ar=['<div dir="rtl" style="text-align:right">',CSS,
@@ -534,6 +572,7 @@ for tm in teams:
         en2.append('<h2>Notable players named by FIBA</h2><ul>'+''.join('<li>%s%s</li>'%(E(n),(' - '+E(r)) if r else '') for n,r in d['players_en'])+'</ul>')
         en2.append('<p style="font-size:13px;color:#555">Names and positions as listed in FIBA\'s Meet the Team article. No shirt numbers.</p>')
     if d['note_en']: en2.append('<div class="wb-note">%s</div>'%E(d['note_en']))
+    en2.append('<h2>Results and fixtures</h2>'+team_games_en(tm['id'], tm['letter']))
     en2.append('<h2>Other clubs in the tournament</h2>'+others_en(tm['id']))
     en2.append('<p><a class="wb-a" href="wbla-2026.html">Full tournament: teams, groups and schedule</a> · <a class="wb-a" href="club-c%d.html">Club page on the site</a></p>'%CLUB_OF.get(tm['id'],0))
     en2.append('<p style="font-size:12px;color:#777">Sources: %s</p></div>'%E(' · '.join(x['src'])))
