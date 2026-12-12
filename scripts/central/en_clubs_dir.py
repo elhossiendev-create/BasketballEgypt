@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 # English clubs directory /en/p/en-clubs.html from the DB (names_en layer; names flagged 'translit' are literal and pending owner review). Hooked in daily.sh. Usage: en_clubs_dir.py [ROOT]
-import sys,sqlite3,re,html,collections,en_names
+import os,sys,sqlite3,re,html,collections,en_names
 ROOT=sys.argv[1] if len(sys.argv)>1 else '/tmp/gm'
 E_=html.escape
 db=sqlite3.connect('/tmp/central/multi_v3.db'); db.row_factory=sqlite3.Row
-RN={r[0]:r[1] for r in db.execute("select id,name_en from regions")}
+RN={r[0]:(r[1] or r[2]) for r in db.execute("select id,name_en,name_ar from regions")}
 NE={r[0]:r[1] for r in db.execute("select id,name_en from names_en where kind='club'")}
 def NK(x):
     x=en_names.N(x); x=re.sub(r'\(.*?\)','',x); x=re.sub(r'\b(ا|ب|1|2)$','',x.strip()); x=re.sub(r'\bال','',x); return re.sub(r'\s+',' ',x).strip()
@@ -32,6 +32,12 @@ for g in G.values():
         g['sex'].add('Girls' if ('girls' in r['code'] or 'women' in r['code']) else 'Boys')
     r=db.execute("select l.page_slug from team_page_link l join teams t on t.id=l.team_id where l.lang='en' and l.ctx='main' and t.club_id in (%s) limit 1"%q,g['ids']).fetchone()
     g['href']=r[0] if r else ''
+    if not g['href']:
+        for cid in g['ids']:
+            if os.path.exists(ROOT+'/en/p/club-c%d.html'%cid): g['href']='club-c%d.html'%cid; break
+    if not g['href']:
+        for cid in g['ids']:
+            if os.path.exists(ROOT+'/p/club-c%d.html'%cid): g['href']='../p/club-c%d.html'%cid; break
 def key(n): return re.sub(r'^(El|Al) ','',n).lower()
 L=sorted(G.values(),key=lambda g:key(g['en']))
 nteam=db.execute("select count(*) from teams").fetchone()[0]
