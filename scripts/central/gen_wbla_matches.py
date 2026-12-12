@@ -37,6 +37,34 @@ EN_D = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sun
 EN_M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 
+CHIP = 'background:#E8590C;color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:800'
+SEP = 'margin:0 9px;font-weight:800'
+
+
+def has_result(m):
+    return m['status'] == 'finished' and m['score_a'] is not None and m['score_b'] is not None
+
+
+def score_chip_ar(m):
+    if has_result(m):
+        return '<span style="%s">%d مقابل %d</span>' % (CHIP, m['score_a'], m['score_b'])
+    return '<span style="%s">×</span>' % SEP
+
+
+def score_chip_en(m):
+    if has_result(m):
+        return '<span style="%s">%d - %d</span>' % (CHIP, m['score_a'], m['score_b'])
+    return '<span style="%s">v</span>' % SEP
+
+
+def done_ar(m):
+    return '<b style="color:#E8590C">انتهت</b> · ' if has_result(m) else ''
+
+
+def done_en(m):
+    return '<b style="color:#E8590C">Final</b> · ' if has_result(m) else ''
+
+
 def d_obj(d):
     y, m, dd = [int(x) for x in d.split('-')]
     return datetime.date(y, m, dd)
@@ -121,7 +149,7 @@ def _has_published_result(path):
         return False
     t = open(path, encoding='utf-8', errors='ignore').read()
     m = re.search(r'<div class="wm-sc"><b>([^<]*)</b>', t)
-    return bool(m and re.search(r'\d', m.group(1))) or ('لاعب' in t)
+    return bool(m and re.match(r'^\s*\d+\s*[-–]\s*\d+\s*$', m.group(1)))
 
 
 def shell(src, dst, body, title, desc, canon, en_href, ar_href):
@@ -245,7 +273,11 @@ for m in SCHED:
     b.append('<p style="font-size:13px;margin:0 0 8px"><a class="wm-a" href="wbla-2026.html">%s</a> › <a class="wm-a" href="wbla-2026-matches.html">مباريات البطولة</a> › المجموعة %s</p>' % (COMP_AR, g))
     b.append('<div class="wm-h"><div class="wm-comp">%s · دور المجموعات — المجموعة %s</div><div class="wm-mid">' % (COMP_AR, g))
     b.append('<div class="wm-team"><a href="%s">%s</a><small>%s</small></div>' % (tslug(m['team_a_id']), E(a_ar), E(a_en)))
-    b.append('<div class="wm-sc"><b>%s</b><span>%s</span><i>لم تبدأ</i></div>' % (at, ad))
+    fin = has_result(m)
+    if fin:
+        b.append('<div class="wm-sc"><b dir="ltr" style="unicode-bidi:isolate">%d - %d</b><span>%s</span><i>انتهت</i></div>' % (m['score_a'], m['score_b'], ad))
+    else:
+        b.append('<div class="wm-sc"><b>%s</b><span>%s</span><i>لم تبدأ</i></div>' % (at, ad))
     b.append('<div class="wm-team"><a href="%s">%s</a><small>%s</small></div>' % (tslug(m['team_b_id']), E(b_ar), E(b_en)))
     b.append('</div></div>')
     b.append('<div class="tw"><table class="wm-t"><tbody>'
@@ -254,15 +286,29 @@ for m in SCHED:
              '<tr><th>المرحلة</th><td>دور المجموعات — المجموعة %s</td></tr>'
              '<tr><th>التوقيت</th><td>القاهرة (UTC+2)</td></tr></tbody></table></div>' % (VEN_AR, CITY_AR, g))
     b.append('<h3>بيانات الفريقين</h3><div class="wm-two">%s%s</div>' % (tbox_ar(m['team_a_id'], g), tbox_ar(m['team_b_id'], g)))
-    b.append('<h3>التشكيل</h3><div class="wm-note">لم تبدأ المباراة. مفيش تشكيل منشور من المصدر الرسمي.</div>')
-    b.append('<h3>الأحداث</h3><div class="wm-note">لم تبدأ المباراة. النقاط والأخطاء والتايم أوت هتتسجل بعد ما تبدأ المباراة وتتأكد من المصدر الرسمي.</div>')
-    b.append('<h3>إحصائيات المباراة</h3><div class="wm-note">لم تبدأ المباراة. الإحصائيات هتظهر بعد نهاية المباراة ومراجعة النتيجة.</div>')
-    b.append('<h3>ترتيب المجموعة %s</h3><div class="wm-note">مفيش ترتيب منشور. ترتيب المجموعة هيظهر بعد بداية المباريات ومراجعة نتايجها.</div>' % g)
+    if fin:
+        b.append('<h3>النتيجة</h3><div class="wm-note">%s %d - %d %s. النتيجة من صفحة مباريات فيبا الرسمية.</div>' % (E(a_ar), m['score_a'], m['score_b'], E(b_ar)))
+        b.append('<h3>التشكيل</h3><div class="wm-note">مفيش تشكيل منشور من المصدر الرسمي.</div>')
+        b.append('<h3>الأحداث</h3><div class="wm-note">مفيش أحداث نقطة بنقطة منشورة من المصدر الرسمي.</div>')
+        b.append('<h3>إحصائيات المباراة</h3><div class="wm-note">إحصائيات اللاعبات بتظهر هنا بعد مراجعة ورقة المباراة الرسمية.</div>')
+        b.append('<h3>ترتيب المجموعة %s</h3><div class="wm-note">الترتيب الكامل في <a class="wm-a" href="wbla-2026-standings.html">صفحة الترتيب</a>.</div>' % g)
+    else:
+        b.append('<h3>التشكيل</h3><div class="wm-note">لم تبدأ المباراة. مفيش تشكيل منشور من المصدر الرسمي.</div>')
+        b.append('<h3>الأحداث</h3><div class="wm-note">لم تبدأ المباراة. النقاط والأخطاء والتايم أوت هتتسجل بعد ما تبدأ المباراة وتتأكد من المصدر الرسمي.</div>')
+        b.append('<h3>إحصائيات المباراة</h3><div class="wm-note">لم تبدأ المباراة. الإحصائيات هتظهر بعد نهاية المباراة ومراجعة النتيجة.</div>')
+        b.append('<h3>ترتيب المجموعة %s</h3><div class="wm-note">مفيش ترتيب منشور. ترتيب المجموعة هيظهر بعد بداية المباريات ومراجعة نتايجها.</div>' % g)
     b.append('<p style="font-size:13px;color:#555">المصدر: صفحة مباريات فيبا الرسمية لبطولة WBLA 2026. المواعيد بتوقيت القاهرة.</p>')
     b.append('<p><a class="wm-a" href="wbla-2026-matches.html">كل مباريات البطولة</a> · <a class="wm-a" href="wbla-2026.html">صفحة البطولة</a> · <a class="wm-a" href="%s">%s</a> · <a class="wm-a" href="%s">%s</a></p></div>' % (tslug(m['team_a_id']), E(a_ar), tslug(m['team_b_id']), E(b_ar)))
-    t_ar = '%s × %s — %s | Egy Basketball' % (a_ar, b_ar, COMP_AR)
-    d_ar = 'مباراة %s و%s في دور المجموعات (المجموعة %s) يوم %s الساعة %s بتوقيت القاهرة على %s في %s. المباراة لم تبدأ.' % (
-        a_ar, b_ar, g, ad, at, VEN_AR, CITY_AR)
+    if fin:
+        _w, _l = (a_ar, b_ar) if m['score_a'] > m['score_b'] else (b_ar, a_ar)
+        _hi, _lo = max(m['score_a'], m['score_b']), min(m['score_a'], m['score_b'])
+        t_ar = '%s %d - %d %s | WBLA 2026' % (a_ar, m['score_a'], m['score_b'], b_ar)
+        d_ar = 'مباراة %s و%s في دور المجموعات (المجموعة %s) يوم %s على %s في %s. وانتهت بفوز %s %d - %d.' % (
+            a_ar, b_ar, g, ad, VEN_AR, CITY_AR, _w, _hi, _lo)
+    else:
+        t_ar = '%s × %s — %s | Egy Basketball' % (a_ar, b_ar, COMP_AR)
+        d_ar = 'مباراة %s و%s في دور المجموعات (المجموعة %s) يوم %s الساعة %s بتوقيت القاهرة على %s في %s. المباراة لم تبدأ.' % (
+            a_ar, b_ar, g, ad, at, VEN_AR, CITY_AR)
     sl = mslug(mid)
     shell(R + 'p/z-dk-u20-girls.html', R + 'p/' + sl, ''.join(b), t_ar, d_ar,
           'https://egybasketball.com/p/' + sl, 'https://egybasketball.com/en/p/' + sl, 'https://egybasketball.com/p/' + sl)
@@ -272,7 +318,10 @@ for m in SCHED:
     e.append('<p style="font-size:13px;margin:0 0 8px"><a class="wm-a" href="wbla-2026.html">%s</a> › <a class="wm-a" href="wbla-2026-matches.html">Tournament matches</a> › Group %s</p>' % (COMP_EN, g))
     e.append('<div class="wm-h"><div class="wm-comp">%s · Group phase — Group %s</div><div class="wm-mid">' % (COMP_EN, g))
     e.append('<div class="wm-team"><a href="%s">%s</a><small>%s</small></div>' % (tslug(m['team_a_id']), E(a_en), E(a_ar)))
-    e.append('<div class="wm-sc"><b>%s</b><span>%s</span><i>Not started</i></div>' % (et, ed))
+    if fin:
+        e.append('<div class="wm-sc"><b dir="ltr" style="unicode-bidi:isolate">%d - %d</b><span>%s</span><i>Final</i></div>' % (m['score_a'], m['score_b'], ed))
+    else:
+        e.append('<div class="wm-sc"><b>%s</b><span>%s</span><i>Not started</i></div>' % (et, ed))
     e.append('<div class="wm-team"><a href="%s">%s</a><small>%s</small></div>' % (tslug(m['team_b_id']), E(b_en), E(b_ar)))
     e.append('</div></div>')
     e.append('<div class="tw"><table class="wm-t"><tbody>'
@@ -281,14 +330,27 @@ for m in SCHED:
              '<tr><th>Stage</th><td>Group phase — Group %s</td></tr>'
              '<tr><th>Time zone</th><td>Cairo (UTC+2)</td></tr></tbody></table></div>' % (VEN_EN, CITY_EN, g))
     e.append('<h3>Both teams</h3><div class="wm-two">%s%s</div>' % (tbox_en(m['team_a_id'], g), tbox_en(m['team_b_id'], g)))
-    e.append('<h3>Line-ups</h3><div class="wm-note">The match has not started. No line-ups have been published by the official source.</div>')
-    e.append('<h3>Events</h3><div class="wm-note">The match has not started. Points, fouls and time-outs are recorded once the game is played and verified against the official source.</div>')
-    e.append('<h3>Match statistics</h3><div class="wm-note">The match has not started. Statistics appear after the game and once the result is verified.</div>')
-    e.append('<h3>Group %s standings</h3><div class="wm-note">No standings are published. The group table appears once games are played and their results are verified.</div>' % g)
+    if fin:
+        e.append('<h3>Result</h3><div class="wm-note">%s %d - %d %s. The result is from the official FIBA games page.</div>' % (E(a_en), m['score_a'], m['score_b'], E(b_en)))
+        e.append('<h3>Line-ups</h3><div class="wm-note">No line-ups have been published by the official source.</div>')
+        e.append('<h3>Events</h3><div class="wm-note">No play-by-play has been published by the official source.</div>')
+        e.append('<h3>Match statistics</h3><div class="wm-note">Player statistics appear here once the official scoresheet is reviewed.</div>')
+        e.append('<h3>Group %s standings</h3><div class="wm-note">The full table is on the <a class="wm-a" href="wbla-2026-standings.html">standings page</a>.</div>' % g)
+    else:
+        e.append('<h3>Line-ups</h3><div class="wm-note">The match has not started. No line-ups have been published by the official source.</div>')
+        e.append('<h3>Events</h3><div class="wm-note">The match has not started. Points, fouls and time-outs are recorded once the game is played and verified against the official source.</div>')
+        e.append('<h3>Match statistics</h3><div class="wm-note">The match has not started. Statistics appear after the game and once the result is verified.</div>')
+        e.append('<h3>Group %s standings</h3><div class="wm-note">No standings are published. The group table appears once games are played and their results are verified.</div>' % g)
     e.append('<p style="font-size:13px;color:#555">Source: the official FIBA WBLA 2026 games page. All times are Cairo local.</p>')
     e.append('<p><a class="wm-a" href="wbla-2026-matches.html">All tournament matches</a> · <a class="wm-a" href="wbla-2026.html">Tournament page</a> · <a class="wm-a" href="%s">%s</a> · <a class="wm-a" href="%s">%s</a></p></div>' % (tslug(m['team_a_id']), E(a_en), tslug(m['team_b_id']), E(b_en)))
-    t_en = '%s vs %s — %s | Egy Basketball' % (a_en, b_en, COMP_EN)
-    d_en = '%s vs %s in Group %s on %s at %s Cairo time at %s, %s. The match has not started.' % (a_en, b_en, g, ed, et, VEN_EN, CITY_EN)
+    if fin:
+        _w, _l = (a_en, b_en) if m['score_a'] > m['score_b'] else (b_en, a_en)
+        _hi, _lo = max(m['score_a'], m['score_b']), min(m['score_a'], m['score_b'])
+        t_en = '%s %d - %d %s | WBLA 2026' % (a_en, m['score_a'], m['score_b'], b_en)
+        d_en = '%s vs %s in Group %s on %s at %s, %s. Final: %s won %d - %d.' % (a_en, b_en, g, ed, VEN_EN, CITY_EN, _w, _hi, _lo)
+    else:
+        t_en = '%s vs %s — %s | Egy Basketball' % (a_en, b_en, COMP_EN)
+        d_en = '%s vs %s in Group %s on %s at %s Cairo time at %s, %s. The match has not started.' % (a_en, b_en, g, ed, et, VEN_EN, CITY_EN)
     shell(R + 'en/p/en-c-u20-girls.html', R + 'en/p/' + sl, ''.join(e), t_en, d_en,
           'https://egybasketball.com/en/p/' + sl, 'https://egybasketball.com/en/p/' + sl, 'https://egybasketball.com/p/' + sl)
     n_en += 1
@@ -299,34 +361,6 @@ for m in SCHED:
     if m['match_date'] not in dates:
         dates.append(m['match_date'])
 dates.sort()
-
-
-CHIP = 'background:#E8590C;color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:800'
-SEP = 'margin:0 9px;font-weight:800'
-
-
-def has_result(m):
-    return m['status'] == 'finished' and m['score_a'] is not None and m['score_b'] is not None
-
-
-def score_chip_ar(m):
-    if has_result(m):
-        return '<span style="%s">%d مقابل %d</span>' % (CHIP, m['score_a'], m['score_b'])
-    return '<span style="%s">×</span>' % SEP
-
-
-def score_chip_en(m):
-    if has_result(m):
-        return '<span style="%s">%d - %d</span>' % (CHIP, m['score_a'], m['score_b'])
-    return '<span style="%s">v</span>' % SEP
-
-
-def done_ar(m):
-    return '<b style="color:#E8590C">انتهت</b> · ' if has_result(m) else ''
-
-
-def done_en(m):
-    return '<b style="color:#E8590C">Final</b> · ' if has_result(m) else ''
 
 
 def card_ar(m):
