@@ -393,13 +393,19 @@ b = ['<div class="wbs" dir="rtl">', CSS,
      % (NAMES_AR, VENUE)]
 b.append('<h2>مواعيد مباريات الأهلي</h2>')
 b.append('<div class="tw"><table class="wb-t"><thead><tr><th>المباراة</th><th>التاريخ</th>'
-         '<th>التوقيت</th><th>المجموعة</th></tr></thead><tbody>')
+         '<th>التوقيت</th><th>المجموعة</th><th>النتيجة</th></tr></thead><tbody>')
 for m in AHLY_GAMES:
     opp = m['b'] if m['a'] == AHLY else m['a']
+    mine = m['score_a'] if m['a'] == AHLY else m['score_b']
+    theirs = m['score_b'] if m['a'] == AHLY else m['score_a']
+    if m.get('status') == 'finished' and mine is not None:
+        res = ('<td class="n"><b>%d – %d</b></td>' % (mine, theirs))
+    else:
+        res = '<td>-</td>'
     b.append('<tr><td class="l"><a class="wb-a" href="wbla-match-%d.html">الأهلي × %s</a></td>'
-             '<td>%s</td><td>%s</td><td>%s</td></tr>'
+             '<td>%s</td><td>%s</td><td>%s</td>%s</tr>'
              % (m['id'], E(team_short(opp)), ar_date(m['match_date']), m['match_time'],
-                LETTER[m['group_id']]))
+                LETTER[m['group_id']], res))
 b.append('</tbody></table></div>')
 b.append('<h2>مباريات دور المجموعات يوم بيوم</h2>')
 days = []
@@ -632,13 +638,17 @@ b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS,
      '20 December 2026.</p>' % NAMES_EN]
 b.append('<h2>Al Ahly\'s three group games</h2>')
 b.append('<div class="tw"><table class="wb-t"><thead><tr><th>Game</th><th>Date</th><th>Time</th>'
-         '<th>Group</th></tr></thead><tbody>')
+         '<th>Group</th><th>Score</th></tr></thead><tbody>')
 for m in AHLY_GAMES:
     opp = m['b'] if m['a'] == AHLY else m['a']
+    mine = m['score_a'] if m['a'] == AHLY else m['score_b']
+    theirs = m['score_b'] if m['a'] == AHLY else m['score_a']
+    res = ('<td dir="ltr"><b>%d - %d</b></td>' % (mine, theirs)) if (
+        m['status'] == 'finished' and mine is not None) else '<td>-</td>'
     b.append('<tr><td class="l"><a class="wb-a" href="wbla-match-%d.html">Al Ahly v %s</a></td>'
-             '<td>%s</td><td>%s</td><td>%s</td></tr>'
+             '<td>%s</td><td>%s</td><td>%s</td>%s</tr>'
              % (m['id'], E(team_en(opp)), en_date(m['match_date']), m['match_time'],
-                LETTER[m['group_id']]))
+                LETTER[m['group_id']], res))
 b.append('</tbody></table></div>')
 b.append('<h2>Group phase, day by day</h2>')
 for d in days:
