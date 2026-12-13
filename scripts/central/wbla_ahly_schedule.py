@@ -70,7 +70,7 @@ def _rows():
         dd = datetime.date.fromisoformat(d_)
         wd = ['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'][dd.weekday()]
         mon = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][dd.month-1]
-        datec = '%d %s %d<small>%s</small>' % (dd.day, mon, dd.year, wd)
+        datec = '<span style="white-space:nowrap">%d %s</span><small>%d، %s</small>' % (dd.day, mon, dd.year, wd)
         if st_=='finished' and sa is not None:
             a_,o_ = (sa,sb) if 'الأهلي' in na else (sb,sa)
             timec = '<span style="font-weight:800">انتهت</span><small>الأهلي %d - %d</small>' % (a_,o_)
@@ -87,8 +87,8 @@ def _rows():
 
 SCHCSS = ('<style>.wb-sch2{table-layout:fixed;width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}'
           '.wb-sch2 th,.wb-sch2 td{padding:7px 6px;border-bottom:1px solid #eee;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}'
-          '.wb-sch2 th:nth-child(1),.wb-sch2 td:nth-child(1){width:44%}'
-          '.wb-sch2 th:nth-child(2),.wb-sch2 td:nth-child(2){width:24%}'
+          '.wb-sch2 th:nth-child(1),.wb-sch2 td:nth-child(1){width:42%}'
+          '.wb-sch2 th:nth-child(2),.wb-sch2 td:nth-child(2){width:26%}'
           '.wb-sch2 th:nth-child(3),.wb-sch2 td:nth-child(3){width:16%}'
           '.wb-sch2 th:nth-child(4),.wb-sch2 td:nth-child(4){width:16%}'
           '.wb-sch2 td small{display:block;font-size:11px;color:#666;margin-top:3px}'

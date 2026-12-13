@@ -64,9 +64,9 @@ nl_ = '<ul>%s</ul>' % ''.join('<li><a href="news-%s.html" style="%s">%s</a><br><
 
 SCH_CSS = ('<style>.wb-sch{table-layout:fixed;width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}'
            '.wb-sch th,.wb-sch td{padding:7px 6px;border-bottom:1px solid #eee;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}'
-           '.wb-sch th:nth-child(1),.wb-sch td:nth-child(1){width:50%}'
-           '.wb-sch th:nth-child(2),.wb-sch td:nth-child(2){width:27%}'
-           '.wb-sch th:nth-child(3),.wb-sch td:nth-child(3){width:23%}'
+           '.wb-sch th:nth-child(1),.wb-sch td:nth-child(1){width:46%}'
+           '.wb-sch th:nth-child(2),.wb-sch td:nth-child(2){width:30%}'
+           '.wb-sch th:nth-child(3),.wb-sch td:nth-child(3){width:24%}'
            '.wb-sch td small{display:block;font-size:11px;color:#666;margin-top:3px;line-height:1.5}'
            '.wb-sch .t12{font-weight:800;color:#1B2A41}'
            '@media(max-width:600px){.wb-sch{font-size:12.5px}.wb-sch th,.wb-sch td{padding:5px 4px}'
@@ -87,7 +87,7 @@ def _ahly_rows():
         dd = datetime.date.fromisoformat(d_)
         wd = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'][dd.weekday()]
         mon = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'][dd.month - 1]
-        date_cell = '%d %s %d<small>%s</small>' % (dd.day, mon, dd.year, wd)
+        date_cell = '<span style="white-space:nowrap">%d %s</span><small>%d، %s</small>' % (dd.day, mon, dd.year, wd)
         if st_ == 'finished' and sa is not None:
             if 'الأهلي' in na:
                 as_, os_ = sa, sb
