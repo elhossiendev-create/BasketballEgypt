@@ -17,6 +17,9 @@ RUN1=false; RUN2=false
 [ "$STAGE" = all ] && RUN1=true && RUN2=true
 cd /tmp/gm || exit 1
 git checkout -q main && git pull -q --ff-only 2>/dev/null
+# match titles: record them before anything runs, so the guard at the end can name any page whose
+# title moves back to the stuffed «نتيجة مباراة … | بطولة …» format (owner rule, via Main 14 Dec 2026)
+python3 $S/title_guard.py /tmp/gm snapshot >&2 || true
 # keep the DB in step with the published match pages before any rebuild
 python3 $S/central/sync_from_pages.py /tmp/gm --apply 2>&1 | tail -3 >&2 || true
 $RUN1 && python3 $S/fixtures_seo.py | tail -2
@@ -228,5 +231,6 @@ $RUN2 && python3 $S/central/match_page_extras.py /tmp/gm --all >&2 || true
 $RUN2 && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/news_guard.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/player_guard.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/title_guard.py /tmp/gm check >&2 || true
 $RUN2 && git status --short | wc -l
 $RUN2 && bash $S/subcheck.sh
