@@ -8,7 +8,10 @@ APPLY = len(sys.argv)>1 and sys.argv[1]=='apply'
 
 def norm(s):
     if not s: return None
-    s = re.sub(r'^(نادى|نادي)\s+', '', s.strip())
+    s = s.strip()
+    # sheet abbreviations for the same club names used in the DB (13 Dec 2026)
+    s = re.sub(r'^م\s*ش\s+', 'مركز شباب ', s)
+    s = re.sub(r'^(نادى|نادي)\s+', '', s)
     s = s.replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي').replace('ة','ه')
     return re.sub(r'\s+',' ',s)
 ALIAS = {'الموهوبين':'موهوبين الدقهليه'}
