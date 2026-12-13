@@ -50,7 +50,7 @@ Your browser cannot play this video. <a href="/video/wbla-2026-ahly-cnss-2026-12
 (official efficiency per 40 minutes), not an official award. <a href="/video/wbla-2026-ahly-cnss-2026-12-11.mp4">If the video does not play, open it here</a>.</p></div>""")
 
 BODY_AR = '''<div class="nw"><p class="dt">الجمعة 11 ديسمبر 2026</p>
-<p>فاز الأهلي المصري على سي إن إس إس (CNSS) الكونغولي بنتيجة 93 مقابل 64، اليوم الجمعة 11 ديسمبر 2026،
+<p>فاز الأهلي المصري على C.N.S.S. (سي إن إس إس) الكونغولي بنتيجة 93 مقابل 64، اليوم الجمعة 11 ديسمبر 2026،
 في صالة الأمير عبد الله الفيصل بمقر النادي بالجزيرة في القاهرة، في أول مباريات الفريقين في المجموعة A
 ببطولة إفريقيا للأندية لكرة السلة سيدات (WBLA 2026).</p>
 ''' + VIDEO_AR + '''<p>كان الأهلي متأخرًا في الدقائق الأولى، قبل أن يقلب النتيجة لصالحه قبل نهاية الربع الأول، ثم وسّع الفارق
@@ -90,7 +90,7 @@ a block.</p>
 <p class="src" style="font-size:13px;color:#555">Every figure above comes from the official
 scoresheet. The full player tables are on the <a href="wbla-match-4865.html">game page</a>.</p>
 <p>With the win Al Ahly top <a href="en-wbla-2026-standings.html">Group A</a> on two points, CNSS
-have one, and FBA and Bravehearts are yet to play.</p>
+have one, and FBA and BRAVEHEARTS Basketball Club are yet to play.</p>
 <p>Al Ahly's next game is on Sunday 13 December 2026 at 8pm Cairo time against FBA of Cote d'Ivoire
 at the same hall. <a href="en-wbla-2026-schedule.html">The full schedule</a>.</p>
 <p><a href="en-wbla-2026-results.html">All results</a> ·

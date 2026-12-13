@@ -55,10 +55,10 @@ DATA = {
         'founded': ('2015', '2015'),
         'dom_ar': '6 ألقاب وطنية BASMAL من 6 نسخ مسجلة منذ 2017، آخرها 2026 (النهائي أمام Brave Hearts Girls، أفضل لاعبة Mary Shibweche)',
         'cur_ar': 'بطلة ملاوي 2026',
-        'note_ar': 'رئيس النادي داود حسين؛ ينظم بطولة Bravehearts الدولية في ليلونغوي (من 3 إلى 5 سبتمبر 2026) بمشاركة زامبيا وزيمبابوي وكينيا وموزمبيق وجنوب أفريقيا',
+        'note_ar': 'رئيس النادي داود حسين؛ ينظم بطولة BRAVEHEARTS Basketball Club الدولية في ليلونغوي (من 3 إلى 5 سبتمبر 2026) بمشاركة زامبيا وزيمبابوي وكينيا وموزمبيق وجنوب أفريقيا',
         'dom_en': '6 BASMAL national titles from 6 editions recorded since 2017, the last in 2026 (final against Brave Hearts Girls, Mary Shibweche best player)',
         'cur_en': 'Malawi champions 2026',
-        'note_en': 'Club president is Daoud Hussein; organises the Bravehearts international tournament in Lilongwe (3-5 September 2026) with Zambia, Zimbabwe, Kenya, Mozambique and South Africa',
+        'note_en': 'Club president is Daoud Hussein; organises the BRAVEHEARTS Basketball Club international tournament in Lilongwe (3-5 September 2026) with Zambia, Zimbabwe, Kenya, Mozambique and South Africa',
     },
     '619': {
         'founded': ('1924', '1924'),

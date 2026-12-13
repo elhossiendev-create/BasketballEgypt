@@ -51,18 +51,18 @@ for gid, _ in GROUPS:
         TEAMS[r['id']] = dict(id=r['id'], ar=r['name_ar'], gid=gid, letter=LETTER[gid])
 
 SHORT_AR = {
-    'الأهلي المصري (Al Ahly SC)': 'الأهلي (Al Ahly SC)',
-    'سي إن إس إس (CNSS)': 'سي إن إس إس (CNSS)',
-    'فريندز باسكت بول أسوسييشن (FBA)': 'فريندز (FBA)',
-    'بريف هارتس (Bravehearts)': 'بريف هارتس (Bravehearts)',
-    'فيروفياريو دي مابوتو (Ferroviário de Maputo)': 'فيروفياريو (Ferroviário)',
+    'Al Ahly Sporting Club (الأهلي)': 'الأهلي (Al Ahly Sporting Club)',
+    'C.N.S.S. (سي إن إس إس)': 'C.N.S.S. (سي إن إس إس)',
+    'FBA - Friend’s Basketball Association (إف بي إيه)': 'فريندز (FBA)',
+    'BRAVEHEARTS Basketball Club (بريف هارتس)': 'BRAVEHEARTS Basketball Club (بريف هارتس)',
+    'Ferroviario Maputo (فيروفياريو مابوتو)': 'فيروفياريو (Ferroviário)',
     'Fireball (فاير بول)': 'Fireball (فاير بول)',
-    'هيئة الموانئ الكينية (KPA)': 'الموانئ الكينية (KPA)',
+    'KPA Women´s Basketball Team (هيئة الموانئ الكينية)': 'الموانئ الكينية (KPA)',
     'REG Women BBC (رواندا للطاقة)': 'REG Women BBC (رواندا للطاقة)',
-    'نادي الجيش الوطني الرواندي (APR)': 'الجيش الرواندي (APR)',
-    'بريميرو دي أجوستو (Primeiro de Agosto)': 'بريميرو (Primeiro)',
-    'القوات المسلحة والشرطة (FAP)': 'القوات المسلحة (FAP)',
-    'إم إف إم كوينز (MFM Queens)': 'إم إف إم كوينز (MFM)',
+    'APR WOMEN BBC (الجيش الرواندي)': 'الجيش الرواندي (APR)',
+    'Clube Desportivo 1° de Agosto (بريميرو دي أجوستو)': 'بريميرو (Primeiro)',
+    'F.A.P Women (القوات المسلحة والشرطة)': 'القوات المسلحة (FAP)',
+    'MFM Queens Basketball Basketball (إم إف إم كوينز)': 'إم إف إم كوينز (MFM)',
 }
 
 MATCHES = [dict(r) for r in db.execute(
@@ -720,9 +720,9 @@ EN[RESULTS] = ('WBLA 2026 results: every score | Egy Basketball',
 b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS,
      '<div class="wb-h"><h1>WBLA 2026 teams: the twelve clubs</h1>'
      '<div class="sub2">Women\'s Basketball League Africa 2026 · 12 clubs from 11 countries</div>'
-     '<div class="sub">Al Ahly SC are the only Egyptian club in the field</div></div>',
+     '<div class="sub">Al Ahly Sporting Club are the only Egyptian club in the field</div></div>',
      nav('teams', en=True),
-     '<p>%s brings 12 clubs from 11 countries to Cairo, drawn into three groups of four. Al Ahly SC are the '
+     '<p>%s brings 12 clubs from 11 countries to Cairo, drawn into three groups of four. Al Ahly Sporting Club are the '
      'hosts, the 2025 champions and Egypt\'s only representative.</p>' % NAMES_EN]
 for gid, gn, rows in TABLES:
     b.append('<h2>Group %s</h2>' % LETTER[gid])
@@ -737,7 +737,7 @@ for gid, gn, rows in TABLES:
 b.append('<h2>The clubs</h2>')
 b.append('<p>Each of the twelve has its own page with the club data, its coach, its players and its games in '
          'the tournament: <a class="wb-a" href="%s">Al Ahly</a> · <a class="wb-a" href="%s">Ferroviário de '
-         'Maputo</a> · <a class="wb-a" href="%s">Primeiro de Agosto</a> · <a class="wb-a" href="%s">CNSS</a> · '
+         'Maputo</a> · <a class="wb-a" href="%s">Clube Desportivo 1° de Agosto</a> · <a class="wb-a" href="%s">CNSS</a> · '
          'the rest from the <a class="wb-a" href="%s">tournament hub</a>.</p>'
          % (team_slug(615), team_slug(619), team_slug(624), team_slug(616), HUB))
 b.append('</div>')

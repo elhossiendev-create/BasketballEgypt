@@ -2,8 +2,8 @@
 # WBLA 2026 team facts as supplied by the owner from FIBA team pages and Meet the Team articles.
 # Roster is not published by FIBA: roster stays "not announced". No shirt numbers, no ages.
 DATA={
-615:dict(en='Al Ahly SC',ar='الأهلي',city_ar='القاهرة (الجزيرة)',city_en='Cairo (Gezira)',country_ar='مصر',country_en='Egypt',
- founded='1907',owner_ar='نادي الأهلي المصري، رئيسه محمود الخطيب',owner_en='Al Ahly SC, president Mahmoud El Khatib',
+615:dict(en='Al Ahly Sporting Club',ar='الأهلي',city_ar='القاهرة (الجزيرة)',city_en='Cairo (Gezira)',country_ar='مصر',country_en='Egypt',
+ founded='1907',owner_ar='نادي الأهلي المصري، رئيسه محمود الخطيب',owner_en='Al Ahly Sporting Club, president Mahmoud El Khatib',
  arena='Al Ahly Sports Hall',coach_ar='إسلام الكيلاني (من يوليو ٢٠٢٦)',coach_en='Islam Elkilany (since July 2026)',
  history_ar='بطل ٢٠٢٥ ومستضيف بطولة ٢٠٢٦',history_en='2025 champions and 2026 hosts',
  players_ar=[('سييرا ديلارد','point guard، أمريكية المولد وسنغالية، أحسن لاعبة في بطولة ٢٠٢٣'),('دجيني نداي','forward'),('هاجر عامر',''),('ليتيسيا أمييري','forward'),('ديستني ليتلتون','guard')],
@@ -21,7 +21,7 @@ DATA={
  history_ar='ثالث مشاركة متتالية، الخامس في ٢٠٢٤، تأهل بـ٥-٠ في Zone 3',history_en='Third consecutive appearance, 5th in 2024, qualified 5-0 in Zone 3',
  players_ar=[('إليزابيث دابو','forward'),('روكيا دومبيا','guard'),('ياسمين توري','')],
  players_en=[('Elisabeth Dabo','forward'),('Rokia Dombia','guard'),('Yasmine Toure','')],note_ar='',note_en=''),
-618:dict(en='Bravehearts Basketball Club',ar='بريفهارتس',city_ar='ليلونغوي',city_en='Lilongwe',country_ar='مالاوي',country_en='Malawi',
+618:dict(en='BRAVEHEARTS Basketball Club Basketball Club',ar='بريفهارتس',city_ar='ليلونغوي',city_en='Lilongwe',country_ar='مالاوي',country_en='Malawi',
  founded='2015 (غريفين كالوا)',owner_ar='يلعب في CEZOBAL Super League، ٥ ألقاب محلية',owner_en='Plays in the CEZOBAL Super League, five national titles',
  arena='ABC Blue Gym',coach_ar='دومينيك مونيينييمبي',coach_en='Dominic Munyenyembe',
  history_ar='ثاني مشاركة، شارك في ٢٠٢٥ بدون فوز',history_en='Second appearance, competed in 2025 without a win',
@@ -64,7 +64,7 @@ DATA={
  arena='Palais des Sports (5200)',coach_ar='أنج ماجولي لونتو',coach_en='Ange Majolie Lontou',
  history_ar='ثالث مشاركة متتالية، الـ١١ في ٢٠٢٤ والتاسع في ٢٠٢٥، وأحسن نتيجة قارية خامس ٢٠١٨',history_en='Third consecutive appearance, 11th in 2024 and 9th in 2025, best African result 5th in 2018',
  players_ar=[('داماريس إميدي','center'),('بينتو درامي','point guard')],players_en=[('Damaris Imedi','center'),('Binto Dramé','point guard')],note_ar='',note_en=''),
-626:dict(en='MFM Queens',ar='إم إف إم كوينز',city_ar='لاجوس (سوروليري)',city_en='Lagos (Surulere)',country_ar='نيجيريا',country_en='Nigeria',
+626:dict(en='MFM Queens Basketball',ar='إم إف إم كوينز',city_ar='لاجوس (سوروليري)',city_en='Lagos (Surulere)',country_ar='نيجيريا',country_en='Nigeria',
  founded='2018 (د. دانيال أولوكويا/كنيسة MFM)',owner_ar='بطل نيجيريا ٢٠٢٦',owner_en='2026 Nigerian champions',
  arena='National Stadium Indoor Gymnasium',coach_ar='جوي أوتشوكو أوكووروجون',coach_en='Joy Ochukwu Okorogun',
  history_ar='العاشر في ٢٠٢٤، بطل نيجيريا ٢٠٢٦',history_en='10th in 2024, 2026 Nigerian champions',
@@ -73,7 +73,7 @@ DATA={
 }
 
 # --- owner naming rules (2026-12-09): Arabic + official English in brackets; English full name on team pages ---
-OWNER_NAMES_2026_12_09={615: ('الأهلي المصري (Al Ahly SC)', 'Al Ahly SC'), 616: ('سي إن إس إس (CNSS)', 'CNSS'), 617: ('فريندز باسكت بول أسوسييشن (FBA)', 'Friends Basketball Association (FBA)'), 618: ('بريف هارتس (Bravehearts)', 'Bravehearts'), 619: ('فيروفياريو دي مابوتو (Ferroviário de Maputo)', 'Ferroviário de Maputo'), 620: ('Fireball (فاير بول)', 'Fireball'), 621: ('هيئة الموانئ الكينية (KPA)', 'Kenya Ports Authority (KPA)'), 622: ('REG Women BBC (رواندا للطاقة)', 'REG Women BBC'), 623: ('نادي الجيش الوطني الرواندي (APR)', 'APR'), 624: ('بريميرو دي أجوستو (Primeiro de Agosto)', 'Primeiro de Agosto'), 625: ('القوات المسلحة والشرطة (FAP)', 'FAP'), 626: ('إم إف إم كوينز (MFM Queens)', 'MFM Queens')}
+OWNER_NAMES_2026_12_09={615: ('Al Ahly Sporting Club (الأهلي)', 'Al Ahly Sporting Club'), 616: ('C.N.S.S. (سي إن إس إس)', 'CNSS'), 617: ('FBA - Friend’s Basketball Association (إف بي إيه)', 'Friends Basketball Association (FBA)'), 618: ('BRAVEHEARTS Basketball Club (بريف هارتس)', 'BRAVEHEARTS Basketball Club'), 619: ('Ferroviario Maputo (فيروفياريو مابوتو)', 'Ferroviario Maputo'), 620: ('Fireball (فاير بول)', 'Fireball'), 621: ('KPA Women´s Basketball Team (هيئة الموانئ الكينية)', 'Kenya Ports Authority (KPA)'), 622: ('REG Women BBC (رواندا للطاقة)', 'REG Women BBC'), 623: ('APR WOMEN BBC (الجيش الرواندي)', 'APR'), 624: ('Clube Desportivo 1° de Agosto (بريميرو دي أجوستو)', 'Clube Desportivo 1° de Agosto'), 625: ('F.A.P Women (القوات المسلحة والشرطة)', 'FAP'), 626: ('MFM Queens Basketball Basketball (إم إف إم كوينز)', 'MFM Queens Basketball')}
 for _i,(_ar,_en) in OWNER_NAMES_2026_12_09.items():
     if _i in DATA:
         DATA[_i]['ar']=_ar

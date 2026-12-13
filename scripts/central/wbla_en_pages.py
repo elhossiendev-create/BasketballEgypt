@@ -82,7 +82,7 @@ hub = ("<p>The Women's Basketball League Africa 2026 (WBLA) is the continental c
        "<table class='sup'><thead><tr><th>Date</th><th>Opponent</th><th>Time</th></tr></thead><tbody>"
        "<tr><td>Friday 11 December 2026</td><td>C.N.S.S. (DR Congo)</td><td>7:30 PM</td></tr>"
        "<tr><td>Sunday 13 December 2026</td><td>FBA (Côte d'Ivoire)</td><td>8:00 PM</td></tr>"
-       "<tr><td>Tuesday 15 December 2026</td><td>Bravehearts (Malawi)</td><td>8:00 PM</td></tr>"
+       "<tr><td>Tuesday 15 December 2026</td><td>BRAVEHEARTS Basketball Club (Malawi)</td><td>8:00 PM</td></tr>"
        "</tbody></table>"
        "<p style='background:#FFF4E8;border:1px solid #E2C4A0;border-radius:8px;padding:10px 12px;line-height:1.9'>"
        "These times were reported by a single source (El Watan Sport, 8 December 2026). FIBA has not published the "

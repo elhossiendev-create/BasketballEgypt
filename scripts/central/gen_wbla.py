@@ -17,13 +17,13 @@ for gid,gn in GROUPS:
         teams.append(dict(id=r['id'],ar=r['name_ar'],club=r['club'] or r['name_ar'],
                           country=_cd.get('country_ar') or r['country'] or '',
                           country_en=_cd.get('country_en') or '',gid=gid,letter=LETTER[gid]))
-EN_NAME={'الأهلي المصري (Al Ahly SC)':'Al Ahly SC','سي إن إس إس (CNSS)':'CNSS','فريندز باسكت بول أسوسييشن (FBA)':'FBA','بريف هارتس (Bravehearts)':'Bravehearts','فيروفياريو دي مابوتو (Ferroviário de Maputo)':'Ferroviário de Maputo','فاير بول أتلتيك (FireBall Athletic)':'FireBall Athletic','هيئة الموانئ الكينية (KPA)':'KPA','مجموعة رواندا للطاقة (REG)':'REG','نادي الجيش الوطني الرواندي (APR)':'APR','بريميرو دي أجوستو (Primeiro de Agosto)':'Primeiro de Agosto','القوات المسلحة والشرطة (FAP)':'FAP','إم إف إم كوينز (MFM Queens)':'MFM Queens'}
-SHORT_AR={'الأهلي المصري (Al Ahly SC)':'الأهلي (Al Ahly SC)','سي إن إس إس (CNSS)':'سي إن إس إس (CNSS)',
-'فريندز باسكت بول أسوسييشن (FBA)':'فريندز (FBA)','بريف هارتس (Bravehearts)':'بريف هارتس (Bravehearts)',
-'فيروفياريو دي مابوتو (Ferroviário de Maputo)':'فيروفياريو (Ferroviário)','فاير بول أتلتيك (FireBall Athletic)':'فاير بول (FireBall)',
-'هيئة الموانئ الكينية (KPA)':'الموانئ الكينية (KPA)','مجموعة رواندا للطاقة (REG)':'رواندا للطاقة (REG)',
-'نادي الجيش الوطني الرواندي (APR)':'الجيش الرواندي (APR)','بريميرو دي أجوستو (Primeiro de Agosto)':'بريميرو (Primeiro)',
-'القوات المسلحة والشرطة (FAP)':'القوات المسلحة (FAP)','إم إف إم كوينز (MFM Queens)':'إم إف إم كوينز (MFM)'}
+EN_NAME={'Al Ahly Sporting Club (الأهلي)':'Al Ahly Sporting Club','C.N.S.S. (سي إن إس إس)':'CNSS','FBA - Friend’s Basketball Association (إف بي إيه)':'FBA','BRAVEHEARTS Basketball Club (بريف هارتس)':'BRAVEHEARTS Basketball Club','Ferroviario Maputo (فيروفياريو مابوتو)':'Ferroviario Maputo','فاير بول أتلتيك (Fireball)':'Fireball','KPA Women´s Basketball Team (هيئة الموانئ الكينية)':'KPA','مجموعة رواندا للطاقة (REG)':'REG','APR WOMEN BBC (الجيش الرواندي)':'APR','Clube Desportivo 1° de Agosto (بريميرو دي أجوستو)':'Clube Desportivo 1° de Agosto','F.A.P Women (القوات المسلحة والشرطة)':'FAP','MFM Queens Basketball Basketball (إم إف إم كوينز)':'MFM Queens Basketball'}
+SHORT_AR={'Al Ahly Sporting Club (الأهلي)':'الأهلي (Al Ahly Sporting Club)','C.N.S.S. (سي إن إس إس)':'C.N.S.S. (سي إن إس إس)',
+'FBA - Friend’s Basketball Association (إف بي إيه)':'فريندز (FBA)','BRAVEHEARTS Basketball Club (بريف هارتس)':'BRAVEHEARTS Basketball Club (بريف هارتس)',
+'Ferroviario Maputo (فيروفياريو مابوتو)':'فيروفياريو (Ferroviário)','فاير بول أتلتيك (Fireball)':'فاير بول (FireBall)',
+'KPA Women´s Basketball Team (هيئة الموانئ الكينية)':'الموانئ الكينية (KPA)','مجموعة رواندا للطاقة (REG)':'رواندا للطاقة (REG)',
+'APR WOMEN BBC (الجيش الرواندي)':'الجيش الرواندي (APR)','Clube Desportivo 1° de Agosto (بريميرو دي أجوستو)':'بريميرو (Primeiro)',
+'F.A.P Women (القوات المسلحة والشرطة)':'القوات المسلحة (FAP)','MFM Queens Basketball Basketball (إم إف إم كوينز)':'إم إف إم كوينز (MFM)'}
 EN_COUNTRY={'مصر':'Egypt','الكونغو الديمقراطية':'DR Congo','كوت ديفوار':"Cote d'Ivoire",'مالاوي':'Malawi','موزمبيق':'Mozambique','غينيا':'Guinea','كينيا':'Kenya','رواندا':'Rwanda','أنغولا':'Angola','أنجولا':'Angola','الكاميرون':'Cameroon','نيجيريا':'Nigeria'}
 # country spellings already used on the team pages (same source: FIBA's Meet the Team articles)
 from wbla_team_data import DATA as TDATA
@@ -49,16 +49,16 @@ FIBA_NEWS_BASE = 'https://www.fiba.basketball/en/events/fiba-womens-basketball-l
 
 # FIBA's own news for the 2026 edition: (date, headline, slug), newest first
 FIBA_NEWS = [
-    ('2026-12-07', '2026 WBLA: Meet the Team - Al Ahly SC', '2026-wbla-meet-the-team-al-ahly-sc'),
+    ('2026-12-07', '2026 WBLA: Meet the Team - Al Ahly Sporting Club', '2026-wbla-meet-the-team-al-ahly-sc'),
     ('2026-12-07', '2026 WBLA: Meet the Team - FireBall', '2026-wbla-meet-the-team-fireball'),
     ('2026-12-06', '2026 WBLA: Meet the Team - Ferroviario de Maputo', '2026-wbla-meet-the-team-ferroviario-de-maputo'),
     ('2026-12-06', '2026 WBLA: Meet the Team - KPA', '2026-wbla-meet-the-team-kpa'),
-    ('2026-12-05', '2026 WBLA: Meet the Team - MFM Queens', '2026-wbla-meet-the-team-mfm-queens'),
-    ('2026-12-05', '2026 WBLA: Meet the Team - Primeiro de Agosto', '2026-wbla-meet-the-team-primeiro-de-agosto'),
+    ('2026-12-05', '2026 WBLA: Meet the Team - MFM Queens Basketball', '2026-wbla-meet-the-team-mfm-queens'),
+    ('2026-12-05', '2026 WBLA: Meet the Team - Clube Desportivo 1° de Agosto', '2026-wbla-meet-the-team-primeiro-de-agosto'),
     ('2026-12-04', '2026 WBLA: Meet the Team - CNSS', '2026-wbla-meet-the-team-cnss'),
     ('2026-12-04', '2026 WBLA: Meet the Team - REG', '2026-wbla-meet-the-team-reg'),
     ('2026-12-02', '2026 WBLA: Meet the Team - FBA', '2026-wbla-meet-the-team-fba'),
-    ('2026-12-02', '2026 WBLA: Meet the team - Bravehearts', '2026-wbla-meet-the-team-bravehearts'),
+    ('2026-12-02', '2026 WBLA: Meet the team - BRAVEHEARTS Basketball Club', '2026-wbla-meet-the-team-bravehearts'),
     ('2026-12-01', '2026 WBLA: Meet the team - APR', '2026-wbla-meet-the-team-apr'),
     ('2026-12-01', '2026 WBLA: Meet the Team - FAP', '2026-wbla-meet-the-team-fap'),
     ('2026-11-27', '2026 WBLA Lineup Complete', '2026-wbla-lineup-complete'),
@@ -99,33 +99,33 @@ MEDALS = [
     ('First Bank Basketball Club', 1, 0, 6, 14), ('Sporting', 1, 0, 0, 5), ('Djoliba AC', 1, 0, 0, 4),
     ('Abidjan Basket Club', 0, 1, 0, 7), ('Costa do Sol', 0, 1, 0, 1), ('APR WOMEN BBC', 0, 0, 2, 3),
 ]
-CLUB_AR = {'Al Ahly Sporting Club': 'الأهلي المصري (Al Ahly SC)',
-           'Ferroviario Maputo': 'فيروفياريو دي مابوتو (Ferroviário de Maputo)',
-           'Clube Desportivo 1\u00b0 de Agosto': 'بريميرو دي أجوستو (Primeiro de Agosto)',
+CLUB_AR = {'Al Ahly Sporting Club': 'Al Ahly Sporting Club (الأهلي)',
+           'Ferroviario Maputo': 'Ferroviario Maputo (فيروفياريو مابوتو)',
+           'Clube Desportivo 1\u00b0 de Agosto': 'Clube Desportivo 1° de Agosto (بريميرو دي أجوستو)',
            'Sporting': 'سبورتنج الإسكندرية (Sporting Alexandria)',
-           'Inter Clube': 'إنتر كلوب (Interclube)', 'APR WOMEN BBC': 'نادي الجيش الوطني الرواندي (APR)',
+           'Inter Clube': 'إنتر كلوب (Interclube)', 'APR WOMEN BBC': 'APR WOMEN BBC (الجيش الرواندي)',
            'Grupo Desportivo': 'ديسبورتيفو دي مابوتو (Grupo Desportivo)',
            'Desportivo de Maputo': 'ديسبورتيفو دي مابوتو (Grupo Desportivo)',
            'First Bank Basketball Club': 'فيرست بانك (First Bank)',
            'Abidjan Basket Club': 'أبيدجان باسكت كلوب (Abidjan Basket Club)',
            'Costa do Sol': 'كوستا دو سول (Costa do Sol)',
-           'KPA': 'هيئة الموانئ الكينية (KPA)',
+           'KPA': 'KPA Women´s Basketball Team (هيئة الموانئ الكينية)',
            'Academica de Maputo': 'أكاديميكا دي مابوتو (Académica de Maputo)',
            'Liga Muçulmana': 'ليغا مسلمانا (Liga Muçulmana)',
            'Djoliba AC': 'جوليبا (Djoliba AC)'}
-CLUB_EN = {'Al Ahly Sporting Club':'Al Ahly SC','Ferroviario Maputo':'Ferroviário de Maputo',
-           'Clube Desportivo 1\u00b0 de Agosto':'Primeiro de Agosto','APR WOMEN BBC':'APR',
+CLUB_EN = {'Al Ahly Sporting Club':'Al Ahly Sporting Club','Ferroviario Maputo':'Ferroviario Maputo',
+           'Clube Desportivo 1\u00b0 de Agosto':'Clube Desportivo 1° de Agosto','APR WOMEN BBC':'APR',
            'Abidjan Basket Club':'Abidjan Basket Club','Desportivo de Maputo':'Desportivo de Maputo',
            'Grupo Desportivo':'Desportivo de Maputo','First Bank Basketball Club':'First Bank',
            'Costa do Sol':'Costa do Sol','KPA':'KPA','Inter Clube':'Interclube','Sporting':'Sporting Alexandria',
            'Academica de Maputo':'Académica de Maputo','Liga Muçulmana':'Liga Muçulmana','Djoliba AC':'Djoliba AC'}
-CLUB_HREF_AR = {'الأهلي المصري (Al Ahly SC)':'wbla-team-615.html',
-  'فيروفياريو دي مابوتو (Ferroviário de Maputo)':'wbla-team-619.html',
-  'بريميرو دي أجوستو (Primeiro de Agosto)':'wbla-team-624.html',
-  'هيئة الموانئ الكينية (KPA)':'wbla-team-621.html',
+CLUB_HREF_AR = {'Al Ahly Sporting Club (الأهلي)':'wbla-team-615.html',
+  'Ferroviario Maputo (فيروفياريو مابوتو)':'wbla-team-619.html',
+  'Clube Desportivo 1° de Agosto (بريميرو دي أجوستو)':'wbla-team-624.html',
+  'KPA Women´s Basketball Team (هيئة الموانئ الكينية)':'wbla-team-621.html',
   'سبورتنج الإسكندرية (Sporting Alexandria)':'club-c33.html'}
-CLUB_HREF_EN = {'Al Ahly SC':'wbla-team-615.html','Ferroviário de Maputo':'wbla-team-619.html',
-  'Primeiro de Agosto':'wbla-team-624.html','KPA':'wbla-team-621.html','Sporting Alexandria':'club-alex-sporting.html'}
+CLUB_HREF_EN = {'Al Ahly Sporting Club':'wbla-team-615.html','Ferroviario Maputo':'wbla-team-619.html',
+  'Clube Desportivo 1° de Agosto':'wbla-team-624.html','KPA':'wbla-team-621.html','Sporting Alexandria':'club-alex-sporting.html'}
 def club_cell_en(c):
     if not c: return ''
     lab = CLUB_EN.get(c, c)
@@ -308,7 +308,7 @@ hb.append('<ul>'
  '<li>فيبا بتقول إن جائحة كورونا وقّفت البطولة في 2020 و2021، ونسخة 2022 في مابوتو كانت أول نسخة بعد الجائحة.</li>'
  '<li>نسخة 2022 كانت النسخة 26، وكسبها سبورتنج الإسكندرية لأول مرة، وجاء بعده كوستا دو سول وفييروفياريو.</li>'
  '<li>من 2023 الاسم اتغيّر لـ«Women\'s Basketball League Africa (WBLA)»، واستضافت الإسكندرية النسخة، وكسبها سبورتنج للمرة التانية.</li>'
- '<li>نسخة 2024 في داكار بسنغال شارك فيها 12 فريق من 8 دول، وكسب فيروفياريو دي مابوتو (Ferroviário de Maputo) النهائي على الأهلي المصري (Al Ahly SC) 81-72.</li>'
+ '<li>نسخة 2024 في داكار بسنغال شارك فيها 12 فريق من 8 دول، وكسب Ferroviario Maputo (فيروفياريو مابوتو) النهائي على Al Ahly Sporting Club (الأهلي) 81-72.</li>'
  '<li>نسخة 2025 في القاهرة كسبها الأهلي.</li>'
  '</ul>')
 hb.append('<p style="font-size:13px;color:#555">المصادر: <a class="wb-a" href="%s">سجل نسخ البطولة على فيبا</a> · <a class="wb-a" href="%s">جدول الميداليات</a> · <a class="wb-a" href="%s">أرقام نسخ 2022-2024</a>.</p>'%(HIST_URL,MEDAL_URL,RECORDS_URL))
@@ -337,8 +337,8 @@ b.append('<p style="font-size:13px;color:#555">المصدر: صفحات فيبا
 BODY_AR=''.join(b)
 
 e=['<div dir="ltr" style="text-align:left">',CSS_EN,HUB_CARD_CSS_EN]
-e.append('<div class="wb-h"><h1>WBLA 2026</h1><div class="sub2">FIBA Women\'s Basketball League Africa 2026</div><div class="sub">Cairo, Egypt · 11-20 December 2026 · Al Ahly SC host and 2025 champion · 12 teams</div></div>')
-e.append('<p>The FIBA Women\'s Basketball League Africa 2026 is played in Cairo from 11 to 20 December 2026 with 12 clubs: two automatically qualified teams (the defending champion and the host) and ten teams from the zone qualifiers. Al Ahly SC of Egypt are the host club and the 2025 champions.</p>')
+e.append('<div class="wb-h"><h1>WBLA 2026</h1><div class="sub2">FIBA Women\'s Basketball League Africa 2026</div><div class="sub">Cairo, Egypt · 11-20 December 2026 · Al Ahly Sporting Club host and 2025 champion · 12 teams</div></div>')
+e.append('<p>The FIBA Women\'s Basketball League Africa 2026 is played in Cairo from 11 to 20 December 2026 with 12 clubs: two automatically qualified teams (the defending champion and the host) and ten teams from the zone qualifiers. Al Ahly Sporting Club of Egypt are the host club and the 2025 champions.</p>')
 e.append('<div class="wb-grid">')
 e.append('<div class="wb-cg"><h2>Standings</h2>')
 for gid,gn,rows in GROUP_TABLES:
@@ -378,10 +378,10 @@ he.append('</tbody></table></div>')
 he.append('<ul>'
  '<li>The competition has carried several names: African Cup for Women\'s Champion Clubs in 2005-2006, then FIBA Africa Cup for Women\'s Clubs and FIBA Africa Champions Cup for Women, later FIBA Africa Champions Cup Women, up to today\'s Women\'s Basketball League Africa (WBLA). The name in each row above is the one FIBA uses on that season\'s page.</li>'
  '<li>FIBA states that the COVID-19 pandemic stalled the event in 2020 and 2021, and that the 2022 edition in Maputo was the first one after the pandemic.</li>'
- '<li>The 2022 edition was the 26th, and Sporting Alexandria won their first title, with Costa do Sol and Ferroviário de Maputo second and third.</li>'
+ '<li>The 2022 edition was the 26th, and Sporting Alexandria won their first title, with Costa do Sol and Ferroviario Maputo second and third.</li>'
  '<li>From 2023 the competition was rebranded as the Women\'s Basketball League Africa (WBLA); Alexandria hosted that edition and Sporting won it again.</li>'
- '<li>The 2024 edition in Dakar, Senegal, had 12 teams from 8 countries, and Ferroviário de Maputo beat Al Ahly SC 81-72 in the final.</li>'
- '<li>The 2025 edition in Cairo was won by Al Ahly SC.</li>'
+ '<li>The 2024 edition in Dakar, Senegal, had 12 teams from 8 countries, and Ferroviario Maputo beat Al Ahly Sporting Club 81-72 in the final.</li>'
+ '<li>The 2025 edition in Cairo was won by Al Ahly Sporting Club.</li>'
  '</ul>')
 he.append('<p style="font-size:13px;color:#555">Sources: <a class="wb-a" href="%s">FIBA editions record</a> · <a class="wb-a" href="%s">medal count</a> · <a class="wb-a" href="%s">records of the 2022-2024 editions</a>.</p>'%(HIST_URL,MEDAL_URL,RECORDS_URL))
 e.append('<p><a class="wb-a" href="wbla-history.html">Tournament history and the most decorated clubs</a></p>')
@@ -453,7 +453,7 @@ def _ld(*objs):
     return ''.join('<script type="application/ld+json">%s</script>'%_json.dumps(o,ensure_ascii=False) for o in objs)
 LD_AR=_ld(_event_ar,_list_ar); LD_EN=_ld(_event_en,_list_en)
 DESC_AR='بطولة إفريقيا للأندية لكرة السلة سيدات 2026 بالقاهرة ١١-٢٠ ديسمبر: الأهلي حامل اللقب والمستضيف مع فيروفياريو مابوتو وبريميرو دي أجوستو و١١ نادياً آخر.'
-DESC_EN="WBLA 2026 in Cairo, 11-20 December: Al Ahly defend the title at home against Ferroviário de Maputo, 1º de Agosto and 10 more clubs."
+DESC_EN="WBLA 2026 in Cairo, 11-20 December: Al Ahly defend the title at home against Ferroviario Maputo, 1º de Agosto and 10 more clubs."
 print('ar',shell(R+'p/z-dk-u20-girls.html',R+'p/wbla-2026.html',BODY_AR,'بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) | Egy Basketball',DESC_AR,'https://egybasketball.com/p/wbla-2026.html','https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/p/wbla-2026.html',LD_AR))
 print('en',shell(R+'en/p/en-c-u20-girls.html',R+'en/p/wbla-2026.html',BODY_EN,"FIBA Women's Basketball League Africa 2026 (WBLA) | Egy Basketball",DESC_EN,'https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/en/p/wbla-2026.html','https://egybasketball.com/p/wbla-2026.html',LD_EN))
 # ---- history page (moved out of the tournament page) ----

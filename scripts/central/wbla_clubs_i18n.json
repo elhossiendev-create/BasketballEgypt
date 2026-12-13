@@ -4,9 +4,9 @@
   {
    "team_id": 615,
    "slug": "al-ahly",
-   "ar": "الأهلي المصري (Al Ahly SC)",
+   "ar": "Al Ahly Sporting Club (الأهلي)",
    "ar_full": "الأهلي المصري",
-   "en": "Al Ahly SC",
+   "en": "Al Ahly Sporting Club",
    "code": "AHL",
    "country_ar": "مصر",
    "country_en": "Egypt",
@@ -14,7 +14,7 @@
    "city_en": "Cairo",
    "venue_ar": "صالة الأهلي بالجزيرة",
    "alt_en": [
-    "Al Ahly SC",
+    "Al Ahly Sporting Club",
     "Al Ahly",
     "Ahly SC",
     "Al Ahly Cairo"
@@ -28,7 +28,7 @@
   {
    "team_id": 616,
    "slug": "cnss",
-   "ar": "سي إن إس إس (CNSS)",
+   "ar": "C.N.S.S. (سي إن إس إس)",
    "ar_full": "الصندوق الوطني للضمان الاجتماعي (CNSS)",
    "en": "CNSS",
    "code": "CNSS",
@@ -54,7 +54,7 @@
   {
    "team_id": 617,
    "slug": "fba",
-   "ar": "فريندز باسكت بول أسوسييشن (FBA)",
+   "ar": "FBA - Friend's Basketball Association (إف بي إيه)",
    "ar_full": "رابطة الأصدقاء لكرة السلة (FBA)",
    "en": "Friends Basketball Association (FBA)",
    "code": "FBA",
@@ -78,9 +78,9 @@
   {
    "team_id": 618,
    "slug": "bravehearts",
-   "ar": "بريف هارتس (Bravehearts)",
-   "ar_full": "بريف هارتس (Bravehearts)",
-   "en": "Bravehearts",
+   "ar": "BRAVEHEARTS Basketball Club (بريف هارتس)",
+   "ar_full": "BRAVEHEARTS Basketball Club (بريف هارتس)",
+   "en": "BRAVEHEARTS Basketball Club",
    "code": "BRA",
    "country_ar": "مالاوي",
    "country_en": "Malawi",
@@ -88,10 +88,10 @@
    "city_en": "Lilongwe",
    "venue_ar": "صالة ABC Blue في ليلونجوي",
    "alt_en": [
-    "Bravehearts BC",
+    "BRAVEHEARTS Basketball Club BC",
     "Brave Hearts BC",
-    "Bravehearts Malawi",
-    "Bravehearts Lilongwe"
+    "BRAVEHEARTS Basketball Club Malawi",
+    "BRAVEHEARTS Basketball Club Lilongwe"
    ],
    "alt_ar": [
     "بريف هارتس",
@@ -102,9 +102,9 @@
   {
    "team_id": 619,
    "slug": "ferroviario-maputo",
-   "ar": "فيروفياريو دي مابوتو (Ferroviário de Maputo)",
+   "ar": "Ferroviario Maputo (فيروفياريو مابوتو)",
    "ar_full": "فيروفياريو دي مابوتو",
-   "en": "Ferroviário de Maputo",
+   "en": "Ferroviario Maputo",
    "code": "CFM",
    "country_ar": "موزمبيق",
    "country_en": "Mozambique",
@@ -112,7 +112,7 @@
    "city_en": "Maputo",
    "venue_ar": "بافياو دو ماشاكيني",
    "alt_en": [
-    "Ferroviário de Maputo",
+    "Ferroviario Maputo",
     "Ferroviario de Maputo",
     "CFM",
     "As Locomotivas"
@@ -150,7 +150,7 @@
   {
    "team_id": 621,
    "slug": "kpa",
-   "ar": "هيئة الموانئ الكينية (KPA)",
+   "ar": "KPA Women´s Basketball Team (هيئة الموانئ الكينية)",
    "ar_full": "هيئة موانئ كينيا (KPA)",
    "en": "Kenya Ports Authority (KPA)",
    "code": "KPA",
@@ -198,7 +198,7 @@
   {
    "team_id": 623,
    "slug": "apr",
-   "ar": "نادي الجيش الوطني الرواندي (APR)",
+   "ar": "APR WOMEN BBC (الجيش الرواندي)",
    "ar_full": "فريق APR",
    "en": "APR",
    "code": "APR",
@@ -221,9 +221,9 @@
   {
    "team_id": 624,
    "slug": "primeiro-de-agosto",
-   "ar": "بريميرو دي أجوستو (Primeiro de Agosto)",
+   "ar": "Clube Desportivo 1° de Agosto (بريميرو دي أجوستو)",
    "ar_full": "كلوبي ديبورتيفو أول أغسطس",
-   "en": "Primeiro de Agosto",
+   "en": "Clube Desportivo 1° de Agosto",
    "code": "AGO",
    "country_ar": "أنجولا",
    "country_en": "Angola",
@@ -231,10 +231,10 @@
    "city_en": "Luanda",
    "venue_ar": "بافياو فيكتورينو كونيا",
    "alt_en": [
-    "Primeiro de Agosto",
+    "Clube Desportivo 1° de Agosto",
     "1° de Agosto",
     "1 de Agosto",
-    "Primeiro de Agosto Luanda",
+    "Clube Desportivo 1° de Agosto Luanda",
     "CD 1° de Agosto"
    ],
    "alt_ar": [
@@ -246,8 +246,8 @@
   {
    "team_id": 625,
    "slug": "fap",
-   "ar": "القوات المسلحة والشرطة (FAP)",
-   "ar_full": "فريق القوات المسلحة والشرطة (FAP)",
+   "ar": "F.A.P Women (القوات المسلحة والشرطة)",
+   "ar_full": "فريق F.A.P Women (القوات المسلحة والشرطة)",
    "en": "FAP",
    "code": "FAP",
    "country_ar": "الكاميرون",
@@ -270,9 +270,9 @@
   {
    "team_id": 626,
    "slug": "mfm-queens",
-   "ar": "إم إف إم كوينز (MFM Queens)",
-   "ar_full": "إم إف إم كوينز (MFM Queens)",
-   "en": "MFM Queens",
+   "ar": "MFM Queens Basketball Basketball (إم إف إم كوينز)",
+   "ar_full": "MFM Queens Basketball Basketball (إم إف إم كوينز)",
+   "en": "MFM Queens Basketball",
    "code": "MFM",
    "country_ar": "نيجيريا",
    "country_en": "Nigeria",
@@ -280,9 +280,9 @@
    "city_en": "Lagos",
    "venue_ar": "صالة الاستاد الوطني في سوروليري",
    "alt_en": [
-    "MFM Queens",
+    "MFM Queens Basketball",
     "MFM Basketball Club",
-    "MFM Queens Lagos",
+    "MFM Queens Basketball Lagos",
     "MFM FC Basketball"
    ],
    "alt_ar": [

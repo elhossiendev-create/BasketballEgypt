@@ -6,11 +6,11 @@ cross-checked with sport-ivoire.ci and ec-sport.net. Creates the tournament + on
 import sqlite3
 db=sqlite3.connect('/tmp/central/multi_v3.db'); db.execute('pragma foreign_keys=on')
 GROUPS=[('المجموعة الأولى',[('الأهلي','مصر',None),('الصندوق الوطني الكونغولي CNSS','الكونغو الديمقراطية',None),
-        ('رابطة الأصدقاء لكرة السلة FBA','كوت ديفوار',None),('بريف هارتس Bravehearts','مالاوي',None)]),
+        ('رابطة الأصدقاء لكرة السلة FBA','كوت ديفوار',None),('بريف هارتس BRAVEHEARTS Basketball Club','مالاوي',None)]),
  ('المجموعة الثانية',[('فيروفياريو مابوتو','موزمبيق',None),('فاير بول FireBall','غينيا',None),
         ('هيئة الموانئ الكيني KPA','كينيا',None),('ريج REG','رواندا',None)]),
  ('المجموعة الثالثة',[('APR','رواندا',None),('أول أغسطس','أنجولا',None),
-        ('فاب FAP','الكاميرون',None),('إم إف إم كوينز MFM Queens','نيجيريا',None)])]
+        ('فاب FAP','الكاميرون',None),('إم إف إم كوينز MFM Queens Basketball','نيجيريا',None)])]
 TN='بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA)'
 r=db.execute("select id from regions where name_ar='إفريقيا'").fetchone()
 if r: rid=r[0]
