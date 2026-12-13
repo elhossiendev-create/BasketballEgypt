@@ -2,6 +2,8 @@
 # Nightly build. All generators live in the repo (scripts/, scripts/central/, scripts/learn2/).
 # /tmp is only a scratch working copy: hydrated from the repo at the start of every run.
 STAGE=${1:-all}
+# after a machine restart /tmp may be empty: recreate the working symlinks first
+[ -x /home/sandbox/basketball/relink.sh ] && bash /home/sandbox/basketball/relink.sh >/dev/null 2>&1
 S="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PYTHONPATH="$S:${PYTHONPATH:-}"   # enables scripts/sitecustomize.py (write only if changed)
 export S
