@@ -48,6 +48,15 @@ VIDEOS = {
 }
 
 
+# a visible status line for a match the database has no result for (owner, 13 Dec 2026):
+# an abandoned or postponed game is never shown as a result, and never as a walkover.
+STATUS_NOTE = {
+    4250: 'لم تكتمل المباراة — بانتظار قرار لجنة المسابقات',
+    4236: 'لم تكتمل المباراة بسبب الأمطار',
+    4246: 'المباراة اتأجلت بسبب الأمطار',
+}
+
+
 def norm_name(x):
     x = (x or '').strip()
     if x.endswith(' النادي'):
@@ -138,6 +147,12 @@ def build(db, mid, today):
         own = []
 
     out = []
+
+    # 0b) a status line for a match with no result
+    if mid in STATUS_NOTE:
+        out.append('<p style="margin:10px 0;background:#FFF4E8;border:1px solid #E8590C;'
+                   'border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700">%s</p>'
+                   % E(STATUS_NOTE[mid]))
 
     # 0a) the match video, right under the result
     if mid in VIDEOS:
