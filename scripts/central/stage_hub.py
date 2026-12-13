@@ -30,6 +30,7 @@ for st in stages:
         if seg.endswith('</div>'): seg=seg[:-6]
         seg=re.sub(r'<p><a href="matches.html">كل المباريات</a></p>','',seg)
         segs.append('<h2 id="g%d"><a href="g-%d.html">%s</a></h2>%s'%(g['id'],g['id'],E(g['name_ar']),seg))
+    _fell=False
     if shell is None:
         ra_=c.execute("select a.results_allowed from tournaments t join age_groups a on a.id=t.age_group_id where t.id=?",(st['tid'],)).fetchone()[0]
         cards=[]
@@ -44,6 +45,24 @@ for st in stages:
         gf=sorted(_g.glob(ROOT+'/p/g-*.html'))[0]
         shell=open(gf,encoding='utf8').read(); fbg=int(re.search(r'g-(\d+)',os.path.basename(gf)).group(1))
         segs.append('<h2>المباريات</h2>'+''.join(cards))
+        _fell=True
+    # completeness (owner via Main 2026-12-13): every non-cancelled match of the stage must be listed,
+    # including matches outside any group (finals/knockout, rounds added later) and matches with no date.
+    _inc=[g['id'] for g in groups if os.path.exists(ROOT+'/p/g-%d.html'%g['id'])]
+    if _inc and not _fell:
+        _seen=set()
+        for _g in _inc:
+            _seen|=set(int(x) for x in re.findall(r'm-(\d+)\.html',open(ROOT+'/p/g-%d.html'%_g,encoding='utf8').read()))
+        _ra2=c.execute("select a.results_allowed from tournaments t join age_groups a on a.id=t.age_group_id where t.id=?",(st['tid'],)).fetchone()[0]
+        _miss=[]
+        for m in c.execute("""select m.match_date d,m.match_time tm,m.status st,m.is_walkover wo,m.score_a sa,m.score_b sb,coalesce(ta.name_ar,m.slot_a) na,coalesce(tb.name_ar,m.slot_b) nb,ta.id ia,tb.id ib,v.name_ar vn,v.map_url vmu,m.id mid from matches m left join teams ta on ta.id=m.team_a_id left join teams tb on tb.id=m.team_b_id left join venues v on v.id=m.venue_id where m.stage_id=? and m.status!='cancelled' order by m.match_date is null,m.match_date,m.match_time,m.id""",(sid,)).fetchall():
+            if m['mid'] in _seen: continue
+            if not m['na'] or not m['nb']: continue
+            if not _ra2 and m['st']=='finished': continue
+            _pa=TL.get(ROOT,st['tid'],m['ia']) if m['ia'] else None; _pb=TL.get(ROOT,st['tid'],m['ib']) if m['ib'] else None
+            _mh='m-%d.html'%m['mid'] if os.path.exists(ROOT+'/p/m-%d.html'%m['mid']) else None
+            _miss.append(MC.card(MC.label_for(st['tid'],sid),m['d'],m['tm'],m['na'],_pa,m['nb'],_pb,m['vn'] or None,m['vmu'] or None,m['st']=='postponed',pref='',href=_mh,score=(m['sa'],m['sb'],bool(m['wo'])) if (m['st']=='finished' and _ra2) else None,mid=m['mid'] if _mh else None,tids=(m['ia'],m['ib'])))
+        if _miss: segs.append('<h2>بقية مباريات المرحلة</h2>'+''.join(_miss))
     tname=st['tn'] if (st['rn'] in st['tn'] or 'الدوريات الوطنية' in st['rn']) else st['tn']+' '+st['rn']
     h1='%s: %s'%(tname,st['sn'])
     title='%s | %s %s'%(st['sn'],tname,st['sea']); desc='المباريات وجدول الترتيب وأخبار %s في %s %s.'%(st['sn'],tname,st['sea'])
