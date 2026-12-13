@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Egy Basketball//First Division Women 2026//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:الصفوة - الدرجة الأولى سيدات 2026/2027
+X-WR-TIMEZONE:Africa/Cairo
+BEGIN:VEVENT
+UID:m-4318@egybasketball.com
+DTSTAMP:20261213T073347Z
+DTSTART;TZID=Africa/Cairo:20261219T180000
+DURATION:PT2H
+SUMMARY:المريخ ضد الصفوة
+DESCRIPTION:الدرجة الأولى سيدات 2026/2027 — المجمو
+ عة 5 — https://egybasketball.com/p/m-4318.html
+URL:https://egybasketball.com/p/m-4318.html
+END:VEVENT
+BEGIN:VEVENT
+UID:m-4350@egybasketball.com
+DTSTAMP:20261213T073347Z
+DTSTART;TZID=Africa/Cairo:20261226T180000
+DURATION:PT2H
+SUMMARY:الصفوة ضد كابسي
+DESCRIPTION:الدرجة الأولى سيدات 2026/2027 — المجمو
+ عة 5 — https://egybasketball.com/p/m-4350.html
+URL:https://egybasketball.com/p/m-4350.html
+END:VEVENT
+END:VCALENDAR

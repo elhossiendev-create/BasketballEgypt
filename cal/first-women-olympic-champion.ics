@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Egy Basketball//First Division Women 2026//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:البطل الأولمبي - الدرجة الأولى سيد
+ ات 2026/2027
+X-WR-TIMEZONE:Africa/Cairo
+BEGIN:VEVENT
+UID:m-4294@egybasketball.com
+DTSTAMP:20261213T073347Z
+DTSTART;TZID=Africa/Cairo:20261219T180000
+DURATION:PT2H
+SUMMARY:زايد يونايتد ضد البطل الأولمبي
+DESCRIPTION:الدرجة الأولى سيدات 2026/2027 — المجمو
+ عة 1 — https://egybasketball.com/p/m-4294.html
+URL:https://egybasketball.com/p/m-4294.html
+END:VEVENT
+BEGIN:VEVENT
+UID:m-4326@egybasketball.com
+DTSTAMP:20261213T073347Z
+DTSTART;TZID=Africa/Cairo:20261226T180000
+DURATION:PT2H
+SUMMARY:البطل الأولمبي ضد جرين هيلز
+DESCRIPTION:الدرجة الأولى سيدات 2026/2027 — المجمو
+ عة 1 — https://egybasketball.com/p/m-4326.html
+URL:https://egybasketball.com/p/m-4326.html
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Egy Basketball//First Division Women 2026//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:رمسيس - الدرجة الأولى سيدات 2026/2027
+X-WR-TIMEZONE:Africa/Cairo
+BEGIN:VEVENT
+UID:m-4316@egybasketball.com
+DTSTAMP:20261213T073347Z
+DTSTART;TZID=Africa/Cairo:20261219T180000
+DURATION:PT2H
+SUMMARY:رمسيس ضد منتخب السويس
+DESCRIPTION:الدرجة الأولى سيدات 2026/2027 — المجمو
+ عة 5 — https://egybasketball.com/p/m-4316.html
+URL:https://egybasketball.com/p/m-4316.html
+END:VEVENT
+BEGIN:VEVENT
+UID:m-4346@egybasketball.com
+DTSTAMP:20261213T073347Z
+DTSTART;TZID=Africa/Cairo:20261226T180000
+DURATION:PT2H
+SUMMARY:المستقبل ضد رمسيس
+DESCRIPTION:الدرجة الأولى سيدات 2026/2027 — المجمو
+ عة 5 — https://egybasketball.com/p/m-4346.html
+URL:https://egybasketball.com/p/m-4346.html
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Egy Basketball//First Division Women 2026//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:النصر - الدرجة الأولى سيدات 2026/2027
+X-WR-TIMEZONE:Africa/Cairo
+BEGIN:VEVENT
+UID:m-4298@egybasketball.com
+DTSTAMP:20261213T073347Z
+DTSTART;TZID=Africa/Cairo:20261219T180000
+DURATION:PT2H
+SUMMARY:النصر ضد مركز شباب التجمع الأول
+DESCRIPTION:الدرجة الأولى سيدات 2026/2027 — المجمو
+ عة 2 — https://egybasketball.com/p/m-4298.html
+URL:https://egybasketball.com/p/m-4298.html
+END:VEVENT
+BEGIN:VEVENT
+UID:m-4334@egybasketball.com
+DTSTAMP:20261213T073347Z
+DTSTART;TZID=Africa/Cairo:20261226T180000
+DURATION:PT2H
+SUMMARY:التجمع هايتس ضد النصر
+DESCRIPTION:الدرجة الأولى سيدات 2026/2027 — المجمو
+ عة 2 — https://egybasketball.com/p/m-4334.html
+URL:https://egybasketball.com/p/m-4334.html
+END:VEVENT
+END:VCALENDAR
