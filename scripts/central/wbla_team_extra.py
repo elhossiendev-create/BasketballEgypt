@@ -57,7 +57,7 @@ EXTRA = {
           "Nasser Saly coaches the team at the Pavilhão do Maxaquene.",
   src=['https://www.rm.co.mz/ferroviario-de-maputo-e-tetra-campeao-nacional-de-basquetebol-senior-feminino/',
        'https://www.jornaldesafio.co.mz/index.php/2026/09/16/ferroviario-campeao-pela-quarta-vez-consecutiva/']),
-620: dict(local='FireBall Athletic', local_ar='فاير بول أتلتيك (FireBall)', basket='كرة السلة', basket_local='basket-ball',
+620: dict(local='Fireball', local_ar='Fireball (فاير بول)', basket='كرة السلة', basket_local='basket-ball',
   league_ar='الدوري الغيني لكرة السلة', league_en='Guinea national championship',
   desc_ar='فاير بول أتلتيك فريق من كوناكري في غينيا، وأول فريق غيني يشارك في هذه البطولة في تاريخ كرة السلة النسائية بالبلد. '
           'توّج بلقب الدوري الغيني ٢٠٢٦ بفوزه على MBC في النهائي في سبتمبر ٢٠٢٦. '
@@ -77,7 +77,7 @@ EXTRA = {
           "They were WBLA finalists in 2023, finished sixth in 2025 and qualified on a wildcard. "
           "Samuel Owili coaches the side at the KPA Makande Gymnasium.",
   src=['https://nation.africa/kenya/sports/basketball/how-kpa-swept-to-a-21st-league-title-unbeaten--11214940']),
-622: dict(local='REG Women BBC (Rwanda Energy Group)', local_ar='آر إي جي (REG)', basket='كرة السلة', basket_local='basketball',
+622: dict(local='REG Women BBC', local_ar='REG Women BBC (رواندا للطاقة)', basket='كرة السلة', basket_local='basketball',
   league_ar='الدوري الرواندي لكرة السلة للسيدات', league_en="Rwanda Women's Basketball League",
   desc_ar='آر إي جي فريق من كيجالي في رواندا، تأسس سنة ٢٠٢١ ومدعوم من مجموعة الطاقة الرواندية، وله أربعة ألقاب محلية. '
           'أحرز لقب الدوري الرواندي للسيدات للمرة الثالثة على التوالي في أغسطس ٢٠٢٦. '

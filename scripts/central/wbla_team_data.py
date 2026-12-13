@@ -31,7 +31,7 @@ DATA={
  arena='Pavilhao do Maxaquene (3500)',coach_ar='ناصر سالي',coach_en='Nasser Saly',
  history_ar='٣ ألقاب و٤ نهائيات، خسر نهائي ٢٠٢٥ أمام الأهلي',history_en='Three titles and four finals, lost the 2025 final to Al Ahly',
  players_ar=[],players_en=[],note_ar='',note_en=''),
-620:dict(en='FireBall',ar='فايربول',city_ar='كوناكري',city_en='Conakry',country_ar='غينيا',country_en='Guinea',
+620:dict(en='Fireball',ar='فاير بول',city_ar='كوناكري',city_en='Conakry',country_ar='غينيا',country_en='Guinea',
  founded='',owner_ar='',owner_en='',arena='',
  coach_ar='مامادي كوناتي',coach_en='Mamadi Conate',
  history_ar='أول مشاركة في تاريخ كرة السلة الغينية للسيدات',history_en="First appearance in the history of Guinea women's basketball",
@@ -73,7 +73,7 @@ DATA={
 }
 
 # --- owner naming rules (2026-12-09): Arabic + official English in brackets; English full name on team pages ---
-OWNER_NAMES_2026_12_09={615: ('الأهلي المصري (Al Ahly SC)', 'Al Ahly SC'), 616: ('سي إن إس إس (CNSS)', 'CNSS'), 617: ('فريندز باسكت بول أسوسييشن (FBA)', 'Friends Basketball Association (FBA)'), 618: ('بريف هارتس (Bravehearts)', 'Bravehearts'), 619: ('فيروفياريو دي مابوتو (Ferroviário de Maputo)', 'Ferroviário de Maputo'), 620: ('فاير بول أتلتيك (FireBall Athletic)', 'FireBall Athletic'), 621: ('هيئة الموانئ الكينية (KPA)', 'Kenya Ports Authority (KPA)'), 622: ('مجموعة رواندا للطاقة (REG)', 'Rwanda Energy Group (REG)'), 623: ('نادي الجيش الوطني الرواندي (APR)', 'APR'), 624: ('بريميرو دي أجوستو (Primeiro de Agosto)', 'Primeiro de Agosto'), 625: ('القوات المسلحة والشرطة (FAP)', 'FAP'), 626: ('إم إف إم كوينز (MFM Queens)', 'MFM Queens')}
+OWNER_NAMES_2026_12_09={615: ('الأهلي المصري (Al Ahly SC)', 'Al Ahly SC'), 616: ('سي إن إس إس (CNSS)', 'CNSS'), 617: ('فريندز باسكت بول أسوسييشن (FBA)', 'Friends Basketball Association (FBA)'), 618: ('بريف هارتس (Bravehearts)', 'Bravehearts'), 619: ('فيروفياريو دي مابوتو (Ferroviário de Maputo)', 'Ferroviário de Maputo'), 620: ('Fireball (فاير بول)', 'Fireball'), 621: ('هيئة الموانئ الكينية (KPA)', 'Kenya Ports Authority (KPA)'), 622: ('REG Women BBC (رواندا للطاقة)', 'REG Women BBC'), 623: ('نادي الجيش الوطني الرواندي (APR)', 'APR'), 624: ('بريميرو دي أجوستو (Primeiro de Agosto)', 'Primeiro de Agosto'), 625: ('القوات المسلحة والشرطة (FAP)', 'FAP'), 626: ('إم إف إم كوينز (MFM Queens)', 'MFM Queens')}
 for _i,(_ar,_en) in OWNER_NAMES_2026_12_09.items():
     if _i in DATA:
         DATA[_i]['ar']=_ar
