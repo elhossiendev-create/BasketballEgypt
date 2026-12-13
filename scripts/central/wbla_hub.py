@@ -100,8 +100,8 @@ def _ahly_rows():
             time_cell = '<span class="t12">مؤجلة</span>'
         else:
             time_cell = '<span class="t12">%s</span>' % _t12(t_)
-        out.append('<tr><td>الأهلي × %s<small>%s</small></td><td>%s</td><td>%s</td></tr>' % (
-            E(lat), E(ar), date_cell, time_cell))
+        opp_html = E(lat) + ((' <span style="font-size:.85em;color:#555">(%s)</span>' % E(ar)) if ar else '')
+        out.append('<tr><td>الأهلي × %s</td><td>%s</td><td>%s</td></tr>' % (opp_html, date_cell, time_cell))
     return ''.join(out)
 
 

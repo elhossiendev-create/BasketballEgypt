@@ -80,8 +80,8 @@ def _rows():
             timec = '<span style="font-weight:800">مؤجلة</span>'
         else:
             timec = '<span style="font-weight:800">%s</span>' % _t12(t_)
-        out.append('<tr><td>الأهلي × %s<small>%s</small></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
-            E(lat), E(ar), datec, timec, VENUE))
+        opp_html = E(lat) + ((' <span style="font-size:.85em;color:#555">(%s)</span>' % E(ar)) if ar else '')
+        out.append('<tr><td>الأهلي × %s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (opp_html, datec, timec, VENUE))
     return ''.join(out)
 
 
