@@ -55,7 +55,7 @@ SHORT_AR = {
     'C.N.S.S. (سي إن إس إس)': 'C.N.S.S. (سي إن إس إس)',
     'FBA - Friend’s Basketball Association (إف بي إيه)': 'فريندز (FBA)',
     'BRAVEHEARTS Basketball Club (بريف هارتس)': 'BRAVEHEARTS Basketball Club (بريف هارتس)',
-    'Ferroviario Maputo (فيروفياريو مابوتو)': 'فيروفياريو (Ferroviário)',
+    'Ferroviario Maputo (فيروفياريو مابوتو)': 'Ferroviario Maputo (فيروفياريو مابوتو)',
     'Fireball (فاير بول)': 'Fireball (فاير بول)',
     'KPA Women´s Basketball Team (هيئة الموانئ الكينية)': 'الموانئ الكينية (KPA)',
     'REG Women BBC (رواندا للطاقة)': 'REG Women BBC (رواندا للطاقة)',

@@ -20,7 +20,7 @@ for gid,gn in GROUPS:
 EN_NAME={'Al Ahly Sporting Club (الأهلي)':'Al Ahly Sporting Club','C.N.S.S. (سي إن إس إس)':'CNSS','FBA - Friend’s Basketball Association (إف بي إيه)':'FBA','BRAVEHEARTS Basketball Club (بريف هارتس)':'BRAVEHEARTS Basketball Club','Ferroviario Maputo (فيروفياريو مابوتو)':'Ferroviario Maputo','فاير بول أتلتيك (Fireball)':'Fireball','KPA Women´s Basketball Team (هيئة الموانئ الكينية)':'KPA','مجموعة رواندا للطاقة (REG)':'REG','APR WOMEN BBC (الجيش الرواندي)':'APR','Clube Desportivo 1° de Agosto (بريميرو دي أجوستو)':'Clube Desportivo 1° de Agosto','F.A.P Women (القوات المسلحة والشرطة)':'FAP','MFM Queens Basketball Basketball (إم إف إم كوينز)':'MFM Queens Basketball'}
 SHORT_AR={'Al Ahly Sporting Club (الأهلي)':'الأهلي (Al Ahly Sporting Club)','C.N.S.S. (سي إن إس إس)':'C.N.S.S. (سي إن إس إس)',
 'FBA - Friend’s Basketball Association (إف بي إيه)':'فريندز (FBA)','BRAVEHEARTS Basketball Club (بريف هارتس)':'BRAVEHEARTS Basketball Club (بريف هارتس)',
-'Ferroviario Maputo (فيروفياريو مابوتو)':'فيروفياريو (Ferroviário)','فاير بول أتلتيك (Fireball)':'فاير بول (FireBall)',
+'Ferroviario Maputo (فيروفياريو مابوتو)':'Ferroviario Maputo (فيروفياريو مابوتو)','Fireball (فاير بول)':'Fireball (فاير بول)',
 'KPA Women´s Basketball Team (هيئة الموانئ الكينية)':'الموانئ الكينية (KPA)','مجموعة رواندا للطاقة (REG)':'رواندا للطاقة (REG)',
 'APR WOMEN BBC (الجيش الرواندي)':'الجيش الرواندي (APR)','Clube Desportivo 1° de Agosto (بريميرو دي أجوستو)':'بريميرو (Primeiro)',
 'F.A.P Women (القوات المسلحة والشرطة)':'القوات المسلحة (FAP)','MFM Queens Basketball Basketball (إم إف إم كوينز)':'إم إف إم كوينز (MFM)'}
