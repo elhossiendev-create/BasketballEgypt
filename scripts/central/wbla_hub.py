@@ -63,11 +63,11 @@ news = c.execute("select slug,title_ar,published_on from news where status='publ
 nl_ = '<ul>%s</ul>' % ''.join('<li><a href="news-%s.html" style="%s">%s</a><br><small>%s</small></li>' % (s, SC, E(t), p) for s, t, p in news)
 
 SCH_CSS = ('<style>.wb-sch{table-layout:fixed;width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}'
-           '.wb-sch th,.wb-sch td{padding:7px 6px;border-bottom:1px solid #eee;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}'
+           '.wb-sch th,.wb-sch td{padding:8px 6px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.5;overflow-wrap:anywhere}'
            '.wb-sch th:nth-child(1),.wb-sch td:nth-child(1){width:46%}'
            '.wb-sch th:nth-child(2),.wb-sch td:nth-child(2){width:30%}'
            '.wb-sch th:nth-child(3),.wb-sch td:nth-child(3){width:24%}'
-           '.wb-sch td small{display:block;font-size:11px;color:#666;margin-top:3px;line-height:1.5}'
+           '.wb-sch td small{display:block;font-size:11px;color:#666;margin-top:4px;line-height:1.5;white-space:normal}'
            '.wb-sch .t12{font-weight:800;color:#1B2A41}'
            '@media(max-width:600px){.wb-sch{font-size:12.5px}.wb-sch th,.wb-sch td{padding:5px 4px}'
            '.wb-sch td small{font-size:10px}}</style>')

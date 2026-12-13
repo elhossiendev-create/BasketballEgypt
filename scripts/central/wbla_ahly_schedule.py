@@ -86,12 +86,12 @@ def _rows():
 
 
 SCHCSS = ('<style>.wb-sch2{table-layout:fixed;width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}'
-          '.wb-sch2 th,.wb-sch2 td{padding:7px 6px;border-bottom:1px solid #eee;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}'
+          '.wb-sch2 th,.wb-sch2 td{padding:8px 6px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.5;overflow-wrap:anywhere}'
           '.wb-sch2 th:nth-child(1),.wb-sch2 td:nth-child(1){width:42%}'
           '.wb-sch2 th:nth-child(2),.wb-sch2 td:nth-child(2){width:26%}'
           '.wb-sch2 th:nth-child(3),.wb-sch2 td:nth-child(3){width:16%}'
           '.wb-sch2 th:nth-child(4),.wb-sch2 td:nth-child(4){width:16%}'
-          '.wb-sch2 td small{display:block;font-size:11px;color:#666;margin-top:3px}'
+          '.wb-sch2 td small{display:block;font-size:11px;color:#666;margin-top:4px;line-height:1.5;white-space:normal}'
           '@media(max-width:600px){.wb-sch2{font-size:12.5px}.wb-sch2 th,.wb-sch2 td{padding:5px 4px}.wb-sch2 td small{font-size:10px}}</style>')
 
 
