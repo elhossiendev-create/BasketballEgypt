@@ -8,7 +8,7 @@ t=t.replace(OLD,NEW).replace('academy-back-to-basket.html','return-to-basket.htm
 DESC='سجّل لو عندك 18 سنة أو أكتر وعايز تلعب كرة سلة تاني، بتختار منطقتك ومواعيدك، ومع زيادة العدد في كل منطقة بنعمل مجموعة واتساب ونتواصل معاك.'
 t=re.sub(r'(content=")أكاديمية كرة سلة خاصة[^"]*',lambda m:m.group(1)+DESC,t)
 t=re.sub(r'("description": ")أكاديمية كرة سلة خاصة[^"]*',lambda m:m.group(1)+DESC,t)
-t=t.replace('<p>أكاديمية خاصة للكبار 18 سنة فأكتر، في القاهرة</p>','<p>للكبار 18 سنة فأكتر، في القاهرة</p>')
+t=t.replace('<p>أكاديمية خاصة للكبار 18 سنة فأكتر، في القاهرة</p>','<p>لجميع الأعمار، في القاهرة</p>')
 i=t.index('<div class="vn">'); j=t.index('<div class="warn">')
 intro='''<div class="vn">
 <p>كنت بتلعب كرة سلة وبعدت؟ أو نفسك تبدأ؟ سجّل بياناتك وارجع الملعب مع ناس زيك.</p>
@@ -16,10 +16,10 @@ intro='''<div class="vn">
 <div>• بتسجّل بياناتك وبتختار منطقتك في القاهرة.</div>
 <div>• لما يتجمّع عدد كفاية في منطقة، بنعمل مجموعة واتساب لأهل المنطقة دي.</div>
 <div>• بنتواصل معاك بالمواعيد المقترحة وحجز الملعب، وبتتأكد معاك في المجموعة.</div>
-<div>• التسجيل للكبار 18 سنة فأكتر، ومن كل المستويات.</div></div>'''
+<div>• التسجيل لجميع الأعمار، ومن كل المستويات.</div></div>'''
 intro=intro.replace('<div class="card"><h3>إزاي بتشتغل</h3>','<div class="card"><h3>إزاي بتشتغل</h3>',1)
 t=t[:i]+intro+'<div class="card"><h3>عايز تدريب خاص؟</h3><div>• لو عايز تدريب مع مدرب، فردي أو لمجموعة، شوف <a href="academy-back-to-basket.html" style="color:#E8590C!important;font-weight:800">العودة للسلة</a>.</div></div>'+t[j:]
-t=t.replace('الأكاديمية للكبار 18 سنة فأكتر بس.','التسجيل للكبار 18 سنة فأكتر بس.')
+t=t.replace('الأكاديمية للكبار 18 سنة فأكتر بس.','التسجيل لجميع الأعمار.')
 # form: fixed type play, no home field, relabel
 t=re.sub(r'<label for="rt">نوع الطلب \*</label><select id="rt".*?</select>','<input type="hidden" id="rt" value="play">',t,flags=re.S)
 t=t.replace('<label for="ad">الأيام والمواعيد المناسبة ليك (اختياري)</label>','<label for="ad">الأيام والمواعيد المناسبة ليك</label>')
