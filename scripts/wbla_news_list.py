@@ -8,7 +8,9 @@ Run: python3 scripts/wbla_news_list.py [ROOT]
 import os, re, sys, html, urllib.parse
 
 R = sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm'
-AR = [('p/news-wbla-2026-draw-groups.html', '8 ديسمبر 2026'),
+AR = [('p/news-wbla-cfm-kpa-2026-12-13.html', '13 ديسمبر 2026'),
+      ('p/news-wbla-2026-day3-2026-12-13.html', '13 ديسمبر 2026'),
+      ('p/news-wbla-2026-draw-groups.html', '8 ديسمبر 2026'),
       ('p/news-wbla-2026-draw-2026-12-09.html', '8 ديسمبر 2026'),
       ('p/news-wbla-2026-ahly-women-signings.html', '5 ديسمبر 2026'),
       ('p/news-wbla-2026-cairo-ahly-host.html', '4 ديسمبر 2026')]
