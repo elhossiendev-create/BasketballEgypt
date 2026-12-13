@@ -62,12 +62,71 @@ opps = [n for g, n, k in GRP if g == ahly_group and 'الأهلي' not in n]
 news = c.execute("select slug,title_ar,published_on from news where status='published' and (keywords like '%WBLA%') order by published_on desc,rowid desc").fetchall()
 nl_ = '<ul>%s</ul>' % ''.join('<li><a href="news-%s.html" style="%s">%s</a><br><small>%s</small></li>' % (s, SC, E(t), p) for s, t, p in news)
 
-sched = ('<table style="width:100%%;border-collapse:collapse;margin:8px 0"><thead><tr>'
-         '<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">المباراة</th>'
-         '<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">التاريخ</th>'
-         '<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">التوقيت</th></tr></thead><tbody>%s</tbody></table>') % ''.join(
-    '<tr><td style="padding:6px;border-bottom:1px solid #eee">الأهلي × %s</td>'
-    '<td style="padding:6px;border-bottom:1px solid #eee">%s</td><td style="padding:6px;border-bottom:1px solid #eee">%s</td></tr>' % (E(n), ahl_date(n), TBD) for n in opps)
+SCH_CSS = ('<style>.wb-sch{table-layout:fixed;width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}'
+           '.wb-sch th,.wb-sch td{padding:7px 6px;border-bottom:1px solid #eee;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}'
+           '.wb-sch th:nth-child(1),.wb-sch td:nth-child(1){width:50%}'
+           '.wb-sch th:nth-child(2),.wb-sch td:nth-child(2){width:27%}'
+           '.wb-sch th:nth-child(3),.wb-sch td:nth-child(3){width:23%}'
+           '.wb-sch td small{display:block;font-size:11px;color:#666;margin-top:3px;line-height:1.5}'
+           '.wb-sch .t12{font-weight:800;color:#1B2A41}'
+           '@media(max-width:600px){.wb-sch{font-size:12.5px}.wb-sch th,.wb-sch td{padding:5px 4px}'
+           '.wb-sch td small{font-size:10px}}</style>')
+
+
+def _ahly_rows():
+    out = []
+    for m in c.execute("""select m.id, m.match_date, m.match_time, m.status, m.score_a, m.score_b,
+                          ta.name_ar a, tb.name_ar b
+                          from matches m join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id
+                          where m.tournament_id=115 and (m.team_a_id=615 or m.team_b_id=615)
+                          order by m.match_date, m.match_time""").fetchall():
+        mid, d_, t_, st_, sa, sb, na, nb = m
+        opp = nb if 'الأهلي' in na else na
+        ahly = na if 'الأهلي' in na else nb
+        lat, ar = _split_name(opp)
+        dd = datetime.date.fromisoformat(d_)
+        wd = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'][dd.weekday()]
+        mon = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'][dd.month - 1]
+        date_cell = '%d %s %d<small>%s</small>' % (dd.day, mon, dd.year, wd)
+        if st_ == 'finished' and sa is not None:
+            if 'الأهلي' in na:
+                as_, os_ = sa, sb
+            else:
+                as_, os_ = sb, sa
+            time_cell = '<span class="t12">انتهت</span><small>الأهلي %d - %d</small>' % (as_, os_)
+        elif st_ == 'cancelled':
+            time_cell = '<span class="t12">أُلغيت</span><small>انسحاب الفريق المنافس</small>'
+        elif st_ == 'postponed':
+            time_cell = '<span class="t12">مؤجلة</span>'
+        else:
+            time_cell = '<span class="t12">%s</span>' % _t12(t_)
+        out.append('<tr><td>الأهلي × %s<small>%s</small></td><td>%s</td><td>%s</td></tr>' % (
+            E(lat), E(ar), date_cell, time_cell))
+    return ''.join(out)
+
+
+def _split_name(n):
+    m = re.match(r'^(.*?)\s*\((.*)\)\s*$', n or '')
+    if m and re.search(r'[A-Za-z]', m.group(1)):
+        return m.group(1).strip(), m.group(2).strip()
+    return (n or ''), ''
+
+
+def _t12(t):
+    try:
+        hh, mm = [int(x) for x in (t or '').split(':')[:2]]
+    except Exception:
+        return 'يُعلن قريبًا'
+    ap = 'م' if hh >= 12 else 'ص'
+    h12 = hh % 12 or 12
+    return '%d:%02d %s' % (h12, mm, ap)
+
+
+sched = (SCH_CSS + '<table class="wb-sch"><thead><tr>'
+         '<th style="text-align:right;border-bottom:2px solid #E8590C">المباراة</th>'
+         '<th style="text-align:right;border-bottom:2px solid #E8590C">التاريخ</th>'
+         '<th style="text-align:right;border-bottom:2px solid #E8590C">التوقيت</th></tr></thead><tbody>'
+         + _ahly_rows() + '</tbody></table>')
 
 imgh = '<img src="../img/%s" width="1200" height="675" alt="بطولة إفريقيا للأندية لكرة السلة سيدات 2026 والأهلي المصري المستضيف">' % IMG
 
@@ -95,10 +154,9 @@ body = ('<p class="cap" style="font-size:.9em;color:#555;margin:4px 0 12px">ال
  '<li>المستضيف وحامل اللقب: الأهلي. كان سبورتنج قد اختير للاستضافة في أبريل ثم اعتذر في سبتمبر لأسباب مادية.</li>'
  '<li>القرعة: أُجريت في أبيدجان وأُعلنت نتائجها في 8 ديسمبر 2026.</li></ul>'
  '<h2>جدول المباريات</h2>' + sched +
- EMPTY('تواريخ مباريات الأهلي التلاتة اتأكدت من مصدرين (فيل جول والموقع الرسمي للأهلي، 8 ديسمبر 2026). التوقيتات الرسمية لسه ما نُشرتش: الاتحاد الدولي لكرة السلة (فيبا) ما أعلنش جدول المباريات، وصفحة البطولة الرسمية عنده ما فيهاش توقيتات. '
-       '«الوطن سبورت» نشرت في 8 ديسمبر 2026 مواعيد متداولة لمباريات الأهلي التلاتة (11 و13 و15 ديسمبر بتوقيتات 7:30 و8 مساءً) — مصدر واحد، غير مؤكدة، ومحطوطة بتفصيلها في صفحة جدول الأهلي. '
-       'أول ما يُنشر الجدول الرسمي نكتب التاريخ والتوقيت والملعب لكل مباراة، من غير تخمين. جدول الأهلي وحده هنا: ' + A(AH, 'جدول مباريات الأهلي في البطولة') + '.') +
- '<h2>النتائج</h2>' + EMPTY('لا توجد نتائج بعد. تبدأ المباريات في 11 ديسمبر، ويُضاف هنا كل نتيجة موثقة أولًا بأول، وكل نتيجة ليها صفحة مباراة على الموقع.') +
+ EMPTY('مواعيد مباريات الأهلي التلاتة اتأكدت من مصدرين (فيل جول والموقع الرسمي للأهلي، 8 ديسمبر 2026)، والتوقيتات جاية من جدول فيبا الرسمي بتوقيت القاهرة. '
+       'مباراة 15 ديسمبر اتلغت بعد انسحاب بريف هارتس. جدول الأهلي بتفاصيله هنا: ' + A(AH, 'جدول مباريات الأهلي في البطولة') + '.') +
+ '<h2>النتائج</h2>' + ('' if c.execute("select count(*) from matches where tournament_id=115 and status='finished'").fetchone()[0] else EMPTY('لا توجد نتائج بعد. تبدأ المباريات في 11 ديسمبر، ويُضاف هنا كل نتيجة موثقة أولًا بأول، وكل نتيجة ليها صفحة مباراة على الموقع.')) +
  '<h2>ترتيب المجموعات</h2>' + gsec +
  EMPTY('ترتيب المجموعات بيبدأ يظهر بعد أول جولة من المباريات.') +
  '<h2>الفرق الـ12 المشاركة في WBLA 2026</h2>' + tt + _official +

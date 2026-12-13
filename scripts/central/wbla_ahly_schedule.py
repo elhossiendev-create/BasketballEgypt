@@ -48,15 +48,59 @@ ahly_group = [g for g, n, k in grp if 'الأهلي' in n]
 ahly_group = ahly_group[0] if ahly_group else ''
 opps = [n for g, n, k in grp if g == ahly_group and 'الأهلي' not in n]
 
-sched = ('<table style="width:100%%;border-collapse:collapse;margin:8px 0">'
-         '<thead><tr><th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">المباراة</th>'
-         '<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">التاريخ</th>'
-         '<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">التوقيت</th>'
-         '<th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">الملعب</th></tr></thead><tbody>%s</tbody></table>') % ''.join(
-    '<tr><td style="padding:6px;border-bottom:1px solid #eee">الأهلي × %s</td>'
-    '<td style="padding:6px;border-bottom:1px solid #eee">%s</td>'
-    '<td style="padding:6px;border-bottom:1px solid #eee">%s</td>'
-    '<td style="padding:6px;border-bottom:1px solid #eee">%s</td></tr>' % (E(n), ahl_date(n), TBD, VENUE) for n in opps)
+def _t12(t):
+    try:
+        hh, mm = [int(x) for x in (t or '').split(':')[:2]]
+    except Exception:
+        return TBD
+    ap = 'م' if hh >= 12 else 'ص'
+    return '%d:%02d %s' % (hh % 12 or 12, mm, ap)
+
+
+def _rows():
+    out = []
+    for m in c.execute("""select m.id,m.match_date,m.match_time,m.status,m.score_a,m.score_b,ta.name_ar a,tb.name_ar b
+                          from matches m join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id
+                          where m.tournament_id=115 and (m.team_a_id=615 or m.team_b_id=615)
+                          order by m.match_date,m.match_time""").fetchall():
+        mid,d_,t_,st_,sa,sb,na,nb = m
+        opp = nb if 'الأهلي' in na else na
+        lat = re.sub(r'\s*\(.*\)\s*$','',opp).strip()
+        ar = (re.search(r'\((.*)\)\s*$', opp).group(1) if re.search(r'\((.*)\)\s*$', opp) else '')
+        dd = datetime.date.fromisoformat(d_)
+        wd = ['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'][dd.weekday()]
+        mon = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][dd.month-1]
+        datec = '%d %s %d<small>%s</small>' % (dd.day, mon, dd.year, wd)
+        if st_=='finished' and sa is not None:
+            a_,o_ = (sa,sb) if 'الأهلي' in na else (sb,sa)
+            timec = '<span style="font-weight:800">انتهت</span><small>الأهلي %d - %d</small>' % (a_,o_)
+        elif st_=='cancelled':
+            timec = '<span style="font-weight:800">أُلغيت</span><small>انسحاب الفريق المنافس</small>'
+        elif st_=='postponed':
+            timec = '<span style="font-weight:800">مؤجلة</span>'
+        else:
+            timec = '<span style="font-weight:800">%s</span>' % _t12(t_)
+        out.append('<tr><td>الأهلي × %s<small>%s</small></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+            E(lat), E(ar), datec, timec, VENUE))
+    return ''.join(out)
+
+
+SCHCSS = ('<style>.wb-sch2{table-layout:fixed;width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}'
+          '.wb-sch2 th,.wb-sch2 td{padding:7px 6px;border-bottom:1px solid #eee;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}'
+          '.wb-sch2 th:nth-child(1),.wb-sch2 td:nth-child(1){width:44%}'
+          '.wb-sch2 th:nth-child(2),.wb-sch2 td:nth-child(2){width:24%}'
+          '.wb-sch2 th:nth-child(3),.wb-sch2 td:nth-child(3){width:16%}'
+          '.wb-sch2 th:nth-child(4),.wb-sch2 td:nth-child(4){width:16%}'
+          '.wb-sch2 td small{display:block;font-size:11px;color:#666;margin-top:3px}'
+          '@media(max-width:600px){.wb-sch2{font-size:12.5px}.wb-sch2 th,.wb-sch2 td{padding:5px 4px}.wb-sch2 td small{font-size:10px}}</style>')
+
+
+sched = (SCHCSS + '<table class="wb-sch2"><thead><tr>'
+         '<th style="text-align:right;border-bottom:2px solid #E8590C">المباراة</th>'
+         '<th style="text-align:right;border-bottom:2px solid #E8590C">التاريخ</th>'
+         '<th style="text-align:right;border-bottom:2px solid #E8590C">التوقيت</th>'
+         '<th style="text-align:right;border-bottom:2px solid #E8590C">الملعب</th></tr></thead><tbody>'
+         + _rows() + '</tbody></table>')
 
 gtb = ('<table style="width:100%%;border-collapse:collapse;margin:8px 0">'
        '<thead><tr><th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">الفريق</th>'
