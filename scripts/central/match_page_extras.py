@@ -41,6 +41,13 @@ WA_SVG = ("<svg viewBox='0 0 24 24' width='18' height='18' fill='currentColor' a
           "8.2 0 0 1 12 3.8c4.5 0 8.2 3.7 8.2 8.2s-3.7 8.2-8.2 8.2Z'/></svg>")
 
 
+# a video approved for one match page: {match_id: (file in video/, caption)}
+VIDEOS = {
+    4873: ('wbla-2026-ahly-fba-2026-12-13.mp4',
+           'ملخص ماتش الأهلي × فريندز باسكت بول (FBA) — بطولة إفريقيا للأندية سيدات'),
+}
+
+
 def norm_name(x):
     x = (x or '').strip()
     if x.endswith(' النادي'):
@@ -131,6 +138,17 @@ def build(db, mid, today):
         own = []
 
     out = []
+
+    # 0a) the match video, right under the result
+    if mid in VIDEOS:
+        vfile, vcap = VIDEOS[mid]
+        if os.path.exists(os.path.join(ROOT, 'video', vfile)):
+            out.append('<div style="margin:12px 0">'
+                       '<video controls preload="metadata" playsinline '
+                       'style="width:100%%;border-radius:12px;background:#000;display:block" '
+                       'src="%s/video/%s"></video>'
+                       '<div style="font-size:13px;color:#555;margin-top:6px">%s</div></div>'
+                       % (SITE, vfile, E(vcap)))
 
     # 0) the two buttons, right under the result
     href = '%s/p/m-%d.html' % (SITE, mid)
