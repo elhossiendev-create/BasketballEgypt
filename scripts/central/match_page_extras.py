@@ -22,6 +22,7 @@ import re
 import sqlite3
 import sys
 from datetime import date
+from urllib.parse import quote
 
 ROOT = '/tmp/gm'
 DB = os.environ.get('DB', '/home/sandbox/basketball/central/multi_v3.db')
@@ -31,6 +32,20 @@ MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يو
 E = lambda s: html.escape(s or '', quote=False)
 HL = 'background:#FFF4E8;font-weight:800'
 START, END = '<!--MPX:start-->', '<!--MPX:end-->'
+SITE = 'https://egybasketball.com'
+# the site's own WhatsApp channel, the one already linked in every page footer (scripts/central/wa_channel.py)
+WA_CHANNEL = 'https://whatsapp.com/channel/0029VbEI2bnEAKWAJflsKr16'
+WA_SVG = ("<svg viewBox='0 0 24 24' width='18' height='18' fill='currentColor' aria-hidden='true'>"
+          "<path d='M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.8L2 22l5.4-1.3c1.3.7 2.9 1.1 4.6 1.1 "
+          "5.5 0 10-4.5 10-10S17.5 2 12 2Zm0 18.2c-1.6 0-3-.4-4.3-1.2l-.3-.2-3.2.8.9-3.1-.2-.3A8.2 "
+          "8.2 0 0 1 12 3.8c4.5 0 8.2 3.7 8.2 8.2s-3.7 8.2-8.2 8.2Z'/></svg>")
+
+
+def norm_name(x):
+    x = (x or '').strip()
+    if x.endswith(' النادي'):
+        x = x[:-len(' النادي')].strip()
+    return x
 
 
 def ar_date(iso):
@@ -109,11 +124,38 @@ def build(db, mid, today):
     s = open(path, encoding='utf-8', errors='ignore').read()
     own = team_links(s)
     slug_by_team = {}
-    if len(own) >= 2:
+    if len(own) >= 2 and norm_name(own[0][1]) == norm_name(m['a']) and norm_name(own[1][1]) == norm_name(m['b']):
         slug_by_team[m['team_a_id']] = own[0][0]
         slug_by_team[m['team_b_id']] = own[1][0]
+    else:
+        own = []
 
     out = []
+
+    # 0) the two buttons, right under the result
+    href = '%s/p/m-%d.html' % (SITE, mid)
+    if m['status'] == 'finished' and m['score_a'] is not None and m['score_b'] is not None:
+        text = '%s %d مقابل %d %s — %s | Egy Basketball %s' % (
+            m['a'], m['score_a'], m['score_b'], m['b'], ar_date(m['match_date']), href)
+        share_label = 'شارك النتيجة على واتساب'
+    elif m['status'] == 'scheduled':
+        text = '%s × %s — %s | Egy Basketball %s' % (m['a'], m['b'], ar_date(m['match_date']), href)
+        share_label = 'شارك الماتش على واتساب'
+    else:
+        text = share_label = None
+    btn = ('display:inline-flex;align-items:center;justify-content:center;gap:8px;'
+           'flex:1 1 45%;min-width:150px;padding:12px 14px;border-radius:999px;'
+           'font-weight:800;font-size:15px;line-height:1;text-decoration:none')
+    follow = ('<a href="%s" target="_blank" rel="noopener" style="%s;background:#25D366;color:#08301a">'
+              '%s<span>تابع نتايج الماتشات على واتساب</span></a>' % (WA_CHANNEL, btn, WA_SVG))
+    share = ''
+    if share_label:
+        share = ('<a href="https://wa.me/?text=%s" target="_blank" rel="noopener" '
+                 'style="%s;background:#fff;border:2px solid #25D366;color:#0b6b3a">%s<span>%s</span></a>'
+                 % (quote(text), btn, WA_SVG, share_label))
+    if follow or share:
+        out.append('<div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">%s%s</div>'
+                   % (follow, share))
 
     # 1) the group table, with the two teams marked
     rows = []

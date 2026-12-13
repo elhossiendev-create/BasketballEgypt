@@ -222,6 +222,9 @@ if $RUN2; then
   # a link must never go through a doubled path segment (p/p/tm-00006.html was a 404 on the day pages)
   python3 $S/central/check_links.py /tmp/gm >&2 || { echo "BUILD FAILED: a page links through a doubled path (p/p/...); run scripts/central/check_links.py to list them" >&2; exit 1; }
 fi
+# match page blocks (owner approved 2026-12-13): WhatsApp buttons, group table, next match,
+# same-day results, and the see-also team line carrying both teams with the card's own links
+$RUN2 && python3 $S/central/match_page_extras.py /tmp/gm --all >&2 || true
 $RUN2 && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/news_guard.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/player_guard.py /tmp/gm >&2 || true
