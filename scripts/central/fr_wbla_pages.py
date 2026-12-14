@@ -203,7 +203,7 @@ def team_page(c):
     fr = BASE + '/fr/p/%s' % slug(tid)
     city = FR_CITY[c['city_en']]
     country = FR_COUNTRY[c['country_en']]
-    at = ('au %s' % city) if city.startswith('Le ') else ('à %s' % city)
+    at = ('au %s' % city[3:]) if city.startswith('Le ') else ('à %s' % city)
     title = "%s — basket-ball féminin %s, %s | WBLA 2026" % (c['en'], at, country)
     desc = ("%s (%s) : club de basket-ball féminin de %s, %s, engagé dans la WBLA 2026 au Caire. "
             "Groupe, calendrier, résultats et effectif.") % (c['en'], c['ar'], city, country)
