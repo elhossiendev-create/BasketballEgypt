@@ -68,8 +68,8 @@ def patch(path, title, desc, kw, lang, url):
     s = s2
     # visible subtitle under the H1 (replaced in place when it already exists)
     sub = ('<p data-sub="zsc" style="margin:6px 0 12px;font-size:15px;font-weight:800;color:#1B2A41;line-height:1.7">%s</p>'
-           % ('الفوز بالسوبر للزمالك وخسارة السوبر للأهلي <bdi>100-76</bdi>' if lang == 'ar'
-              else 'Winning the Super Cup for Zamalek, losing the Super Cup for Al Ahly <bdi>100-76</bdi>'))
+           % ('الفوز بالسوبر للزمالك<br>وخسارة السوبر للأهلي <bdi>100-76</bdi>' if lang == 'ar'
+              else 'Winning the Super Cup for Zamalek<br>Losing the Super Cup for Al Ahly <bdi>100-76</bdi>'))
     if '<p data-sub="zsc"' in s:
         s = re.sub(r'<p data-sub="zsc".*?</p>', lambda m: sub, s, count=1, flags=re.S)
     else:
