@@ -7,10 +7,10 @@ APPLY = '--apply' in sys.argv
 TODAY_AR = '14 ديسمبر 2026'
 BASE = 'https://egybasketball.com/p/'
 
-TARGETS = ['c-premier-men', 'c-premier-women', 'c-premier-b-men', 'c-premier-b-women',
-           'c-first-men', 'c-first-women', 's-premier-b-women', 'super-cup',
-           'wbla-2026', 'wbla-2026-results', 'wbla-2026-standings', 'wbla-2026-matches',
-           'wbla-2026-schedule', 'wbla-2026-teams']
+import glob
+TARGETS = sorted({os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, 'p', '*.html'))
+                  if re.match(r'(c-|s-|z-|matches-|standings-|super-cup|3x3|africa-cup|wbla-2026)', os.path.basename(p))
+                  and 'http-equiv="refresh"' not in open(p, encoding='utf8', errors='ignore').read()[:2000]})
 
 def clean(t): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', t)).strip()
 
@@ -61,7 +61,7 @@ for slug in TARGETS:
         changed.append('schema:%d' % len(blocks))
 
     # 3) internal links block
-    if 'روابط سريعة' not in s:
+    if 'روابط سريعة' not in s and not ('standings.html' in s and 'tournaments.html' in s):
         marker = s.find('<!--SHR-->')
         blk = ('<h2>روابط سريعة</h2><p><a href="standings.html">كل الترتيب</a> · '
                '<a href="results.html">كل النتائج</a> · <a href="tournaments.html">كل البطولات</a> · '
