@@ -232,6 +232,8 @@ fi
 # match page blocks (owner approved 2026-12-13): WhatsApp buttons, group table, next match,
 # same-day results, and the see-also team line carrying both teams with the card's own links
 $RUN2 && python3 $S/central/match_page_extras.py /tmp/gm --all >&2 || true
+$RUN2 && python3 $S/central/search_index.py /tmp/gm >&2 || true   # data/search-index.json for the 404 page search
+$RUN2 && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true   # repair any internal link whose target page is missing (rewrite to the real page, else unlink)
 $RUN2 && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/news_guard.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/player_guard.py /tmp/gm >&2 || true
