@@ -41,11 +41,15 @@ def matches_for(tid):
         from matches m left join teams ta on ta.id=m.team_a_id left join teams tb on tb.id=m.team_b_id
         left join venues v on v.id=m.venue_id where m.tournament_id=? order by m.match_date is null,m.match_date,m.match_time,m.id""", (tid,)).fetchall()
 
+sys.path.insert(0, os.path.join(ROOT, 'scripts', 'central'))
+import match_state
+
 def score_cell(m):
     if m['status'] == 'finished' and m['score_a'] is not None:
         return '%s مقابل %s' % (m['score_a'], m['score_b']) + (' (انسحاب)' if m['is_walkover'] else '')
-    if m['status'] == 'postponed': return 'مؤجل'
-    return 'لم تُلعب'
+    lab = match_state.state_label(m['status'], m['match_date'], bool(m['score_a'] is not None),
+                                 today_str=TODAY.isoformat())
+    return lab or ''
 
 def build(tid, slug, name):
     ms = matches_for(tid)
