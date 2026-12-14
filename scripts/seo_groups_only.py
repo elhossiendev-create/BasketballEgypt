@@ -145,7 +145,7 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
     h1='%s × %s'%(na,nb)
     sc=((None,None,False) if nos else (sa,sb,bool(wo))) if fin else None
     cd=card(tourn,d,tm,na,TL.get(ROOT,tid,ia,slug.get(ia)),nb,TL.get(ROOT,tid,ib,slug.get(ib)),vn,vmu or PLACE.get(vid),stt=='postponed',pref='',score=sc,mid=mid,tids=(ia,ib))
-    lines=['<p>%s</p>'%E('موعد ومكان مباراة %s و%s في %s %s: %s، %s.'%(na,nb,tourn,sea,longdate(d),timetxt(tm)))]
+    lines=[] if fin else ['<p>%s</p>'%E('موعد ومكان مباراة %s و%s في %s %s: %s، %s.'%(na,nb,tourn,sea,longdate(d),timetxt(tm)))]
     if fin and not nos and not wo: lines.append('<p>نتيجة المباراة: %s %s - %s %s.%s</p>'%(E(na),sa,sb,E(nb),(' بطل المباراة: <b>%s</b>.'%E(win)) if win else ''))
     elif fin: lines.append('<p>انتهت المباراة%s.</p>'%(' بانسحاب أحد الفريقين' if (wo and not nos) else ''))
     if nos: lines.append('<p><b>ملحوظة: مباريات تأسيس، لا تُحسب نتيجة في هذه المباراة.</b></p>')

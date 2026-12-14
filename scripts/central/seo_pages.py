@@ -147,7 +147,8 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
     h1='%s × %s'%(na,nb)
     sc=((None,None,False) if nos else (sa,sb,bool(wo))) if fin else ((None,None,False) if miss else None)
     cd=card(tourn,d,tm,na,TL.get(ROOT,tid,ia,slug.get(ia)),nb,TL.get(ROOT,tid,ib,slug.get(ib)),vn,vmu or PLACE.get(vid),stt=='postponed',pref='',score=sc,mid=mid,tids=(ia,ib))
-    lines=['<p>%s</p>'%E('موعد ومكان مباراة %s و%s في %s %s: %s%s.'%(na,nb,tourn,sea,longdate(d),('، '+timetxt(tm)) if tm else ''))]
+    # owner via Main 2026-12-14: a finished match page carries the result, not the fixture line
+    lines=[] if fin else ['<p>%s</p>'%E('موعد ومكان مباراة %s و%s في %s %s: %s%s.'%(na,nb,tourn,sea,longdate(d),('، '+timetxt(tm)) if tm else ''))]
     if fin and not nos and not wo: lines.append('<p>نتيجة المباراة: %s %s - %s %s.</p>'%(E(na),sa,sb,E(nb)))
     elif fin: lines.append('<p>انتهت المباراة%s.</p>'%(' بانسحاب أحد الفريقين' if (wo and not nos) else ''))
     elif miss: lines.append('<p><b>انتهت المباراة — النتيجة مش متاحة.</b></p>')
