@@ -75,6 +75,20 @@ WHO = {
  'tamara-ibrahim': ('تمارا إبراهيم', 'f', 'الأهلي سبورتنج'),
  'ehab-amin': ('إيهاب أمين', 'm', None),
  'assem-marei': ('عاصم مرعي', 'm', None),
+ 'youssef-aboushousha': ('يوسف شوشة', 'm', None),
+ 'amr-el-gendy': ('عمرو الجندي', 'm', None),
+ 'patrick-gardner': ('باتريك جاردنر', 'm', None),
+ 'mohab-yasser': ('مهاب ياسر', 'm', None),
+ 'abdel-nader': ('عبد الرحمن نادر', 'm', None),
+ 'anas-mahmoud': ('أنس محمود', 'm', None),
+ 'armand-catafago': ('أرماند كاتافاجو', 'm', None),
+ 'ahmed-yasser-abdelwahab': ('أحمد ياسر عبد الوهاب', 'm', None),
+ 'mostafa-meshaal': ('مصطفى مشعل', 'm', None),
+ 'hala-elshaarawy': ('هالة الشعراوي', 'f', None),
+ 'haytham-kamal': ('هيثم كمال', 'm', None),
+ 'moamen-abouelanin': ('مؤمن أبو العينين', 'm', None),
+ 'omar-oraby': ('عمر عرابي', 'm', None),
+ 'ramy-gunady': ('رامي جنادي', 'm', None),
 }
 
 def by_url(slug):
