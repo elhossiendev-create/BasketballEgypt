@@ -787,6 +787,31 @@
      "pts": 25
     }
    ]
+  },
+  {
+   "match_id": 4875,
+   "date": "2026-12-14",
+   "team_a": 623,
+   "team_b": 625,
+   "score_a": 83,
+   "score_b": 66,
+   "source": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/games/137877-APR-FAP",
+   "read_at": "2026-12-14",
+   "note": "Group C, 14 Dec 2026 17:30 Cairo, Prince Abdallah Al Faisal Sports Hall. Score, status FINISHED and quarters read from the FIBA game page; top scorers not recorded (the leaders widget did not label which column is points).",
+   "quarters": {
+    "a": [
+     25,
+     19,
+     24,
+     15
+    ],
+    "b": [
+     20,
+     15,
+     15,
+     16
+    ]
+   }
   }
  ]
 }
