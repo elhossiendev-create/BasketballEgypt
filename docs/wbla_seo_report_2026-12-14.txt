@@ -1,0 +1,25 @@
+WBLA SEO pass 
+
+Tournament page — title/description changed: 2
+AR club pages — title changed: 12/12
+AR club pages — description changed: 12/12
+EN team pages — title changed: 12/12
+EN team pages — description changed: 12/12
+schema SportsTeam rewritten: 12
+internal-link blocks added: 26
+files touched: 28
+
+Pages whose old title lacked the city or the country (13):
+  AR al-ahly: Al Ahly Sporting Club (الأهلي) — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  AR cnss: C.N.S.S. (سي إن إس إس) — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  AR fba: FBA - Friend&#x27;s Basketball Association (إف بي إيه) — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Ba
+  EN 617: FBA (Friends Basketball Association) — basketball in Abidjan (Treichville), Cote d&#x27;Ivoire | WBLA 2026
+  AR bravehearts: BRAVEHEARTS Basketball Club (بريف هارتس) — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  AR ferroviario-maputo: Ferroviario Maputo (فيروفياريو مابوتو) — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  AR fireball: Fireball (فاير بول) — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  AR kpa: KPA Women´s Basketball Team (هيئة الموانئ الكينية) — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basket
+  AR reg: REG Women BBC (رواندا للطاقة) — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  AR apr: APR WOMEN BBC (الجيش الرواندي) — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  AR primeiro-de-agosto: Clube Desportivo 1° de Agosto (بريميرو دي أجوستو) — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketb
+  AR fap: F.A.P Women (القوات المسلحة والشرطة) — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketball
+  AR mfm-queens: MFM Queens Basketball Basketball (إم إف إم كوينز) — WBLA 2026: الاسم الرسمي والمجموعة والمباريات | Egy Basketb
