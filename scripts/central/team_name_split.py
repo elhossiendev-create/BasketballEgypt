@@ -11,7 +11,12 @@ import glob, io, os, re, sys
 ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 DRY = '--dry' in sys.argv
 CSS = ('<!--TNS--><style>.tnl,.tna{display:block;line-height:1.45}'
-       '@media(min-width:601px){.tnl,.tna{display:inline}.tna{margin-inline-start:4px}}</style><!--/TNS-->')
+       '@media(min-width:601px){.tnl,.tna{display:inline}.tna{margin-inline-start:4px}}'
+       '@media(max-width:600px){.vs{flex-direction:column;align-items:stretch;gap:4px}'
+       '.vs>.tb{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:start}'
+       '.vs>.tb>.tl,.vs>.tb>span:not(.sv){flex:1 1 auto;min-width:0}'
+       '.vs>.vsm{display:none}.vs>.tb>b.sv,.vs>.tb>b{flex:0 0 auto;order:3}}'
+       '</style><!--/TNS-->')
 MIXED = re.compile(r'^(?P<lat>[^()<>]{2,}?)\s*\((?P<ar>[\u0600-\u06FF][^()<>]*)\)\s*$')
 
 
