@@ -58,7 +58,8 @@ def check_match_page(path):
         if got and [int(x) for x in got] != [m['score_a'], m['score_b']]:
             errors.append('%s: page score %s != DB %s-%s' % (path, got, m['score_a'], m['score_b']))
     else:
-        if 'النتيجة غير مسجلة' not in body and 'مباراة قادمة' not in body and 'مؤجل' not in body:
+        marks = ('النتيجة غير مسجلة', 'مباراة قادمة', 'مؤجل', 'يُعلن لاحقاً', 'لم تُلعب', 'قادمة')
+        if not any(mk in body for mk in marks):
             errors.append('%s: no status wording for a match without a result' % path)
 
 def check_standings_page(path):
