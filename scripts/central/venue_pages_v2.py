@@ -76,6 +76,43 @@ def build(pid,ms):
     if r0['map_url']: ld["hasMap"]=r0['map_url']
     b+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>'
     return b,topname,topn,len(ms)
+
+
+def build_en(pid, ms):
+    r0=ms[0]; vn=r0['vname']
+    teams={}
+    for m in ms:
+        for t in (m['a'],m['b']): teams[t]=teams.get(t,0)+1
+    top=sorted(teams.items(),key=lambda x:(-x[1],x[0]))[:1]
+    topname,topn=top[0] if top else ('',0)
+    tours={}
+    for m in ms: tours[m['tour']]=tours.get(m['tour'],0)+1
+    dated=[m for m in ms if m['d']]; undated=len(ms)-len(dated)
+    first=dated[0] if dated else ms[0]; last=dated[-1] if dated else ms[-1]
+    loc=[]
+    if r0['area']: loc.append(r0['area'])
+    if r0['gov']: loc.append(r0['gov']+' governorate')
+    locs=', '.join(loc) if loc else 'location not recorded in the data'
+    maplink=(' — <a href="%s" target="_blank" rel="noopener">Map</a>'%E(r0['map_url'])) if r0['map_url'] else ''
+    b='<h2>Location and area</h2><p>Venue <b>%s</b>, %s%s.</p>'%(E(vn),locs,maplink)
+    b+='<h2>Numbers from the data</h2><ul>'
+    b+='<li>Matches recorded at this venue: <b>%d</b>.</li>'%len(ms)
+    b+='<li>First recorded match: <b>%s</b> - %s v %s.</li>'%(dmy(first['d']) if first['d'] else 'date not announced',E(first['a']),E(first['b']))
+    b+='<li>Latest recorded match: <b>%s</b> - %s v %s.</li>'%(dmy(last['d']) if last['d'] else 'date not announced',E(last['a']),E(last['b']))
+    b+='<li>Different teams that played here: <b>%d</b>.</li>'%len(teams)
+    if topname: b+='<li>Most frequent club: <b>%s</b> with <b>%d</b> matches.</li>'%(E(topname),topn)
+    if undated: b+='<li>%d matches here have no announced date yet.</li>'%undated
+    b+='</ul>'
+    b+='<h2>Competitions played here</h2>'+table(['Competition','Matches'],''.join('<tr>'+TD%E(k)+TD%n+'</tr>' for k,n in sorted(tours.items(),key=lambda x:-x[1])))
+    b+='<h2>Matches at this venue</h2>'+table(['Date','Teams','Score','Competition'],
+        ''.join('<tr>'+TD%dmy(m['d'])+TD%('<a href="en-m-%d.html">%s v %s</a>'%(m['mid'],E(m['a']),E(m['b'])))+TD%score(m)+TD%E(m['tour'])+'</tr>' for m in ms))
+    b+='<p style="font-size:14px"><a href="../../p/match-venues.html">All venues</a> · <a href="../../p/standings.html">Standings</a> · <a href="../../p/matches.html">All matches</a></p>'
+    ld={"@context":"https://schema.org","@type":"SportsActivityLocation","name":vn,
+        "address":{"@type":"PostalAddress","addressLocality":r0['area'] or r0['gov'] or '',"addressRegion":r0['gov'] or '',"addressCountry":"EG"}}
+    if r0['map_url']: ld["hasMap"]=r0['map_url']
+    b+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>'
+    return b
+
 done=0; hist_used=0
 for pid,ms in sorted(V.items(), key=lambda x:-len(x[1])):
     if ONLY and pid not in ONLY: continue
@@ -90,6 +127,15 @@ for pid,ms in sorted(V.items(), key=lambda x:-len(x[1])):
     if topname in HIST: hist_used+=1
     new=s[:i]+keep+body+'</div>'+s[j:]
     if APPLY: open(f,'w',encoding='utf8').write(new)
+    ef=ROOT+'/en/p/en-v-%d.html'%pid
+    if os.path.exists(ef):
+        es=open(ef,encoding='utf8').read()
+        ei=es.find("<div class='post-body"); ej=es.find("<div class='post-bottom'")
+        ek=es.find('</style>',ei)
+        ekeep=es[ei:ek+8] if (ek>0 and ek<ej) else es[ei:es.find('>',ei)+1]
+        enew=es[:ei]+ekeep+build_en(pid,ms)+'</div>'+es[ej:]
+        enew=re.sub(r'<title>(.*?)</title>','<title>%s: match venue | Egy Basketball</title>'%E(ms[0]['vname']),enew,count=1,flags=re.S)
+        if APPLY: open(ef,'w',encoding='utf8').write(enew)
     done+=1
     if LIMIT and done>=LIMIT: break
 print(('wrote' if APPLY else 'would write'),done,'venue pages; club-history section on',hist_used)
