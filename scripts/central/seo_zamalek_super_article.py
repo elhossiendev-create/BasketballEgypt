@@ -10,7 +10,7 @@ AR = R + '/p/news-zamalek-super-cup-champion-2026-12-14.html'
 EN = R + '/en/p/en-news-zamalek-super-cup-champion-2026-12-14.html'
 AR_URL = SITE + '/p/news-zamalek-super-cup-champion-2026-12-14.html'
 EN_URL = SITE + '/en/p/en-news-zamalek-super-cup-champion-2026-12-14.html'
-OG = SITE + '/img/zamalek-super-cup-champion-2026-12-14-og.jpg'
+OG = SITE + '/img/zamalek-super-cup-trophy-og.jpg'
 IMG = SITE + '/img/zamalek-super-cup-champion-2026-12-14.jpg'
 
 AR_T = 'فوز الزمالك وخسارة الأهلي 100-76: الزمالك بطل كأس السوبر المصري لكرة السلة 2026/2027 | Egy Basketball'

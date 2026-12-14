@@ -11,7 +11,7 @@ SITE = 'https://egybasketball.com'
 AR = SITE + '/p/news-zamalek-super-cup-champion-2026-12-14.html'
 EN = SITE + '/en/p/en-news-zamalek-super-cup-champion-2026-12-14.html'
 FR = SITE + '/fr/p/fr-actualite-zamalek-super-coupe-2026-12-14.html'
-OG = SITE + '/img/zamalek-super-cup-champion-2026-12-14-og.jpg'
+OG = SITE + '/img/zamalek-super-cup-trophy-og.jpg'
 IMG = SITE + '/img/zamalek-super-cup-champion-2026-12-14.jpg'
 
 FR_T = 'Zamalek bat Al Ahly 100-76 et remporte la Super Coupe d’Égypte de basket 2026/2027'
