@@ -198,6 +198,7 @@ $RUN2 && python3 $S/wbla_home_results.py /tmp/gm >&2 || true   # homepage WBLA b
 # official results + player lines live in the repo, so no database state can drop them
 $RUN2 && python3 $S/central/wbla_official.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_boxscores.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/wbla_match_redirects.py /tmp/gm >&2 || true   # one page per match: p/wbla-match-<id>.html redirects to p/m-<id>.html, links and sitemap follow
 $RUN2 && python3 $S/central/wbla_seo_cluster.py /tmp/gm >&2 || true
 # university basketball hub page (documented results only)
 # DISABLED 07/12: builds the university basketball hub page; not approved yet.
