@@ -203,7 +203,8 @@ def team_page(c):
     fr = BASE + '/fr/p/%s' % slug(tid)
     city = FR_CITY[c['city_en']]
     country = FR_COUNTRY[c['country_en']]
-    title = "%s — basket-ball féminin à %s, %s | WBLA 2026" % (c['en'], city, country)
+    at = ('au %s' % city) if city.startswith('Le ') else ('à %s' % city)
+    title = "%s — basket-ball féminin %s, %s | WBLA 2026" % (c['en'], at, country)
     desc = ("%s (%s) : club de basket-ball féminin de %s, %s, engagé dans la WBLA 2026 au Caire. "
             "Groupe, calendrier, résultats et effectif.") % (c['en'], c['ar'], city, country)
     shell = head_from(os.path.join(ROOT, 'en/p/wbla-team-%s.html' % tid),
@@ -213,7 +214,7 @@ def team_page(c):
         if m['ia'] == tid or m['ib'] == tid:
             grp = m['group_id']
             break
-    rows = ['<div class="wb-h"><h1>%s — basket-ball féminin à %s, %s</h1>' % (c['en'], city, country),
+    rows = ['<div class="wb-h"><h1>%s — basket-ball féminin %s, %s</h1>' % (c['en'], at, country),
             '<div class="sub">%s · %s</div></div>' % (c['ar'], c['en']),
             '<table class="wb-t" style="width:100%"><tbody>',
             '<tr><th>Pays</th><td>%s (%s)</td></tr>' % (country, c['country_en']),
