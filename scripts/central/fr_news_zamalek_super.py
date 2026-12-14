@@ -16,8 +16,8 @@ IMG = SITE + '/img/zamalek-super-cup-champion-2026-12-14.jpg'
 
 FR_T = 'Zamalek bat Al Ahly 100-76 et remporte la Super Coupe d’Égypte de basket 2026/2027'
 FR_D = ('Zamalek remporte la Super Coupe d’Égypte de basket 2026/2027 en battant Al Ahly 100-76 le 14 décembre 2026 : '
-        'le score, le détail des quart-temps, les meilleurs marqueurs et les confrontations précédentes.')
-FR_K = ('Zamalek champion Super Coupe, Super Coupe d’Égypte basket, Al Ahly Zamalek, 100-76, résultat Al Ahly Zamalek, '
+        'le score, le détail des quart-temps, les meilleurs marqueurs et les confrontations précédentes. Victoire en Super Coupe pour Zamalek.')
+FR_K = ('Zamalek champion Super Coupe, victoire en Super Coupe, Super Coupe d’Égypte basket, Al Ahly Zamalek, 100-76, résultat Al Ahly Zamalek, '
         'basket égyptien, Ahmed Sami, Pierre Jackson, Egyptian Basketball Super Cup')
 
 BODY = (
@@ -124,7 +124,7 @@ def build_fr():
              % (AR, EN, FR, AR))
     head = head.replace('</head>', metas + langs + '<script type="application/ld+json">%s</script></head>' % ld(), 1)
     h1 = '<h1>%s</h1><p class="sub2" style="margin:4px 0 14px;font-weight:800;color:#1B2A41">%s</p>' % (
-        html.escape(FR_T), 'Victoire en Super Coupe pour Zamalek, défaite en Super Coupe pour Al Ahly <bdi>100-76</bdi>')
+        html.escape(FR_T), 'Victoire en Super Coupe pour Zamalek <bdi>100-76</bdi>')
     page = head + h1 + BODY + tail
     open(R + '/fr/p/fr-actualite-zamalek-super-coupe-2026-12-14.html', 'w', encoding='utf8').write(page)
 
