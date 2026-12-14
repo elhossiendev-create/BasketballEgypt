@@ -11,6 +11,7 @@ Checks
 
 Usage
   prepublish_check.py pages FILE [FILE ...]
+  prepublish_check.py rounds [FILE ...]     (default: every competition page)
   prepublish_check.py video --match ID --cards cards.json
 Exit code 1 = do not publish.
 """
@@ -109,6 +110,36 @@ def check_video(mid, cards_path):
         if m['match_time']:
             errors.append('video: card says time not announced but DB has %s' % m['match_time'])
 
+
+def check_round_standings(paths):
+    """Owner rule 14 Dec 2026: every round section must show its standings table,
+    not only its matches. For each heading that names a combined round (skipping
+    «مباريات …» subsections and «… (8)» match lists), the next table on the page must
+    be a standings table (header carrying both «فريق» and «نقاط»)."""
+    import os, glob
+    if not paths:
+        paths = (glob.glob(os.path.join(ROOT, 'p', 's-*.html')) +
+                 glob.glob(os.path.join(ROOT, 'p', 'c-u*.html')) +
+                 glob.glob(os.path.join(ROOT, 'p', 'z-*.html')))
+    for f in paths:
+        base = os.path.basename(f)
+        if not (base.startswith('s-') or base.startswith('c-u') or base.startswith('z-')):
+            continue
+        s = open(f, encoding='utf8').read()
+        for m in re.finditer(r'<h[23][^>]*>(.*?)</h[23]>', s, re.S):
+            title = re.sub(r'<[^>]+>', '', m.group(1)).strip()
+            if 'مجمعة' not in title or title.startswith('مباريات'):
+                continue
+            if re.search(r'\(\s*\d+\s*\)\s*$', title):
+                continue
+            nxt = re.search(r'<table.*?</table>', s[m.end():], re.S)
+            if not nxt:
+                errors.append('%s: section «%s» has no standings table' % (os.path.relpath(f, ROOT), title[:60]))
+                continue
+            hdr = ' '.join(re.sub(r'<[^>]+>', '', x) for x in re.findall(r'<th[^>]*>(.*?)</th>', nxt.group(0), re.S))
+            if not ('فريق' in hdr and 'نقاط' in hdr):
+                errors.append('%s: section «%s» starts with a matches table, no standings table' % (os.path.relpath(f, ROOT), title[:60]))
+
 def main():
     mode = sys.argv[1]
     if mode == 'pages':
@@ -121,6 +152,9 @@ def main():
                 check_match_page(path)
             if 'standings' in path or re.search(r'/g-\d+\.html$', path):
                 check_standings_page(path)
+    elif mode == 'rounds':
+        files = [x if os.path.isabs(x) else os.path.join(ROOT, x) for x in sys.argv[2:]]
+        check_round_standings(files)
     elif mode == 'video':
         mid = int(sys.argv[sys.argv.index('--match') + 1])
         cards = sys.argv[sys.argv.index('--cards') + 1]
