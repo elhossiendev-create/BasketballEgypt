@@ -216,6 +216,7 @@ $RUN2 && python3 $S/central/super_news_hub.py /tmp/gm >&2 || true
 # DISABLED 2026-12-07: output is behind live (drops venue links + share row, worse og:title) - see docs/build-steps-disabled.md
 $RUN2 && python3 $S/central/verified_results_pages.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/super_home_poll.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/super_card_score.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/ga_add.py >&2 || true
 # social meta must carry each page's own title and description: normalise, then fail the build if anything is left
 if $RUN2; then
