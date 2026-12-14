@@ -27,9 +27,9 @@ out=out.replace('https://egybasketball.com/p/news.html','https://egybasketball.c
 open(R+'/p/'+SLUG,'w',encoding='utf8').write(out)
 print('super hub items',len(keep))
 # sitemap
-sm=open(R+'/sitemap.xml',encoding='utf8').read()
+sm=open(R+'/sitemap-pages.xml',encoding='utf8').read()
 if SLUG not in sm:
-    open(R+'/sitemap.xml','w',encoding='utf8').write(sm.replace('</urlset>','<url><loc>https://egybasketball.com/p/%s</loc></url>\n</urlset>'%SLUG))
+    open(R+'/sitemap-pages.xml','w',encoding='utf8').write(sm.replace('</urlset>','<url><loc>https://egybasketball.com/p/%s</loc></url>\n</urlset>'%SLUG))
 # homepage links
 ix=open(R+'/index.html',encoding='utf8').read(); o=ix
 L='<a class="go" href="p/%s">%s</a>'%(SLUG,TITLE)

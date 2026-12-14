@@ -25,7 +25,7 @@ if not os.path.exists(DATA):
     alt=os.path.join(os.path.dirname(os.path.abspath(__file__)),'verified_results.json')
     if os.path.exists(alt): DATA=alt
 src_news=open(R+'/p/news.html',encoding='utf8').read()
-sm=open(R+'/sitemap.xml',encoding='utf8').read() if os.path.exists(R+'/sitemap.xml') else ''
+sm=open(R+'/sitemap-pages.xml',encoding='utf8').read() if os.path.exists(R+'/sitemap-pages.xml') else ''
 add=''
 def _find(vn):
     return VMAP.get(_n(vn))   # exact only
@@ -61,4 +61,4 @@ for pg in json.load(open(DATA,encoding='utf8')):
     open(live,'w',encoding='utf8').write(out)
     if sm and pg['slug'] not in sm: add+='<url><loc>https://egybasketball.com/p/%s</loc></url>\n'%pg['slug']
     print('verified page',pg['slug'],len(pg['rows']))
-if add and sm: open(R+'/sitemap.xml','w',encoding='utf8').write(sm.replace('</urlset>',add+'</urlset>'))
+if add and sm: open(R+'/sitemap-pages.xml','w',encoding='utf8').write(sm.replace('</urlset>',add+'</urlset>'))
