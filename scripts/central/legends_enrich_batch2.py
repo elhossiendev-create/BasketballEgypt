@@ -19,6 +19,7 @@ def ar_date(s):
 
 def ev_ar(e):
     x = e
+    x = re.sub(r"FIBA Women[\u2019']s Afro[Bb]asket", 'أفروباسكت سيدات', x)
     x = re.sub(r'FIBA U(\d\d) Women.s African Championship', r'بطولة أفريقيا للسيدات تحت \1 سنة', x)
     x = re.sub(r'FIBA U(\d\d) African Women.s Championship', r'بطولة أفريقيا للسيدات تحت \1 سنة', x)
     x = re.sub(r'FIBA U(\d\d) Women.s Basketball World Cup', r'مونديال السيدات تحت \1 سنة', x)
@@ -114,7 +115,8 @@ def build(slug):
     best = max(rows, key=lambda r: float(r['ppg'])) if rows else None
     intro = '%s %s كرة سلة %s. ' % (name, pron, 'مصرية' if g == 'f' else 'مصري')
     if dob: intro += 'من مواليد %s. ' % dob
-    intro += 'سجل FIBA يوثق %d مشاركة مع المنتخب' % len(rec['rows'])
+    nn = len(rec['rows'])
+    intro += 'سجل FIBA يوثق %d %s مع المنتخب' % (nn, 'مشاركات' if 3 <= nn <= 10 else 'مشاركة')
     if best:
         intro += '، أعلاها %s بمعدل %s نقطة في المباراة' % (ev_ar(best['event']), best['ppg'])
     intro += '.'
