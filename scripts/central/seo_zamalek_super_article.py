@@ -66,11 +66,13 @@ def patch(path, title, desc, kw, lang, url):
     if s2 == s:
         s2 = s.replace('</head>', block + '</head>', 1)
     s = s2
-    # visible subtitle under the H1 (idempotent by the data-sub marker)
-    if 'data-sub="zsc"' not in s:
-        sub = ('<p data-sub="zsc" style="margin:6px 0 12px;font-size:16px;font-weight:800;color:#1B2A41">%s</p>'
-               % ('الفوز بالسوبر للزمالك وخسارة السوبر للأهلي — 100-76' if lang == 'ar'
-                  else 'Winning the Super Cup for Zamalek, losing the Super Cup for Al Ahly - 100-76'))
+    # visible subtitle under the H1 (replaced in place when it already exists)
+    sub = ('<p data-sub="zsc" style="margin:6px 0 12px;font-size:15px;font-weight:800;color:#1B2A41;line-height:1.7">%s</p>'
+           % ('الفوز بالسوبر للزمالك وخسارة السوبر للأهلي <bdi>100-76</bdi>' if lang == 'ar'
+              else 'Winning the Super Cup for Zamalek, losing the Super Cup for Al Ahly <bdi>100-76</bdi>'))
+    if '<p data-sub="zsc"' in s:
+        s = re.sub(r'<p data-sub="zsc".*?</p>', lambda m: sub, s, count=1, flags=re.S)
+    else:
         s = re.sub(r"(<h1[^>]*post-title[^>]*>.*?</h1>)", lambda m: m.group(1) + sub, s, count=1, flags=re.S)
     # hreflang pair
     pair = ('<link rel="alternate" hreflang="ar" href="%s"/><link rel="alternate" hreflang="en" href="%s"/>'
