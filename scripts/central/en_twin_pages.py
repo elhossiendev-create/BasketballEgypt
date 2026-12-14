@@ -175,7 +175,7 @@ def build_team(tid):
                  '<td style="border:1px solid #bbb;padding:4px">%s</td>'
                  '<td style="border:1px solid #bbb;padding:4px">%s</td>'
                  '<td style="border:1px solid #bbb;padding:4px;text-align:center"><a href="%s">%s</a></td>'
-                 '<td style="border:1px solid #bbb;padding:4px;text-align:center">%s</td></tr>'
+                 '<td style="border:1px solid #bbb;padding:4px;text-align:center">%s<span class="mx"></span></td></tr>'
                  % (E(en_date(r['match_date'])), E(r['tour']), E(opp), mp, E(sc), res))
     o.append('</tbody></table></div>')
     o.append('<p style="font-size:13px;color:#6b7280">Arabic page: <a href="../../p/t-%s.html">%s</a></p></div>' % (E(slug), E(name)))
@@ -203,15 +203,12 @@ def build_match(mid):
     en_url = SITE + '/en/p/m-%d.html' % mid
     ar_url = SITE + '/p/m-%d.html' % mid
     a, b = r['tan'], r['tbn']
-    if r['score_a'] is not None:
-        head1 = '%s <span dir="ltr">%d–%d</span> %s' % (a, r['score_a'], r['score_b'], b)
-        plain1 = '%s %d–%d %s' % (a, r['score_a'], r['score_b'], b)
-    else:
-        head1 = '%s vs %s' % (a, b)
-        plain1 = head1
+    head1 = '%s × %s' % (a, b)
+    plain1 = head1
     title = '%s — %s | %s | Egy Basketball' % (plain1, r['tour'] or 'Basketball', en_date(r['match_date']))
-    desc = '%s vs %s on %s%s. Score, venue and match details.' % (
-        a, b, en_date(r['match_date']), (', ' + r['tour']) if r['tour'] else '')
+    sc_txt = (' Final score: %s %d - %s %d.' % (a, r['score_a'], b, r['score_b'])) if r['score_a'] is not None else ''
+    desc = '%s vs %s on %s%s.%s Match details, venue and coach.' % (
+        a, b, en_date(r['match_date']), (', ' + r['tour']) if r['tour'] else '', sc_txt)
     crumb = '<a href="en-match-center.html">Match centre</a> &#8592; <span>%s</span>' % E(plain1)
     head, tail = head_for(title, desc, en_url, ar_url, crumb)
     o = ['<div dir="ltr" style="text-align:left"><h1 class="pt">%s</h1>' % head1]
@@ -231,12 +228,22 @@ def build_match(mid):
     if r['score_a'] is not None:
         win = 'a' if r['score_a'] > r['score_b'] else ('b' if r['score_b'] > r['score_a'] else '')
         def side(slug, nm, sc, iswin):
-            p = 't-%s.html' % slug
-            if not os.path.exists(ROOT + '/en/p/' + p): p = '../../p/t-%s.html' % slug
-            mark = ' ✓' if iswin else ''
-            return '<a href="%s">%s</a> <b><span dir="ltr">%d</span></b>%s' % (p, E(nm), sc, mark)
-        o.append('<h2>Score</h2><p style="font-size:18px">%s — %s</p>' % (
-            side(r['tas'], a, r['score_a'], win == 'a'), side(r['tbs'], b, r['score_b'], win == 'b')))
+            mark = ' <span style="color:#0B7A3B;font-weight:900">✓</span>' if iswin else ''
+            if slug:
+                p = 't-%s.html' % slug
+                if not os.path.exists(ROOT + '/en/p/' + p): p = '../../p/t-%s.html' % slug
+                name_cell = '<a href="%s">%s</a>%s' % (p, E(nm), mark)
+            else:
+                name_cell = '%s%s' % (E(nm), mark)
+            return ('<tr><td style="border:1px solid #bbb;padding:6px">%s</td>'
+                    '<td style="border:1px solid #bbb;padding:6px;text-align:center;font-weight:900">%d</td></tr>'
+                    % (name_cell, sc))
+        o.append('<h2>Score</h2><div class="tw"><table dir="ltr" style="width:100%;max-width:520px;'
+                 'border-collapse:collapse;font-size:16px"><thead><tr>'
+                 '<th style="border:1px solid #bbb;padding:6px;background:#FFF3EA">Team</th>'
+                 '<th style="border:1px solid #bbb;padding:6px;background:#FFF3EA">Score</th></tr></thead><tbody>'
+                 + side(r['tas'], a, r['score_a'], win == 'a') + side(r['tbs'], b, r['score_b'], win == 'b')
+                 + '</tbody></table></div>')
         o.append('<p><small>%s</small></p>' % ('Final' if r['status'] == 'finished' else E(r['status'] or '')))
     for tid, nm in ((r['team_a_id'], a), (r['team_b_id'], b)):
         c = coach_of(tid)
