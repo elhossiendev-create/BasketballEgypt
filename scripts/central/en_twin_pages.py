@@ -104,13 +104,21 @@ def ar_pair(ar_path, ar_url, en_url):
         open(ar_path, 'w', encoding='utf8').write(a)
 
 
+COACH_DISPLAY = {}
+_cd = ROOT + '/data/coach-display.json'
+if os.path.exists(_cd):
+    COACH_DISPLAY = {int(k): v for k, v in json.load(open(_cd, encoding='utf8')).items()}
+
+
 def coach_of(team_id):
-    r = db.execute("""select c.name, c.profile_slug, a.role, a.start_date from coach_assignments a
+    r = db.execute("""select c.id, c.name, c.profile_slug, a.role, a.start_date from coach_assignments a
                       join coaches c on c.id=a.coach_id
                       where a.team_id=? and a.is_current=1 and (a.role like 'مدرب%' or a.role='المدير الفني')
                       limit 1""", (team_id,)).fetchone()
     if not r: return None
-    nm = r['name'] if r['name'].startswith('كابتن') else 'كابتن ' + r['name']
+    nm = COACH_DISPLAY.get(r['id']) if 'id' in r.keys() else None
+    if not nm:
+        nm = r['name'] if r['name'].startswith('كابتن') else 'كابتن ' + r['name']
     return {'name': nm, 'slug': r['profile_slug'], 'role': r['role'], 'start': r['start_date']}
 
 
@@ -133,7 +141,7 @@ def build_team(tid):
     if comps: o.append('<li>Competitions: %s</li>' % E(' · '.join(comps)))
     c = coach_of(tid)
     if c:
-        link = ('<a href="../../p/coach-%s.html">%s</a>' % (E(c['slug']), E(c['name']))) if c['slug'] else E(c['name'])
+        link = ('<a href="../../p/%s.html">%s</a>' % (E(c['slug']), E(c['name']))) if c['slug'] else E(c['name'])
         o.append('<li>Head coach: %s%s</li>' % (link, (' (from %s)' % E(c['start'])) if c['start'] else ''))
     o.append('</ul>')
     rows = db.execute("""select m.id, m.match_date, m.score_a, m.score_b, m.status, tr.name_ar tour,
@@ -192,15 +200,17 @@ def build_match(mid):
     ar_url = SITE + '/p/m-%d.html' % mid
     a, b = r['tan'], r['tbn']
     if r['score_a'] is not None:
-        head1 = '%s %d–%d %s' % (a, r['score_a'], r['score_b'], b)
+        head1 = '%s <span dir="ltr">%d–%d</span> %s' % (a, r['score_a'], r['score_b'], b)
+        plain1 = '%s %d–%d %s' % (a, r['score_a'], r['score_b'], b)
     else:
         head1 = '%s vs %s' % (a, b)
-    title = '%s — %s | %s | Egy Basketball' % (head1, r['tour'] or 'Basketball', en_date(r['match_date']))
+        plain1 = head1
+    title = '%s — %s | %s | Egy Basketball' % (plain1, r['tour'] or 'Basketball', en_date(r['match_date']))
     desc = '%s vs %s on %s%s. Score, venue and match details.' % (
         a, b, en_date(r['match_date']), (', ' + r['tour']) if r['tour'] else '')
-    crumb = '<a href="en-match-center.html">Match centre</a> &#8592; <span>%s</span>' % E(head1)
+    crumb = '<a href="en-match-center.html">Match centre</a> &#8592; <span>%s</span>' % E(plain1)
     head, tail = head_for(title, desc, en_url, ar_url, crumb)
-    o = ['<div dir="ltr" style="text-align:left"><h1 class="pt">%s</h1>' % E(head1)]
+    o = ['<div dir="ltr" style="text-align:left"><h1 class="pt">%s</h1>' % head1]
     o.append('<div class="tw"><table dir="ltr" style="width:100%;border-collapse:collapse;font-size:14px"><tbody>')
     o.append('<tr><td style="border:1px solid #bbb;padding:5px;background:#FFF3EA;font-weight:700;width:32%%">Date</td><td style="border:1px solid #bbb;padding:5px">%s</td></tr>' % E(en_date(r['match_date'])))
     if r['match_time']:
@@ -220,16 +230,16 @@ def build_match(mid):
             p = 't-%s.html' % slug
             if not os.path.exists(ROOT + '/en/p/' + p): p = '../../p/t-%s.html' % slug
             mark = ' ✓' if iswin else ''
-            return '<a href="%s">%s</a> <b>%d</b>%s' % (p, E(nm), sc, mark)
+            return '<a href="%s">%s</a> <b><span dir="ltr">%d</span></b>%s' % (p, E(nm), sc, mark)
         o.append('<h2>Score</h2><p style="font-size:18px">%s — %s</p>' % (
             side(r['tas'], a, r['score_a'], win == 'a'), side(r['tbs'], b, r['score_b'], win == 'b')))
         o.append('<p><small>%s</small></p>' % ('Final' if r['status'] == 'finished' else E(r['status'] or '')))
     for tid, nm in ((r['team_a_id'], a), (r['team_b_id'], b)):
         c = coach_of(tid)
         if c:
-            link = ('<a href="../../p/coach-%s.html">%s</a>' % (E(c['slug']), E(c['name']))) if c['slug'] else E(c['name'])
+            link = ('<a href="../../p/%s.html">%s</a>' % (E(c['slug']), E(c['name']))) if c['slug'] else E(c['name'])
             o.append('<p style="font-size:14px;font-weight:700">%s — head coach: %s</p>' % (E(nm), link))
-    o.append('<p style="font-size:13px;color:#6b7280">Arabic page: <a href="../../p/m-%d.html">%s</a></p></div>' % (mid, E(head1)))
+    o.append('<p style="font-size:13px;color:#6b7280">Arabic page: <a href="../../p/m-%d.html">%s</a></p></div>' % (mid, E(plain1)))
     jl = json.dumps({"@context": "https://schema.org", "@type": "SportsEvent", "name": head1,
                      "startDate": r['match_date'], "eventStatus": "https://schema.org/EventScheduled",
                      "location": {"@type": "Place", "name": (db.execute('select name_ar from venues where id=?', (r['venue_id'],)).fetchone() or [''])[0] if r['venue_id'] else ''},
