@@ -29,7 +29,9 @@ db.row_factory = sqlite3.Row
 
 def en_date(ds):
     import datetime
-    d = datetime.date.fromisoformat(ds)
+    if not ds or not isinstance(ds, str) or len(ds) < 10:
+        return ''
+    d = datetime.date.fromisoformat(ds[:10])
     return '%s %d %s %d' % (WD[d.weekday()], d.day, MO[d.month], d.year)
 
 
@@ -126,6 +128,8 @@ def build_team(tid):
     t = db.execute("select t.*, c.name_ar club from teams t join clubs c on c.id=t.club_id where t.id=?", (tid,)).fetchone()
     if not t: raise SystemExit('no team %s' % tid)
     slug = t['slug']
+    if not slug:
+        return (None, 0)
     en_url = SITE + '/en/p/t-%s.html' % slug
     ar_url = SITE + '/p/t-%s.html' % slug
     name = t['name_ar']
@@ -259,4 +263,4 @@ if __name__ == '__main__':
     ids = [int(x) for x in args[1:] if x.isdigit()]
     for i in ids:
         out, n = (build_team(i) if kind == 'team' else build_match(i))
-        print(out, n)
+        print(out or 'skip (no slug) %d' % i, n)
