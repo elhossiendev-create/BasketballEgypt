@@ -15,14 +15,14 @@ IMG = SITE + '/img/zamalek-super-cup-champion-2026-12-14.jpg'
 
 AR_T = 'فوز الزمالك وخسارة الأهلي 100-76: الزمالك بطل كأس السوبر المصري لكرة السلة 2026/2027 | Egy Basketball'
 AR_D = ('فوز الزمالك وخسارة الأهلي 100-76: الزمالك بطل كأس السوبر المصري لكرة السلة لموسم 2026/2027. '
-        'نتيجة مباراة الأهلي والزمالك 100-76 يوم 14 ديسمبر 2026، مع تفصيل الأرباع الأربعة وأفضل المسجلين والمواجهات السابقة.')
-AR_K = ('فوز الزمالك وخسارة الأهلي, الزمالك بطل السوبر, كأس السوبر المصري لكرة السلة, الأهلي والزمالك, 100-76, نتيجة مباراة الأهلي والزمالك 100-76, '
+        'الفوز بالسوبر للزمالك وخسارة السوبر للأهلي، ونتيجة مباراة الأهلي والزمالك 100-76 يوم 14 ديسمبر 2026، مع تفصيل الأرباع وأفضل المسجلين والمواجهات السابقة.')
+AR_K = ('الفوز بالسوبر, خسارة السوبر, فوز الزمالك وخسارة الأهلي, الزمالك بطل السوبر, كأس السوبر المصري لكرة السلة, الأهلي والزمالك, 100-76, نتيجة مباراة الأهلي والزمالك 100-76, '
         'الزمالك 100 الأهلي 76, الزمالك بطل كأس السوبر, أحمد سامي, بيير جاكسون, كرة السلة المصرية, '
         'Egyptian Basketball Super Cup, Zamalek 100 Al Ahly 76')
 EN_T = 'Zamalek beat Al Ahly 100-76: Zamalek win the Egyptian Basketball Super Cup 2026/2027 | Egy Basketball'
 EN_D = ('Zamalek win and Al Ahly lose 100-76: Zamalek are the Egyptian Basketball Super Cup 2026/2027 champions. '
-        'The Al Ahly vs Zamalek result 100-76 on 14 December 2026, with quarter scores, top scorers and previous meetings.')
-EN_K = ('Zamalek win Al Ahly lose, Zamalek Super Cup champions, Egyptian Basketball Super Cup, Al Ahly vs Zamalek, 100-76, '
+        'Winning the Super Cup for Zamalek, losing the Super Cup for Al Ahly, and the Al Ahly vs Zamalek result 100-76 on 14 December 2026, with quarter scores, top scorers and previous meetings.')
+EN_K = ('winning the Super Cup, losing the Super Cup, Zamalek win Al Ahly lose, Zamalek Super Cup champions, Egyptian Basketball Super Cup, Al Ahly vs Zamalek, 100-76, '
         'Al Ahly Zamalek result, Zamalek 100 Al Ahly 76, Egyptian basketball, Ahmed Sami, Pierre Jackson')
 
 
@@ -66,6 +66,12 @@ def patch(path, title, desc, kw, lang, url):
     if s2 == s:
         s2 = s.replace('</head>', block + '</head>', 1)
     s = s2
+    # visible subtitle under the H1 (idempotent by the data-sub marker)
+    if 'data-sub="zsc"' not in s:
+        sub = ('<p data-sub="zsc" style="margin:6px 0 12px;font-size:16px;font-weight:800;color:#1B2A41">%s</p>'
+               % ('الفوز بالسوبر للزمالك وخسارة السوبر للأهلي — 100-76' if lang == 'ar'
+                  else 'Winning the Super Cup for Zamalek, losing the Super Cup for Al Ahly - 100-76'))
+        s = re.sub(r"(<h1[^>]*post-title[^>]*>.*?</h1>)", lambda m: m.group(1) + sub, s, count=1, flags=re.S)
     # hreflang pair
     pair = ('<link rel="alternate" hreflang="ar" href="%s"/><link rel="alternate" hreflang="en" href="%s"/>'
             '<link rel="alternate" hreflang="x-default" href="%s"/>' % (AR_URL, EN_URL, AR_URL))
