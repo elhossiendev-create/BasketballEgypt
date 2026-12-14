@@ -758,9 +758,35 @@
    "team_b": 626,
    "score_a": 58,
    "score_b": 65,
-   "source": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/games",
+   "source": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/games/137878-AGO-MFM",
    "read_at": "2026-12-14",
-   "note": "Group C, 14 Dec 2026, final score read from the FIBA games page (AGO 58 - MFM 65); quarter scores not recorded."
+   "note": "Group C, 14 Dec 2026, Al Ahly Hall (Prince Abdullah Al-Faisal), Cairo. Score, quarters and top scorers from the FIBA game page; the FIBA standings widget was stale and was not used.",
+   "quarters": {
+    "a": [
+     12,
+     16,
+     14,
+     16
+    ],
+    "b": [
+     16,
+     10,
+     21,
+     18
+    ]
+   },
+   "top_scorers": [
+    {
+     "team": 626,
+     "name": "Idubamo Beggi",
+     "pts": 32
+    },
+    {
+     "team": 624,
+     "name": "Denise Pascoal",
+     "pts": 25
+    }
+   ]
   }
  ]
 }
