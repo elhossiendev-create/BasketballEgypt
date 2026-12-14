@@ -87,7 +87,7 @@ for name, slug, en_name, comp_page in COMPS:
     page_ar = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(ar_title, quote=False), head, count=1, flags=re.S)
     page_ar = re.sub(r'<meta name="description" content="[^"]*">',
                      '<meta name="description" content="%s">' % html.escape(ar_desc, quote=True), page_ar, count=1)
-    page_ar = re.sub(r'(<link rel="canonical" href=")[^"]*(")', r'\g<1>%s%s\g<2>' % (BASE, fn_ar), page_ar, count=1)
+    page_ar = re.sub(r'(<link[^>]*rel="canonical"[^>]*href=")[^"]*(")', r'\g<1>%s%s\g<2>' % (BASE, fn_ar), page_ar, count=1)
     page_ar = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*"/>', '', page_ar)
     page_ar = page_ar.replace('</head>',
         '<link rel="alternate" hreflang="ar" href="%s%s"/><link rel="alternate" hreflang="en" href="%s%s"/>'
@@ -102,7 +102,7 @@ for fn_ar, fn_en, ar_title, name, en_name, tables, comp_link, ar_desc in made:
     # arabic page
     head_ar = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(ar_title, quote=False), head, count=1, flags=re.S)
     head_ar = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % html.escape(ar_desc, quote=True), head_ar, count=1)
-    head_ar = re.sub(r'(<link rel="canonical" href=")[^"]*(")', r'\g<1>%s%s\g<2>' % (BASE, fn_ar), head_ar, count=1)
+    head_ar = re.sub(r'(<link[^>]*rel="canonical"[^>]*href=")[^"]*(")', r'\g<1>%s%s\g<2>' % (BASE, fn_ar), head_ar, count=1)
     head_ar = re.sub(r"(<h1 class='post-title entry-title'>).*?(</h1>)",
                      lambda m: m.group(1) + html.escape('ترتيب %s — %s' % (name, SEASON_AR), quote=False) + m.group(2),
                      head_ar, count=1, flags=re.S)
@@ -118,7 +118,7 @@ for fn_ar, fn_en, ar_title, name, en_name, tables, comp_link, ar_desc in made:
     en_head = head_ar
     en_head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(en_title, quote=False), en_head, count=1, flags=re.S)
     en_head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % html.escape(en_desc, quote=True), en_head, count=1)
-    en_head = re.sub(r'(<link rel="canonical" href=")[^"]*(")', r'\g<1>%s%s\g<2>' % (BASE_EN, fn_en), en_head, count=1)
+    en_head = re.sub(r'(<link[^>]*rel="canonical"[^>]*href=")[^"]*(")', r'\g<1>%s%s\g<2>' % (BASE_EN, fn_en), en_head, count=1)
     en_head = re.sub(r"(<h1 class='post-title entry-title'>).*?(</h1>)",
                      lambda m: m.group(1) + html.escape('%s Standings — %s' % (en_name, SEASON_EN), quote=False) + m.group(2),
                      en_head, count=1, flags=re.S)

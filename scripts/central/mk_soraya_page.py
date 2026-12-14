@@ -123,7 +123,7 @@ ar_desc = ('ملف ثريا محمد (Soraya Mohamed) لاعبة كرة السل
 
 head_ar = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(ar_title, quote=False), head, count=1, flags=re.S)
 head_ar = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % html.escape(ar_desc, quote=True), head_ar, count=1)
-head_ar = re.sub(r'(<link rel="canonical" href=")[^"]*(")', r'\g<1>https://egybasketball.com/p/legend-soraya-mohamed.html\g<2>', head_ar, count=1)
+head_ar = re.sub(r'(<link[^>]*rel="canonical"[^>]*href=")[^"]*(")', r'\g<1>https://egybasketball.com/p/legend-soraya-mohamed.html\g<2>', head_ar, count=1)
 head_ar = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*"/>', '', head_ar)
 head_ar = head_ar.replace('</head>', '<link rel="alternate" hreflang="ar" href="https://egybasketball.com/p/legend-soraya-mohamed.html"/>'
                                        '<link rel="alternate" hreflang="en" href="https://egybasketball.com/en/p/en-legend-soraya-mohamed.html"/>'

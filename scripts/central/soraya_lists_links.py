@@ -38,7 +38,7 @@ ar_body = ('<div class="nw"><h2>لاعبات النادي الأهلي لكرة 
            '<p style="font-size:13px;color:#6b7280">المصدر: ملف اللاعبة ومصادره (ويكيبيديا، البلد، في الجول، الموقع الرسمي للأهلي).</p></div>')
 h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(ar_title, quote=False), head, count=1, flags=re.S)
 h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % html.escape(ar_desc, quote=True), h, count=1)
-h = re.sub(r'(<link rel="canonical" href=")[^"]*(")', r'\g<1>https://egybasketball.com/p/ahly-women-players.html\g<2>', h, count=1)
+h = re.sub(r'(<link[^>]*rel="canonical"[^>]*href=")[^"]*(")', r'\g<1>https://egybasketball.com/p/ahly-women-players.html\g<2>', h, count=1)
 h = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*"/>', '', h)
 h = h.replace('</head>', '<link rel="alternate" hreflang="ar" href="https://egybasketball.com/p/ahly-women-players.html"/>'
                          '<link rel="alternate" hreflang="en" href="https://egybasketball.com/en/p/en-ahly-women-players.html"/>'
@@ -59,7 +59,7 @@ en_body = ('<div class="nw"><h2>Al Ahly women basketball players</h2>'
            '<p><a href="../../p/legends.html">Egyptian basketball legends</a> · <a href="en-legend-soraya-mohamed.html">Soraya Mohamed profile</a></p></div>')
 he = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(en_title, quote=False), h, count=1, flags=re.S)
 he = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % html.escape(en_desc, quote=True), he, count=1)
-he = re.sub(r'(<link rel="canonical" href=")[^"]*(")', r'\g<1>https://egybasketball.com/en/p/en-ahly-women-players.html\g<2>', he, count=1)
+he = re.sub(r'(<link[^>]*rel="canonical"[^>]*href=")[^"]*(")', r'\g<1>https://egybasketball.com/en/p/en-ahly-women-players.html\g<2>', he, count=1)
 he = he.replace('dir="rtl"', 'dir="ltr"').replace("lang='ar'", "lang='en'").replace('lang="ar"', 'lang="en"')
 he = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*"/>', '', he)
 he = he.replace('</head>', '<link rel="alternate" hreflang="ar" href="https://egybasketball.com/p/ahly-women-players.html"/>'

@@ -101,7 +101,7 @@ def build(title, desc, body, canonical, lang, alt_ar, alt_en, h1):
     h = head
     h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(title, quote=False), h, count=1, flags=re.S)
     h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % html.escape(desc, quote=True), h, count=1)
-    h = re.sub(r'(<link rel="canonical" href=")[^"]*(")', r'\g<1>' + canonical + r'\g<2>', h, count=1)
+    h = re.sub(r'(<link[^>]*rel="canonical"[^>]*href=")[^"]*(")', r'\g<1>' + canonical + r'\g<2>', h, count=1)
     h = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*"/>', '', h)
     if lang == 'en':
         h = h.replace('dir="rtl"', 'dir="ltr"').replace("lang='ar'", "lang='en'").replace('lang="ar"', 'lang="en"')

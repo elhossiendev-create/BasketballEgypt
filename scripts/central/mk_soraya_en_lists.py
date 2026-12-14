@@ -81,7 +81,7 @@ en_desc = ('Profile of Soraya Mohamed (Threya Mohamed), Egyptian basketball guar
            'born 1995, her titles, national-team record and FIBA averages, every fact with its source.')
 h = re.sub(r'<title>.*?</title>', '<title>%s | Egy Basketball</title>' % html.escape(en_title, quote=False), head, count=1, flags=re.S)
 h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % html.escape(en_desc, quote=True), h, count=1)
-h = re.sub(r'(<link rel="canonical" href=")[^"]*(")', r'\g<1>https://egybasketball.com/en/p/en-legend-soraya-mohamed.html\g<2>', h, count=1)
+h = re.sub(r'(<link[^>]*rel="canonical"[^>]*href=")[^"]*(")', r'\g<1>https://egybasketball.com/en/p/en-legend-soraya-mohamed.html\g<2>', h, count=1)
 h = h.replace('dir="rtl"', 'dir="ltr"').replace("lang='ar'", "lang='en'").replace('lang="ar"', 'lang="en"')
 h = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*"/>', '', h)
 h = h.replace('</head>', '<link rel="alternate" hreflang="ar" href="https://egybasketball.com/p/legend-soraya-mohamed.html"/>'
