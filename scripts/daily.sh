@@ -219,8 +219,6 @@ $RUN2 && python3 $S/ga_add.py >&2 || true
 if $RUN2; then
   python3 $S/central/normalize_seo_og.py /tmp/gm >&2
   python3 $S/central/check_seo_og.py /tmp/gm >&2 || { echo "BUILD FAILED: SEO meta mismatch (og/twitter != page title/description)" >&2; exit 1; }
-  python3 $S/central/normalize_hreflang.py /tmp/gm >&2
-  python3 $S/central/normalize_hreflang.py /tmp/gm --check >&2 || { echo "BUILD FAILED: hreflang mismatch (an alternate points at another page)" >&2; exit 1; }
   python3 $S/central/check_scores.py /tmp/gm >&2 || { echo "BUILD FAILED: a match page score or winner disagrees with the database" >&2; exit 1; }
   # every team's score sits inside its own block: no bidi direction can flip it
   python3 $S/central/blocks_score_cards.py /tmp/gm >&2
@@ -236,6 +234,11 @@ fi
 $RUN2 && python3 $S/central/match_page_extras.py /tmp/gm --all >&2 || true
 $RUN2 && python3 $S/central/search_index.py /tmp/gm >&2 || true   # data/search-index.json for the 404 page search
 $RUN2 && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true   # repair any internal link whose target page is missing (rewrite to the real page, else unlink)
+# hreflang alternates: normalise after every page writer (WBLA cluster, match blocks, link guard), then fail the build if any alternate still points at another page
+if $RUN2; then
+  python3 $S/central/normalize_hreflang.py /tmp/gm >&2
+  python3 $S/central/normalize_hreflang.py /tmp/gm --check >&2 || { echo "BUILD FAILED: hreflang mismatch (an alternate points at another page)" >&2; exit 1; }
+fi
 $RUN2 && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/news_guard.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/player_guard.py /tmp/gm >&2 || true
