@@ -101,6 +101,10 @@ def clean_set(head, attr_name, key, value, template='<meta property="og:type">')
     """Replace every tag for key with one clean tag carrying only the chosen content."""
     kind = 'property' if attr_name == 'property' else 'name'
     tags = find(head, prop=key if kind == 'property' else None, name=key if kind == 'name' else None)
+    if len(tags) == 1:
+        vals = all_contents(tags[0])
+        if len(vals) == 1 and vals[0] == value:
+            return head
     keep_extra = ''
     if tags:
         m = re.search(r'data-seo=["\']1["\']', tags[0])
@@ -133,9 +137,12 @@ def fix_page(path, image=None):
         cands.extend(all_contents(t))
     if cands:
         desc = clip(max(cands, key=lambda v: (len(words(v) & ref), len(v))))
-        for t in descs:
-            head = head.replace(t, '', 1)
-        head = head + '<meta name="description" content="%s">' % esc(desc)
+        keep = (len(descs) == 1 and len(all_contents(descs[0])) == 1
+                and clip(all_contents(descs[0])[0]) == desc)
+        if not keep:
+            for t in descs:
+                head = head.replace(t, '', 1)
+            head = head + '<meta name="description" content="%s">' % esc(desc)
     else:
         desc = clip(first_para(s))
         head = head + '<meta name="description" content="%s">' % esc(desc)
@@ -177,6 +184,11 @@ def all_pages():
 def main():
     args = sys.argv[1:]
     dry = '--dry' in args
+    report = '--report' in args
+    out = None
+    for a in args:
+        if a.startswith('--out='):
+            out = a.split('=', 1)[1]
     apply_all = '--apply' in args
     cross = '--cross' in args
     images = {}
@@ -202,6 +214,21 @@ def main():
     print('pages %d | og:title mismatches %d' % (len(pages), len(flagged)))
     for p, o, t in flagged[:40]:
         print('  %-52s og=%-40s title=%s' % (os.path.relpath(p, ROOT), o[:40], t[:45]))
+    if report:
+        would = []
+        for p in pages:
+            before = open(p, encoding='utf8').read()
+            after, _ = fix_page(p, image=images.get(p))
+            if after != before:
+                would.append(os.path.relpath(p, ROOT))
+        lines = ['# og_fix report %s' % __import__('datetime').datetime.now().isoformat(timespec='seconds'),
+                 'pages scanned: %d' % len(pages),
+                 'pages that would change: %d' % len(would)] + would
+        text = '\n'.join(lines)
+        if out:
+            open(out, 'w', encoding='utf8').write(text + '\n')
+        print('\n'.join(lines[:3]))
+        return 0
     if dry or not (apply_all or files):
         return 0
     targets = files if files else ([f[0] for f in flagged] if cross else [])
