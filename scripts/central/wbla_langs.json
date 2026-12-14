@@ -1,0 +1,38 @@
+{
+ "note": "Owner rule 2026-12-14 (via Main): content follows the country of the teams on the page. Arabic always; English when a team comes from an English-speaking country; French when a team comes from a French-speaking country. Portuguese-speaking countries (Mozambique, Angola) have no page in this set yet, so their matches are Arabic (+ the existing English page).",
+ "countries": {
+  "Egypt": [
+   "ar"
+  ],
+  "DR Congo": [
+   "fr"
+  ],
+  "Côte d'Ivoire": [
+   "fr"
+  ],
+  "Malawi": [
+   "en"
+  ],
+  "Mozambique": [
+   "pt"
+  ],
+  "Guinea": [
+   "fr"
+  ],
+  "Kenya": [
+   "en"
+  ],
+  "Rwanda": [
+   "en"
+  ],
+  "Angola": [
+   "pt"
+  ],
+  "Cameroon": [
+   "fr"
+  ],
+  "Nigeria": [
+   "en"
+  ]
+ }
+}

@@ -21,6 +21,16 @@ BASE = 'https://egybasketball.com'
 CLUBS = json.load(io.open(os.path.join(ROOT, 'scripts/central/wbla_clubs_i18n.json'), encoding='utf8'))['clubs']
 BY_TEAM = {c['team_id']: c for c in CLUBS}
 OFF = {m['match_id']: m for m in json.load(io.open(os.path.join(ROOT, 'scripts/central/wbla_official.json'), encoding='utf8'))['matches']}
+LANGS = json.load(io.open(os.path.join(ROOT, 'scripts/central/wbla_langs.json'), encoding='utf8'))['countries']
+
+
+def langs_for(m):
+    """Owner rule 2026-12-14: the page follows the countries of the two teams. Arabic always."""
+    out = {'ar'}
+    for tid in (m['ia'], m['ib']):
+        c = BY_TEAM.get(tid)
+        out |= set(LANGS.get(c['country_en'], []) if c else [])
+    return out
 FR_MONTH = {12: 'décembre', 1: 'janvier', 2: 'février', 11: 'novembre'}
 FR_DAY = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
 GROUP_FR = {275: 'Groupe A', 276: 'Groupe B', 277: 'Groupe C'}
@@ -178,10 +188,11 @@ def match_page(m):
                    'Terminé' if m['status'] == 'finished' else ('Annulé' if m['status'] == 'cancelled' else 'À venir')))
     rows = standings(m['group_id'])
     if rows:
-        body.append('<h2>Classement du %s</h2><table class="wb-t"><thead><tr><th>#</th><th>Équipe</th><th>J</th><th>G</th><th>P</th><th>Pts</th></tr></thead><tbody>' % grp)
+        body.append('<h2>Classement du %s</h2><table class="wb-t"><thead><tr><th>#</th><th>Équipe</th><th>J</th><th>G</th><th>P</th>'
+                    '<th>Pts pour</th><th>Pts contre</th><th>Diff.</th><th>Pts</th></tr></thead><tbody>' % grp)
         for i, (tid, v) in enumerate(rows, 1):
-            body.append('<tr><td>%d</td><td><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%d</td><td><b>%d</b></td></tr>'
-                        % (i, slug(tid), name(tid), v['j'], v['g'], v['p'], v['pts']))
+            body.append('<tr><td>%d</td><td><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td><td>%+d</td><td><b>%d</b></td></tr>'
+                        % (i, slug(tid), name(tid), v['j'], v['g'], v['p'], v['pf'], v['pc'], v['pf'] - v['pc'], v['pts']))
         body.append('</tbody></table>')
     body.append('<h2>Autres versions de cette page</h2><p><a href="%s" hreflang="ar" lang="ar">الصفحة بالعربية</a> · '
                 '<a href="%s" hreflang="en" lang="en">English version</a> · '
@@ -192,8 +203,18 @@ def match_page(m):
 
 
 ids = []
+skipped = []
 for m in MATCHES:
     if m['score_a'] is None:
         continue
+    if 'fr' not in langs_for(m):
+        # owner rule: no French page when neither team comes from a French-speaking country
+        stale = os.path.join(ROOT, 'fr/p/wbla-match-%d.html' % m['id'])
+        if os.path.exists(stale) and not DRY:
+            os.remove(stale)
+        skipped.append(m['id'])
+        continue
     ids.append(match_page(m))
 print('fr match pages written:', len(ids), ids)
+if skipped:
+    print('  no French page (neither team French-speaking):', skipped)
