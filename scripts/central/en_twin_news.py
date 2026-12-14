@@ -85,6 +85,12 @@ def build_en(d):
                         '<script type="application/ld+json">%s</script></head>' % jl, 1)
     page = head + "<div class='post-body entry-content float-container'>" + en_body(d) + s[j:]
     page = page.replace(SHELL_TITLE, d['en_title'])
+    img = (d.get('image') or {}).get('src')
+    if img:
+        og = SITE + '/' + img.replace('../', '')
+        page = re.sub(r'(<meta[^>]*property=["\']og:image["\'][^>]*content=["\'])[^"\']*', lambda m: m.group(1) + og, page, count=1)
+        page = re.sub(r'(<meta[^>]*name=["\']twitter:image["\'][^>]*content=["\'])[^"\']*', lambda m: m.group(1) + og, page, count=1)
+
     # shell leftovers must not survive anywhere on the page
     for bad in (SHELL_TITLE, 'news-ahly-cairo-u14g-champion', '82-69'):
         if bad in page:
