@@ -1,0 +1,35 @@
+WBLA names SEO pass 
+
+AR club pages updated: 12/12
+EN team pages updated: 12/12
+team hashtag lines added/refreshed: 12
+francophone teams with a French hashtag line: 6
+teams-table pages updated: 0
+Egyptian club pages given an English name: 464
+
+Countries (AR / EN / FR):
+  مصر / Egypt / Égypte
+  الكونغو الديمقراطية / DR Congo / République démocratique du Congo
+  كوت ديفوار / Côte d'Ivoire / Côte d'Ivoire
+  مالاوي / Malawi / Malawi
+  موزمبيق / Mozambique / Mozambique
+  غينيا / Guinea / Guinée
+  كينيا / Kenya / Kenya
+  رواندا / Rwanda / Rwanda
+  رواندا / Rwanda / Rwanda
+  أنجولا / Angola / Angola
+  الكاميرون / Cameroon / Cameroun
+  نيجيريا / Nigeria / Nigéria
+
+Cities (AR / EN / FR):
+  القاهرة / Cairo / Le Caire
+  كينشاسا / Kinshasa / Kinshasa
+  أبيدجان / Abidjan / Abidjan
+  ليلونجوي / Lilongwe / Lilongwe
+  مابوتو / Maputo / Maputo
+  كوناكري / Conakry / Conakry
+  مومباسا / Mombasa / Mombasa
+  كيجالي / Kigali / Kigali
+  لواندا / Luanda / Luanda
+  ياوندي / Yaoundé / Yaoundé
+  لاغوس / Lagos / Lagos
