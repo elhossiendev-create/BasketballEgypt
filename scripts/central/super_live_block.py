@@ -32,7 +32,7 @@ if not done:
 A = sum(qs[ta][:done]); B = sum(qs[tb][:done])
 GREEN = '#0B7A3B'
 QLBL = {1: 'الربع الأول', 2: 'الشوط الأول', 3: 'الربع الثالث', 4: 'المباراة'}
-HEAD = {1: 'نهاية الربع الأول', 2: 'نهاية الشوط الأول', 3: 'نهاية الربع الثالث', 4: 'نهاية المباراة'}
+HEAD = {1: 'نهاية الربع الأول', 2: 'نهاية الشوط الأول', 3: 'نهاية الربع الثالث', 4: 'انتهت المباراة'}
 QT = {1: 'الأول', 2: 'الثاني', 3: 'الثالث', 4: 'الرابع'}
 na, nb = names.get(ta, 'الأهلي'), names.get(tb, 'الزمالك')
 
@@ -48,7 +48,7 @@ for k in range(done):
     a, b = qs[ta][k], qs[tb][k]
     rows.append('<tr><td style="padding:6px;text-align:right">%s</td>%s%s</tr>'
                 % (QT[k + 1], cell(a, a > b), cell(b, b > a)))
-    if k + 1 in (2, 3):
+    if k + 1 in (2, 3, 4):
         sa = sum(qs[ta][:k + 1]); sb = sum(qs[tb][:k + 1])
         rows.append('<tr><td style="padding:6px;text-align:right;font-weight:800">%s</td>'
                     '<td style="padding:6px;text-align:center;font-weight:800">%d</td>'
@@ -67,20 +67,26 @@ else:
     score = '%s %d مقابل %d %s' % (na, A, B, nb)
     gap = 'النتيجة متعادلة'
 
+head = ('انتهت المباراة' if done == 4 else 'مباشر — ' + HEAD[done])
+if done == 4:
+    winner = na if A > B else nb
+    note = '%s بطل كأس السوبر المصري لكرة السلة (رجال) موسم 2026/2027 — النتيجة النهائية.' % winner
+else:
+    note = '%s في %s. متابعة لحظية من صاحب الموقع، 14 ديسمبر 2026 — النتيجة النهائية لسه ما وصلتش.' % (gap, HEAD[done])
+
 block = ('<!--LQ--><div class="liveq" dir="rtl" style="background:#FFF4E8;border:2px solid #E8590C;'
          'border-radius:12px;padding:12px 14px;margin:12px 0">'
          '<p style="margin:0 0 6px;font-weight:900;color:#E8590C"><span style="display:inline-block;'
          'width:9px;height:9px;background:#d32f2f;border-radius:50%%;margin-inline-end:6px;'
-         'vertical-align:middle"></span>مباشر — %s</p>'
+         'vertical-align:middle"></span>%s</p>'
          '<p style="margin:0 0 8px;font-size:18px;font-weight:900;color:#1B2A41">%s</p>'
          '<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:15px;width:100%%">'
          '<thead><tr><th style="text-align:right;padding:6px;border-bottom:2px solid #E8590C">الربع</th>'
          '<th style="text-align:center;padding:6px;border-bottom:2px solid #E8590C">%s</th>'
          '<th style="text-align:center;padding:6px;border-bottom:2px solid #E8590C">%s</th></tr></thead>'
          '<tbody>%s</tbody></table></div>'
-         '<p style="margin:8px 0 0;font-size:13px;color:#555">%s في %s. متابعة لحظية من صاحب الموقع، '
-         '14 ديسمبر 2026 — النتيجة النهائية لسه ما وصلتش.</p></div><!--/LQ-->'
-         % (HEAD[done], score, na, nb, ''.join(rows), gap, HEAD[done]))
+         '<p style="margin:8px 0 0;font-size:13px;color:#555">%s</p></div><!--/LQ-->'
+         % (head, score, na, nb, ''.join(rows), note))
 
 p = R + '/p/m-2907.html'
 s = open(p, encoding='utf8').read()

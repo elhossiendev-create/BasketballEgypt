@@ -31,7 +31,7 @@ for k in range(4):
 if not done:
     sys.exit()
 a = sum(qs[ta][:done]); b = sum(qs[tb][:done])
-AR_LBL = {1: 'نهاية الربع الأول', 2: 'نهاية الشوط الأول', 3: 'نهاية الربع الثالث', 4: 'نهاية المباراة'}
+AR_LBL = {1: 'نهاية الربع الأول', 2: 'نهاية الشوط الأول', 3: 'نهاية الربع الثالث', 4: 'النتيجة النهائية'}
 EN_LBL = {1: 'End of the first quarter', 2: 'Half-time', 3: 'End of the third quarter', 4: 'Full time'}
 GREEN = '#7BE0A6'
 
@@ -47,14 +47,21 @@ def box(lang):
     tick = ' ✓' if lead_b else ''
     tick_a = ' ✓' if lead_a else ''
     lbl = (AR_LBL if lang == 'ar' else EN_LBL)[done]
+    champ = ''
+    if done == 4:
+        wn = tb_name if b > a else ta_name
+        champ = ('<p class="ch" style="margin:6px 0 0;font-size:16px;font-weight:900;color:#FFD166">'
+                 + ('🏆 %s بطل كأس السوبر المصري 2026/2027' % wn if lang == 'ar'
+                    else '🏆 %s win the Egyptian Super Cup 2026/2027' % wn) + '</p>')
     return ('<!--SCBOX--><div class="tm" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:6px 0 2px">'
             '<a href="p/t-al-ahly.html"%s>%s</a>'
             '<b style="font-size:42px;line-height:1;color:%s;font-variant-numeric:tabular-nums">%d</b>'
             '<span style="color:#C9D4E0;font-size:26px">–</span>'
             '<b style="font-size:42px;line-height:1;color:%s;font-variant-numeric:tabular-nums">%d</b>'
             '<a href="p/t-tm-00524.html"%s>%s%s</a></div>'
-            '<p class="wh" style="margin:8px 0 0;font-size:14px;font-weight:800;color:#DCE5EE">%s</p><!--/SCBOX-->'
-            % (la, ta_name + tick_a, ca, a, cb, b, lb, tb_name, tick, lbl))
+            '<p class="wh" style="margin:8px 0 0;font-size:14px;font-weight:800;color:#DCE5EE">%s</p>'
+            '%s<!--/SCBOX-->'
+            % (la, ta_name + tick_a, ca, a, cb, b, lb, tb_name, tick, lbl, champ))
 
 
 for f, lang in (('index.html', 'ar'), ('en/index.html', 'en')):
