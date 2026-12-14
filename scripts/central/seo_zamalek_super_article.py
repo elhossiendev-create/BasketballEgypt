@@ -58,7 +58,7 @@ def patch(path, title, desc, kw, lang, url):
         s = set_meta(s, n, v)
     for n, v in (('og:title', title), ('og:description', desc), ('twitter:title', title),
                  ('twitter:description', desc), ('og:image', OG), ('twitter:image', OG)):
-        s = set_meta(s, n, v, prop=(n.startswith('og:') or n.startswith('twitter:image')))
+        s = set_meta(s, n, v, prop=n.startswith('og:'))
     # NewsArticle JSON-LD: replace every existing NewsArticle block, then keep exactly one
     block = '<script type="application/ld+json">%s</script>' % ld(title, desc, lang, url)
     pat = re.compile(r'<script type="application/ld\+json">(?:(?!</script>).)*?"NewsArticle"(?:(?!</script>).)*?</script>', re.S)
