@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة إدارة موقع كرة السلة المصرية</title>
+<style>
+  :root{--navy:#1B2A41;--orange:#E8590C;--bg:#F6F7F9;--line:#d8dde5;--muted:#6b7280}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--navy)}
+  header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0;font-weight:700}
+  header .tag{background:var(--orange);padding:3px 10px;border-radius:999px;font-size:12px}
+  header .gen{margin-inline-start:auto;font-size:12px;color:#c9d3e0}
+  nav{display:flex;gap:6px;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;flex-wrap:wrap}
+  nav button{background:#fff;border:1px solid var(--line);color:var(--navy);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:14px}
+  nav button.on{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+  main{padding:16px;max-width:1180px;margin:0 auto}
+  section{display:none}
+  section.on{display:block}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+  .card b{display:block;font-size:26px;margin-top:6px}
+  .card span{font-size:13px;color:var(--muted)}
+  h2{font-size:17px;margin:18px 0 8px}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:right}
+  th{background:#FFF3EA}
+  tr.hl{background:#fff8f2}
+  input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);width:100%}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px}
+  label{display:block;font-size:13px;margin-bottom:4px;color:var(--muted)}
+  .btn{background:var(--orange);color:#fff;border:0;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
+  .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);font-weight:600}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .msg{margin:10px 0;padding:10px 12px;border-radius:10px;font-size:14px;display:none}
+  .msg.err{display:block;background:#FDECEA;border:1px solid #f5b5ac;color:#8a1c10}
+  .msg.ok{display:block;background:#EAF7EE;border:1px solid #b6e2c2;color:#14532d}
+  .pend{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+  .pend h3{margin:0 0 6px;font-size:15px}
+  .pend .k{font-size:12px;color:var(--muted)}
+  .mono{font-family:Consolas,monospace;font-size:12px;direction:ltr;text-align:left;background:#f3f4f6;border-radius:8px;padding:8px;max-height:180px;overflow:auto;white-space:pre-wrap}
+  footer{padding:18px;text-align:center;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>لوحة إدارة موقع كرة السلة المصرية</h1>
+  <span class="tag">نسخة ١ — محلية</span>
+  <span class="gen">بيانات مبنيّة من الداتا بتاريخ <span id="genDate"></span></span>
+</header>
+<nav>
+  <button data-tab="overview" class="on">نظرة عامة</button>
+  <button data-tab="result">إدخال نتيجة</button>
+  <button data-tab="match">إضافة ماتش</button>
+  <button data-tab="entity">تعديل فريق أو ملعب</button>
+  <button data-tab="pending">التعديلات المعلقة (<span id="pendCount">0</span>)</button>
+</nav>
+<main>
+  <section id="tab-overview" class="on">
+    <div class="cards" id="ovCards"></div>
+    <h2>ماتشات النهاردة واللي جاي (أقرب ١٢)</h2>
+    <div id="ovUpcoming"></div>
+    <h2>أول ١٢ ماتش بدون نتيجة مسجلة</h2>
+    <div id="ovMissing"></div>
+  </section>
+
+  <section id="tab-result">
+    <h2>إدخال نتيجة ماتش</h2>
+    <div class="row">
+      <div><label>بحث بالفريق الأول</label><input id="rq1" placeholder="اكتب اسم فريق…" autocomplete="off"></div>
+      <div><label>بحث بالفريق الثاني</label><input id="rq2" placeholder="اكتب اسم فريق…" autocomplete="off"></div>
+      <div><label>أو بحث بالتاريخ</label><input id="rdate" type="date"></div>
+    </div>
+    <div id="rResults"></div>
+    <div id="rForm" style="display:none;margin-top:14px" class="pend">
+      <h3>الماتش المختار</h3>
+      <p id="rPicked" style="margin:0 0 10px"></p>
+      <div class="row">
+        <div><label>نقاط الفريق الأول</label><input id="rsa" type="number" min="0" max="300" inputmode="numeric"></div>
+        <div><label>نقاط الفريق الثاني</label><input id="rsb" type="number" min="0" max="300" inputmode="numeric"></div>
+        <div><label>الحالة</label><select id="rstatus"><option value="finished">انتهت بنتيجة</option><option value="postponed">مؤجل</option><option value="cancelled">ملغاة</option></select></div>
+      </div>
+      <button class="btn" id="rAdd">أضف للتعديلات المعلقة</button>
+      <div class="msg" id="rMsg"></div>
+    </div>
+  </section>
+
+  <section id="tab-match">
+    <h2>إضافة ماتش جديد</h2>
+    <div class="row">
+      <div><label>البطولة</label><select id="mTour"></select></div>
+      <div><label>المرحلة</label><select id="mStage"></select></div>
+      <div><label>التاريخ</label><input id="mDate" type="date"></div>
+    </div>
+    <div class="row">
+      <div><label>الوقت</label><input id="mTime" type="time"></div>
+      <div><label>الفريق الأول</label><select id="mA"></select></div>
+      <div><label>الفريق الثاني</label><select id="mB"></select></div>
+      <div><label>الملعب (اختياري)</label><select id="mVenue"></select></div>
+    </div>
+    <button class="btn" id="mAdd">أضف للتعديلات المعلقة</button>
+    <div class="msg" id="mMsg"></div>
+  </section>
+
+  <section id="tab-entity">
+    <h2>تعديل بيانات فريق أو ملعب</h2>
+    <div class="row">
+      <div><label>النوع</label><select id="eKind"><option value="team">فريق</option><option value="venue">ملعب</option></select></div>
+      <div><label>ابحث</label><input id="eSearch" placeholder="اكتب الاسم…"></div>
+    </div>
+    <div id="eResults"></div>
+    <div id="eForm" style="display:none;margin-top:14px" class="pend">
+      <h3>تعديل الاسم</h3>
+      <p id="ePicked" style="margin:0 0 10px"></p>
+      <div class="row"><div><label>الاسم الجديد</label><input id="eName"></div></div>
+      <button class="btn" id="eAdd">أضف للتعديلات المعلقة</button>
+      <div class="msg" id="eMsg"></div>
+    </div>
+  </section>
+
+  <section id="tab-pending">
+    <h2>التعديلات المعلقة</h2>
+    <div id="pList"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="pExport">تصدير التعديلات (JSON)</button>
+      <button class="btn ghost" id="pClear">مسح الكل</button>
+    </div>
+    <div class="msg" id="pMsg"></div>
+    <h2>معاينة الملف قبل التصدير</h2>
+    <div class="mono" id="pPreview">لا يوجد تعديلات.</div>
+  </section>
+</main>
+<footer>ملف محلي — لا يحتوي على أي كلمات مرور أو مفاتيح. للتشغيل: دبل كليك على الملف ويفتح في المتصفح. التطبيق على الموقع يتم بواسطة الوكيل.</footer>
+
+<script type="application/json" id="payload">__DATA__</script>
+<script>
+(function(){
+  "use strict";
+  var DATA = JSON.parse(document.getElementById('payload').textContent);
+  var PENDING = [];
+  var T = {}; DATA.teams.forEach(function(t){T[t.id]=t.name;});
+  var V = {}; DATA.venues.forEach(function(v){V[v.id]=v.name;});
+  var TR = {}; DATA.tournaments.forEach(function(t){TR[t.id]=t.name;});
+  var ST = {}; DATA.stages.forEach(function(s){ST[s.id]=s.name;});
+
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function showMsg(id,text,ok){var e=$(id);e.className='msg '+(ok?'ok':'err');e.textContent=text;}
+  function hideMsg(id){var e=$(id);e.className='msg';e.textContent='';}
+  function fmtDate(d){ if(!d) return ''; var p=d.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+
+  // ---------- tabs
+  Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(x){x.classList.remove('on');});
+      Array.prototype.forEach.call(document.querySelectorAll('section'),function(x){x.classList.remove('on');});
+      b.classList.add('on'); $('tab-'+b.dataset.tab).classList.add('on');
+    });
+  });
+
+  // ---------- overview
+  $('genDate').textContent = fmtDate(DATA.generated_at);
+  var today = DATA.generated_at;
+  var todayMatches = DATA.recent_matches.filter(function(m){return m.date===today;});
+  var upcoming = DATA.recent_matches.filter(function(m){return m.date>today;}).slice(0,12);
+  $('ovCards').innerHTML =
+    card(todayMatches.length,'ماتشات النهاردة ('+fmtDate(today)+')') +
+    card(DATA.counts.missing,'ماتش تاريخه فات وبدون نتيجة مسجلة'+(DATA.counts.missing>DATA.counts.missing_shown?' (معروض '+DATA.counts.missing_shown+')':'')) +
+    card(DATA.counts.teams,'فريق') + card(DATA.counts.venues,'ملعب') + card(DATA.counts.tournaments,'بطولة');
+  function card(n,l){return '<div class="card"><span>'+esc(l)+'</span><b>'+n+'</b></div>';}
+  function matchTable(list){
+    if(!list.length) return '<p>لا يوجد.</p>';
+    var h='<table><thead><tr><th>التاريخ</th><th>البطولة</th><th>الماتش</th><th>النتيجة</th><th>الملعب</th></tr></thead><tbody>';
+    list.forEach(function(m){
+      var sc;
+      if (m.sa!=null) sc = m.sa+' مقابل '+m.sb;
+      else if (m.status==='postponed') sc = 'مؤجل';
+      else if (m.status==='cancelled') sc = 'ملغاة';
+      else sc = (m.date && m.date > DATA.generated_at) ? 'مباراة قادمة' : 'النتيجة غير مسجلة';
+      h+='<tr><td>'+fmtDate(m.date)+'</td><td>'+esc(TR[m.tournament_id]||'')+'</td><td>'+esc(m.a)+' × '+esc(m.b)+'</td><td>'+esc(sc)+'</td><td>'+esc(m.venue||'—')+'</td></tr>';
+    });
+    return h+'</tbody></table>';
+  }
+  $('ovUpcoming').innerHTML = matchTable(upcoming);
+  $('ovMissing').innerHTML = matchTable(DATA.missing_results.slice(0,12));
+
+  // ---------- result entry
+  var picked = null;
+  function searchMatches(){
+    var q1=$('rq1').value.trim(), q2=$('rq2').value.trim(), dt=$('rdate').value;
+    var pool = DATA.recent_matches.concat(DATA.missing_results);
+    var seen={}, out=[];
+    pool.forEach(function(m){
+      if(seen[m.id]) return;
+      var okq1 = !q1 || (m.a.indexOf(q1)>=0 || m.b.indexOf(q1)>=0);
+      var okq2 = !q2 || (m.a.indexOf(q2)>=0 || m.b.indexOf(q2)>=0);
+      var okd = !dt || m.date===dt;
+      if(okq1&&okq2&&okd){ seen[m.id]=1; out.push(m); }
+    });
+    out.sort(function(x,y){return (y.date||'').localeCompare(x.date||'');});
+    out = out.slice(0,20);
+    if(!q1&&!q2&&!dt){ $('rResults').innerHTML='<p class="k">اكتب اسم فريق أو تاريخ لعرض الماتشات.</p>'; return; }
+    if(!out.length){ $('rResults').innerHTML='<p>مفيش ماتش مطابق. جرّب اسم تاني أو تاريخ تاني.</p>'; return; }
+    var h='<table><thead><tr><th>التاريخ</th><th>البطولة</th><th>الماتش</th><th>الحالة</th><th></th></tr></thead><tbody>';
+    out.forEach(function(m){
+      var st = (m.sa!=null)?('مسجلة '+m.sa+' مقابل '+m.sb):(m.status==='postponed'?'مؤجل':'بدون نتيجة');
+      h+='<tr><td>'+fmtDate(m.date)+'</td><td>'+esc(TR[m.tournament_id]||'')+'</td><td>'+esc(m.a)+' × '+esc(m.b)+'</td><td>'+esc(st)+'</td><td><button class="btn ghost" data-pick="'+m.id+'">اختيار</button></td></tr>';
+    });
+    $('rResults').innerHTML = h+'</tbody></table>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pick]'),function(b){
+      b.addEventListener('click',function(){
+        var id=+b.dataset.pick;
+        picked = pool.filter(function(m){return m.id===id;})[0];
+        $('rPicked').textContent = fmtDate(picked.date)+' — '+picked.a+' × '+picked.b+' ('+(TR[picked.tournament_id]||'')+')';
+        $('rForm').style.display='block'; hideMsg('rMsg');
+      });
+    });
+  }
+  ['rq1','rq2','rdate'].forEach(function(id){ $(id).addEventListener('input',searchMatches); });
+
+  $('rAdd').addEventListener('click',function(){
+    hideMsg('rMsg');
+    if(!picked){ showMsg('rMsg','اختار ماتش الأول.',false); return; }
+    var st=$('rstatus').value;
+    var sa=$('rsa').value.trim(), sb=$('rsb').value.trim();
+    var errs=[];
+    if(st==='finished'){
+      if(sa===''||sb==='') errs.push('لازم تدخل نتيجة الفريقين.');
+      else{
+        var na=Number(sa), nb=Number(sb);
+        if(!isFinite(na)||!isFinite(nb)||na<0||nb<0) errs.push('النتيجة لازم تكون أرقام موجبة.');
+        if(na===nb) errs.push('التعادل مش مسموح في كرة السلة — راجع النتيجة.');
+        if(na>300||nb>300) errs.push('النتيجة أكبر من المعقول (أكثر من 300).');
+      }
+    }
+    if(PENDING.some(function(p){return p.type==='result'&&p.match_id===picked.id;})) errs.push('الماتش ده متضاف بالفعل في التعديلات المعلقة.');
+    if(errs.length){ showMsg('rMsg',errs.join(' '),false); return; }
+    PENDING.push({type:'result',match_id:picked.id,date:picked.date,tournament_id:picked.tournament_id,
+      stage_id:picked.stage_id,team_a:picked.a,team_b:picked.b,score_a:st==='finished'?Number(sa):null,
+      score_b:st==='finished'?Number(sb):null,status:st});
+    renderPending(); showMsg('rMsg','اتضاف في التعديلات المعلقة. تقدر تصدّرهم من تبويب «التعديلات المعلقة».',true);
+    $('rsa').value=''; $('rsb').value='';
+  });
+
+  // ---------- add match
+  (function initSelects(){
+    var tours = DATA.tournaments.slice().sort(function(a,b){return a.name.localeCompare(b.name,'ar');});
+    $('mTour').innerHTML = tours.map(function(t){return '<option value="'+t.id+'">'+esc(t.name)+'</option>';}).join('');
+    function fillStages(){
+      var tid=+$('mTour').value;
+      var ss=DATA.stages.filter(function(s){return s.tournament_id===tid;});
+      $('mStage').innerHTML = ss.length? ss.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>';}).join('') : '<option value="">— لا توجد مراحل —</option>';
+    }
+    $('mTour').addEventListener('change',fillStages); fillStages();
+    var teams = DATA.teams.slice().sort(function(a,b){return a.name.localeCompare(b.name,'ar');});
+    var opts = teams.map(function(t){return '<option value="'+t.id+'">'+esc(t.name)+'</option>';}).join('');
+    $('mA').innerHTML = opts; $('mB').innerHTML = opts; if($('mB').options.length>1) $('mB').selectedIndex = 1;
+    $('mVenue').innerHTML = '<option value="">— بدون —</option>' + DATA.venues.map(function(v){return '<option value="'+v.id+'">'+esc(v.name)+'</option>';}).join('');
+  })();
+
+  $('mAdd').addEventListener('click',function(){
+    hideMsg('mMsg');
+    var errs=[];
+    var tid=+$('mTour').value, sid=$('mStage').value?+$('mStage').value:null;
+    var d=$('mDate').value, t=$('mTime').value, a=+$('mA').value, b=+$('mB').value, v=$('mVenue').value?+$('mVenue').value:null;
+    if(!d) errs.push('لازم تحدد التاريخ.');
+    if(!a||!b) errs.push('اختار الفريقين.');
+    if(a===b) errs.push('الفريقين لازم يكونوا مختلفين.');
+    if(!sid) errs.push('اختار مرحلة (البطولة لازم يكون لها مراحل).');
+    if(d && d<'2026-01-01') errs.push('التاريخ قديم بشكل غير معقول.');
+    var dup = DATA.recent_matches.concat(DATA.missing_results).some(function(m){return m.date===d && ((m.a===T[a]&&m.b===T[b])||(m.a===T[b]&&m.b===T[a]));});
+    if(dup) errs.push('فيه ماتش بنفس الفريقين ونفس التاريخ في الداتا.');
+    if(PENDING.some(function(p){return p.type==='match'&&p.date===d&&((p.team_a_id===a&&p.team_b_id===b)||(p.team_a_id===b&&p.team_b_id===a));})) errs.push('الماتش ده متضاف بالفعل في التعديلات المعلقة.');
+    if(errs.length){ showMsg('mMsg',errs.join(' '),false); return; }
+    PENDING.push({type:'match',tournament_id:tid,stage_id:sid,date:d,time:t||null,team_a_id:a,team_b_id:b,venue_id:v,status:'scheduled'});
+    renderPending(); showMsg('mMsg','اتضاف ماتش جديد في التعديلات المعلقة.',true);
+  });
+
+  // ---------- entity edit
+  var ePicked=null;
+  function eSearch(){
+    var q=$('eSearch').value.trim(), kind=$('eKind').value;
+    var list = kind==='team'?DATA.teams:DATA.venues;
+    if(!q){ $('eResults').innerHTML='<p class="k">اكتب حرفين على الأقل.</p>'; return; }
+    var out=list.filter(function(x){return x.name.indexOf(q)>=0;}).slice(0,20);
+    if(!out.length){ $('eResults').innerHTML='<p>مفيش نتائج.</p>'; return; }
+    var h='<table><thead><tr><th>الاسم</th><th></th></tr></thead><tbody>';
+    out.forEach(function(x){ h+='<tr><td>'+esc(x.name)+'</td><td><button class="btn ghost" data-edit="'+x.id+'">تعديل</button></td></tr>'; });
+    $('eResults').innerHTML=h+'</tbody></table>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-edit]'),function(b){
+      b.addEventListener('click',function(){
+        var id=+b.dataset.edit;
+        ePicked = list.filter(function(x){return x.id===id;})[0];
+        $('ePicked').textContent = (kind==='team'?'فريق: ':'ملعب: ')+ePicked.name;
+        $('eName').value = ePicked.name; $('eForm').style.display='block'; hideMsg('eMsg');
+      });
+    });
+  }
+  $('eSearch').addEventListener('input',eSearch); $('eKind').addEventListener('change',function(){eSearch();});
+
+  $('eAdd').addEventListener('click',function(){
+    hideMsg('eMsg');
+    var kind=$('eKind').value, nn=$('eName').value.trim();
+    if(!ePicked){ showMsg('eMsg','اختار عنصر الأول.',false); return; }
+    if(nn.length<2){ showMsg('eMsg','الاسم قصير جدًا.',false); return; }
+    if(nn===ePicked.name){ showMsg('eMsg','الاسم زي ما هو — مفيش تعديل.',false); return; }
+    var list = kind==='team'?DATA.teams:DATA.venues;
+    if(list.some(function(x){return x.name===nn && x.id!==ePicked.id;})){ showMsg('eMsg','فيه عنصر تاني بنفس الاسم.',false); return; }
+    PENDING.push({type:kind+'_rename',id:ePicked.id,old_name:ePicked.name,new_name:nn});
+    renderPending(); showMsg('eMsg','اتضاف التعديل في المعلقة.',true);
+  });
+
+  // ---------- pending
+  function describe(p){
+    if(p.type==='result') return 'نتيجة: '+p.team_a+' '+((p.status==='finished')?(p.score_a+' - '+p.score_b):p.status)+' '+p.team_b;
+    if(p.type==='match') return 'ماتش جديد: '+(T[p.team_a_id]||'')+' × '+(T[p.team_b_id]||'')+' — '+fmtDate(p.date);
+    if(p.type==='team_rename') return 'تعديل اسم فريق: '+p.old_name+' ← '+p.new_name;
+    if(p.type==='venue_rename') return 'تعديل اسم ملعب: '+p.old_name+' ← '+p.new_name;
+    return p.type;
+  }
+  function renderPending(){
+    $('pendCount').textContent = PENDING.length;
+    if(!PENDING.length){ $('pList').innerHTML='<p>لا يوجد تعديلات معلقة.</p>'; $('pPreview').textContent='لا يوجد تعديلات.'; return; }
+    var h='';
+    PENDING.forEach(function(p,i){
+      h+='<div class="pend"><h3>'+esc(describe(p))+'</h3><div class="k">النوع: '+esc(p.type)+'</div>'+
+         '<button class="btn ghost" data-del="'+i+'" style="margin-top:8px">حذف</button></div>';
+    });
+    $('pList').innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-del]'),function(b){
+      b.addEventListener('click',function(){ PENDING.splice(+b.dataset.del,1); renderPending(); });
+    });
+    $('pPreview').textContent = JSON.stringify(buildExport(),null,2);
+  }
+
+  function buildExport(){
+    return {applied_by:'agent',generated_at:new Date().toISOString().slice(0,19),
+            base_data_date:DATA.generated_at,count:PENDING.length,changes:PENDING.slice()};
+  }
+  window.__admin = {buildExport:buildExport, validate:PENDING};
+
+  $('pExport').addEventListener('click',function(){
+    hideMsg('pMsg');
+    if(!PENDING.length){ showMsg('pMsg','مفيش تعديلات تصدّرها.',false); return; }
+    var errs=[];
+    PENDING.forEach(function(p,i){
+      if(p.type==='result'){
+        if(!p.match_id) errs.push('صف نتيجة بدون رقم ماتش.');
+        if(p.status==='finished'&&(p.score_a==null||p.score_b==null)) errs.push('صف نتيجة بدون سكور.');
+        if(!(p.team_a&&p.team_b)) errs.push('صف نتيجة بدون أسماء الفريقين.');
+      }
+      if(p.type==='match'){
+        if(!p.date||!p.stage_id||!p.team_a_id||!p.team_b_id) errs.push('صف ماتش جديد ناقص بيانات.');
+        if(!T[p.team_a_id]||!T[p.team_b_id]) errs.push('صف ماتش بفريق غير موجود.');
+      }
+      if(p.type==='team_rename'&&!T[p.id]) errs.push('تعديل فريق غير موجود.');
+      if(p.type==='venue_rename'&&!V[p.id]) errs.push('تعديل ملعب غير موجود.');
+    });
+    if(errs.length){ showMsg('pMsg','مش هينفع نصدّر: '+errs.join(' '),false); return; }
+    var blob=new Blob([JSON.stringify(buildExport(),null,2)],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='edits-'+DATA.generated_at+'.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    showMsg('pMsg','تم تنزيل ملف التعديلات ('+PENDING.length+' تعديل).',true);
+  });
+  $('pClear').addEventListener('click',function(){
+    if(!PENDING.length) return;
+    if(confirm('تمسح كل التعديلات المعلقة؟')){ PENDING=[]; renderPending(); hideMsg('pMsg'); }
+  });
+
+  renderPending();
+  searchMatches();
+})();
+</script>
+</body>
+</html>
