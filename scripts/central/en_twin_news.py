@@ -84,6 +84,7 @@ def build_en(d):
     head = head.replace('</head>', hreflang(ar_url, en_url) +
                         '<script type="application/ld+json">%s</script></head>' % jl, 1)
     page = head + "<div class='post-body entry-content float-container'>" + en_body(d) + s[j:]
+    page = page.replace(SHELL_TITLE, d['en_title'])
     # shell leftovers must not survive anywhere on the page
     for bad in (SHELL_TITLE, 'news-ahly-cairo-u14g-champion', '82-69'):
         if bad in page:
