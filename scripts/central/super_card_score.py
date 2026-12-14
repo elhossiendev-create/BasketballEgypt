@@ -77,6 +77,8 @@ for f, lang in (('index.html', 'ar'), ('en/index.html', 'en')):
         tg = re.search(r'<p class="tg">.*?</p>', seg, re.S)
         if tg:
             seg = seg.replace(tg.group(0), tg.group(0) + box(lang), 1)
+    seg = seg.replace('<div class="cdb" data-l="%s"' % lang,
+        '<div class="cdb" data-l="%s" style="background:linear-gradient(135deg,#16233a,#1B2A41 55%%,#2B4163);color:#fff;border-radius:16px;border-inline-start:6px solid #E8590C;padding:14px 16px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.18)"' % lang, 1)
     s = s[:i] + seg + s[j:]
     open(p, 'w', encoding='utf8').write(s)
     print(f, 'score card', a, '-', b, AR_LBL[done] if lang == 'ar' else EN_LBL[done])
