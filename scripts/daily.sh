@@ -197,6 +197,8 @@ $RUN2 && python3 $S/wbla_home_results.py /tmp/gm >&2 || true   # homepage WBLA b
 # The box-score step first: it stores each finished game's player lines, which the leaders page reads.
 # official results + player lines live in the repo, so no database state can drop them
 $RUN2 && python3 $S/central/wbla_official.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/refresh_finished_match_pages.py /tmp/gm --apply >&2 || true   # a finished WBLA match whose Arabic page still shows no score is rebuilt from the database
+
 $RUN2 && python3 $S/central/wbla_boxscores.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_match_redirects.py /tmp/gm >&2 || true   # one page per match: p/wbla-match-<id>.html redirects to p/m-<id>.html, links and sitemap follow
 $RUN2 && python3 $S/central/winner_marks.py /tmp/gm >&2 || true   # winner in bold green with a check wherever a score is shown; group leaders marked on standings
