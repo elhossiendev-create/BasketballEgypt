@@ -29,9 +29,33 @@ def card(inner, foot="Egy Basketball"):
     return ("<!DOCTYPE html><html lang='ar' dir='rtl'><head><meta charset='utf-8'><style>%s</style></head>"
             "<body><div class='topbar'></div>%s<div class='foot'>%s</div></body></html>" % (CSS, inner, foot))
 
+
+# ---- الموعد من الداتا، مش مكتوب بالإيد (قاعدة المستخدم 14 ديسمبر 2026)
+import sqlite3 as _sq
+def _match_row(mid=2907):
+    c=_sq.connect('/tmp/central/multi_v3.db'); c.row_factory=_sq.Row
+    return c.execute("""select m.match_date,m.match_time,ta.name_ar a,tb.name_ar b,t.name_ar tn
+                   from matches m left join teams ta on ta.id=m.team_a_id
+                   left join teams tb on tb.id=m.team_b_id
+                   join tournaments t on t.id=m.tournament_id where m.id=?""",(mid,)).fetchone()
+_AR_D='٠١٢٣٤٥٦٧٨٩'
+def ar(n): return ''.join(_AR_D[int(ch)] if ch.isdigit() else ch for ch in str(n))
+_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+_DAYS=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
+def date_ar(iso):
+    import datetime as _dt
+    d=_dt.date.fromisoformat(iso)
+    return '%s<br>%s %s %s'%(_DAYS[d.weekday()],ar(d.day),_MONTHS[d.month-1],ar(d.year))
+def time_ar(t):
+    if not t: return 'الموعد لم يُعلن'
+    h,m=t.split(':')[:2]; h=int(h); mm=int(m)
+    part='صباحًا' if h<12 else 'مساءً'
+    return 'الساعة %s:%s %s'%(ar(h%12 or 12),ar('%02d'%mm),part)
+_M=_match_row()
+DB_TIME_CARD = (5.0, "<div class='kicker'>الموعد</div><div class='big'>%s</div><div class='sub'>%s</div>"%(date_ar(_M['match_date']), time_ar(_M['match_time'])))
 CARDS = [
  (5.0, "<div class='kicker'>كأس السوبر المصري لكرة السلة — رجال</div><div class='big'>الأهلي <bdi>×</bdi> الزمالك</div><div class='date'>موسم ٢٠٢٥ – ٢٠٢٦</div>"),
- (5.0, "<div class='kicker'>الموعد</div><div class='big'>الاثنين<br>١٤ ديسمبر ٢٠٢٦</div><div class='sub'>توقيت البدء لم يُعلن بعد</div>"),
+ DB_TIME_CARD,
  (4.6, "<div class='kicker'>الملعب</div><div class='mid'>الصالة الرئيسية<br>مجمع صالات الدكتور حسن مصطفى</div>"),
  (3.8, "<div class='kicker'>سجل المواجهات</div><div class='big'>٤ مواجهات موثقة<br>في ٢٠٢٦</div>"),
  (5.2, "<div class='kicker'>٢٦ يناير ٢٠٢٦ — دوري السوبر</div><div class='row'><span class='tn'>الأهلي</span><span class='tc'>٨٩ – ٨٨</span><span class='tn'>الزمالك</span></div><div class='sub'>الجولة ١١ — الدور الترتيبي</div>"),
