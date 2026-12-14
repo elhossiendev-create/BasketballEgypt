@@ -59,7 +59,9 @@
 <main>
   <section id="tab-overview" class="on">
     <div class="cards" id="ovCards"></div>
-    <h2>ماتشات النهاردة واللي جاي (أقرب ١٢)</h2>
+    <h2>ماتشات النهاردة <span id="ovTodayDate"></span></h2>
+    <div id="ovToday"></div>
+    <h2>ماتشات الأيام اللي جاية (أقرب ١٢)</h2>
     <div id="ovUpcoming"></div>
     <h2>أول ١٢ ماتش بدون نتيجة مسجلة</h2>
     <div id="ovMissing"></div>
@@ -161,8 +163,15 @@
 
   // ---------- overview
   $('genDate').textContent = fmtDate(DATA.generated_at);
-  var today = DATA.generated_at;
-  var todayMatches = DATA.recent_matches.filter(function(m){return m.date===today;});
+  // «النهاردة» بتوقيت القاهرة، مش UTC ولا تاريخ توليد الملف
+  function cairoToday(){
+    try { return new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'}); }
+    catch(e){ return String(DATA.generated_at||'').slice(0,10); }
+  }
+  var today = cairoToday();
+  $('ovTodayDate').textContent = '('+fmtDate(today)+')';
+  var todayMatches = DATA.recent_matches.filter(function(m){return m.date===today;})
+      .sort(function(x,y){return String(x.time||'').localeCompare(String(y.time||''),'ar');});
   var upcoming = DATA.recent_matches.filter(function(m){return m.date>today;}).slice(0,12);
   $('ovCards').innerHTML =
     card(todayMatches.length,'ماتشات النهاردة ('+fmtDate(today)+')') +
@@ -177,11 +186,12 @@
       if (m.sa!=null) sc = m.sa+' مقابل '+m.sb;
       else if (m.status==='postponed') sc = 'مؤجل';
       else if (m.status==='cancelled') sc = 'ملغاة';
-      else sc = (m.date && m.date > DATA.generated_at) ? 'مباراة قادمة' : 'النتيجة غير مسجلة';
-      h+='<tr><td>'+fmtDate(m.date)+'</td><td>'+esc(TR[m.tournament_id]||'')+'</td><td>'+esc(m.a)+' × '+esc(m.b)+'</td><td>'+esc(sc)+'</td><td>'+esc(m.venue||'—')+'</td></tr>';
+      else sc = (m.date && m.date > today) ? 'مباراة قادمة' : 'النتيجة غير مسجلة';
+      h+='<tr><td>'+fmtDate(m.date)+(m.time?' · '+esc(m.time):'')+'</td><td>'+esc(TR[m.tournament_id]||'')+'</td><td>'+esc(m.a)+' × '+esc(m.b)+'</td><td>'+esc(sc)+'</td><td>'+esc(m.venue||'—')+'</td></tr>';
     });
     return h+'</tbody></table>';
   }
+  $('ovToday').innerHTML = matchTable(todayMatches);
   $('ovUpcoming').innerHTML = matchTable(upcoming);
   $('ovMissing').innerHTML = matchTable(DATA.missing_results.slice(0,12));
 
