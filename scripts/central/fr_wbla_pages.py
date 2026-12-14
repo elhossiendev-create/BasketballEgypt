@@ -210,9 +210,13 @@ def tournament_page():
         else:
             score = '%d-%d%s' % (m['score_a'], m['score_b'], ' (forfait)' if m['is_walkover'] else '')
         hh = htime(m['match_time'])
+        aw = (m['score_a'] is not None and m['score_a'] > m['score_b'])
+        bw = (m['score_a'] is not None and m['score_b'] > m['score_a'])
+        a_html = ('<b style="color:#0B7A3B">%s ✓</b>' % name(m['ia'])) if aw else name(m['ia'])
+        b_html = ('<b style="color:#0B7A3B">%s ✓</b>' % name(m['ib'])) if bw else name(m['ib'])
         body.append('<p style="margin:4px 0">%s · <a href="%s">%s</a> — <b>%s</b> — <a href="%s">%s</a></p>'
-                    % (hh, slug(m['ia']) or '#', name(m['ia']), score,
-                       slug(m['ib']) or '#', name(m['ib'])))
+                    % (hh, slug(m['ia']) or '#', a_html, score,
+                       slug(m['ib']) or '#', b_html))
 
     # vidéos
     body.append('<h2>Vidéos de présentation des équipes</h2><div style="display:flex;flex-wrap:wrap;gap:12px">')
@@ -299,9 +303,13 @@ def results_page():
         if m['match_date'] != day:
             day = m['match_date']
             body.append('<h2>%s</h2>' % fr_date(day))
+        aw = (m['score_a'] is not None and m['score_a'] > m['score_b'])
+        bw = (m['score_a'] is not None and m['score_b'] > m['score_a'])
+        a_html = ('<b style="color:#0B7A3B">%s ✓</b>' % name(m['ia'])) if aw else name(m['ia'])
+        b_html = ('<b style="color:#0B7A3B">%s ✓</b>' % name(m['ib'])) if bw else name(m['ib'])
         body.append('<p style="margin:4px 0">%s · <a href="%s">%s</a> <b>%d-%d%s</b> <a href="%s">%s</a> · %s</p>' % (
-            htime(m['match_time']), slug(m['ia']) or '#', name(m['ia']),
-            m['score_a'], m['score_b'], ' (forfait)' if m['is_walkover'] else '', slug(m['ib']) or '#', name(m['ib']),
+            htime(m['match_time']), slug(m['ia']) or '#', a_html,
+            m['score_a'], m['score_b'], ' (forfait)' if m['is_walkover'] else '', slug(m['ib']) or '#', b_html,
             GROUP_FR.get(m['group_id'], '')))
     body.append('<h2>Classements</h2>')
     for gid in (275, 276, 277):

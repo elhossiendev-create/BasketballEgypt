@@ -79,6 +79,15 @@ upcoming = sorted([r for r in rows if r['score_a'] is None and r['status'] != 'c
                   key=lambda r: (r['match_date'], r['match_time'] or '99:99'))
 
 
+WIN = 'color:#0B7A3B;font-weight:900'
+
+
+def team_span(name, is_winner, lang):
+    if is_winner:
+        return '<b style="%s">%s <span style="font-size:12px">✓</span></b>' % (WIN, name)
+    return '<span>%s</span>' % name
+
+
 def card(href, kicker, head):
     return ('<a href="%s" style="background:#FFF4E8;border-radius:12px;padding:10px 12px;color:#1B2A41;'
             'text-decoration:none;display:block">'
@@ -95,10 +104,14 @@ def build(lang):
         note_en = ' (forfeit)' if r['is_walkover'] else ''
         if lang == 'ar':
             kicker = 'النتيجة · %s · %s' % (ar_date(r['match_date']), GROUP_AR.get(r['group_id'], ''))
-            head = '%s %s–%s %s%s' % (short_ar(r['team_a_id']), ar_num(sa), ar_num(sb), short_ar(r['team_b_id']), note)
+            aw, bw = sa > sb, sb > sa
+            head = '%s %s–%s %s%s' % (team_span(short_ar(r['team_a_id']), aw, 'ar'), ar_num(sa), ar_num(sb),
+                                      team_span(short_ar(r['team_b_id']), bw, 'ar'), note)
         else:
             kicker = 'Result · %s · %s' % (en_date(r['match_date']), GROUP_EN.get(r['group_id'], ''))
-            head = '%s %d-%d %s%s' % (short_en(r['team_a_id']), sa, sb, short_en(r['team_b_id']), note_en)
+            aw, bw = sa > sb, sb > sa
+            head = '%s %d-%d %s%s' % (team_span(short_en(r['team_a_id']), aw, 'en'), sa, sb,
+                                      team_span(short_en(r['team_b_id']), bw, 'en'), note_en)
         cards.append(card('p/m-%d.html' % r['id'], kicker, head))
     for r in upcoming[:2]:
         if lang == 'ar':
