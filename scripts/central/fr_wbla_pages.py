@@ -19,6 +19,21 @@ FR_CITY = {'Cairo': 'Le Caire', 'Kinshasa': 'Kinshasa', 'Abidjan': 'Abidjan', 'L
            'Luanda': 'Luanda', 'Yaoundé': 'Yaoundé', 'Lagos': 'Lagos'}
 FR_MONTH = {12: 'décembre'}
 FR_DAY = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
+def htime(t):
+    if not t:
+        return '—'
+    hh, mm = t.split(':')[:2]
+    return '%dh%s' % (int(hh), mm)
+
+
+def de(city):
+    if city.startswith('Le '):
+        return 'du ' + city[3:]
+    if city[0] in 'AEIOUÉÈÊÎÔÀ':
+        return "d'" + city
+    return 'de ' + city
+
+
 GROUP_FR = {275: 'Groupe A', 276: 'Groupe B', 277: 'Groupe C'}
 GROUP_LINK = {275: 'groupe-a', 276: 'groupe-b', 277: 'groupe-c'}
 
@@ -105,6 +120,13 @@ def head_from(src, lang_urls, title, desc, canonical, extra_schema=''):
     shell = re.sub(r'<meta[^>]*property="og:title"[^>]*>', '<meta property="og:title" content="%s">' % title.replace('"', '&quot;'), shell, count=1)
     shell = re.sub(r'<meta[^>]*property="og:description"[^>]*>', '<meta property="og:description" content="%s">' % desc.replace('"', '&quot;'), shell, count=1)
     shell = re.sub(r'<link[^>]*rel="canonical"[^>]*>', '<link rel="canonical" href="%s">' % canonical, shell, count=1)
+    locale = ('<meta property="og:locale" content="fr_FR">'
+              '<meta property="og:locale:alternate" content="ar_EG">'
+              '<meta property="og:locale:alternate" content="en_US">')
+    if re.search(r'<meta[^>]*property="og:locale"[^>]*>', shell):
+        shell = re.sub(r'<meta[^>]*property="og:locale"[^>]*>', locale, shell, count=1)
+    else:
+        shell = shell.replace('</head>', locale + '</head>', 1)
     # hreflang trio
     shell = re.sub(r'<link[^>]*hreflang="[^"]*"[^>]*>', '', shell)
     trio = ''.join('<link rel="alternate" hreflang="%s" href="%s"/>' % (l, u) for l, u in lang_urls)
@@ -124,10 +146,10 @@ def tournament_page():
     ar = BASE + '/p/wbla-2026.html'
     en = BASE + '/en/p/en-wbla-2026.html'
     fr = BASE + '/fr/p/wbla-2026.html'
-    title = "WBLA 2026 — Ligue africaine féminine de basketball au Caire (11-20 décembre)"
-    desc = ("La Ligue africaine féminine de basketball 2026 se joue au Caire du 11 au 20 décembre : "
-            "12 clubs de 11 pays, dont Al Ahly Sporting Club (Égypte), champion 2025 et club hôte. "
-            "Groupes, calendrier, résultats et classements.")
+    title = "WBLA 2026 — Ligue africaine de basket-ball féminin au Caire (11-20 décembre)"
+    desc = ("La Ligue africaine de basket-ball féminin 2026 se joue au Caire du 11 au 20 décembre : "
+            "12 clubs venus de 11 pays, dont Al Ahly Sporting Club (Égypte), champion 2025 et club hôte. "
+            "Groupes, calendrier, résultats et classement.")
     schema = ('<script type="application/ld+json">%s</script>' % json.dumps({
         '@context': 'https://schema.org', '@type': 'SportsEvent',
         'name': 'FIBA Women\'s Basketball League Africa 2026 (WBLA)',
@@ -137,12 +159,19 @@ def tournament_page():
         'url': fr, 'inLanguage': 'fr'}, ensure_ascii=False))
     shell = head_from(os.path.join(ROOT, 'en/p/en-wbla-2026.html'),
                       [('ar', ar), ('en', en), ('fr', fr)], title, desc, fr, schema)
-    body = ['<div class="wb-h"><h1>WBLA 2026 — Ligue africaine féminine de basketball</h1>',
+    body = ['<div class="wb-h"><h1>WBLA 2026 — Ligue africaine de basket-ball féminin</h1>',
             '<div class="sub2">FIBA Women\'s Basketball League Africa 2026</div>',
             '<div class="sub">Le Caire, Égypte · 11-20 décembre 2026 · Al Ahly Sporting Club, hôte et champion 2025 · 12 équipes</div></div>',
-            '<p>La Ligue africaine féminine de basketball 2026 (WBLA) réunit 12 clubs au Caire du 11 au 20 décembre 2026 : '
-            'le champion en titre et le club hôte sont qualifiés d\'office, les dix autres équipes sortent des '
-            'qualifications de zone. Al Ahly Sporting Club (Égypte) reçoit la compétition et défend son titre de 2025.</p>']
+            '<p>La Ligue africaine de basket-ball féminin 2026 (WBLA) réunit douze clubs au Caire, du 11 au 20 décembre 2026. '
+            'Le champion en titre et le club hôte sont qualifiés d\'office ; les dix autres équipes sont passées par les '
+            'tournois de qualification de zone. Al Ahly Sporting Club, club égyptien et tenant du titre, évolue à domicile.</p>',
+            '<h2>Format de la compétition</h2>',
+            '<p>Les douze équipes sont réparties en trois groupes de quatre. La phase de groupes se déroule du 11 au 16 décembre. '
+            'Les quarts de finale sont programmés le 18 décembre, les demi-finales le 19 et la finale le 20 décembre. '
+            'Chaque rencontre se joue en quatre quart-temps de dix minutes ; en cas d\'égalité à la fin du temps réglementaire, '
+            'une ou plusieurs prolongations de cinq minutes départagent les deux équipes.</p>',
+            '<p>Classement : victoire 2 points, défaite 1 point, forfait 0 point. À égalité de points, le point-average particulier '
+            'puis le nombre de points marqués départagent les équipes.</p>']
 
     # pays participants
     body.append('<h2>Les pays représentés</h2><ul style="line-height:2">')
@@ -153,7 +182,7 @@ def tournament_page():
         seen.append(c['country_en'])
         clubs = [x for x in CLUBS if x['country_en'] == c['country_en']]
         items = ', '.join('<a href="%s">%s</a>' % (slug(x['team_id']), x['en']) for x in clubs)
-        body.append('<li><b>%s</b> (%s) : %s</li>' % (FR_COUNTRY[c['country_en']], c['country_en'], items))
+        body.append('<li><b>%s</b> : %s</li>' % (FR_COUNTRY[c['country_en']], items))
     body.append('</ul>')
 
     # groupes + classements
@@ -176,8 +205,11 @@ def tournament_page():
         if m['match_date'] != day:
             day = m['match_date']
             body.append('<h3>%s</h3>' % fr_date(day))
-        score = ('%d-%d' % (m['score_a'], m['score_b'])) if m['score_a'] is not None else 'à venir'
-        hh = m['match_time'] or '—'
+        if m['score_a'] is None:
+            score = 'à venir'
+        else:
+            score = '%d-%d%s' % (m['score_a'], m['score_b'], ' (forfait)' if m['is_walkover'] else '')
+        hh = htime(m['match_time'])
         body.append('<p style="margin:4px 0">%s · <a href="%s">%s</a> — <b>%s</b> — <a href="%s">%s</a></p>'
                     % (hh, slug(m['ia']) or '#', name(m['ia']), score,
                        slug(m['ib']) or '#', name(m['ib'])))
@@ -205,8 +237,8 @@ def team_page(c):
     country = FR_COUNTRY[c['country_en']]
     at = ('au %s' % city[3:]) if city.startswith('Le ') else ('à %s' % city)
     title = "%s — basket-ball féminin %s, %s | WBLA 2026" % (c['en'], at, country)
-    desc = ("%s (%s) : club de basket-ball féminin de %s, %s, engagé dans la WBLA 2026 au Caire. "
-            "Groupe, calendrier, résultats et effectif.") % (c['en'], c['ar'], city, country)
+    desc = ("%s — club de basket-ball féminin %s, %s, engagé dans la WBLA 2026 au Caire. "
+            "Groupe, calendrier et résultats.") % (c['en'], at, country)
     shell = head_from(os.path.join(ROOT, 'en/p/wbla-team-%s.html' % tid),
                       [('ar', ar), ('en', en), ('fr', fr)], title, desc, fr)
     grp = None
@@ -215,14 +247,14 @@ def team_page(c):
             grp = m['group_id']
             break
     rows = ['<div class="wb-h"><h1>%s — basket-ball féminin %s, %s</h1>' % (c['en'], at, country),
-            '<div class="sub">%s · %s</div></div>' % (c['ar'], c['en']),
+            '<div class="sub" dir="rtl" lang="ar">%s</div></div>' % c['ar'],
             '<table class="wb-t" style="width:100%"><tbody>',
-            '<tr><th>Pays</th><td>%s (%s)</td></tr>' % (country, c['country_en']),
-            '<tr><th>Ville</th><td>%s (%s)</td></tr>' % (city, c['city_en']),
+            '<tr><th>Pays</th><td>%s%s</td></tr>' % (country, '' if country == c['country_en'] else ' (%s)' % c['country_en']),
+            '<tr><th>Ville</th><td>%s%s</td></tr>' % (city, '' if city == c['city_en'] else ' (%s)' % c['city_en']),
             '<tr><th>Nom officiel</th><td>%s</td></tr>' % c['en'],
             '<tr><th>Nom en arabe</th><td>%s</td></tr>' % c['ar']]
     if c.get('venue_ar'):
-        rows.append('<tr><th>Salle</th><td>%s</td></tr>' % c['venue_ar'])
+        rows.append('<tr><th>Salle</th><td dir="rtl" lang="ar">%s</td></tr>' % c['venue_ar'])
     if grp:
         rows.append('<tr><th>Groupe</th><td><a href="wbla-2026.html#%s">%s</a></td></tr>' % (GROUP_LINK[grp], GROUP_FR[grp]))
     rows.append('</tbody></table>')
@@ -232,13 +264,14 @@ def team_page(c):
         for m in mine:
             home = m['ia'] == tid
             opp = m['ib'] if home else m['ia']
-            score = ('%d-%d' % (m['score_a'], m['score_b'])) if m['score_a'] is not None else 'à venir'
             if m['score_a'] is None:
                 own = 'à venir'
             else:
                 own = ('%d-%d' % (m['score_a'], m['score_b'])) if home else ('%d-%d' % (m['score_b'], m['score_a']))
+                if m['is_walkover']:
+                    own += ' (forfait)'
             rows.append('<li>%s · %s · contre %s (%s) — <b>%s</b></li>' % (
-                fr_date(m['match_date']), m['match_time'] or '—', name(opp),
+                fr_date(m['match_date']), htime(m['match_time']), name(opp),
                 'domicile' if home else 'extérieur', own))
         rows.append('</ul>')
     rows.append('<h2>Autres versions de cette page</h2><p><a href="%s" hreflang="ar" lang="ar">الصفحة بالعربية</a> · '
@@ -266,9 +299,9 @@ def results_page():
         if m['match_date'] != day:
             day = m['match_date']
             body.append('<h2>%s</h2>' % fr_date(day))
-        body.append('<p style="margin:4px 0">%s · <a href="%s">%s</a> <b>%d-%d</b> <a href="%s">%s</a> · %s</p>' % (
-            m['match_time'] or '—', slug(m['ia']) or '#', name(m['ia']),
-            m['score_a'], m['score_b'], slug(m['ib']) or '#', name(m['ib']),
+        body.append('<p style="margin:4px 0">%s · <a href="%s">%s</a> <b>%d-%d%s</b> <a href="%s">%s</a> · %s</p>' % (
+            htime(m['match_time']), slug(m['ia']) or '#', name(m['ia']),
+            m['score_a'], m['score_b'], ' (forfait)' if m['is_walkover'] else '', slug(m['ib']) or '#', name(m['ib']),
             GROUP_FR.get(m['group_id'], '')))
     body.append('<h2>Classements</h2>')
     for gid in (275, 276, 277):
