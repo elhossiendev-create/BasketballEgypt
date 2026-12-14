@@ -190,7 +190,9 @@ $RUN2 && python3 $S/central/gen_wbla.py /tmp/gm >&2 || true   # WBLA hub + team 
 $RUN2 && python3 $S/central/wbla_team_videos.py /tmp/gm >&2 || true   # gen_wbla.py does not build the team video block; re-insert it so a rebuild cannot drop it
 $RUN2 && python3 $S/central/gen_wbla_matches.py /tmp/gm >&2 || true   # WBLA matches page reads the same finished results as the hub, so it cannot lag behind
 $RUN2 && python3 $S/central/wbla_results_links.py /tmp/gm >&2 || true   # re-add the results/standings links the match-page rebuild drops
+$RUN2 && python3 $S/central/wbla_current_schedule.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_current_schedule.py /tmp/gm >&2 || true   # keep unlisted WBLA fixtures out of schedules and sitemaps
+$RUN2 && python3 $S/wbla_home_results.py /tmp/gm >&2 || true   # homepage WBLA block: finished matches show as results, built from the DB
 # WBLA as a standing topic: standings / schedule / results / teams / where-to-watch pages (ar+en)
 # plus the guide block that links them from the hub. Runs after the hub so the block survives.
 # The box-score step first: it stores each finished game's player lines, which the leaders page reads.

@@ -750,6 +750,17 @@
      }
     ]
    }
+  },
+  {
+   "match_id": 4874,
+   "date": "2026-12-14",
+   "team_a": 624,
+   "team_b": 626,
+   "score_a": 58,
+   "score_b": 65,
+   "source": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/games",
+   "read_at": "2026-12-14",
+   "note": "Group C, 14 Dec 2026, final score read from the FIBA games page (AGO 58 - MFM 65); quarter scores not recorded."
   }
  ]
 }
