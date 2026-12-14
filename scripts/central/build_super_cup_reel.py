@@ -67,6 +67,14 @@ CARDS = [
  (4.6, "<div class='kicker'>بعد السوبر</div><div class='mid'>دوري الممتاز رجال ٢٠٢٦ – ٢٠٢٧<br>ينطلق ١٨ ديسمبر ٢٠٢٦</div>"),
  (5.2, "<div class='kicker'>الأهلي × الزمالك</div><div class='big'>١٤ ديسمبر</div><div class='cheer'><span class='cheer1'>كأس السوبر المصري</span><span class='cheer2'>الصالة الرئيسية — مجمع د. حسن مصطفى</span></div><div class='latin' style='margin-top:34px'>egybasketball.com</div>"),
 ]
+# ---- توقيتات الكروت من ملف بيانات (قاعدة المستخدم: مفيش أرقام ثابتة في سكربت التوليد)
+_TM=os.environ.get('REEL_TIMING')
+if _TM and os.path.exists(_TM):
+    _d=json.load(open(_TM,encoding='utf8'))
+    assert len(_d)==len(CARDS), 'عدد التوقيتات لازم يساوي عدد الكروت'
+    CARDS=[(float(x),c[1]) for x,c in zip(_d,CARDS)]
+    print('timing override',_d,'total',sum(_d))
+
 def main(only=None):
     segs=[]
     for i,(dur,inner) in enumerate(CARDS,1):

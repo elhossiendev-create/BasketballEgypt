@@ -26,7 +26,7 @@ for m in re.finditer(r'<a class="tl" href="([^"]+)">([^<]+)</a>',old):
 rows=db.execute("""select st.rank,t.name_ar,st.played,st.wins,st.losses,st.pf,st.pa,st.diff,st.pts
                    from standings st join teams t on t.id=st.team_id where st.group_id=279 order by st.rank""").fetchall()
 out=['<div class="stwrap" data-st="243" id="st243">',
-     '<h2 style="margin:14px 0 2px;color:#1B2A41">الدورة المجموعة الثانية (شابات تحت 20)</h2>',
+     '<h2 style="margin:14px 0 2px;color:#1B2A41">الدورة المجمعة الثانية (شابات تحت 20)</h2>',
      '<p style="font-size:14px;color:#666;margin:0 0 8px">الترتيب محسوب من النتائج المسجّلة على الموقع بعد ماتشات ١١ ديسمبر ٢٠٢٦: فوز 2 نقطة، خسارة 1.</p>',
      '<div style="overflow-x:auto"><table class="stt" style="width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed"><thead><tr>'
      '<th style="width:6%">#</th><th style="width:30%">الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>له</th><th>عليه</th><th>الفرق</th><th>النقاط</th></tr></thead><tbody>']
