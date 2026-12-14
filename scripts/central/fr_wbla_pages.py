@@ -227,6 +227,15 @@ def tournament_page():
                     '<p style="font-size:13px;margin:4px 0"><a href="%s">%s</a></p></div>'
                     % (c['slug'], c['en'], c['slug'], slug(c['team_id']), c['en']))
     body.append('</div>')
+    body.append('<h2 id="resultats">Derniers résultats</h2>')
+    fin = [m for m in MATCHES if m['score_a'] is not None]
+    if not fin:
+        body.append('<p>Aucun match terminé pour le moment.</p>')
+    for m in fin:
+        body.append('<p style="margin:4px 0">%s · <a href="wbla-match-%d.html">%s %d-%d %s</a> · %s</p>' % (
+            fr_date(m['match_date']), m['id'], name(m['ia']), m['score_a'], m['score_b'], name(m['ib']),
+            GROUP_FR.get(m['group_id'], '')))
+    body.append('<p><a href="wbla-2026-resultats.html">Tous les résultats et les classements</a></p>')
     body.append('<p class="src">Source : liste officielle des équipes de la FIBA pour la WBLA 2026 (décembre 2026). '
                 'Heures du Caire (UTC+2).</p>')
     write('fr/p/wbla-2026.html', shell + ''.join(body) + tags_block() + '</body></html>')
@@ -307,8 +316,8 @@ def results_page():
         bw = (m['score_a'] is not None and m['score_b'] > m['score_a'])
         a_html = ('<b style="color:#0B7A3B">%s ✓</b>' % name(m['ia'])) if aw else name(m['ia'])
         b_html = ('<b style="color:#0B7A3B">%s ✓</b>' % name(m['ib'])) if bw else name(m['ib'])
-        body.append('<p style="margin:4px 0">%s · <a href="%s">%s</a> <b>%d-%d%s</b> <a href="%s">%s</a> · %s</p>' % (
-            htime(m['match_time']), slug(m['ia']) or '#', a_html,
+        body.append('<p style="margin:4px 0">%s · <a href="%s">%s</a> <a href="wbla-match-%d.html"><b>%d-%d%s</b></a> <a href="%s">%s</a> · %s</p>' % (
+            htime(m['match_time']), slug(m['ia']) or '#', a_html, m['id'],
             m['score_a'], m['score_b'], ' (forfait)' if m['is_walkover'] else '', slug(m['ib']) or '#', b_html,
             GROUP_FR.get(m['group_id'], '')))
     body.append('<h2>Classements</h2>')

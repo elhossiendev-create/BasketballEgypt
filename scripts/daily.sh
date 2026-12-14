@@ -204,6 +204,8 @@ $RUN2 && python3 $S/central/wbla_match_redirects.py /tmp/gm >&2 || true   # one 
 $RUN2 && python3 $S/central/winner_marks.py /tmp/gm >&2 || true   # winner in bold green with a check wherever a score is shown; group leaders marked on standings
 $RUN2 && python3 $S/central/team_name_split.py /tmp/gm >&2 || true   # mixed Latin+Arabic team names stay whole on phones (one line each)
 $RUN2 && python3 $S/central/wbla_seo_cluster.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/fr_wbla_match_pages.py /tmp/gm >&2 || true   # French match pages for every WBLA match with a result
+$RUN2 && python3 $S/central/fr_wbla_pages.py /tmp/gm >&2 || true   # French tournament / results / team pages rebuilt from the database
 # university basketball hub page (documented results only)
 # DISABLED 07/12: builds the university basketball hub page; not approved yet.
 # $RUN2 && python3 $S/central/uni_basketball.py /tmp/gm >&2 || true

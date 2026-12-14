@@ -86,6 +86,8 @@ for dp, dn, fn in os.walk(ROOT):
             continue
         p = os.path.join(dp, f)
         rel = os.path.relpath(p, ROOT)
+        if rel.startswith('fr/') or rel.startswith('fr' + os.sep):
+            continue  # French pages carry their own ar/en/fr trio (fr_wbla_pages.py)
         s = open(p, encoding='utf-8', errors='ignore').read()
         exp = expected(rel)
         want = build_block(exp)
