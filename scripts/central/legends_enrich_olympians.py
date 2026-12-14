@@ -232,7 +232,7 @@ def build(slug, d):
             row('الميلاد', d['born'] + (' — ' + d['place'] if d.get('place') else '') + ' (Olympedia)')]
     if d.get('died'): card.append(row('الوفاة', d['died'] + ' (Olympedia)'))
     if d.get('hw'): card.append(row('الطول والوزن', d['hw'] + ' (Olympedia)'))
-    if d.get('club'): card.append(row('النادي', d['club'] + ' (Olympedia)'))
+    if d.get('club'): card.append(row('النادي', d['club'] if 'Olympedia' in d['club'] else d['club'] + ' (Olympedia)'))
     html = ['<div class="nw">', '<p><b>أرشيف كرة السلة المصرية %s</b></p>' % code,
             '<p>%s</p>' % d['intro'],
             '<h2>بطاقة اللاعب</h2>', TBL % ''.join(card)]
