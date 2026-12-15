@@ -190,6 +190,9 @@ ng=0;titles={}
 G=c.execute("""select g.id,g.name_ar,st.name_ar,t.id,t.name_ar,s.label,r.name_ar,ag.results_allowed,t.name_ar from groups g join stages st on st.id=g.stage_id join tournaments t on t.id=st.tournament_id join seasons s on s.id=t.season_id join regions r on r.id=t.region_id join age_groups ag on ag.id=t.age_group_id""").fetchall()
 G=[g for g in G if g[0] in (248,249,250,251,253,254,255,256)]
 cnt={}
+_ONLY=set(int(x) for x in os.environ.get('ONLY_GIDS','').split(',') if x.strip())
+if _ONLY:
+    G=[r for r in G if r[0] in _ONLY]
 for gid,gn,stn,tid,tn,sea,rn,ra,_ in G: cnt[(tid,gn)]=cnt.get((tid,gn),0)+1
 for gid,gn,stn,tid,tn,sea,rn,ra,_ in G:
     tourn=tn if (rn in tn or 'الدوريات الوطنية' in rn) else tn+' '+rn
