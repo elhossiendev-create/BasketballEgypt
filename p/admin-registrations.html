@@ -113,7 +113,8 @@ small{color:#6b7280}
         d.innerHTML = '<div style="font-weight:900;font-size:16px;margin-bottom:6px">'+esc(e.name||'بدون اسم')+(dup?'<span class="badge">مكرر</span>':'')+'</div>'
           + row('السن',e.age) + row('المجموعة',GRP[e.group]||e.group) + row('النوع',TYPE[e.request_type]||e.request_type)
           + row('المستوى',LV[e.level]||e.level) + row('المواعيد',e.days) + row('مكان الملعب',e.court_location)
-          + row('التليفون',e.phone) + row('الإيميل',e.email) + row('تاريخ الطلب',when) + row('الحالة',st)
+          + row('التليفون',e.phone) + row('الإيميل',e.email) + row('اللغة', e.lang==='en'?'إنجليزي':(e.lang?'عربي':'')) + row('تاريخ الطلب',when) + row('الحالة',st)
+          + (e.notes? '<div style="margin-top:10px;background:#FFF4E8;border:2px solid #E8590C;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.7"><b style="display:block;margin-bottom:4px">ملاحظات مقدّم الطلب (زي ما كتبها):</b><span>'+esc(e.notes)+'</span></div>' : '<div style="margin-top:10px;color:#6b7280;font-size:13px">ملاحظات مقدّم الطلب: مفيش</div>')
           + '<div class="arvbar">'
           + '<button class="ok" data-a="contacted">موافق</button>'
           + '<button class="mid" data-a="contacted2">اتواصلت</button>'
