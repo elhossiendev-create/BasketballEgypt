@@ -50,6 +50,143 @@ small{color:#6b7280}
 <body><!--WBLA--><style>.wb{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#16233a 0%,#1B2A41 45%,#22334f 100%);color:#FFF4E8;border-bottom:4px solid #E8590C;box-shadow:inset 0 -1px 0 rgba(232,89,12,.35);padding:9px 12px;font-family:inherit;font-size:15px;font-weight:900;line-height:1.5;justify-content:center;position:relative}.wb a{color:#FFF4E8!important;font-weight:900;letter-spacing:.2px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;padding-inline-end:30px}.wb .go{background:#E8590C;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:900;box-shadow:0 2px 6px rgba(232,89,12,.35);color:#fff!important;white-space:nowrap}.wb .x{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);background:transparent;border:1px solid rgba(255,244,232,.45);color:#FFF4E8;border-radius:999px;width:26px;height:26px;line-height:1;font-size:16px;cursor:pointer;padding:0}@media(max-width:600px){.wb{font-size:12.5px;padding:6px 10px;flex-wrap:nowrap}.wb a{padding-inline-end:0;gap:6px;flex-wrap:nowrap}.wb .wb-v{display:none}.wb .go{display:none}.wb .x{position:static;transform:none;margin-inline-start:6px;flex:0 0 auto;width:24px;height:24px;font-size:14px}}</style><div class='wb' dir='rtl' id='wbwb'><a href='wbla-2026.html'>شجع الأهلي في <bdi>WBLA</bdi> — ١١ إلى ٢٠ ديسمبر<span class='wb-v'>، صالة الأمير عبد الله الفيصل</span><span class='go'>صفحة البطولة</span></a><button class='x' type='button' aria-label='إغلاق' onclick="var b=document.getElementById('wbwb');b.style.display='none';try{localStorage.setItem('wbx','1')}catch(e){}">&#215;</button></div><script src="../assets/shared/script-e2c11d8fb6967c83.js"></script><!--/WBLA-->
 <div class="wrap">
 <h1>لوحة التسجيلات</h1>
+<!--admin-review-inject-->
+<style>
+#arv{margin:18px 0}
+#arv .arvtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+#arv .arvtabs button{flex:1 1 120px;background:#1B2A41;color:#fff;border:0;border-radius:10px;padding:12px 14px;font-weight:800;font-size:15px;cursor:pointer}
+#arv .arvtabs button.on{background:#E8590C}
+#arv .arvcard{background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;margin:0 0 12px}
+#arv .arvcard.dup{border:2px solid #b45309;background:#FFFBEB}
+#arv .arvrow{display:flex;gap:6px;font-size:14px;margin:2px 0}
+#arv .arvrow b{font-weight:800}
+#arv .arvlbl{color:#6b7280;min-width:96px;display:inline-block}
+#arv .arvbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#arv .arvbar button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;font-size:14px;color:#fff;cursor:pointer}
+#arv .ok{background:#15803d}#arv .no{background:#b91c1c}#arv .mid{background:#1B2A41}
+#arv .badge{display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-inline-start:6px}
+#arv .arvmsg{font-weight:700;min-height:20px;margin:6px 0}
+#arv .arvempty{background:#fff;border:1px dashed #c9c2b6;border-radius:14px;padding:16px;font-weight:700}
+</style>
+<div id="arv">
+  <div class="arvtabs">
+    <button data-a="acad" class="on">طلبات الأكاديمية</button>
+    <button data-a="opps">الفرص</button>
+    <button data-a="stories">القصص</button>
+  </div>
+  <div class="arvmsg" id="arvmsg"></div>
+  <div id="arvlist"></div>
+</div>
+<script>
+(function(){
+  var API='https://basket-dir.basket-egypt.workers.dev/api/admin';
+  var cur='acad', cache=null;
+  function g(id){return document.getElementById(id);}
+  function esc(v){return (v==null?'':String(v)).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function key(){var k=g('key'); return k? k.value.trim() : '';}
+  function msg(t,c){var m=g('arvmsg'); if(!m) return; m.textContent=t||''; m.style.color=c||'#1B2A41';}
+  function api(path,body){
+    var k=key(); if(!k){ msg('اكتب مفتاح الإدارة في الخانة اللي فوق الأول.','#b91c1c'); return Promise.reject(); }
+    var o={headers:{'Authorization':'Bearer '+k}};
+    if(body){o.method='POST';o.headers['content-type']='application/json';o.body=JSON.stringify(body);}
+    return fetch(API+path,o).then(function(r){return r.json();});
+  }
+  var TYPE={play:'انضمام للعب',private_single:'تدريب فردي',group:'مجموعة',coach:'تدريب',volunteer:'تطوّع'};
+  var LV={beginner:'مبتدئ',intermediate:'متوسط',advanced:'متقدم',return:'عائد للعب'};
+  var GRP={men:'رجال',women:'نساء'};
+  function row(k,v){ if(v===undefined||v===null||v==='') return ''; return '<div class="arvrow"><span class="arvlbl">'+esc(k)+'</span><b>'+esc(v)+'</b></div>'; }
+  function norm(n){ return (n||'').trim().toLowerCase().replace(/\s+/g,' '); }
+
+  function loadAcad(){
+    msg('جارٍ التحميل…');
+    api('/academy-list').then(function(d){
+      var items=(d&&d.items)||[]; var L=g('arvlist'); L.innerHTML='';
+      var counts={}; items.forEach(function(e){ var n=norm(e.name); counts[n]=(counts[n]||0)+1; });
+      msg(items.length? ('إجمالي طلبات الأكاديمية: '+items.length) : 'مفيش طلبات أكاديمية.');
+      if(!items.length){ L.innerHTML='<div class="arvempty">مفيش طلبات أكاديمية دلوقتي. أول ما يوصل طلب هيظهر هنا.</div>'; return; }
+      items.forEach(function(e){
+        var dup = counts[norm(e.name)]>1;
+        var when = e.ts? new Date(e.ts).toLocaleString('ar-EG') : '';
+        var st = e.status==='contacted'?'تم التواصل':(e.status==='duplicate'?'مكرر':'جديد');
+        var d=document.createElement('div');
+        d.className='arvcard'+(dup?' dup':'');
+        d.innerHTML = '<div style="font-weight:900;font-size:16px;margin-bottom:6px">'+esc(e.name||'بدون اسم')+(dup?'<span class="badge">مكرر</span>':'')+'</div>'
+          + row('السن',e.age) + row('المجموعة',GRP[e.group]||e.group) + row('النوع',TYPE[e.request_type]||e.request_type)
+          + row('المستوى',LV[e.level]||e.level) + row('المواعيد',e.days) + row('مكان الملعب',e.court_location)
+          + row('التليفون',e.phone) + row('الإيميل',e.email) + row('تاريخ الطلب',when) + row('الحالة',st)
+          + '<div class="arvbar">'
+          + '<button class="ok" data-a="contacted">موافق</button>'
+          + '<button class="mid" data-a="contacted2">اتواصلت</button>'
+          + '<button class="no" data-a="delete">ارفض</button>'
+          + '</div>';
+        [].forEach.call(d.querySelectorAll('.arvbar button'),function(b){
+          b.onclick=function(){
+            var act=b.getAttribute('data-a');
+            if(act==='delete' && !confirm('رفض الطلب وحذفه نهائيًا؟')) return;
+            b.disabled=true;
+            var payload = act==='delete' ? {id:e.id,action:'delete'} : {id:e.id,action:'contacted'};
+            api('/academy-set',payload).then(function(x){
+              msg(x&&x.ok?'تم التنفيذ.':'فشل التنفيذ. لسه زي ما هو.', x&&x.ok?'#15803d':'#b91c1c');
+              loadAcad();
+            }).catch(function(){ b.disabled=false; });
+          };
+        });
+        L.appendChild(d);
+      });
+    }).catch(function(){});
+  }
+  function loadOpps(){
+    msg('جارٍ التحميل…');
+    api('/opps').then(function(d){
+      var items=(d&&d.items)||[]; var L=g('arvlist'); L.innerHTML='';
+      msg(items.length? ('الفرص: '+items.length) : 'مفيش فرص مستنية مراجعة.');
+      if(!items.length){ L.innerHTML='<div class="arvempty">مفيش فرص أو إعلانات مضافة. إعلانات الأندية اللي بتوصل هتظهر هنا.</div>'; return; }
+      items.forEach(function(e){
+        var d2=document.createElement('div'); d2.className='arvcard';
+        d2.innerHTML='<div style="font-weight:900;margin-bottom:6px">'+esc(e.title||e.kind||'فرصة')+'</div>'
+          + row('النوع',e.kind)+row('المحافظة',e.gov)+row('الحالة',e.status)+row('بلاغات',(e.reports&&e.reports.count)||0)
+          + '<div class="arvbar"><button class="ok" data-a="approve">موافق</button><button class="no" data-a="reject">ارفض</button></div>';
+        [].forEach.call(d2.querySelectorAll('.arvbar button'),function(b){
+          b.onclick=function(){ b.disabled=true; api('/opp-set',{id:e.id,action:b.getAttribute('data-a')}).then(function(){ loadOpps(); }); };
+        });
+        L.appendChild(d2);
+      });
+    }).catch(function(){});
+  }
+  function loadStories(){
+    msg('جارٍ التحميل…');
+    api('/story-list').then(function(d){
+      var items=(d&&d.items)||[]; var L=g('arvlist'); L.innerHTML='';
+      msg(items.length? ('القصص: '+items.length) : 'مفيش قصص مستنية مراجعة.');
+      if(!items.length){ L.innerHTML='<div class="arvempty">مفيش قصص مضافة. القصص المرسلة من المستخدمين هتظهر هنا.</div>'; return; }
+      items.forEach(function(e){
+        var d2=document.createElement('div'); d2.className='arvcard';
+        d2.innerHTML='<div style="font-weight:900;margin-bottom:6px">'+esc(e.title||e.name||'قصة')+'</div>'
+          + row('الاسم',e.name)+row('المحافظة',e.gov)+row('الحالة',e.status)+row('التاريخ',e.ts?new Date(e.ts).toLocaleString('ar-EG'):'')
+          + '<div class="arvbar"><button class="ok" data-a="reviewed">موافق</button><button class="no" data-a="rejected">ارفض</button></div>';
+        [].forEach.call(d2.querySelectorAll('.arvbar button'),function(b){
+          b.onclick=function(){ b.disabled=true; api('/story-set',{id:e.id,action:b.getAttribute('data-a')}).then(function(){ loadStories(); }); };
+        });
+        L.appendChild(d2);
+      });
+    }).catch(function(){});
+  }
+  function show(a){
+    cur=a;
+    [].forEach.call(document.querySelectorAll('#arv .arvtabs button'),function(b){ b.classList.toggle('on', b.getAttribute('data-a')===a); });
+    if(a==='acad') loadAcad(); else if(a==='opps') loadOpps(); else loadStories();
+  }
+  [].forEach.call(document.querySelectorAll('#arv .arvtabs button'),function(b){ b.onclick=function(){ show(b.getAttribute('data-a')); }; });
+  // load as soon as the dashboard is unlocked (the key field gets filled there)
+  var tries=0;
+  var iv=setInterval(function(){
+    tries++;
+    if(key()){ clearInterval(iv); show('acad'); }
+    else if(tries>60){ clearInterval(iv); }
+  },1000);
+})();
+</script>
+
 <div class="nav"><a href="/">الرجوع للموقع</a><a class="o" href="/p/register.html">استمارة التسجيل</a></div>
 
 <div class="card" id="setupBox">
