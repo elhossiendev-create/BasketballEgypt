@@ -198,25 +198,39 @@ def tournament_page():
                         % (i, slug(tid), c['en'] if c else tid, v['j'], v['g'], v['p'], v['pts']))
         body.append('</tbody></table>')
 
-    # calendrier et résultats
-    body.append('<h2>Calendrier et résultats</h2>')
-    day = None
-    for m in MATCHES:
-        if m['match_date'] != day:
-            day = m['match_date']
-            body.append('<h3>%s</h3>' % fr_date(day))
+    # calendrier et résultats : à venir d'abord, puis les résultats du plus récent au plus ancien
+    def _row(m):
         if m['score_a'] is None:
             score = 'à venir'
+            statut = 'à venir'
         else:
             score = '%d-%d%s' % (m['score_a'], m['score_b'], ' (forfait)' if m['is_walkover'] else '')
+            statut = 'forfait' if m['is_walkover'] else 'terminé'
         hh = htime(m['match_time'])
         aw = (m['score_a'] is not None and m['score_a'] > m['score_b'])
         bw = (m['score_a'] is not None and m['score_b'] > m['score_a'])
         a_html = ('<b style="color:#0B7A3B">%s ✓</b>' % name(m['ia'])) if aw else name(m['ia'])
         b_html = ('<b style="color:#0B7A3B">%s ✓</b>' % name(m['ib'])) if bw else name(m['ib'])
-        body.append('<p style="margin:4px 0">%s · <a href="%s">%s</a> — <b>%s</b> — <a href="%s">%s</a></p>'
-                    % (hh, slug(m['ia']) or '#', a_html, score,
-                       slug(m['ib']) or '#', b_html))
+        return ('<p style="margin:4px 0">%s · <a href="%s">%s</a> — <b>%s</b> — <a href="%s">%s</a> · '
+                '<small style="color:#8a6d3b">%s</small></p>'
+                % (hh, slug(m['ia']) or '#', a_html, score, slug(m['ib']) or '#', b_html, statut))
+    body.append('<h2>Calendrier et résultats</h2>')
+    body.append('<h3 style="color:#E8590C">Matchs à venir</h3>')
+    _up = sorted([m for m in MATCHES if m['score_a'] is None], key=lambda m: (m['match_date'], m['match_time'] or ''))
+    for m in _up:
+        body.append(_row(m))
+    if not _up:
+        body.append('<p>Aucun match à venir annoncé.</p>')
+    body.append('<h3>Résultats de la phase de groupes (du plus récent au plus ancien)</h3>')
+    _res = sorted([m for m in MATCHES if m['score_a'] is not None], key=lambda m: (m['match_date'], m['match_time'] or ''), reverse=True)
+    _day = None
+    for m in _res:
+        if m['match_date'] != _day:
+            _day = m['match_date']
+            body.append('<h4 style="margin:10px 0 4px">%s</h4>' % fr_date(_day))
+        body.append(_row(m))
+    if not _res:
+        body.append('<p>Aucun résultat enregistré.</p>')
 
     # vidéos
     body.append('<h2>Vidéos de présentation des équipes</h2><div style="display:flex;flex-wrap:wrap;gap:12px">')
