@@ -362,7 +362,13 @@ dates = []
 for m in SCHED:
     if m['match_date'] not in dates:
         dates.append(m['match_date'])
-dates.sort()
+import datetime as _dt
+TODAY = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))).date().isoformat()
+def _is_up(d):
+    return d >= TODAY and any(x['match_date'] == d and not has_result(x) for x in SCHED)
+UP_DATES = sorted([d for d in dates if _is_up(d)])
+DONE_DATES = sorted([d for d in dates if d not in UP_DATES], reverse=True)
+dates = UP_DATES + DONE_DATES
 
 
 def card_ar(m):
@@ -394,8 +400,12 @@ def card_en(m):
 def listing_ar():
     b = ['<div dir="rtl" style="text-align:right">', CSS]
     b.append('<h1 style="margin:0 0 6px;font-size:23px;color:#1B2A41">مباريات %s</h1>' % COMP_AR)
-    b.append(f'<p style="margin:0 0 10px;font-size:14px;color:#1B2A41">دور المجموعات في القاهرة من ١١ إلى ١٦ ديسمبر ٢٠٢٦ · {len(SCHED)} مباراة · المواعيد بتوقيت القاهرة. '
+    b.append(f'<p style="margin:0 0 6px;font-size:14px;color:#1B2A41"><b>القادمة أولاً</b>، وبعدها النتايج من الأحدث للأقدم · دور المجموعات في القاهرة من ١١ إلى ١٦ ديسمبر ٢٠٢٦ · {len(SCHED)} مباراة · المواعيد بتوقيت القاهرة. '
              '<a class="wm-a" href="wbla-2026.html">صفحة البطولة والفرق</a></p>')
+    if UP_DATES or DONE_DATES:
+        _u = '، '.join(ar_date(d) for d in UP_DATES) or '—'
+        _d = (ar_date(DONE_DATES[-1]) + ' إلى ' + ar_date(DONE_DATES[0])) if len(DONE_DATES) > 1 else (ar_date(DONE_DATES[0]) if DONE_DATES else '—')
+        b.append('<p style="margin:0 0 8px;font-size:14px;color:#1B2A41"><b style="color:#E8590C">مباريات قادمة:</b> %s &nbsp;·&nbsp; <b>نتائج:</b> %s</p>' % (_u, _d))
     b.append('<div class="wm-note">دي كل مباريات دور المجموعات المنشورة. الأدوار الإقصائية (١٧-٢٠ ديسمبر) أيامها وأرقام مبارياتها معروفة: تصنيف المراكز ٩-١٢ يوم ١٧، ربع النهائي يوم ١٨، تصفية ٥-٨ ونصف النهائي يوم ١٩، ومباريات النهائي والمركز الثالث يوم ٢٠ — لكن أطراف كل دور لسه بتتحدد بعد آخر مباريات المجموعات يوم ١٦ ديسمبر، وساعات البداية غير معلنة. الجدول كامل في <a class="wm-a" href="wbla-2026.html">صفحة البطولة</a> تحت «الأدوار الإقصائية».</div>')
     b.append('<div class="wm-bar" dir="rtl"><input type="search" id="wmq" placeholder="ابحث باسم فريق…" aria-label="بحث">'
              '<select id="wmg" aria-label="المجموعة"><option value="">كل المجموعات</option><option value="A">المجموعة A</option><option value="B">المجموعة B</option><option value="C">المجموعة C</option></select></div>')
@@ -403,8 +413,13 @@ def listing_ar():
              ''.join('<button type="button" data-d="%s">%s</button>' % (d, ar_date(d)) for d in dates) + '</div>')
     b.append('<p class="wm-cnt" id="wmc">%d مباراة</p>' % len(SCHED))
     for d in dates:
-        b.append('<div class="wm-day" data-d="%s"><h3>%s</h3>' % (d, ar_date(d)))
-        for m in [x for x in SCHED if x['match_date'] == d]:
+        _up = d in UP_DATES
+        _lab = ('مباريات %s (قادمة)' if _up else 'نتائج %s') % ar_date(d)
+        b.append('<div class="wm-day" data-d="%s"><h3%s>%s</h3>' % (d, ' style="color:#E8590C"' if _up else '', _lab))
+        _ms = [x for x in SCHED if x['match_date'] == d]
+        if not _up:
+            _ms = sorted(_ms, key=lambda x: (x['match_time'] or '', x['id']), reverse=True)
+        for m in _ms:
             b.append(card_ar(m))
         b.append('</div>')
     b.append('<script>(function(){var q=document.getElementById("wmq"),g=document.getElementById("wmg"),c=document.getElementById("wmc"),'
@@ -420,8 +435,12 @@ def listing_ar():
 def listing_en():
     b = ['<div dir="ltr" style="text-align:left">', CSS]
     b.append('<h1 style="margin:0 0 6px;font-size:23px;color:#1B2A41">%s matches</h1>' % COMP_EN)
-    b.append(f'<p style="margin:0 0 10px;font-size:14px;color:#1B2A41">Group phase in Cairo, 11-16 December 2026 · {len(SCHED)} games · all times Cairo local. '
+    b.append(f'<p style="margin:0 0 6px;font-size:14px;color:#1B2A41"><b>Upcoming first</b>, then results newest to oldest · group phase in Cairo, 11-16 December 2026 · {len(SCHED)} games · all times Cairo local. '
              '<a class="wm-a" href="wbla-2026.html">Tournament and teams</a></p>')
+    if UP_DATES or DONE_DATES:
+        _u = ', '.join(en_date(d) for d in UP_DATES) or '-'
+        _d = (en_date(DONE_DATES[-1]) + ' to ' + en_date(DONE_DATES[0])) if len(DONE_DATES) > 1 else (en_date(DONE_DATES[0]) if DONE_DATES else '-')
+        b.append('<p style="margin:0 0 8px;font-size:14px;color:#1B2A41"><b style="color:#E8590C">Upcoming:</b> %s &nbsp;·&nbsp; <b>Results:</b> %s</p>' % (_u, _d))
     b.append('<div class="wm-note">These are all the games FIBA has published. The quarter-finals, semi-finals, final and classification games (17-20 December) are not published and are not listed here. No results or standings before the games are played.</div>')
     b.append('<div class="wm-bar" dir="ltr"><input type="search" id="wmq" placeholder="Search a team…" aria-label="Search">'
              '<select id="wmg" aria-label="Group"><option value="">All groups</option><option value="A">Group A</option><option value="B">Group B</option><option value="C">Group C</option></select></div>')
@@ -429,8 +448,13 @@ def listing_en():
              ''.join('<button type="button" data-d="%s">%s</button>' % (d, en_date(d)) for d in dates) + '</div>')
     b.append('<p class="wm-cnt" id="wmc">%d games</p>' % len(SCHED))
     for d in dates:
-        b.append('<div class="wm-day" data-d="%s"><h3>%s</h3>' % (d, en_date(d)))
-        for m in [x for x in SCHED if x['match_date'] == d]:
+        _up = d in UP_DATES
+        _lab = ('%s matches (upcoming)' if _up else 'Results: %s') % en_date(d)
+        b.append('<div class="wm-day" data-d="%s"><h3%s>%s</h3>' % (d, ' style="color:#E8590C"' if _up else '', _lab))
+        _ms = [x for x in SCHED if x['match_date'] == d]
+        if not _up:
+            _ms = sorted(_ms, key=lambda x: (x['match_time'] or '', x['id']), reverse=True)
+        for m in _ms:
             b.append(card_en(m))
         b.append('</div>')
     b.append('<script>(function(){var q=document.getElementById("wmq"),g=document.getElementById("wmg"),c=document.getElementById("wmc"),'
