@@ -3,7 +3,7 @@
  "tournament_id": 14,
  "stage_name_ar": "الدورة المجمعة الثانية",
  "date": "2026-12-15",
- "source_note": "Official EBF Alex Zone U20 Men boxscore sheets, 15 Dec 2026 (games 9-10), transcribed from the published sheets. Names are as printed on the English sheet.",
+ "source_note": "Official EBF Alex Zone U20 Men boxscore sheets, 15 Dec 2026 (games 9-10), transcribed from the published sheets. Names are as printed on the English sheet. ملاحظة: في ماتش الجياد × سموحة إجمالي الفريق في الورقة ٨٢ و٧٦ بينما مجموع صفوف اللاعبين ٨٠ و٧٤ — فرق نقطتين لكل فريق يقابله فرق في الرميات الحرة (٢١/٤٢ مقابل ١٩/٤٠، و٢٢/٤٨ مقابل ٢٠/٤٦). الصفوف والإجماليات منقولة كما هي، والنقطتين مش مسجلين في صف أي لاعب.",
  "games": [
   {
    "game_no": 10,
@@ -457,7 +457,7 @@
       "fd": 31,
       "pm": 29,
       "eff": 77,
-      "pts": 80
+      "pts": 82
      },
      "team_row": {
       "orb": 0,
@@ -924,7 +924,7 @@
       "fd": 22,
       "pm": -35,
       "eff": 72,
-      "pts": 74
+      "pts": 76
      },
      "team_row": {
       "orb": 0,

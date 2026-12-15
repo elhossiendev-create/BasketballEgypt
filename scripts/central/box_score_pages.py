@@ -142,7 +142,10 @@ def load():
     con = sqlite3.connect(DB)
     con.row_factory = sqlite3.Row
     c = con.cursor()
+    _only = [int(x) for x in sys.argv[2:] if x.isdigit()]
     mids = [r['match_id'] for r in c.execute('SELECT DISTINCT match_id FROM box_scores ORDER BY match_id')]
+    if _only:
+        mids = [m for m in mids if m in _only]
     out = []
     for mid in mids:
         m = dict(c.execute('SELECT m.*, ta.name_ar a, tb.name_ar b, s.name_ar st, t.name_ar tn '
@@ -322,6 +325,8 @@ def render(g, siblings=None):
         meta_lines.append('<b>مدة المباراة:</b> %s' % E(meta['duration']))
     if meta.get('report_generated'):
         meta_lines.append('<b>وقت التقرير:</b> %s' % E(meta['report_generated']))
+    if meta.get('source_note'):
+        meta_lines.append('<b>ملاحظة المصدر:</b> %s' % E(meta['source_note']))
 
     body = ['<div class="wrap">',
             '<div class="crumbs"><a href="/">الرئيسية</a> › <a href="/p/matches.html">المباريات</a> › '
