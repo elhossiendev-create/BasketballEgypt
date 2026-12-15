@@ -256,12 +256,14 @@ def group_table(gid):
         B['pf'] += m['sb']; B['pa'] += m['sa']
         if m['sa'] > m['sb']: A['w'] += 1; B['l'] += 1; walk_loss.add(B['id'] if m['wo'] else None)
         else: B['w'] += 1; A['l'] += 1; walk_loss.add(A['id'] if m['wo'] else None)
+    _wd = {r[0] for r in db.execute("select team_id from standings where group_id=? and coalesce(withdrawn,0)=1", (gid,))}
     out = list(rows.values())
     for r in out:
+        r['wd'] = r['id'] in _wd
         # FIBA scores a forfeit loss 0 points, so the loser of a walkover does not get the loss point
         r['pts'] = r['w'] * 2 + (r['l'] - (1 if r['id'] in walk_loss else 0))
         r['diff'] = r['pf'] - r['pa']
-    out.sort(key=lambda r: (-r['pts'], -r['diff'], -r['pf'], r['id']))
+    out.sort(key=lambda r: (r.get('wd', False), -r['pts'], -r['diff'], -r['pf'], r['id']))
     return out
 GROUP_TABLES = [(gid, gn, group_table(gid)) for gid, gn in GROUPS]
 
@@ -274,10 +276,19 @@ b.append('<div class="wb-grid">')
 b.append('<div class="wb-cg"><h2>الترتيب</h2>')
 for gid,gn,rows in GROUP_TABLES:
     b.append('<div class="wb-stand"><h3>المجموعة %s</h3><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>خسر</th><th>النقاط</th></tr></thead><tbody>'%LETTER[gid])
-    for i,r in enumerate(rows,1):
+    _i=0
+    for r in rows:
+        if r.get('wd'):
+            b.append('<tr style="opacity:.65"><td>—</td><td class="t"><a href="%s">%s</a> <small>(منسحب)</small></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
+                     %(team_slug(r['id']),E(SHORT_AR.get(r['ar'],r['ar'])),r['p'],r['w'],r['l'],r['pts']))
+            continue
+        _i+=1
         b.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
-                 %(i,team_slug(r['id']),E(SHORT_AR.get(r['ar'],r['ar'])),r['p'],r['w'],r['l'],r['pts']))
-    b.append('</tbody></table></div>')
+                 %(_i,team_slug(r['id']),E(SHORT_AR.get(r['ar'],r['ar'])),r['p'],r['w'],r['l'],r['pts']))
+    if any(r.get('wd') for r in rows):
+        b.append('</tbody></table><p style="font-size:12px;color:#8a6d3b;margin:2px 0 0">الفريق المنسحب مش بياخد مركز في الترتيب. مباراته الافتتاحية سُجلت فورفيت ٢٠–٠ حسب بيان فيبا، وباقي مبارياته اتلغت.</p></div>')
+    else:
+        b.append('</tbody></table></div>')
 b.append('</div>')
 b.append('<div class="wb-cm"><h2><a class="wb-h3a" href="wbla-2026-matches.html">المباريات <span class="wb-h3ar">←</span></a></h2><div class="wb-mrow">')
 for m in FIRST:
@@ -364,10 +375,19 @@ e.append('<div class="wb-grid">')
 e.append('<div class="wb-cg"><h2>Standings</h2>')
 for gid,gn,rows in GROUP_TABLES:
     e.append('<div class="wb-stand"><h3>Group %s</h3><table class="stt"><colgroup><col style="width:20px"><col><col style="width:34px"><col style="width:34px"><col style="width:34px"><col style="width:46px"></colgroup><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th></tr></thead><tbody>'%LETTER[gid])
-    for i,r in enumerate(rows,1):
+    _i=0
+    for r in rows:
+        if r.get('wd'):
+            e.append('<tr style="opacity:.65"><td>—</td><td class="t"><a href="%s">%s</a> <small>(withdrawn)</small></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
+                     %(team_slug(r['id']),E(r['en']),r['p'],r['w'],r['l'],r['pts']))
+            continue
+        _i+=1
         e.append('<tr><td>%d</td><td class="t"><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
-                 %(i,team_slug(r['id']),E(r['en']),r['p'],r['w'],r['l'],r['pts']))
-    e.append('</tbody></table></div>')
+                 %(_i,team_slug(r['id']),E(r['en']),r['p'],r['w'],r['l'],r['pts']))
+    if any(r.get('wd') for r in rows):
+        e.append('</tbody></table><p style="font-size:12px;color:#8a6d3b;margin:2px 0 0">The withdrawn team takes no place in the standings. Its opening game was recorded as a 20-0 forfeit per FIBA; its remaining games were cancelled.</p></div>')
+    else:
+        e.append('</tbody></table></div>')
 e.append('</div>')
 e.append('<div class="wb-cm"><h2><a class="wb-h3a" href="wbla-2026-matches.html">Matches <span class="wb-h3ar">→</span></a></h2><div class="wb-mrow">')
 for m in FIRST:
