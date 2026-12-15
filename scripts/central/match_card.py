@@ -1,6 +1,11 @@
 # ONE shared match card (the agreed design): competition | date, teams (linked when a team page exists), time | venue (+ map link when the DB has one).
 # The WhatsApp / Google Calendar / .ics buttons are added to every .mc card by the shared js/mx.js. Every generator must call card().
 import html,datetime,os
+sys_path_fix=None
+try:
+    import match_state as MS
+except Exception:
+    import sys as _s; _s.path.insert(0,'/tmp/central'); import match_state as MS
 EN=(os.environ.get('MC_LANG')=='en')
 T_EN={'موعد فقط':'Fixture only','يُعلن لاحقاً':'TBA','الوقت يُعلن لاحقاً':'Time TBA','قادمة':'Upcoming','بانتظار النتيجة':'Awaiting result','انتهت — النتيجة مش متاحة':'Final — result unavailable','مؤجلة':'Postponed','مباشرة':'Live','انتهت':'Final',' (انسحاب)':' (walkover)'}
 def tr(x): return T_EN.get(x,x) if EN else x
@@ -131,6 +136,8 @@ def row(label,ds,tm,a,b,venue=None,postponed=False,pref='p/',score=None,mid=None
     TB=_tl(b,pb)
     if score is not None:
         sa,sb,wo=score
+        if sa is not None and sa!=sb:
+            TA,TB=MS.mark(TA,sa>sb),MS.mark(TB,sb>sa)
         if sa is None:
             midc='<span class="mrs fin">%s</span>'%tr('انتهت')
         else:
