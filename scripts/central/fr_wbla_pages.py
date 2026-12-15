@@ -307,8 +307,18 @@ def results_page():
                       [('ar', ar), ('en', en), ('fr', fr)], title, desc, fr)
     body = ['<div class="wb-h"><h1>WBLA 2026 — résultats</h1><div class="sub">Le Caire, 11-20 décembre 2026</div></div>',
             ]
+    up = sorted([m for m in MATCHES if m['score_a'] is None],
+                key=lambda m: (m['match_date'], m['match_time'] or ''))
+    if up:
+        body.append('<h2 style="color:#E8590C">À venir</h2>')
+        for m in up:
+            body.append('<p style="margin:4px 0">%s · %s · <a href="%s">%s</a> — <a href="%s">%s</a> · %s</p>' % (
+                fr_date(m['match_date']), htime(m['match_time']),
+                slug(m['ia']) or '#', name(m['ia']), slug(m['ib']) or '#', name(m['ib']),
+                GROUP_FR.get(m['group_id'], '')))
+    body.append('<h2>Résultats (du plus récent au plus ancien)</h2>')
     day = None
-    for m in MATCHES:
+    for m in sorted(MATCHES, key=lambda m: (m['match_date'], m['match_time'] or ''), reverse=True):
         if m['score_a'] is None:
             continue
         if m['match_date'] != day:
