@@ -149,16 +149,16 @@ def hub(lang):
     h1 = 'تصفيات كأس العالم لكرة السلة ٢٠٢٧' if ar else 'FIBA Basketball World Cup 2027 Qualifiers'
     b = []
     if ar:
-        b.append('<p>تصفيات كأس العالم لكرة السلة ٢٠٢٧ بتُلعب في قطر، وبينافس فيها <b>٨٠ منتخب</b> من أربع مناطق: '
+        b.append('<p>تستضيف قطر نهائيات كأس العالم لكرة السلة ٢٠٢٧. وفي التصفيات بيتنافس <b>٨٠ منتخب</b> من أربع مناطق: '
                  'أفريقيا (١٦ منتخب) والأمريكتان (١٦) وآسيا وأوقيانوسيا (١٦) وأوروبا (٣٢)، على <b>٣٢ مقعد</b> في النهائيات، '
                  'منها مقعد قطر المستضيفة.</p>')
-        b.append('<p>التصفيات اتلعبت في ست نوافذ من نوفمبر ٢٠٢٥ لحد مارس ٢٠٢٧. الصفحات دي بتتحدث من '
+        b.append('<p>تمتد التصفيات من نوفمبر ٢٠٢٥ إلى مارس ٢٠٢٧. لأفريقيا خمس نوافذ، ولباقي المناطق ست نوافذ. الصفحات دي بتتحدث من '
                  'صفحات فيبا الإنجليزية، والأرقام اللي تحت هي ترتيب الدور التاني الحالي.</p>')
     else:
         b.append('<p>The FIBA Basketball World Cup 2027 will be played in Qatar, with <b>80 national teams</b> from four '
                  'regions — Africa (16), Americas (16), Asia and Oceania (16) and Europe (32) — chasing <b>32 places</b> '
                  'in the Final Round, including hosts Qatar.</p>')
-        b.append('<p>Qualification runs across six windows from November 2025 to March 2027. Every number on these pages '
+        b.append('<p>Qualification runs from November 2025 to March 2027, with five windows for Africa and six for the other regions. Every number on these pages '
                  'is taken from FIBA\'s English qualifiers pages and shows the current Second Round standings.</p>')
     rows = []
     for reg in DATA['regions']:
@@ -205,11 +205,14 @@ def region_page(lang, reg):
     h1 = ('تصفيات كأس العالم ٢٠٢٧ — %s' % nm) if ar else ('FIBA World Cup 2027 Qualifiers — %s' % nm)
     played = max((r['w'] + r['l']) for g in reg['groups'] for r in g['rows'])
     b = ['<p>%s</p>' % (reg['rule_ar'] if ar else reg['rule_en'])]
-    b.append('<p>%s <b>%d</b> %s</p>' % (
-        'كل منتخب لعب حتى الآن' if ar else 'Each team has played', played,
-        ('مباراة من ١٢ (٦ محمولة من الدور الأول + ٤ من الدور التاني)، وفاضل مباراتين في النافذة السادسة (٢٢ فبراير – ٢ مارس ٢٠٢٧).'
-         if ar else
-         'games out of 12 (six carried from the First Round plus four in the Second Round), with two games left in the sixth window, 22 February – 2 March 2027.')))
+    if reg['key'] == 'africa':
+        b.append('<p>%s <b>%d</b> %s</p>' % ('كل منتخب لعب حتى الآن' if ar else 'Each team has played', played, 'مباراة من ١٢ (٦ من الدور الأول و٣ من الدور الثاني)، وتتبقى ٣ مباريات لكل منتخب في نافذة أفريقيا الخامسة والأخيرة (٢٢ فبراير إلى ٢ مارس ٢٠٢٧).' if ar else 'games out of 12 (six carried over from the first round and three in the second round). Each team has three games left in Africa’s fifth and final window, 22 February to 2 March 2027.'))
+    else:
+        b.append('<p>%s <b>%d</b> %s</p>' % (
+            'كل منتخب لعب حتى الآن' if ar else 'Each team has played', played,
+            ('مباراة من ١٢ (٦ محمولة من الدور الأول + ٤ من الدور التاني)، وفاضل مباراتين في النافذة السادسة (٢٢ فبراير – ٢ مارس ٢٠٢٧).'
+             if ar else
+             'games out of 12 (six carried from the First Round plus four in the Second Round), with two games left in the sixth window, 22 February – 2 March 2027.')))
     b.append('<p>%s <b>%d</b> %s</p>' % ('عدد مقاعد المنطقة:' if ar else 'Places for this region:',
                                          reg['berths'], 'مقعد في النهائيات.' if ar else 'places in the Final Round.'))
     for g in reg['groups']:
@@ -246,14 +249,13 @@ def schedule_page(lang):
                  'with FIBA\'s official dates.')
     h1 = 'مواعيد تصفيات كأس العالم ٢٠٢٧' if ar else 'FIBA World Cup 2027 Qualifiers schedule'
     rows = [['%s' % w['n'], w['ar'] if ar else w['en']] for w in DATA['windows']]
-    b = ['<p>%s</p>' % ('التصفيات بتتلعب في ست نوافذ، كل نافذة ٩ أيام، وكل منتخب بيلعب مباراتين في النافذة.'
+    b = ['<p>%s</p>' % ('تلعب أوروبا والأمريكتان وآسيا وأوقيانوسيا في ست نوافذ، بمباراتين لكل منتخب في النافذة. أفريقيا تلعب بنظام التجمعات في خمس نوافذ، من غير نافذة نوفمبر ٢٠٢٦.'
                         if ar else
-                        'Qualification is played in six windows, each nine days long, with two games per team in '
-                        'each window.'),
+                        'Europe, the Americas, and Asia and Oceania play in six windows with two games per team per window. Africa plays in five windows using a tournament format and does not play in the November 2026 window.'),
          table(['النافذة' if ar else 'Window', 'المواعيد' if ar else 'Dates'], rows),
-         '<p>%s</p>' % ('النافذة السادسة (فبراير–مارس ٢٠٢٧) هي الأخيرة اللي بيحدد فيها باقي المتأهلين.'
+         '<p>%s</p>' % ('تُحسم المقاعد المتبقية في نافذة فبراير ومارس ٢٠٢٧، وهي الخامسة لأفريقيا والسادسة لباقي المناطق.'
                         if ar else
-                        'The sixth window (February–March 2027) is the last one and decides the remaining places.'),
+                        'The last window in February and March 2027 decides the remaining places. It is the fifth window for Africa and the sixth elsewhere.'),
          '<p class="src">%s <a href="https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-european-qualifiers/how-to-qualify-for-the-world-cup" rel="nofollow noopener" target="_blank">FIBA</a> — %s</p>'
          % ('المصدر: فيبا.' if ar else 'Source: FIBA.', STAMP_AR if ar else STAMP_EN)]
     written.append(page(lang, path_ar, path_en, title, desc, h1, ''.join(b),
@@ -278,8 +280,8 @@ def qualified_page(lang):
                      reg['ar'] if ar else reg['en'], '%s' % letter, how])
     b = ['<p>%s <b>%d</b> %s</p>' % (
         'عدد المنتخبات المتأهلة حتى ١٥ ديسمبر ٢٠٢٦' if ar else 'Teams qualified as of 15 December 2026:', n,
-        'منتخب من أصل ٣٢ مقعد، والباقي بيتحدد في النافذة السادسة (فبراير–مارس ٢٠٢٧).' if ar else
-        'teams out of 32 places; the rest are decided in the sixth window (February–March 2027).'),
+        'منتخب من أصل ٣٢ مقعد، والباقي بيتحدد في النافذة الأخيرة (فبراير ومارس ٢٠٢٧).' if ar else
+        'teams out of 32 places; the rest are decided in the final window (February and March 2027).'),
         table(['المنتخب' if ar else 'Team', 'المنطقة' if ar else 'Region', 'المجموعة' if ar else 'Group',
                'طريقة التأهل' if ar else 'How'], rows),
         '<p class="src">%s <a href="%s" rel="nofollow noopener" target="_blank">FIBA</a> — %s</p>' % (
