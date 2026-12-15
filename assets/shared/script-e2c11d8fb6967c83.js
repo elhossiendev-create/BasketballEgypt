@@ -1,0 +1,1 @@
+try{if(localStorage.getItem('wbx')==='1'){document.getElementById('wbwb').style.display='none'}}catch(e){}

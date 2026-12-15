@@ -1,0 +1,832 @@
+{
+ "fetched_at": "2026-12-15T09:39:00+02:00",
+ "windows": [
+  {
+   "n": "1",
+   "en": "24 Nov - 2 Dec 2025",
+   "ar": "٢٤ نوفمبر – ٢ ديسمبر ٢٠٢٥"
+  },
+  {
+   "n": "2",
+   "en": "23 Feb - 3 Mar 2026",
+   "ar": "٢٣ فبراير – ٣ مارس ٢٠٢٦"
+  },
+  {
+   "n": "3",
+   "en": "29 Jun - 7 Jul 2026",
+   "ar": "٢٩ يونيو – ٧ يوليو ٢٠٢٦"
+  },
+  {
+   "n": "4",
+   "en": "24 Aug - 1 Sep 2026",
+   "ar": "٢٤ أغسطس – ١ سبتمبر ٢٠٢٦"
+  },
+  {
+   "n": "5",
+   "en": "23 Nov - 1 Dec 2026",
+   "ar": "٢٣ نوفمبر – ١ ديسمبر ٢٠٢٦"
+  },
+  {
+   "n": "6",
+   "en": "22 Feb - 2 Mar 2027",
+   "ar": "٢٢ فبراير – ٢ مارس ٢٠٢٧"
+  }
+ ],
+ "host": {
+  "code": "QAT",
+  "name_en": "Qatar",
+  "name_ar": "قطر"
+ },
+ "slots_total": 32,
+ "regions": [
+  {
+   "key": "africa",
+   "en": "Africa",
+   "ar": "أفريقيا",
+   "berths": 5,
+   "rule_en": "The two best-placed teams in each group and the best third-placed team qualify for the FIBA Basketball World Cup 2027.",
+   "rule_ar": "أفضل فريقين في كل مجموعة وأفضل فريق في المركز الثالث يتأهلون لكأس العالم 2027.",
+   "source": "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-african-qualifiers/standings",
+   "groups": [
+    {
+     "letter": "E",
+     "rows": [
+      {
+       "rank": 1,
+       "code": "CMR",
+       "name_en": "Cameroon",
+       "name_ar": "الكاميرون",
+       "w": 7,
+       "l": 2,
+       "pts": 16,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 2,
+       "code": "SSD",
+       "name_en": "South Sudan",
+       "name_ar": "جنوب السودان",
+       "w": 7,
+       "l": 2,
+       "pts": 16,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 3,
+       "code": "GUI",
+       "name_en": "Guinea",
+       "name_ar": "غينيا",
+       "w": 6,
+       "l": 3,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 4,
+       "code": "TUN",
+       "name_en": "Tunisia",
+       "name_ar": "تونس",
+       "w": 5,
+       "l": 4,
+       "pts": 14,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 5,
+       "code": "NGR",
+       "name_en": "Nigeria",
+       "name_ar": "نيجيريا",
+       "w": 5,
+       "l": 4,
+       "pts": 14,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 6,
+       "code": "CPV",
+       "name_en": "Cape Verde",
+       "name_ar": "الرأس الأخضر",
+       "w": 3,
+       "l": 6,
+       "pts": 12,
+       "qualified": false,
+       "host": false
+      }
+     ],
+     "notes": {}
+    },
+    {
+     "letter": "F",
+     "rows": [
+      {
+       "rank": 1,
+       "code": "SEN",
+       "name_en": "Senegal",
+       "name_ar": "السنغال",
+       "w": 7,
+       "l": 2,
+       "pts": 16,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 2,
+       "code": "CIV",
+       "name_en": "Cote d'Ivoire",
+       "name_ar": "كوت ديفوار",
+       "w": 7,
+       "l": 2,
+       "pts": 16,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 3,
+       "code": "ANG",
+       "name_en": "Angola",
+       "name_ar": "أنغولا",
+       "w": 6,
+       "l": 3,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 4,
+       "code": "MLI",
+       "name_en": "Mali",
+       "name_ar": "مالي",
+       "w": 6,
+       "l": 3,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 5,
+       "code": "EGY",
+       "name_en": "Egypt",
+       "name_ar": "مصر",
+       "w": 4,
+       "l": 5,
+       "pts": 13,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 6,
+       "code": "COD",
+       "name_en": "DR Congo",
+       "name_ar": "الكونغو الديمقراطية",
+       "w": 3,
+       "l": 6,
+       "pts": 12,
+       "qualified": false,
+       "host": false
+      }
+     ],
+     "notes": {}
+    }
+   ]
+  },
+  {
+   "key": "americas",
+   "en": "Americas",
+   "ar": "الأمريكتان",
+   "berths": 7,
+   "rule_en": "The three best-placed teams in each group and the best fourth-placed team qualify for the FIBA Basketball World Cup 2027.",
+   "rule_ar": "أفضل ثلاثة فرق في كل مجموعة وأفضل فريق في المركز الرابع يتأهلون لكأس العالم 2027.",
+   "source": "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-americas-qualifiers/standings",
+   "groups": [
+    {
+     "letter": "E",
+     "rows": [
+      {
+       "rank": 1,
+       "code": "DOM",
+       "name_en": "Dominican Republic",
+       "name_ar": "الدومينيكان",
+       "w": 8,
+       "l": 2,
+       "pts": 18,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 2,
+       "code": "USA",
+       "name_en": "USA",
+       "name_ar": "الولايات المتحدة",
+       "w": 8,
+       "l": 2,
+       "pts": 18,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 3,
+       "code": "BRA",
+       "name_en": "Brazil",
+       "name_ar": "البرازيل",
+       "w": 8,
+       "l": 2,
+       "pts": 18,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 4,
+       "code": "MEX",
+       "name_en": "Mexico",
+       "name_ar": "المكسيك",
+       "w": 5,
+       "l": 5,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 5,
+       "code": "COL",
+       "name_en": "Colombia",
+       "name_ar": "كولومبيا",
+       "w": 3,
+       "l": 7,
+       "pts": 13,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 6,
+       "code": "CHI",
+       "name_en": "Chile",
+       "name_ar": "تشيلي",
+       "w": 3,
+       "l": 7,
+       "pts": 13,
+       "qualified": false,
+       "host": false
+      }
+     ],
+     "notes": {
+      "1": "Qualified for the World Cup"
+     }
+    },
+    {
+     "letter": "F",
+     "rows": [
+      {
+       "rank": 1,
+       "code": "ARG",
+       "name_en": "Argentina",
+       "name_ar": "الأرجنتين",
+       "w": 8,
+       "l": 2,
+       "pts": 18,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 2,
+       "code": "URU",
+       "name_en": "Uruguay",
+       "name_ar": "أوروغواي",
+       "w": 8,
+       "l": 2,
+       "pts": 18,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 3,
+       "code": "CAN",
+       "name_en": "Canada",
+       "name_ar": "كندا",
+       "w": 8,
+       "l": 2,
+       "pts": 18,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 4,
+       "code": "BAH",
+       "name_en": "Bahamas",
+       "name_ar": "الباهاما",
+       "w": 5,
+       "l": 5,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 5,
+       "code": "PUR",
+       "name_en": "Puerto Rico",
+       "name_ar": "بورتوريكو",
+       "w": 3,
+       "l": 7,
+       "pts": 13,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 6,
+       "code": "PAN",
+       "name_en": "Panama",
+       "name_ar": "بنما",
+       "w": 2,
+       "l": 8,
+       "pts": 12,
+       "qualified": false,
+       "host": false
+      }
+     ],
+     "notes": {
+      "1": "Qualified for the World Cup"
+     }
+    }
+   ]
+  },
+  {
+   "key": "asia",
+   "en": "Asia and Oceania",
+   "ar": "آسيا وأوقيانوسيا",
+   "berths": 8,
+   "rule_en": "Host Qatar qualify automatically; their results count, but they are excluded from the Final Standings. The top three teams per group and the best fourth-placed team qualify.",
+   "rule_ar": "قطر المستضيفة تتأهل تلقائيًا، ونتائجها تُحتسب لكنها مستبعدة من الترتيب النهائي. أفضل ثلاثة فرق في كل مجموعة وأفضل فريق رابع يتأهلون.",
+   "source": "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-asian-qualifiers/standings",
+   "groups": [
+    {
+     "letter": "E",
+     "rows": [
+      {
+       "rank": 1,
+       "code": "AUS",
+       "name_en": "Australia",
+       "name_ar": "أستراليا",
+       "w": 10,
+       "l": 0,
+       "pts": 20,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 2,
+       "code": "NZL",
+       "name_en": "New Zealand",
+       "name_ar": "نيوزيلندا",
+       "w": 8,
+       "l": 2,
+       "pts": 18,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 3,
+       "code": "IRI",
+       "name_en": "Iran",
+       "name_ar": "إيران",
+       "w": 6,
+       "l": 4,
+       "pts": 16,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 4,
+       "code": "PHI",
+       "name_en": "Philippines",
+       "name_ar": "الفلبين",
+       "w": 5,
+       "l": 5,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 5,
+       "code": "JOR",
+       "name_en": "Jordan",
+       "name_ar": "الأردن",
+       "w": 5,
+       "l": 5,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 6,
+       "code": "SYR",
+       "name_en": "Syria",
+       "name_ar": "سوريا",
+       "w": 2,
+       "l": 8,
+       "pts": 12,
+       "qualified": false,
+       "host": false
+      }
+     ],
+     "notes": {
+      "1": "Qualified for the World Cup"
+     }
+    },
+    {
+     "letter": "F",
+     "rows": [
+      {
+       "rank": 1,
+       "code": "JPN",
+       "name_en": "Japan",
+       "name_ar": "اليابان",
+       "w": 8,
+       "l": 2,
+       "pts": 18,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 2,
+       "code": "LBN",
+       "name_en": "Lebanon",
+       "name_ar": "لبنان",
+       "w": 7,
+       "l": 3,
+       "pts": 17,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 3,
+       "code": "KOR",
+       "name_en": "South Korea",
+       "name_ar": "كوريا الجنوبية",
+       "w": 5,
+       "l": 5,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 4,
+       "code": "KSA",
+       "name_en": "Saudi Arabia",
+       "name_ar": "السعودية",
+       "w": 5,
+       "l": 5,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 5,
+       "code": "CHN",
+       "name_en": "China",
+       "name_ar": "الصين",
+       "w": 5,
+       "l": 5,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 6,
+       "code": "QAT",
+       "name_en": "Qatar",
+       "name_ar": "قطر",
+       "w": 4,
+       "l": 6,
+       "pts": 14,
+       "qualified": true,
+       "host": true
+      }
+     ],
+     "notes": {
+      "1": "World Cup 2027 host",
+      "2": "Qualified for the World Cup"
+     }
+    }
+   ]
+  },
+  {
+   "key": "europe",
+   "en": "Europe",
+   "ar": "أوروبا",
+   "berths": 12,
+   "rule_en": "The three best-placed teams from each group qualify for the FIBA Basketball World Cup 2027.",
+   "rule_ar": "أفضل ثلاثة فرق من كل مجموعة تتأهل لكأس العالم 2027.",
+   "source": "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-european-qualifiers/standings",
+   "groups": [
+    {
+     "letter": "I",
+     "rows": [
+      {
+       "rank": 1,
+       "code": "ESP",
+       "name_en": "Spain",
+       "name_ar": "إسبانيا",
+       "w": 7,
+       "l": 3,
+       "pts": 17,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 2,
+       "code": "GEO",
+       "name_en": "Georgia",
+       "name_ar": "جورجيا",
+       "w": 7,
+       "l": 3,
+       "pts": 17,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 3,
+       "code": "UKR",
+       "name_en": "Ukraine",
+       "name_ar": "أوكرانيا",
+       "w": 6,
+       "l": 4,
+       "pts": 16,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 4,
+       "code": "POR",
+       "name_en": "Portugal",
+       "name_ar": "البرتغال",
+       "w": 5,
+       "l": 5,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 5,
+       "code": "MNE",
+       "name_en": "Montenegro",
+       "name_ar": "الجبل الأسود",
+       "w": 5,
+       "l": 5,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 6,
+       "code": "GRE",
+       "name_en": "Greece",
+       "name_ar": "اليونان",
+       "w": 4,
+       "l": 6,
+       "pts": 14,
+       "qualified": false,
+       "host": false
+      }
+     ],
+     "notes": {}
+    },
+    {
+     "letter": "J",
+     "rows": [
+      {
+       "rank": 1,
+       "code": "TUR",
+       "name_en": "Turkey",
+       "name_ar": "تركيا",
+       "w": 9,
+       "l": 1,
+       "pts": 19,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 2,
+       "code": "SRB",
+       "name_en": "Serbia",
+       "name_ar": "صربيا",
+       "w": 7,
+       "l": 3,
+       "pts": 17,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 3,
+       "code": "ITA",
+       "name_en": "Italy",
+       "name_ar": "إيطاليا",
+       "w": 6,
+       "l": 4,
+       "pts": 16,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 4,
+       "code": "LTU",
+       "name_en": "Lithuania",
+       "name_ar": "ليتوانيا",
+       "w": 6,
+       "l": 4,
+       "pts": 16,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 5,
+       "code": "ISL",
+       "name_en": "Iceland",
+       "name_ar": "أيسلندا",
+       "w": 4,
+       "l": 6,
+       "pts": 14,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 6,
+       "code": "BIH",
+       "name_en": "Bosnia and Herzegovina",
+       "name_ar": "البوسنة والهرسك",
+       "w": 3,
+       "l": 7,
+       "pts": 13,
+       "qualified": false,
+       "host": false
+      }
+     ],
+     "notes": {
+      "1": "Qualified for the World Cup"
+     }
+    },
+    {
+     "letter": "K",
+     "rows": [
+      {
+       "rank": 1,
+       "code": "CRO",
+       "name_en": "Croatia",
+       "name_ar": "كرواتيا",
+       "w": 9,
+       "l": 1,
+       "pts": 19,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 2,
+       "code": "POL",
+       "name_en": "Poland",
+       "name_ar": "بولندا",
+       "w": 8,
+       "l": 2,
+       "pts": 18,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 3,
+       "code": "GER",
+       "name_en": "Germany",
+       "name_ar": "ألمانيا",
+       "w": 8,
+       "l": 2,
+       "pts": 18,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 4,
+       "code": "LAT",
+       "name_en": "Latvia",
+       "name_ar": "لاتفيا",
+       "w": 5,
+       "l": 5,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 5,
+       "code": "ISR",
+       "name_en": "Israel",
+       "name_ar": "إسرائيل",
+       "w": 3,
+       "l": 7,
+       "pts": 13,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 6,
+       "code": "NED",
+       "name_en": "Netherlands",
+       "name_ar": "هولندا",
+       "w": 2,
+       "l": 8,
+       "pts": 12,
+       "qualified": false,
+       "host": false
+      }
+     ],
+     "notes": {
+      "1": "Qualified for the World Cup"
+     }
+    },
+    {
+     "letter": "L",
+     "rows": [
+      {
+       "rank": 1,
+       "code": "FRA",
+       "name_en": "France",
+       "name_ar": "فرنسا",
+       "w": 9,
+       "l": 1,
+       "pts": 19,
+       "qualified": true,
+       "host": false
+      },
+      {
+       "rank": 2,
+       "code": "FIN",
+       "name_en": "Finland",
+       "name_ar": "فنلندا",
+       "w": 6,
+       "l": 4,
+       "pts": 16,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 3,
+       "code": "SLO",
+       "name_en": "Slovenia",
+       "name_ar": "سلوفينيا",
+       "w": 5,
+       "l": 5,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 4,
+       "code": "SWE",
+       "name_en": "Sweden",
+       "name_ar": "السويد",
+       "w": 5,
+       "l": 5,
+       "pts": 15,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 5,
+       "code": "HUN",
+       "name_en": "Hungary",
+       "name_ar": "المجر",
+       "w": 4,
+       "l": 6,
+       "pts": 14,
+       "qualified": false,
+       "host": false
+      },
+      {
+       "rank": 6,
+       "code": "EST",
+       "name_en": "Estonia",
+       "name_ar": "إستونيا",
+       "w": 4,
+       "l": 6,
+       "pts": 14,
+       "qualified": false,
+       "host": false
+      }
+     ],
+     "notes": {
+      "1": "Qualified for the World Cup"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "standings": [
+   "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-african-qualifiers/standings",
+   "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-americas-qualifiers/standings",
+   "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-asian-qualifiers/standings",
+   "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-european-qualifiers/standings"
+  ],
+  "windows": "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-european-qualifiers/how-to-qualify-for-the-world-cup",
+  "overview": "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027/how-to-qualify"
+ }
+}
