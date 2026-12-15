@@ -1,0 +1,14 @@
+{
+  "verified_on": "2026-12-15",
+  "basis": "Game dates at the venue; last three games on the final local game day of Window 5.",
+  "schedule_source": "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-americas-qualifiers/news/venues-confirmed-for-americas-qualifiers-window-5",
+  "results": [
+    {"date":"2026-11-30","region":"americas","home":{"ar":"كولومبيا","en":"Colombia","score":69},"away":{"ar":"الولايات المتحدة","en":"USA","score":117},"url":"https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-americas-qualifiers/games/127305-COL-USA"},
+    {"date":"2026-11-30","region":"americas","home":{"ar":"البرازيل","en":"Brazil","score":85},"away":{"ar":"المكسيك","en":"Mexico","score":71},"url":"https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-americas-qualifiers/games/127307-BRA-MEX"},
+    {"date":"2026-11-30","region":"americas","home":{"ar":"تشيلي","en":"Chile","score":77},"away":{"ar":"الدومينيكان","en":"Dominican Republic","score":80},"url":"https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-americas-qualifiers/games/127306-CHI-DOM"}
+  ],
+  "eliminated_first_round": [
+    {"region":"africa","code":"LBA","group":"A","rank":4,"ar":"ليبيا","en":"Libya","w":0,"l":6,"url":"https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-african-qualifiers/teams/libya"},
+    {"region":"asia","code":"IRQ","group":"C","rank":4,"ar":"العراق","en":"Iraq","w":0,"l":6,"url":"https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-asian-qualifiers/teams/iraq"}
+  ]
+}
