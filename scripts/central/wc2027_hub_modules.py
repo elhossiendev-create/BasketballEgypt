@@ -25,11 +25,13 @@ for lang,path in [('ar','p/wc2027.html'),('en','en/p/en-wc2027.html')]:
   d=date.fromisoformat(r['date'])
   def fmt(t):
    x=f'{escape(t[lang])} <bdi style="display:inline-block;padding:0 .4em">{t["score"]}</bdi>'
-   return f'<strong>{x}</strong>' if t['score']==winner else x
+   if t['score']==winner: return f'<strong style="color:#0b6b3a">{"✓ " if ar else ""}{x}{"" if ar else " ✓"}</strong>'
+   return x
   items.append([f'<time datetime="{d}">{date_label(d,ar)}</time>',fmt(r['home']),fmt(r['away']),lk(r['url'],'تفاصيل المباراة' if ar else 'Game details')])
  scores=table(['التاريخ المحلي','صاحب الأرض والنتيجة','الضيف والنتيجة','المصدر'] if ar else ['Local date','Home and score','Away and score','Source'],items,lang)
+ cap='<p style="font-size:.92em;color:#555">'+('ثلاث مباريات من ختام نافذة نوفمبر في الأمريكتين، والتواريخ بتوقيت مكان المباراة.' if ar else 'Three games from the close of the November window in the Americas. Dates are at the venue.')+'</p>'
  links=' · '.join([lk(loc['americas'],'ترتيب الأمريكتين' if ar else 'Americas standings'),lk(prefix+'-news.html','أخبار المونديال' if ar else 'World Cup news')])
- h=start+f'<section id="latest-qualifying-results" dir="{"rtl" if ar else "ltr"}"><h2>{title}</h2>'+scores+'<p>'+links+'</p></section>'
+ h=start+f'<section id="latest-qualifying-results" dir="{"rtl" if ar else "ltr"}"><h2>{title}</h2>'+scores+cap+'<p>'+links+'</p></section>'
  h+='<section id="arab-teams"><h2>'+('المنتخبات العربية' if ar else 'Arab national teams')+'</h2>'
  for reg,codes in focus.items():
   items=[]
