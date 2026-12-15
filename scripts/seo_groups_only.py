@@ -188,7 +188,8 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
 # groups
 ng=0;titles={}
 G=c.execute("""select g.id,g.name_ar,st.name_ar,t.id,t.name_ar,s.label,r.name_ar,ag.results_allowed,t.name_ar from groups g join stages st on st.id=g.stage_id join tournaments t on t.id=st.tournament_id join seasons s on s.id=t.season_id join regions r on r.id=t.region_id join age_groups ag on ag.id=t.age_group_id""").fetchall()
-G=[g for g in G if g[0] in (248,249,250,251,253,254,255,256)]
+_WL=set(int(x) for x in os.environ.get('ONLY_GIDS','').split(',') if x.strip()) or {248,249,250,251,253,254,255,256}
+G=[g for g in G if g[0] in _WL]
 cnt={}
 _ONLY=set(int(x) for x in os.environ.get('ONLY_GIDS','').split(',') if x.strip())
 if _ONLY:

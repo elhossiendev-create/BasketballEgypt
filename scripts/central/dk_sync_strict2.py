@@ -71,7 +71,8 @@ for n, r in enumerate(rows, start=2):
     if not (date[:4] == '2026' and a and b): continue
     rep['sheet_rows'] += 1
     ref = 'row%d' % n
-    if not (sa.isdigit() and sb.isdigit()):
+    _post = ('مؤجل' in sa) or ('مؤجل' in sb) or ('مؤجلة' in sa) or ('مؤجلة' in sb)
+    if not (sa.isdigit() and sb.isdigit()) and not _post:
         skip(ref, 'score missing in sheet', {'date': date, 'a': a, 'b': b}); continue
     tid = T.get((stage, cat))
     if not tid:
@@ -107,6 +108,12 @@ for n, r in enumerate(rows, start=2):
             skip(ref, 'multiple DB matches', {'date': date, 'a': a, 'b': b, 'matches': ['m-%d' % h['id'] for h in hits]}); continue
     m = hits[0]
     rep['resolved'] += 1
+    if _post:
+        # the committee sheet marks the fixture postponed: status only, never a score
+        if m['status'] != 'postponed':
+            db.execute("update matches set status='postponed', score_a=NULL, score_b=NULL where id=?", (m['id'],))
+            rep.setdefault('postponed', []).append({'match': 'm-%d' % m['id'], 'was': m['status'], 'sheet_row': ref})
+        continue
     x, y = int(sa), int(sb)
     if m['team_a_id'] not in ia:      # sheet listed them the other way round
         x, y = y, x
