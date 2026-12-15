@@ -75,7 +75,10 @@ rows = db.execute("""select id,match_date,match_time,group_id,team_a_id,team_b_i
     order by match_date desc, ifnull(match_time,'99:99') desc, id desc""").fetchall()
 
 results = [r for r in rows if r['score_a'] is not None and r['status'] == 'finished']
-upcoming = sorted([r for r in rows if r['score_a'] is None and r['status'] != 'cancelled'],
+import datetime as _dt
+_today = _dt.date.today().isoformat()
+upcoming = sorted([r for r in rows if r['score_a'] is None and r['status'] != 'cancelled'
+                   and (r['match_date'] or '') >= _today],
                   key=lambda r: (r['match_date'], r['match_time'] or '99:99'))
 
 
