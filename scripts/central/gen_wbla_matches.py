@@ -59,12 +59,14 @@ def score_chip_en(m):
 
 def done_ar(m):
     if not has_result(m): return ''
-    return '<b style="color:#E8590C">%s</b> · ' % ('فسخ (فورفيت)' if m['is_walkover'] else 'انتهت')
+    st = MS.state(m['status'], m['score_a'], m['score_b'], m['is_walkover'], m['match_date'], 'ar')
+    return '<b style="color:#E8590C">%s</b> · ' % st['label']
 
 
 def done_en(m):
     if not has_result(m): return ''
-    return '<b style="color:#E8590C">%s</b> · ' % ('Forfeit' if m['is_walkover'] else 'Final')
+    st = MS.state(m['status'], m['score_a'], m['score_b'], m['is_walkover'], m['match_date'], 'en')
+    return '<b style="color:#E8590C">%s</b> · ' % st['label']
 
 
 def d_obj(d):
@@ -363,6 +365,9 @@ for m in SCHED:
     if m['match_date'] not in dates:
         dates.append(m['match_date'])
 import datetime as _dt
+import sys as _sys
+_sys.path.insert(0,'/tmp/central')
+import match_state as MS  # single source of truth for match state
 TODAY = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))).date().isoformat()
 def _is_up(d):
     return d >= TODAY and any(x['match_date'] == d and not has_result(x) for x in SCHED)

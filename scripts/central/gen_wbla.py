@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 import sqlite3,sys,html,re,os
+sys.path.insert(0,'/tmp/central')
+import match_state as MS  # single source of truth for match state
 R=(sys.argv[1] if len(sys.argv)>1 else '/tmp/gm').rstrip('/')+'/'
 E=html.escape
 db=sqlite3.connect('/tmp/central/multi_v3.db'); db.row_factory=sqlite3.Row
@@ -34,13 +36,9 @@ SCHED=db.execute("""select m.id,m.match_date,m.match_time,m.group_id,m.status,m.
 def has_res(m):
     return m['status']=='finished' and m['score_a'] is not None and m['score_b'] is not None
 def st_ar(m):
-    if m['status']=='cancelled': return 'ملغية'
-    if not has_res(m): return 'قادمة'
-    return 'فورفيت' if m['is_walkover'] else 'انتهت'
+    return MS.state(m['status'], m['score_a'], m['score_b'], m['is_walkover'], m['match_date'], 'ar')['label']
 def st_en(m):
-    if m['status']=='cancelled': return 'Cancelled'
-    if not has_res(m): return 'Upcoming'
-    return 'Forfeit' if m['is_walkover'] else 'Final'
+    return MS.state(m['status'], m['score_a'], m['score_b'], m['is_walkover'], m['match_date'], 'en')['label']
 UP=[m for m in SCHED if m['status']=='scheduled']
 RES=[m for m in SCHED if m['status']!='scheduled'][::-1]
 VEN=db.execute("select distinct v.name_ar from matches m join venues v on v.id=m.venue_id where m.tournament_id=?",(TID,)).fetchall()
