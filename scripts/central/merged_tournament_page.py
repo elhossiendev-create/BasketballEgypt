@@ -87,9 +87,9 @@ for tid in TIDS:
         o = db.execute("select a.code,r.name_ar,a.name_ar from tournaments t join age_groups a on a.id=t.age_group_id left join regions r on r.id=t.region_id where t.id=?", (oid,)).fetchone()
         if not o: continue
         opage = 'c-%s-%s.html' % (slugify_reg(o[1]), o[0])
-        chips.append('<a class="chip" href="%s"%s>%s</a>' % (opage, ' style="outline:3px solid #1B2A41"' if oid == tid else '', E(o[2].replace(' سنة',''))))
+        chips.append('<a class="chip" style="margin:0 5px%s" href="%s">%s</a>' % (';outline:3px solid #1B2A41' if oid == tid else '', opage, E(o[2].replace(' سنة',''))))
     if len(chips) > 1:
-        body.append('<p>%s</p>' % ''.join(chips))
+        body.append('<p style="line-height:2.2">%s</p>' % ' '.join(chips))
     # stages
     body.append('<h2>نظام البطولة</h2><ol style="line-height:2;font-size:15px">')
     for sid, sname, sord, stype, nm in stages:
