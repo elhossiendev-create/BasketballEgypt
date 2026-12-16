@@ -94,6 +94,14 @@ shell = io.open(ROOT + '/p/s-cairo-u14g.html', encoding='utf-8').read()
 start = shell.find('<div class="wrap">')
 end = shell.find('<div class="foot">')
 assert start > 0 and end > start, 'shell markers not found'
+head_block = ('<div class="hero"><div class="ribbon">ناشئات تحت 14 سنة · منطقة القاهرة · 2026-2027</div>'
+              '<h1>ترتيب نهائي بطولة النخبة ناشئات تحت 14 سنة — منطقة القاهرة 2026-2027</h1>'
+              '<p>الغابة · ريباوند · بتروجت · بلاتينيوم — الترتيب بعد نتائج %s</p></div>'
+              % (E(fdate(last)) if last else ''))
+shell = re.sub(r'<div class="hero">.*?(?=<div class="wrap">)', head_block, shell, count=1, flags=re.S)
+start = shell.find('<div class="wrap">')
+end = shell.find('<div class="foot">')
+assert start > 0 and end > start, 'shell markers lost after hero rewrite'
 out = shell[:start] + BODY + '\n' + shell[end:]
 out = re.sub(r'<title>.*?</title>', '<title>ترتيب نهائي بطولة النخبة ناشئات تحت 14 منطقة القاهرة 2026-2027 | Egy Basketball</title>', out, count=1, flags=re.S)
 out = re.sub(r'(<meta name="description" content=").*?(")', r'\1ترتيب نهائي بطولة النخبة ناشئات تحت 14 سنة بمنطقة القاهرة 2026-2027: الغابة وريباوند وبتروجت وبلاتينيوم، بالفوز والخسارة والنقاط والفارق، محسوب من نتائج الماتشات المسجلة على الموقع.\2', out, count=1, flags=re.S)
