@@ -151,6 +151,8 @@ $RUN2 && python3 $S/central/stage_final.py /tmp/gm c-u14-girls.html 3 >&2 || tru
 $RUN2 && python3 $S/central/stage_standings.py /tmp/gm 1 >&2 || true
 # final preliminary table for Gharbia U18 girls, kept verbatim from the federation poster (owner via Main 16 Dec 2026)
 $RUN2 && python3 $S/central/gharbia_u18g_table.py /tmp/gm >&2 || true
+# standalone per-competition standings pages (owner request via Main 16 Dec 2026), rebuilt from the database after the tables settle
+$RUN2 && python3 $S/central/league_standings_pages.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/cairo_u14g_standings_page.py /tmp/gm >&2 || true
 # DISABLED 09/12 (owner decision): all site videos removed, no new video blocks.
 # $RUN2 && python3 $S/central/standings_video.py /tmp/gm >&2 || true
