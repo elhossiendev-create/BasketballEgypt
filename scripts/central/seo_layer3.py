@@ -29,7 +29,7 @@ L = {
             city='%s are based in %s, %s, and play in the FIBA Women\'s Basketball League Africa 2026 (WBLA) in Cairo.',
             cityonly='%s are from %s and play in the FIBA Women\'s Basketball League Africa 2026 (WBLA) in Cairo.'),
  'fr': dict(alias='Également connu sous:', faq='Questions fréquentes', links='Les matchs de l\'équipe dans le tournoi',
-            tour=[('wbla-2026.html', 'Page de la WBLA 2026'), ('wbla-2026-resultats.html', 'Résultats et classement')],
+            tour=[('wbla-2026.html', 'Page de la WBLA 2026'), ('wbla-2026-matchs.html', 'Tous les matchs'), ('wbla-2026-calendrier.html', 'Calendrier'), ('wbla-2026-classement.html', 'Classement'), ('wbla-2026-resultats.html', 'Résultats')],
             city='%s est basé à %s, %s, et participe à la FIBA Women\'s Basketball League Africa 2026 (WBLA) au Caire.',
             cityonly='%s est basé en %s et participe à la FIBA Women\'s Basketball League Africa 2026 (WBLA) au Caire.'),
 }
