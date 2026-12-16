@@ -195,6 +195,7 @@ $RUN2 && python3 $S/central/ld_event_fix.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/fix_c_pages.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_seo.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_hub.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/wbla_ko_block.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/gen_wbla.py /tmp/gm >&2 || true   # WBLA hub + team pages rebuilt from the DB, so group standings follow results
 $RUN2 && python3 $S/central/wbla_team_videos.py /tmp/gm >&2 || true   # gen_wbla.py does not build the team video block; re-insert it so a rebuild cannot drop it
 $RUN2 && python3 $S/central/gen_wbla_matches.py /tmp/gm >&2 || true   # WBLA matches page reads the same finished results as the hub, so it cannot lag behind

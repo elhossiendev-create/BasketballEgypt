@@ -24,15 +24,15 @@ WIN, LOSS = rule['win_pts'], rule['loss_pts']
 
 ms = [dict(r) for r in c.execute("""
     SELECT m.id, m.match_date, m.match_time, m.score_a, m.score_b, m.status,
-           ta.id ta, tb.id tb, ta.name_ar a, tb.name_ar b
+           ta.id ta, tb.id tb, ta.name_ar a, tb.name_ar b, ta.name_en ea, tb.name_en eb
     FROM matches m JOIN teams ta ON ta.id=m.team_a_id JOIN teams tb ON tb.id=m.team_b_id
     WHERE m.tournament_id=? AND m.stage_id=? AND m.status!='cancelled'
     ORDER BY m.match_date, m.match_time, m.id""", (TID, SID))]
 
 st = {}
 for r in ms:
-    for tid, nm in ((r['ta'], r['a']), (r['tb'], r['b'])):
-        st.setdefault(tid, dict(name=nm, p=0, w=0, l=0, pf=0, pa=0))
+    for tid, nm, en in ((r['ta'], r['a'], r['ea']), (r['tb'], r['b'], r['eb'])):
+        st.setdefault(tid, dict(name=nm, en=en, p=0, w=0, l=0, pf=0, pa=0))
     if r['status'] == 'finished' and r['score_a'] is not None:
         A, B = r['score_a'], r['score_b']
         sa, sb = st[r['ta']], st[r['tb']]
@@ -112,3 +112,38 @@ io.open(ROOT + '/p/' + SLUG + '.html', 'w', encoding='utf-8').write(out)
 print('wrote p/%s.html — %d teams, %d results' % (SLUG, len(rows), len(played)))
 for v in rows:
     print('  %s p%d w%d l%d pf%d pa%d %+d pts%d' % (v['name'], v['p'], v['w'], v['l'], v['pf'], v['pa'], v['diff'], v['pts']))
+
+# English renderings the site already uses for these clubs (en pages)
+EN_TEAM = {'الغابة': 'El Ghaba', 'ريباوند': 'Rebound', 'بتروجت': 'Petrojet', 'بتروجيت': 'Petrojet', 'بلاتينيوم': 'Platinum'}
+
+# ---------------------------------------------------------------- English twin
+EN_SLUG = 'en-s-cairo-u14g-elite'
+EN_SHELL = '/en/p/en-s-alexandria-u14.html'
+h = ["<h1 class='post-title entry-title'>Cairo U14 girls: elite final standings</h1>",
+     '<p>Standings for the Cairo region U14 girls elite final (four teams: El Ghaba, Rebound, Petrojet, '
+     'Platinum), computed from the results recorded on the site (win %d point, loss %d, then points '
+     'difference, then points scored).%s</p>' % (WIN, LOSS, (' Last recorded result: %s.' % E(fdate(last))) if last else ''),
+     '<div style="overflow-x:auto"><table class="stt"><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th>'
+     '<th>L</th><th>PF</th><th>PA</th><th>+/-</th><th>Pts</th></tr></thead><tbody>']
+for i, v in enumerate(rows, 1):
+    h.append('<tr><td>%d</td><td class="t">%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td>'
+             '<td>\u200e%+d\u200e</td><td class="pt">%d</td></tr>'
+             % (i, E(v['en'] or EN_TEAM.get(v['name'], v['name'])), v['p'], v['w'], v['l'], v['pf'], v['pa'], v['diff'], v['pts']))
+h.append('</tbody></table></div><h3>Results</h3><ul class="fx">')
+for r in played:
+    h.append('<li><span class="tm">%s</span> <a href="../p/m-%d.html">%s \u200e%d - %d\u200e %s</a> '
+             '<span class="br">%s</span></li>'
+             % (E(ftime(r['match_time'])), r['id'], E(r['a']), r['score_a'], r['score_b'], E(r['b']), E(fdate(r['match_date']))))
+h.append('</ul><p><a href="../p/st-274.html">The stage and all its matches</a> \u00b7 '
+         '<a href="en-c-u14-girls.html">The competition</a> \u00b7 '
+         '<a href="s-cairo-u14g-elite.html">Arabic version</a></p>')
+EN_BODY = ''.join(h)
+shell_en = io.open(ROOT + EN_SHELL, encoding='utf-8').read()
+a = shell_en.find("<article class='post-outer-container'>")
+b = shell_en.find('</article>') + len('</article>')
+assert a > 0 and b > a, 'EN shell markers not found'
+out_en = shell_en[:a] + "<article class='post-outer-container'>\n<div class='post-outer'><div class='post'>" + EN_BODY + '</div></div></article>' + shell_en[b:]
+out_en = re.sub(r'<title>.*?</title>', '<title>Cairo U14 girls elite final standings 2026-2027 | Egy Basketball</title>', out_en, count=1, flags=re.S)
+out_en = re.sub(r'(<link rel="canonical" href=").*?(")', r'\1' + SITE + '/en/p/' + EN_SLUG + '.html' + r'\2', out_en, count=1)
+io.open(ROOT + '/en/p/' + EN_SLUG + '.html', 'w', encoding='utf-8').write(out_en)
+print('wrote en/p/%s.html' % EN_SLUG)
