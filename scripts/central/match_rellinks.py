@@ -22,7 +22,9 @@ def block(mid):
     me = M.get(mid)
     if not me: return ''
     sib = [m for m in M.values() if m['tournament_id'] == me['tournament_id'] and m['id'] != mid and m['id'] in all_files]
-    sib.sort(key=lambda m: (m['stage_id'] != me['stage_id'], m['match_date'] or '', m['id']))
+    # prefer siblings that are themselves short of inbound links, then the same stage, then nearby dates
+    sib.sort(key=lambda m: (inbound.get(all_files.get(m['id'], ''), 0) >= 3,
+                            m['stage_id'] != me['stage_id'], m['match_date'] or '', m['id']))
     sib = sib[:6]
     if not sib: return ''
     lis = ''
