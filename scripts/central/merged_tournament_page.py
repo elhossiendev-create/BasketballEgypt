@@ -88,7 +88,7 @@ for tid in TIDS:
     for oid in TIDS:
         o = db.execute("select a.code,r.name_ar,a.name_ar from tournaments t join age_groups a on a.id=t.age_group_id left join regions r on r.id=t.region_id where t.id=?", (oid,)).fetchone()
         if not o: continue
-        opage = 'c-%s-%s.html' % (slugify_reg(o[1]), o[0])
+        opage = (os.environ['MTP_PAGE_PREFIX'] % o[0]) if os.environ.get('MTP_PAGE_PREFIX') else 'c-%s-%s.html' % (slugify_reg(o[1]), o[0])
         chips.append('<a class="chip" style="margin:0 5px%s" href="%s">%s</a>' % (';outline:3px solid #1B2A41' if oid == tid else '', opage, E(o[2].replace(' سنة',''))))
     if len(chips) > 1:
         body.append('<p style="line-height:2.2">%s</p>' % ' '.join(chips))
@@ -168,7 +168,7 @@ for tid in TIDS:
     assert i0 > 0 and i1 > i0, 'shell markers'
     s = s[:i0] + '<span id="results"></span>' + newbody + s[i1:]
     oldtitle = 'نتائج وترتيب بطولة القاهرة ناشئات تحت 16 سنة'
-    newtitle = 'نتائج وترتيب %s' % name
+    newtitle = ('نتائج وترتيب %s' if rows else 'نتائج %s') % name
     ttl = '%s 2026/2027 | Egy Basketball' % newtitle
     dsc = '%s 2026/2027 على Egy Basketball: %d مباراة، %d فريقًا، ترتيب كل مجموعة وكل النتائج.' % (name, len(ms), len(tn))
     s = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % E(ttl), s, count=1, flags=re.S)

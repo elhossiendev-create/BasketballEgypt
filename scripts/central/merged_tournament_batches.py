@@ -19,6 +19,7 @@ BATCHES = {
     'giza': ('الجيزة', 'z-giza.html', [34, 26, 30, 22, 42, 38, 46, 50]),
     'sharqia': ('الشرقية', 'z-sharqia.html', [35, 31, 27, 23, 39, 43, 47]),
     'dk': ('الدقهلية ودمياط', 'z-dakahlia.html', [94, 92, 93, 91, 96, 97, 98, 95]),
+    'cup': ('كأس مصر', None, [83, 82, 84, 86, 85]),
 }
 SLUGS = {'الإسكندرية': 'alex', 'القاهرة': 'cairo', 'الجيزة': 'giza', 'الدقهلية ودمياط': 'dk',
          'الغربية': 'gharbia', 'الشرقية': 'sharqia', 'البحيرة': 'beheira', 'كفر الشيخ': 'kfs',
@@ -30,13 +31,14 @@ for slug in wanted:
     region, rpage, tids = BATCHES[slug]
     env = dict(os.environ)
     if slug == 'dk': env['MTP_PAGE_PREFIX'] = 'z-dk-%s.html'
+    if slug == 'cup': env['MTP_PAGE_PREFIX'] = 'c-cup-%s.html'
     subprocess.run(['python3', S + 'merged_tournament_page.py', ROOT] + [str(x) for x in tids], check=True, env=env)
     pages, seen = [], {}
     for tid in tids:
         r = db.execute("""select a.code,t.name_ar from tournaments t join age_groups a on a.id=t.age_group_id where t.id=?""", (tid,)).fetchone()
         if not r: continue
         code, name = r
-        fname = ('z-dk-%s.html' % code) if slug == 'dk' else 'c-%s-%s.html' % (slug, code)
+        fname = ('z-dk-%s.html' % code) if slug == 'dk' else (('c-cup-%s.html' % code) if slug == 'cup' else 'c-%s-%s.html' % (slug, code))
         if code in seen:                       # two tournaments share a code in this region
             fname = 'c-%s-%s-%d.html' % (slug, code, tid)
         seen[code] = tid
@@ -63,8 +65,8 @@ for slug in wanted:
         if h2 != h:
             open(fp, 'w', encoding='utf8').write(h2)
     # region page block
-    p = R + 'p/' + rpage
-    if os.path.exists(p):
+    p = R + 'p/' + rpage if rpage else None
+    if p and os.path.exists(p):
         s = open(p, encoding='utf8').read()
         mk = '<!--MERGED-%s-->' % slug
         blk = mk + '<h2>صفحات البطولات الكاملة</h2><p>كل مراحل البطولة ونتائجها وترتيب كل مجموعة في صفحة واحدة:</p><ul style="line-height:2;font-size:15px">'
