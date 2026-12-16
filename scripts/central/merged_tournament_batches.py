@@ -15,7 +15,7 @@ S = ROOT + '/scripts/central/'
 
 # slug -> (region name, region page, tournament ids)
 BATCHES = {
-    'alex': ('الإسكندرية', 'z-alexandria.html', [8, 4, 6, 2, 10]),
+    'alex': ('الإسكندرية', 'z-alexandria.html', [8, 4, 6, 2, 10, 12, 14, 16]),
     'giza': ('الجيزة', 'z-giza.html', [34, 26, 30, 22, 42, 38, 46, 50]),
     'sharqia': ('الشرقية', 'z-sharqia.html', [35, 31, 27, 23, 39, 43, 47]),
 }
