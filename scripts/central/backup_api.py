@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Daily backup of the test API database: login with the demo admin, download /api/backup, restore-test it, commit to the private repo. Never prints tokens/passwords."""
+"""RETIRED 2026-12-16. The demo API login no longer authenticates and its data lives in a Durable Object (no KV to read). The real backups are scripts/central/backup_db.py (SQLite hot backup) plus the Pages mirror. Do not schedule this script.
+
+Original purpose: daily backup of the test API database (login as the demo admin, download /api/backup, restore-test, commit to the private repo). Never prints tokens or passwords."""
 import json,urllib.request,subprocess,sys,os,datetime,glob,base64
 U='https://basket-api-test-m3x9.basket-egypt.workers.dev'; H='/tmp/central'; BK='/tmp/bk'
 def call(m,p,tok=None,body=None):
