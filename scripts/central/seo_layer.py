@@ -4,7 +4,8 @@ a grounded FAQ block (FAQPage), and internal links to the team's matches and the
 Idempotent: <!--SEOALIAS--> <!--SEOFAQ--> <!--SEOLINKS--> and one <!--SEOSCHEMA--> block.
 Usage: seo_layer.py ROOT [team_id ...]
 """
-import html, io, json, os, re, sqlite3, sys
+import html
+import re, io, json, os, re, sqlite3, sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm'
 ONLY = [int(x) for x in sys.argv[2:] if x.isdigit()]
@@ -47,6 +48,15 @@ def page_path(tid, lang):
         if os.path.exists(os.path.join(ROOT, p)): return p
     return None
 
+PAGE_CSS = """<style data-seopage='1'>
+p.also-known,p.also-known *{line-height:1.9}
+div.faq{margin:8px 0 14px}
+div.faq details{background:#FFF4E8;border:1px solid #E2C4A0;border-radius:10px;padding:8px 12px;margin:6px 0}
+div.faq summary{font-weight:700;color:#1B2A41;cursor:pointer;line-height:1.9}
+div.faq details[open] summary{color:#E8590C}
+div.faq details p{margin:6px 0 2px;line-height:1.9;color:#1B2A41}
+</style>"""
+
 def alias_line(tid, lang):
     a = ALIAS.get(str(tid))
     if not a: return ''
@@ -59,7 +69,12 @@ def alias_line(tid, lang):
         for x in items:
             if x.lower() not in seen:
                 seen.add(x.lower()); uniq.append(x)
-        return '<!--SEOALIAS--><p class="also-known" style="font-size:14px;color:#555;margin:4px 0 10px">يُعرف أيضًا بـ: %s</p><!--/SEOALIAS-->' % E(' · '.join(uniq))
+        ar = [x for x in uniq if re.search(r'[\u0600-\u06FF]', x)]
+        la = [x for x in uniq if not re.search(r'[\u0600-\u06FF]', x)]
+        body = '<span dir="rtl">%s</span>' % E(' · '.join(ar))
+        if la: body += '<br><span dir="ltr" style="display:inline-block;color:#777">%s</span>' % E(' · '.join(la))
+        return ('<!--SEOALIAS--><div class="also-known" style="font-size:14px;color:#555;margin:6px 0 10px">'
+                '<b>يُعرف أيضًا بـ:</b> %s</div><!--/SEOALIAS-->' % body)
     items = []
     for k in ('en', 'native', 'abbr', 'ar'):
         items += [x for x in a.get(k, []) if x]
@@ -67,7 +82,12 @@ def alias_line(tid, lang):
     for x in items:
         if x.lower() not in seen:
             seen.add(x.lower()); uniq.append(x)
-    return '<!--SEOALIAS--><p class="also-known" style="font-size:14px;color:#555;margin:4px 0 10px">Also known as: %s</p><!--/SEOALIAS-->' % E(' · '.join(uniq))
+    ar = [x for x in uniq if re.search(r'[\u0600-\u06FF]', x)]
+    la = [x for x in uniq if not re.search(r'[\u0600-\u06FF]', x)]
+    body = '<span dir="ltr">%s</span>' % E(' · '.join(la))
+    if ar: body += '<br><span dir="rtl" style="display:inline-block;color:#777">%s</span>' % E(' · '.join(ar))
+    return ('<!--SEOALIAS--><div class="also-known" style="font-size:14px;color:#555;margin:6px 0 10px">'
+            '<b>Also known as:</b> %s</div><!--/SEOALIAS-->' % body)
 
 def faq_block(tid, lang):
     rec = record(tid)
@@ -131,7 +151,10 @@ def apply(tid, lang):
         if '<!--%s-->' % marker in s:
             s = re.sub(r'<!--%s-->.*?<!--/%s-->' % (marker, marker), block, s, count=1, flags=re.S)
         else:
-            s = s.replace('</body>', block + '</body>', 1)
+            anchor = s.find('<style data-socftr')
+            if anchor < 0: anchor = s.find('<footer')
+            if anchor > 0: s = s[:anchor] + block + s[anchor:]
+            else: s = s.replace('</body>', block + '</body>', 1)
     # schema: alternateName on SportsTeam + FAQPage
     a = ALIAS.get(str(tid), {})
     alts = [x for k in ('ar', 'en', 'native', 'abbr') for x in a.get(k, []) if x]
@@ -142,6 +165,8 @@ def apply(tid, lang):
         faq_schema]}
     block = '<!--SEOSCHEMA--><script type="application/ld+json">%s</script><!--/SEOSCHEMA-->' % json.dumps(payload, ensure_ascii=False)
     s = s.replace('</head>', block + '</head>', 1)
+    if "data-seopage='1'" not in s:
+        s = s.replace('</head>', PAGE_CSS + '</head>', 1)
     io.open(path, 'w', encoding='utf-8').write(s)
     return True
 
