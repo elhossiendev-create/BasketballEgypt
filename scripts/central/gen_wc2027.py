@@ -75,11 +75,19 @@ def webpage_ld(lang, title, desc, canon, about):
                                   'name': 'FIBA Basketball World Cup 2027 Qualifiers',
                                   'sport': 'Basketball'}}, ensure_ascii=False))
 
-def breadcrumb(lang, items):
+def breadcrumb(lang, items, self_path=None):
     parts = []
     for name, href in items:
-        parts.append({'@type': 'ListItem', 'position': len(parts) + 1, 'name': name,
-                      **({'item': BASE + '/' + href} if href else {})})
+        pos = len(parts) + 1
+        if not href:
+            # Google needs an absolute item URL on every crumb except (optionally) the last one.
+            # The Home crumb used to be passed with an empty href, which dropped its item field.
+            if pos == 1:
+                href = 'en/index.html' if lang == 'en' else ''
+            elif self_path and pos == len(items):
+                href = self_path
+        parts.append({'@type': 'ListItem', 'position': pos, 'name': name,
+                      **({'item': BASE + '/' + href} if href else {'item': BASE + '/'})})
     return ('<script type="application/ld+json">%s</script>' %
             json.dumps({'@context': 'https://schema.org', '@type': 'BreadcrumbList',
                         'itemListElement': parts}, ensure_ascii=False))
@@ -231,13 +239,13 @@ def region_page(lang, reg):
                         'فوز/خسارة' if ar else 'W/L', 'نقاط' if ar else 'PTS'], rows))
     b.append('<p>%s <a href="%s">%s</a> · <a href="%s">%s</a></p>' % (
         'روابط:' if ar else 'Links:',
-        'wc2027.html' if ar else 'en-wc2027.html', 'كل التصفيات' if ar else 'All qualifiers',
+        'wc2027.html' if ar else 'en/p/en-wc2027.html', 'كل التصفيات' if ar else 'All qualifiers',
         'wc2027-qualified.html' if ar else 'en-wc2027-qualified.html', 'المتأهلون' if ar else 'Qualified teams'))
     b.append('<p class="src">%s <a href="%s" rel="nofollow noopener" target="_blank">FIBA</a> — %s</p>' % (
         'المصدر: ترتيب فيبا الرسمي.' if ar else 'Source: FIBA official standings.', reg['source'],
         STAMP_AR if ar else STAMP_EN))
     written.append(page(lang, path_ar, path_en, title, desc, h1, ''.join(b),
-                        [('الرئيسية' if ar else 'Home', ''), ('تصفيات ٢٠٢٧' if ar else 'WC 2027 Qualifiers', 'wc2027.html' if ar else 'en-wc2027.html'), (nm, None)]))
+                        [('الرئيسية' if ar else 'Home', ''), ('تصفيات ٢٠٢٧' if ar else 'WC 2027 Qualifiers', 'wc2027.html' if ar else 'en/p/en-wc2027.html'), (nm, None)]))
 
 def schedule_page(lang):
     ar = lang == 'ar'
@@ -259,7 +267,7 @@ def schedule_page(lang):
          '<p class="src">%s <a href="https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-european-qualifiers/how-to-qualify-for-the-world-cup" rel="nofollow noopener" target="_blank">FIBA</a> — %s</p>'
          % ('المصدر: فيبا.' if ar else 'Source: FIBA.', STAMP_AR if ar else STAMP_EN)]
     written.append(page(lang, path_ar, path_en, title, desc, h1, ''.join(b),
-                        [('الرئيسية' if ar else 'Home', ''), ('تصفيات ٢٠٢٧' if ar else 'WC 2027 Qualifiers', 'wc2027.html' if ar else 'en-wc2027.html'), (h1, None)]))
+                        [('الرئيسية' if ar else 'Home', ''), ('تصفيات ٢٠٢٧' if ar else 'WC 2027 Qualifiers', 'wc2027.html' if ar else 'en/p/en-wc2027.html'), (h1, None)]))
 
 def qualified_page(lang):
     ar = lang == 'ar'
@@ -288,7 +296,7 @@ def qualified_page(lang):
             'المصدر: ترتيب فيبا الرسمي.' if ar else 'Source: FIBA official standings.',
             DATA['sources']['standings'][0], STAMP_AR if ar else STAMP_EN)]
     written.append(page(lang, path_ar, path_en, title, desc, h1, ''.join(b),
-                        [('الرئيسية' if ar else 'Home', ''), ('تصفيات ٢٠٢٧' if ar else 'WC 2027 Qualifiers', 'wc2027.html' if ar else 'en-wc2027.html'), (h1, None)]))
+                        [('الرئيسية' if ar else 'Home', ''), ('تصفيات ٢٠٢٧' if ar else 'WC 2027 Qualifiers', 'wc2027.html' if ar else 'en/p/en-wc2027.html'), (h1, None)]))
 
 def team_page(lang, reg, letter, row):
     ar = lang == 'ar'
@@ -319,14 +327,14 @@ def team_page(lang, reg, letter, row):
         reg_link, ('ترتيب %s' % (reg['ar'] if ar else reg['en'])),
         'wc2027-qualified.html' if ar else 'en-wc2027-qualified.html',
         'المتأهلون' if ar else 'Qualified teams',
-        'wc2027.html' if ar else 'en-wc2027.html',
+        'wc2027.html' if ar else 'en/p/en-wc2027.html',
         'كل التصفيات' if ar else 'All qualifiers'))
     b.append('<p class="src">%s <a href="%s" rel="nofollow noopener" target="_blank">FIBA</a> — %s</p>' % (
         'المصدر: ترتيب فيبا الرسمي.' if ar else 'Source: FIBA official standings.', reg['source'],
         STAMP_AR if ar else STAMP_EN))
     written.append(page(lang, path_ar, path_en, title, desc, h1, ''.join(b),
                         [('الرئيسية' if ar else 'Home', ''),
-                         ('تصفيات ٢٠٢٧' if ar else 'WC 2027 Qualifiers', 'wc2027.html' if ar else 'en-wc2027.html'),
+                         ('تصفيات ٢٠٢٧' if ar else 'WC 2027 Qualifiers', 'wc2027.html' if ar else 'en/p/en-wc2027.html'),
                          (nm, None)]))
 
 for lang in ('ar', 'en'):
