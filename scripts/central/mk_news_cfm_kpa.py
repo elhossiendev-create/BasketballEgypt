@@ -19,7 +19,7 @@ KW = ('بطولة إفريقيا للأندية للسيدات, WBLA 2026, بط�
       'Ferroviario Maputo basketball')
 
 BODY = '''<div class="nw">
-<p>حسم فيروفياريو مابوتو مباراته في المجموعة الثانية ببطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA 2026) بفوز على KPA Women´s Basketball Team بنتيجة 89 مقابل 86، يوم الأحد 13 ديسمبر 2026 على صالة الأمير عبد الله الفيصل بالجزيرة في القاهرة، في الجولة الثالثة من دور المجموعات.</p>
+<p>حسم فيروفياريو مابوتو مباراته في المجموعة الثانية ببطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA 2026) بفوز على KPA Women´s Basketball Team بنتيجة 89 مقابل 86، يوم الأحد 13 ديسمبر 2026 على صالة الأمير عبد الله الفيصل – الجزيرة بالجزيرة في القاهرة، في الجولة الثالثة من دور المجموعات.</p>
 <h2>الأرباع</h2>
 <p>انتهت الأرباع لصالح الفريقين كالتالي (فيروفياريو أولاً): 17–20، 22–28، 24–24، 26–14. أي أن KPA كانت متقدمة 72 مقابل 63 قبل الربع الأخير، وكسب فيروفياريو الربع الرابع 26 مقابل 14 وقلب النتيجة.</p>
 <h2>أرقام المباراة</h2>
@@ -79,7 +79,7 @@ if lds:
                          "logo": {"@type": "ImageObject", "url": "https://egybasketball.com/img/og-default-ar.jpg"}},
            "about": {"@type": "SportsEvent", "name": "Ferroviario Maputo 89-86 KPA Women´s Basketball Team",
                      "startDate": "2026-12-13T17:30:00+02:00", "sport": "Basketball",
-                     "location": {"@type": "Place", "name": "صالة الأمير عبد الله الفيصل، الجزيرة، القاهرة"},
+                     "location": {"@type": "Place", "name": "صالة الأمير عبد الله الفيصل – الجزيرة، الجزيرة، القاهرة"},
                      "competitor": [{"@type": "SportsTeam", "name": "Ferroviario Maputo"},
                                     {"@type": "SportsTeam", "name": "KPA Women´s Basketball Team"}]}}
     blocks = ('<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script>'

@@ -24,8 +24,8 @@ SCHED = db.execute("""select m.id,m.match_date,m.match_time,m.group_id,m.venue_i
                       m.status,m.score_a,m.score_b,m.is_walkover
                       from matches m where m.tournament_id=? and m.status in ('scheduled','finished')
                       order by m.match_date,m.match_time,m.id""", (TID,)).fetchall()
-VEN_AR = 'صالة الأمير عبد الله الفيصل'
-VEN_EN = 'Prince Abdullah Al-Faisal Hall'
+VEN_AR = 'صالة الأمير عبد الله الفيصل – الجزيرة'
+VEN_EN = 'Prince Abdullah Al-Faisal Hall, Gezira'
 CITY_AR = 'القاهرة'
 CITY_EN = 'Cairo'
 COMP_AR = 'بطولة إفريقيا للأندية لكرة السلة سيدات 2026'

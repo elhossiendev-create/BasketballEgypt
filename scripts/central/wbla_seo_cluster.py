@@ -81,7 +81,7 @@ RESULTS = 'wbla-2026-results.html'
 TEAMS_PAGE = 'wbla-2026-teams.html'
 WATCH = 'wbla-2026-watch.html'
 LEADERS = 'wbla-2026-leaders.html'
-VENUE = 'صالة الأمير عبد الله الفيصل بالجزيرة، القاهرة'
+VENUE = 'صالة الأمير عبد الله الفيصل – الجزيرة بالجزيرة، القاهرة'
 KNOCKOUT = [
     ('مباريات تصنيف المراكز ٩-١٢', '١٧ ديسمبر ٢٠٢٦', 'مباراتان'),
     ('ربع النهائي', '١٨ ديسمبر ٢٠٢٦', 'أربع مباريات'),
@@ -283,7 +283,7 @@ def ld_event(lang, url):
          "eventStatus": "https://schema.org/EventScheduled",
          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
          "location": {"@type": "Place",
-                      "name": "صالة الأمير عبد الله الفيصل بالجزيرة، القاهرة" if lang == 'ar'
+                      "name": "صالة الأمير عبد الله الفيصل – الجزيرة بالجزيرة، القاهرة" if lang == 'ar'
                       else "Prince Abdallah Al Faisal Sports Hall, Cairo",
                       "address": {"@type": "PostalAddress",
                                   "addressLocality": "القاهرة" if lang == 'ar' else "Cairo",
@@ -1250,7 +1250,7 @@ def _events_ld(en):
              "eventStatus": "https://schema.org/EventScheduled",
              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
              "url": "https://egybasketball.com/%sp/wbla-match-%d.html" % ('en/' if en else '', m['id']),
-             "location": {"@type": "Place", "name": "Prince Abdullah Al-Faisal Hall, Cairo" if en else VENUE,
+             "location": {"@type": "Place", "name": "Prince Abdullah Al-Faisal Hall, Gezira, Cairo" if en else VENUE,
                           "address": {"@type": "PostalAddress", "addressLocality": "Cairo",
                                       "addressCountry": "EG"}},
              "competitor": [{"@type": "SportsTeam", "name": a}, {"@type": "SportsTeam", "name": b}],

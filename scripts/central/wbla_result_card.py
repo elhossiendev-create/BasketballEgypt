@@ -9,7 +9,7 @@ stat the sheet does not carry is simply not put on the card.
 Usage: wbla_result_card.py data.json out.png
   data.json: {"comp": "...", "a_ar": "...", "a_en": "...", "a_score": 93,
               "b_ar": "...", "b_en": "...", "b_score": 64,
-              "status": "انتهت", "date": "الجمعة ١١ ديسمبر ٢٠٢٦", "venue": "صالة الأمير عبد الله الفيصل — القاهرة",
+              "status": "انتهت", "date": "الجمعة ١١ ديسمبر ٢٠٢٦", "venue": "صالة الأمير عبد الله الفيصل – الجزيرة — القاهرة",
               "stars_title": "أفضل اللاعبات في المباراة",
               "cols": ["نقاط", "متابعات", "تمريرات"],
               "rows": [["دجينيبا نديابي", "24", "5", "3"], ...]}

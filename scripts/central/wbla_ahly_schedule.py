@@ -19,9 +19,9 @@ IMG = 'ahly-wbla-2026-schedule.jpg'
 T = 'جدول مباريات الأهلي في بطولة إفريقيا لكرة السلة سيدات 2026 | WBLA'
 H1 = 'جدول مباريات الأهلي في بطولة إفريقيا لكرة السلة سيدات 2026'
 D = ('جدول مباريات الأهلي في بطولة إفريقيا للأندية لكرة السلة سيدات 2026 WBLA، التي يستضيفها النادي الأهلي '
-     'في صالة الأمير عبد الله الفيصل بمقر النادي الأهلي بالجزيرة بالقاهرة، بمشاركة الأهلي حامل اللقب وممثل مصر الوحيد في البطولة.')
+     'في صالة الأمير عبد الله الفيصل – الجزيرة بمقر النادي الأهلي بالجزيرة بالقاهرة، بمشاركة الأهلي حامل اللقب وممثل مصر الوحيد في البطولة.')
 KW = ('بطولة إفريقيا لكرة السلة سيدات 2026, جدول مباريات الأهلي, جدول WBLA 2026, مباريات الأهلي سيدات, '
-      'مواعيد مباريات الأهلي في إفريقيا, بطولة إفريقيا للأندية, كرة السلة المصرية, صالة الأمير عبد الله الفيصل, '
+      'مواعيد مباريات الأهلي في إفريقيا, بطولة إفريقيا للأندية, كرة السلة المصرية, صالة الأمير عبد الله الفيصل – الجزيرة, '
       'الأهلي حامل اللقب, WBLA 2026 schedule')
 ALT = 'جدول مباريات الأهلي في بطولة إفريقيا لكرة السلة سيدات 2026'
 CAP = 'جدول مباريات الأهلي في بطولة إفريقيا للأندية لكرة السلة سيدات 2026'
@@ -29,7 +29,7 @@ SC = 'color:#E8590C;font-weight:700'
 A = lambda u, t: '<a href="%s" style="%s">%s</a>' % (u, SC, t)
 
 TBD = '<span style="color:#8a6d3b;background:#FFF4E8;border:1px solid #f2d9bf;border-radius:6px;padding:1px 6px">يُعلن قريبًا</span>'
-VENUE = 'صالة الأمير عبد الله الفيصل، الجزيرة'
+VENUE = 'صالة الأمير عبد الله الفيصل – الجزيرة، الجزيرة'
 # Dates of Al Ahly's three group games: FilGoal (8 Dec 2026, 23:32) and the club's official site,
 # both reporting the club's own announcement. Times are still single-source (El Watan) so they stay TBD.
 AHLY_DATES = {'cnss': 'الجمعة 11 ديسمبر 2026', 'fba': 'الأحد 13 ديسمبر 2026', 'bravehearts': 'الثلاثاء 15 ديسمبر 2026'}
@@ -125,7 +125,7 @@ EMPTY = lambda t: '<p style="background:#FFF4E8;border:1px solid #f2d9bf;border-
 imgh = ('<img src="../img/%s" width="1200" height="630" alt="%s">' % (IMG, E(ALT)))
 body = ('<p class="cap" style="font-size:.9em;color:#555;margin:4px 0 12px">%s</p>' % E(CAP) +
         '<p>الأهلي هو مستضيف بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) وحامل اللقب وممثل مصر الوحيد فيها، '
-        'ويلعب في %s. البطولة تُقام في صالة الأمير عبد الله الفيصل بمقر النادي الأهلي بالجزيرة بالقاهرة في الفترة من 11 إلى 20 ديسمبر 2026، '
+        'ويلعب في %s. البطولة تُقام في صالة الأمير عبد الله الفيصل – الجزيرة بمقر النادي الأهلي بالجزيرة بالقاهرة في الفترة من 11 إلى 20 ديسمبر 2026، '
         'والمجموعات أُعلنت في قرعة أبيدجان ونشرتها كورة بلس في 8 ديسمبر 2026. '
         'الصفحة المركزية للبطولة: %s.</p>' % (E(ahly_group or 'المجموعة الأولى'), A(HUB, 'WBLA 2026 على الموقع')) +
         '<h2>جدول مباريات الأهلي في البطولة</h2>' + sched +
@@ -153,7 +153,7 @@ jl = json.dumps([{"@context": "https://schema.org", "@type": "WebPage", "name": 
                   "publisher": {"@type": "Organization", "name": "Egy Basketball", "url": "https://egybasketball.com/"}},
                  {"@context": "https://schema.org", "@type": "SportsEvent", "name": "بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA 2026)",
                   "sport": "Basketball", "startDate": "2026-12-11", "endDate": "2026-12-20",
-                  "location": {"@type": "Place", "name": "صالة الأمير عبد الله الفيصل بمقر النادي الأهلي بالجزيرة", "address": {"@type": "PostalAddress", "addressLocality": "القاهرة", "addressCountry": "EG"}},
+                  "location": {"@type": "Place", "name": "صالة الأمير عبد الله الفيصل – الجزيرة بمقر النادي الأهلي بالجزيرة", "address": {"@type": "PostalAddress", "addressLocality": "القاهرة", "addressCountry": "EG"}},
                   "competitor": [{"@type": "SportsTeam", "name": "الأهلي"}]}], ensure_ascii=False)
 
 pg = mk(SLUG, T, D, '<div class="nw">%s</div>' % (imgh + body), IMG, 1200, 630, None, jl, today)

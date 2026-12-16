@@ -38,7 +38,7 @@ EN_KW = ('WBLA 2026 results, Women Basketball League Africa 2026, Al Ahly, FBA, 
 
 # ---------------------------------------------------------------- article body (AR)
 AR_BODY = '''<div class="nw">
-<p class="dt">الاثنين 14 ديسمبر 2026 — صالة الأمير عبد الله الفيصل، الجزيرة، القاهرة</p>
+<p class="dt">الاثنين 14 ديسمبر 2026 — صالة الأمير عبد الله الفيصل – الجزيرة، الجزيرة، القاهرة</p>
 <p>كسب الأهلي المصري مباراته الثانية في المجموعة الأولى ببطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA 2026) على حساب FBA - Friend’s Basketball Association (إف بي إيه) الإيفواري بنتيجة 85 مقابل 68، يوم الأحد 13 ديسمبر 2026، قبل أن يكسب MFM Queens Basketball (إم إف إم كوينز) النيجيري مباراته أمام Clube Desportivo 1° de Agosto (بريميرو دي أجوستو) الأنجولي 65 مقابل 58، يوم الاثنين 14 ديسمبر، في المجموعة الثالثة.</p>
 <h2>الأهلي 85 – 68 إف بي إيه</h2>
 <p>انتهت الأرباع لصالح الأهلي كالتالي: 19-14 و27-13 و15-19 و24-22، أي أن الأهلي حسم الشوط الأول 46 مقابل 27، ثم كسب إف بي إيه الربع الثالث 19 مقابل 15 قبل أن يعود الأهلي ويكسب الرابع 24 مقابل 22.</p>
@@ -209,11 +209,11 @@ ar_ld = [
                    "logo": {"@type": "ImageObject", "url": "https://egybasketball.com/img/og-default-ar.jpg"}},
      "mentions": [
          {"@type": "SportsEvent", "name": "Al Ahly 85-68 FBA", "startDate": "2026-12-13T20:00:00+02:00",
-          "sport": "Basketball", "location": {"@type": "Place", "name": "صالة الأمير عبد الله الفيصل، الجزيرة، القاهرة"},
+          "sport": "Basketball", "location": {"@type": "Place", "name": "صالة الأمير عبد الله الفيصل – الجزيرة، الجزيرة، القاهرة"},
           "competitor": [{"@type": "SportsTeam", "name": "Al Ahly Sporting Club"},
                          {"@type": "SportsTeam", "name": "FBA - Friend’s Basketball Association"}]},
          {"@type": "SportsEvent", "name": "Primeiro de Agosto 58-65 MFM Queens", "startDate": "2026-12-14T15:00:00+02:00",
-          "sport": "Basketball", "location": {"@type": "Place", "name": "صالة الأمير عبد الله الفيصل، الجزيرة، القاهرة"},
+          "sport": "Basketball", "location": {"@type": "Place", "name": "صالة الأمير عبد الله الفيصل – الجزيرة، الجزيرة، القاهرة"},
           "competitor": [{"@type": "SportsTeam", "name": "Clube Desportivo 1° de Agosto"},
                          {"@type": "SportsTeam", "name": "MFM Queens Basketball"}]}]},
 ]

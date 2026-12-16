@@ -34,7 +34,7 @@ def langs_for(m):
 FR_MONTH = {12: 'décembre', 1: 'janvier', 2: 'février', 11: 'novembre'}
 FR_DAY = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
 GROUP_FR = {275: 'Groupe A', 276: 'Groupe B', 277: 'Groupe C'}
-FR_VENUE = {'صالة الأمير عبد الله الفيصل': 'Salle Prince Abdallah Al Faisal'}
+FR_VENUE = {'صالة الأمير عبد الله الفيصل – الجزيرة': 'Salle Prince Abdallah Al Faisal'}
 
 
 def htime(t):

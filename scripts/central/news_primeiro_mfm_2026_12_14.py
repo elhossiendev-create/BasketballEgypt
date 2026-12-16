@@ -22,16 +22,16 @@ except SystemExit:
 
 AR_TITLE = 'إم إف إم كوينز تكسب بريميرو دي أجوستو 65–58 في المجموعة الثالثة ببطولة إفريقيا للأندية سيدات'
 AR_DESC = ('إم إف إم كوينز النيجيري كسب بريميرو دي أجوستو الأنجولي 65 مقابل 58، الاثنين 14 ديسمبر 2026 '
-           'على صالة الأمير عبد الله الفيصل بالقاهرة، في المجموعة الثالثة: الأرباع، أفضل مسجلة، وترتيب المجموعة بعد النتيجة.')
+           'على صالة الأمير عبد الله الفيصل – الجزيرة بالقاهرة، في المجموعة الثالثة: الأرباع، أفضل مسجلة، وترتيب المجموعة بعد النتيجة.')
 AR_H1 = 'إم إف إم كوينز تكسب بريميرو دي أجوستو 65–58 وتشعل المجموعة الثالثة'
 EN_TITLE = 'MFM Queens beat Primeiro de Agosto 65-58 in Group C of the 2026 WBLA'
 EN_DESC = ('MFM Queens of Nigeria beat Angola\'s Primeiro de Agosto 65-58 on Monday 14 December 2026 at the '
-           'Prince Abdullah Al-Faisal Hall in Cairo: quarter scores, top scorers and how Group C stands now.')
+           'Prince Abdullah Al-Faisal Hall, Gezira in Cairo: quarter scores, top scorers and how Group C stands now.')
 EN_H1 = 'MFM Queens beat Primeiro de Agosto 65-58 to shake up Group C'
 
 AR_BODY = """
 <div class="nw">
-<p>إم إف إم كوينز النيجيري كسب بريميرو دي أجوستو الأنجولي <b>65 مقابل 58</b>، الاثنين 14 ديسمبر 2026، على صالة الأمير عبد الله الفيصل بالقاهرة، في مباراة الجولة الأولى بالمجموعة الثالثة من بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA).</p>
+<p>إم إف إم كوينز النيجيري كسب بريميرو دي أجوستو الأنجولي <b>65 مقابل 58</b>، الاثنين 14 ديسمبر 2026، على صالة الأمير عبد الله الفيصل – الجزيرة بالقاهرة، في مباراة الجولة الأولى بالمجموعة الثالثة من بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA).</p>
 
 <h2>الأرباع</h2>
 <table style="width:100%;max-width:460px;border-collapse:collapse;margin:8px 0">
@@ -84,7 +84,7 @@ AR_BODY = """
 
 EN_BODY = """
 <div class="nw">
-<p>MFM Queens of Nigeria beat Angola's Primeiro de Agosto <b>65-58</b> on Monday 14 December 2026 at the Prince Abdullah Al-Faisal Hall in Cairo, in Group C of the FIBA Women's Basketball League Africa 2026 (WBLA).</p>
+<p>MFM Queens of Nigeria beat Angola's Primeiro de Agosto <b>65-58</b> on Monday 14 December 2026 at the Prince Abdullah Al-Faisal Hall, Gezira in Cairo, in Group C of the FIBA Women's Basketball League Africa 2026 (WBLA).</p>
 
 <h2>Quarter scores</h2>
 <table style="width:100%;max-width:460px;border-collapse:collapse;margin:8px 0">
