@@ -21,7 +21,12 @@ todo = sorted([i for i, f in all_files.items() if f not in done], key=lambda i: 
 def block(mid):
     me = M.get(mid)
     if not me: return ''
-    sib = [m for m in M.values() if m['tournament_id'] == me['tournament_id'] and m['id'] != mid and m['id'] in all_files]
+    pool = [m for m in M.values() if m['id'] != mid and m['id'] in all_files]
+    sib = [m for m in pool if m['tournament_id'] == me['tournament_id']]
+    if len(sib) < 3:  # small competition: widen to the same stage, then to the nearest dates overall
+        sib = [m for m in pool if m['stage_id'] == me['stage_id']] or sib
+    if len(sib) < 3:
+        sib = sorted(pool, key=lambda m: abs((m['match_date'] or '') < (me['match_date'] or '')))[:12]
     # prefer siblings that are themselves short of inbound links, then the same stage, then nearby dates
     sib.sort(key=lambda m: (inbound.get(all_files.get(m['id'], ''), 0) >= 3,
                             m['stage_id'] != me['stage_id'], m['match_date'] or '', m['id']))
