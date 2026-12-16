@@ -62,7 +62,7 @@ def content_matchs():
              '<a class="wb-a" href="wbla-match-%d.html">%s</a>' % (r['id'], match_name(r)), score(r), status(r)] for r in rows]
     return (head_block('Tous les matchs de la WBLA 2026', '')
             + NAV +
-            '<p>Les 24 matchs de la phase de groupes, du 11 au 16 décembre 2026. Les scores ne figurent que pour les matchs terminés.</p>'
+            '<p>Les 18 matchs de la phase de groupes, du 11 au 16 décembre 2026. Les scores ne figurent que pour les matchs terminés.</p>'
             + table(['Date', 'Heure', 'Groupe', 'Match', 'Score', 'Statut'], body)
             + '<p style="font-size:13px;color:#555">Heures locales du Caire. Source : programme officiel de la FIBA pour la WBLA 2026.</p>')
 
