@@ -39,7 +39,8 @@ for title, path in IDX:
 def tlink(tid_name, code):
     for slug in TEAMMAP.get(tid_name, []):
         if ('-' + code + '.html') in slug or ('-' + code + '-') in slug:
-            return '<a class="tl" href="%s">%s</a>' % (slug, E(tid_name))
+            if os.path.exists(R + 'p/' + slug):
+                return '<a class="tl" href="%s">%s</a>' % (slug, E(tid_name))
     return E(tid_name)
 
 def plural(n, one, few, many):
@@ -181,7 +182,14 @@ for tid in TIDS:
     s = re.sub(r'(<meta[^>]*property="og:title" content=")[^"]*(")', lambda m: m.group(1) + E(ttl) + m.group(2), s, count=1)
     s = re.sub(r'<link rel="alternate" hreflang="en"[^>]*>\s*', '', s, count=1)
     s = s.replace(up.quote(oldtitle), up.quote(newtitle))
-    open(R + 'p/' + page, 'w', encoding='utf8').write(s)
+    tgt = R + 'p/' + page
+    if os.path.exists(tgt):
+        prev = open(tgt, encoding='utf8').read()
+        mprev = re.search(r"<h1 class='post-title entry-title'>(.*?)</h1>", prev, re.S)
+        if mprev and newtitle.strip() not in mprev.group(1):
+            print('SKIP %s: already holds another tournament (%s)' % (page, mprev.group(1).strip()[:40]))
+            continue
+    open(tgt, 'w', encoding='utf8').write(s)
     out.append((page, name, len(ms), len(tn), len(stages), len(rows)))
 for o in out:
     print('|'.join(str(x) for x in o))
