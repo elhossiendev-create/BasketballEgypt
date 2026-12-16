@@ -82,10 +82,14 @@ def content_calendrier():
 def content_classement():
     out = [head_block('Classement de la WBLA 2026', ''), NAV,
            '<p>Classement des groupes après les matchs joués. Une victoire vaut 2 points, une défaite 1 point.</p>']
+    wd = {r[0] for r in db.execute("select s.team_id from standings s where s.group_id in "
+          "(select g.id from groups g join stages st on st.id=g.stage_id where st.tournament_id=?) "
+          "and coalesce(s.withdrawn,0)=1", (TID,))}
     for gid in sorted(groups):
         st = {}
         for r in rows:
             if r['group_id'] != gid or r['status'] != 'finished' or r['score_a'] is None: continue
+            if r['team_a_id'] in wd or r['team_b_id'] in wd: continue
             for tid in (r['team_a_id'], r['team_b_id']):
                 st.setdefault(tid, dict(p=0, w=0, l=0, pts=0, pf=0, pa=0))
             a, b = st[r['team_a_id']], st[r['team_b_id']]

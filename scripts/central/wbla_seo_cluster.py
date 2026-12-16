@@ -70,6 +70,13 @@ MATCHES = [dict(r) for r in db.execute(
     "m.score_a, m.score_b, m.status, m.is_walkover wo from matches m where m.tournament_id = ? and m.status in ('scheduled','finished') "
     'order by m.match_date, m.match_time, m.id', (TID,))]
 
+# FIBA voids a withdrawn team's games: its results count for neither side, so the group table
+# matches the official standings exactly (Bravehearts withdrew from group A).
+WD_TEAMS = {r[0] for r in db.execute(
+    'select s.team_id from standings s join groups g on g.id = s.group_id '
+    'join stages st on st.id = g.stage_id where st.tournament_id = ? and coalesce(s.withdrawn,0) = 1',
+    (TID,))}
+
 AHLY = 615
 AHLY_SLUG = 'wbla-2026-ahly-women-basketball-schedule.html'
 HUB = 'wbla-2026.html'
@@ -153,6 +160,8 @@ def table(gid):
             continue
         if m['score_a'] is None or m['score_b'] is None:
             continue
+        if m['a'] in WD_TEAMS or m['b'] in WD_TEAMS:
+            continue
         A, B = rows.get(m['a']), rows.get(m['b'])
         if not A or not B:
             continue
@@ -175,7 +184,7 @@ def table(gid):
         # FIBA scores a forfeit loss 0 points
         r['pts'] = r['w'] * 2 + r['l'] - (1 if r['id'] in walk_loss else 0)
         r['diff'] = r['pf'] - r['pa']
-    out.sort(key=lambda r: (-r['pts'], -r['diff'], -r['pf'], r['id']))
+    out.sort(key=lambda r: (r['id'] in WD_TEAMS, -r['pts'], -r['diff'], -r['pf'], r['id']))
     return out
 
 
