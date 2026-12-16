@@ -117,7 +117,8 @@ def render_table(bp, title, second=False):
     for i, v in enumerate(lst, 1):
         badge = ''
         if bp == '1-4' and i == 1 and CHAMP:
-            badge = (' <span style="display:inline-block;background:#E8590C;color:#fff;font-size:12px;'
+            badge = (' <span style="font-size:15px;vertical-align:middle" title="البطل" aria-label="البطل">\U0001F3C6</span>'
+                     ' <span style="display:inline-block;background:#E8590C;color:#fff;font-size:12px;'
                      'font-weight:700;padding:2px 8px;border-radius:10px;vertical-align:middle">البطل</span>')
         h.append('<tr%s><td>%d</td><td class="t">%s%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td>'
                  '<td>\u200e%+d\u200e</td><td class="pt">%d</td></tr>'
@@ -296,6 +297,8 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#FAF6F1;color:#1B
 .hero h1{font-size:26px;line-height:1.5;max-width:820px;margin:0 auto 8px}
 .hero p{max-width:720px;margin:0 auto;font-size:16px;color:#FFE8D6}
 .wrap{max-width:900px;margin:0 auto;padding:22px 16px 56px}
+.champbanner{background:#FFF1E4;border:2px solid #E8590C;border-radius:14px;padding:12px 16px;margin:14px 0 10px;font-size:21px;font-weight:800;color:#1B2A41;text-align:center}
+.champbanner .cup{font-size:22px;vertical-align:-2px;margin-left:6px}
 .stt{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px;direction:rtl;table-layout:fixed}
 .stt th{background:#1B2A41;color:#fff;padding:8px 6px;text-align:center;font-size:14px}
 .stt-b th{background:#E8590C}
@@ -376,6 +379,7 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#FAF6F1;color:#1B
               '<a href="c-u14-girls.html">ناشئات تحت 14 سنة</a> ← <span>الترتيب</span></nav>' % SITE
             + '<p class="upd">آخر تحديث للترتيب: %s · محسوب من نتائج الماتشات المسجلة في قاعدة بيانات الموقع (فوز 2 نقطة، خسارة 1، والترتيب بالنقاط ثم الفارق ثم النقاط المسجلة).</p>' % E(upd)
             + render_video()
+            + (('<div class="champbanner"><span class="cup">\U0001F3C6</span> %s البطل</div>' % E(CHAMP)) if CHAMP else '')
             + champ_line + t1 + t2
             + '<div class="note">صفحة البطولة بكل المراحل والمجموعات: '
               '<a href="c-u14-girls.html#st-final">مرحلة تحديد المراكز (السوبر) — ناشئات تحت 14 سنة</a></div>'
