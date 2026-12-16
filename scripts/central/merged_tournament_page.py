@@ -59,7 +59,8 @@ for tid in TIDS:
                       from tournaments t join age_groups a on a.id=t.age_group_id
                       left join regions r on r.id=t.region_id where t.id=?""", (tid,)).fetchone()
     name, code, agelabel, region, rid = t
-    page = 'c-%s-%s.html' % (slugify_reg(region), code)
+    pfx = os.environ.get('MTP_PAGE_PREFIX', 'c-%s-' % slugify_reg(region))
+    page = pfx % code if '%s' in pfx else pfx + code + '.html'
     stages = db.execute("""select s.id,s.name_ar,s.ordinal,s.stage_type,
                                   (select count(*) from matches m where m.stage_id=s.id)
                            from stages s where s.tournament_id=? order by s.ordinal""", (tid,)).fetchall()
@@ -186,7 +187,8 @@ for tid in TIDS:
     if os.path.exists(tgt):
         prev = open(tgt, encoding='utf8').read()
         mprev = re.search(r"<h1 class='post-title entry-title'>(.*?)</h1>", prev, re.S)
-        if mprev and newtitle.strip() not in mprev.group(1):
+        prev_name = re.sub(r'^\s*نتائج وترتيب\s*', '', mprev.group(1)).strip() if mprev else ''
+        if mprev and prev_name != name.strip():
             print('SKIP %s: already holds another tournament (%s)' % (page, mprev.group(1).strip()[:40]))
             continue
     open(tgt, 'w', encoding='utf8').write(s)

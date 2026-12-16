@@ -18,6 +18,7 @@ BATCHES = {
     'alex': ('الإسكندرية', 'z-alexandria.html', [8, 4, 6, 2, 10, 12, 14, 16]),
     'giza': ('الجيزة', 'z-giza.html', [34, 26, 30, 22, 42, 38, 46, 50]),
     'sharqia': ('الشرقية', 'z-sharqia.html', [35, 31, 27, 23, 39, 43, 47]),
+    'dk': ('الدقهلية ودمياط', 'z-dakahlia.html', [94, 92, 93, 91, 96, 97, 98, 95]),
 }
 SLUGS = {'الإسكندرية': 'alex', 'القاهرة': 'cairo', 'الجيزة': 'giza', 'الدقهلية ودمياط': 'dk',
          'الغربية': 'gharbia', 'الشرقية': 'sharqia', 'البحيرة': 'beheira', 'كفر الشيخ': 'kfs',
@@ -27,13 +28,15 @@ db = sqlite3.connect('/tmp/central/multi_v3.db')
 wanted = args or list(BATCHES)
 for slug in wanted:
     region, rpage, tids = BATCHES[slug]
-    subprocess.run(['python3', S + 'merged_tournament_page.py', ROOT] + [str(x) for x in tids], check=True)
+    env = dict(os.environ)
+    if slug == 'dk': env['MTP_PAGE_PREFIX'] = 'z-dk-%s.html'
+    subprocess.run(['python3', S + 'merged_tournament_page.py', ROOT] + [str(x) for x in tids], check=True, env=env)
     pages, seen = [], {}
     for tid in tids:
         r = db.execute("""select a.code,t.name_ar from tournaments t join age_groups a on a.id=t.age_group_id where t.id=?""", (tid,)).fetchone()
         if not r: continue
         code, name = r
-        fname = 'c-%s-%s.html' % (slug, code)
+        fname = ('z-dk-%s.html' % code) if slug == 'dk' else 'c-%s-%s.html' % (slug, code)
         if code in seen:                       # two tournaments share a code in this region
             fname = 'c-%s-%s-%d.html' % (slug, code, tid)
         seen[code] = tid
