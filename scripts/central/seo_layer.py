@@ -50,6 +50,8 @@ def page_path(tid, lang):
 
 PAGE_CSS = """<style data-seopage='1'>
 p.also-known,p.also-known *{line-height:1.9}
+div.also-known{clear:both;position:relative;z-index:1}
+p.langsw{clear:both}
 div.faq{margin:8px 0 14px}
 div.faq details{background:#FFF4E8;border:1px solid #E2C4A0;border-radius:10px;padding:8px 12px;margin:6px 0}
 div.faq summary{font-weight:700;color:#1B2A41;cursor:pointer;line-height:1.9}
