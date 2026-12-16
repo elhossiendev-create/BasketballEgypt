@@ -86,8 +86,8 @@ def alias_block(tid, lang):
     first, second = (ar, la) if lang == 'ar' else (la, ar)
     body = '<span dir="%s">%s</span>' % ('rtl' if lang == 'ar' else 'ltr', E(' · '.join(first)))
     if second:
-        body += '<br><span dir="%s" style="display:inline-block;color:#777">%s</span>' % ('ltr' if lang == 'ar' else 'rtl', E(' · '.join(second)))
-    return ('<!--SEOALIAS--><div class="also-known" style="font-size:14px;color:#555;margin:6px 0 10px">'
+        body += '<br><span dir="%s" style="display:inline-block;opacity:.85">%s</span>' % ('ltr' if lang == 'ar' else 'rtl', E(' · '.join(second)))
+    return ('<!--SEOALIAS--><div class="also-known" style="font-size:14px;color:inherit;opacity:.92;margin:6px 0 10px">'
             '<b>%s</b> %s</div><!--/SEOALIAS-->' % (L[lang]['alias'], body))
 
 def city_block(tid, lang):
@@ -99,7 +99,7 @@ def city_block(tid, lang):
         sent = L[lang]['city'] % (name, city.get(lang, city.get('en')), country.get(lang, country.get('en')))
     else:
         sent = L[lang]['cityonly'] % (name, country.get(lang, country.get('en')))
-    return '<!--SEOCITY--><p class="seo-city" style="font-size:15px;color:#1B2A41;margin:8px 0 12px;line-height:1.9">%s</p><!--/SEOCITY-->' % E(sent)
+    return '<!--SEOCITY--><p class="seo-city" style="font-size:15px;color:inherit;opacity:.95;margin:8px 0 12px;line-height:1.9">%s</p><!--/SEOCITY-->' % E(sent)
 
 def faq_block(tid, lang):
     rec = record(tid); played = [r for r in rec if r['state'] == 'finished']
@@ -159,6 +159,7 @@ PAGE_CSS = """<style data-seopage='1'>
 div.also-known{clear:both;position:relative;z-index:1;line-height:1.9}
 p.langsw{clear:both}
 p.seo-city{clear:both}
+.wb-h div.also-known,.wb-h p.seo-city{color:#FFF4E8}
 div.faq{margin:8px 0 14px}
 div.faq details{background:#FFF4E8;border:1px solid #E2C4A0;border-radius:10px;padding:8px 12px;margin:6px 0}
 div.faq summary{font-weight:700;color:#1B2A41;cursor:pointer;line-height:1.9}
