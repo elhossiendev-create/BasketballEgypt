@@ -17,6 +17,7 @@ S = ROOT + '/scripts/central/'
 BATCHES = {
     'alex': ('الإسكندرية', 'z-alexandria.html', [8, 4, 6, 2, 10]),
     'giza': ('الجيزة', 'z-giza.html', [34, 26, 30, 22, 42, 38, 46, 50]),
+    'sharqia': ('الشرقية', 'z-sharqia.html', [35, 31, 27, 23, 39, 43, 47]),
 }
 SLUGS = {'الإسكندرية': 'alex', 'القاهرة': 'cairo', 'الجيزة': 'giza', 'الدقهلية ودمياط': 'dk',
          'الغربية': 'gharbia', 'الشرقية': 'sharqia', 'البحيرة': 'beheira', 'كفر الشيخ': 'kfs',

@@ -82,7 +82,7 @@ for tid in TIDS:
     body = ['<div dir="rtl" style="text-align:right">']
     body.append('<p style="font-size:15px;line-height:1.9"><b>%s 2026/2027:</b> %d %s في %d %s، من %s إلى %s، بمشاركة %d فريقًا.%s</p>'
                 % (E(name), len(ms), plural(len(ms), 'مباراة', 'مباريات', 'مباراة'), len(stages), plural(len(stages), 'مرحلة', 'مراحل', 'مرحلة'), adate(d0), adate(d1), len(tn),
-                   ' الصفحة دي فيها نظام البطولة وترتيب كل مجموعة وكل النتائج وروابط الفرق.' if ms else ''))
+                   ' الصفحة دي فيها نظام البطولة وكل النتائج وروابط الفرق.' if ms else ''))
     chips = []
     for oid in TIDS:
         o = db.execute("select a.code,r.name_ar,a.name_ar from tournaments t join age_groups a on a.id=t.age_group_id left join regions r on r.id=t.region_id where t.id=?", (oid,)).fetchone()
