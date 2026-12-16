@@ -54,7 +54,7 @@ EN_PARAS = [
 
 BY_AR = 'إعداد: الحسين محمود محمد'
 BY_EN = 'Prepared by: Elhossien Mohamed'
-MAIL = 'egyptbasketballhub@gmail.com'
+MAIL = 'info@egybasketball.com'
 
 
 def para(p):

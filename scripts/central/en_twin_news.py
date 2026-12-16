@@ -27,7 +27,7 @@ SHELL_TITLE = 'Al Ahly win the Cairo Region U14 girls basketball championship'
 SHELL_DESC = ('Al Ahly are crowned Cairo Region U14 girls basketball champions after beating Gezira 82-69 '
               'in the final match of the round-robin at the Cairo Stadium.')
 BY_EN = 'Prepared by: Elhossien Mohamed'
-MAIL = 'egyptbasketballhub@gmail.com'
+MAIL = 'info@egybasketball.com'
 
 
 def hreflang(ar_url, en_url):

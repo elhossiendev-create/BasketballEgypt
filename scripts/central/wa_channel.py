@@ -13,7 +13,7 @@ CSS=("<style data-wac='1'>.ftr2 .wac{max-width:1000px;margin:16px auto 0;text-al
      ".cd.wa a{color:#128C4B!important;font-weight:800}</style>")
 AR="<div class='wac' data-wac='1'><a href='%s' target='_blank' rel='noopener' aria-label='قناة الموقع على واتساب'>%s<span>تابعنا على واتساب</span></a></div>"%(WA,SVG)
 EN="<div class='wac' data-wac='1'><a href='%s' target='_blank' rel='noopener' aria-label='Follow our WhatsApp channel'>%s<span>Follow us on WhatsApp</span></a></div>"%(WA,SVG)
-MAIL='<a href="mailto:egyptbasketballhub@gmail.com">egyptbasketballhub@gmail.com</a></div>'
+MAIL='<a href="mailto:info@egybasketball.com">info@egybasketball.com</a></div>'
 CARD_AR=MAIL+'<div class="cd wa" data-wac="2"><b>واتساب</b><a href="%s" target="_blank" rel="noopener">قناة الموقع على واتساب</a></div>'%WA
 CARD_EN=MAIL+'<div class="cd wa" data-wac="2"><b>WhatsApp</b><a href="%s" target="_blank" rel="noopener">Our WhatsApp channel</a></div>'%WA
 n_foot=n_card=0

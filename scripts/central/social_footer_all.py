@@ -27,7 +27,7 @@ CSS = ("<style data-socftr='1'>"
 
 X_URL = "https://x.com/egy_basketball"
 WA_URL = "https://whatsapp.com/channel/0029VbEI2bnEAKWAJflsKr16"
-MAIL = "egyptbasketballhub@gmail.com"
+MAIL = "info@egybasketball.com"
 
 def foot(en):
     t = "Supporting Egyptian basketball" if en else "دعم منظومة كرة السلة المصرية"

@@ -84,8 +84,8 @@ parts = []
 parts.append('<p class="by" style="margin:2px 0 10px;font-size:14px;color:#1B2A41;font-weight:700">'
              'إعداد: الحسين محمود محمد</p>')
 parts.append('<p class="byc" style="margin:0 0 12px;font-size:13px;color:#6b7280">للتواصل: '
-             '<a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;'
-             'font-weight:700">egyptbasketballhub@gmail.com</a></p>')
+             '<a href="mailto:info@egybasketball.com" style="color:#E8590C;text-decoration:none;'
+             'font-weight:700">info@egybasketball.com</a></p>')
 if TABLE:
     lead = TABLE[0]
     parts.append('<p>بطولة الدقهلية ودمياط تحت 20 سنة (بنين) - المجموعة الأولى خلصت الدورين الأول والتاني، '

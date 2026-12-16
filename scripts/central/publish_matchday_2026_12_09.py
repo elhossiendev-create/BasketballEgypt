@@ -224,7 +224,7 @@ def build_ar(r):
         cl.append('<a href="%s">صفحة منطقة %s</a>' % (r['hub'], r['rar']))
     cl.append('<a href="matches.html">كل مباريات اليوم على الموقع</a>')
     P.append('<p>روابط سريعة: %s.</p>' % ' · '.join(cl))
-    body = '<!--BY--><p class="by" style="margin:2px 0 10px;font-size:14px;color:#1B2A41;font-weight:700">إعداد: الحسين محمود محمد</p><p class="byc" style="margin:0 0 10px;font-size:13px;color:#6b7280">للتواصل: <a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;font-weight:700">egyptbasketballhub@gmail.com</a></p><!--/BY-->' + ''.join(P)
+    body = '<!--BY--><p class="by" style="margin:2px 0 10px;font-size:14px;color:#1B2A41;font-weight:700">إعداد: الحسين محمود محمد</p><p class="byc" style="margin:0 0 10px;font-size:13px;color:#6b7280">للتواصل: <a href="mailto:info@egybasketball.com" style="color:#E8590C;text-decoration:none;font-weight:700">info@egybasketball.com</a></p><!--/BY-->' + ''.join(P)
     first = '، '.join('%s × %s %s' % (dn(m['an']), dn(m['bn']), atime(m['match_time'])) for m in ms[:2])
     desc = ('%s اليوم الأربعاء 9 ديسمبر 2026 في %s: %s' % (nwords, tn, first))
     if len(desc) > 158:

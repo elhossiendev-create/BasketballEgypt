@@ -47,7 +47,7 @@ article = '''<nav class="crumbs" aria-label="Breadcrumb" style="font-size:14px;c
 <a href="https://egybasketball.com/p/safety-girls-code.html" style="color:#E8590C;font-weight:700">Arabic</a></div>
 <div class="pn"><a href="en-16days-day-15.html">→ Day 15: Integrity and transparency in the game</a><a href="en-16-days-activism.html">Back to the full dossier ←</a></div>
 <div class="byline">Prepared by: Elhossien Mohamed<br>Part of the "16 Days of Activism" dossier – Egy Basketball</div>
-<div class="byc" style="text-align:center;font-size:13px;color:#6b7280;margin:0 0 12px">Contact: <a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;font-weight:700">egyptbasketballhub@gmail.com</a></div>
+<div class="byc" style="text-align:center;font-size:13px;color:#6b7280;margin:0 0 12px">Contact: <a href="mailto:info@egybasketball.com" style="color:#E8590C;text-decoration:none;font-weight:700">info@egybasketball.com</a></div>
 '''
 
 i = h.find('<nav class="crumbs"')

@@ -113,8 +113,8 @@ parts = []
 parts.append('<p class="by" style="margin:2px 0 10px;font-size:14px;color:#1B2A41;font-weight:700">'
              'إعداد: الحسين محمود محمد</p>')
 parts.append('<p class="byc" style="margin:0 0 12px;font-size:13px;color:#6b7280">للتواصل: '
-             '<a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;'
-             'font-weight:700">egyptbasketballhub@gmail.com</a></p>')
+             '<a href="mailto:info@egybasketball.com" style="color:#E8590C;text-decoration:none;'
+             'font-weight:700">info@egybasketball.com</a></p>')
 parts.append('<p>الدور الثاني من دوري السوبر لناشئات تحت 16 سنة بمنطقة القاهرة بيتلعب على تلات جولات: '
              'الجمعة 4 ديسمبر، والأحد 6 ديسمبر، والثلاثاء 8 ديسمبر 2026. وده نتايج الجولة التالتة يوم الثلاثاء '
              '8 ديسمبر: ثماني مباريات في أربع مجموعات.</p>')

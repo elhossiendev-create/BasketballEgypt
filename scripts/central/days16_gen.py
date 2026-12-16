@@ -181,7 +181,7 @@ def build_hub():
 '''+REFBOX+sec+'''
 <div class="note"><b>مبدأ تحريري:</b> هذا الملف توعوي وقائي. لا نربط أي واقعة عنف أو تحرش بمباراة أو نادٍ أو لاعب بعينه دون معلومات موثقة ومراجعة دقيقة. هدفنا الوقاية والتوعية وتوفير قنوات الحماية.</div>
 <div class="byline">إعداد: الحسين محمود محمد · انطلق الملف: 3 ديسمبر 2026 · يُحدَّث يوميًا حتى 10 ديسمبر</div>
-<div class="byc" style="text-align:center;font-size:13px;color:#6b7280;margin:0 0 12px">للتواصل: <a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;font-weight:700">egyptbasketballhub@gmail.com</a></div>
+<div class="byc" style="text-align:center;font-size:13px;color:#6b7280;margin:0 0 12px">للتواصل: <a href="mailto:info@egybasketball.com" style="color:#E8590C;text-decoration:none;font-weight:700">info@egybasketball.com</a></div>
 </div>''')
     open(ROOT+'/p/'+HUB_SLUG+'.html','w',encoding='utf8').write(shell2(
       '16 يومًا من النشاط.. الرياضة في مواجهة العنف القائم على النوع الاجتماعي | Egy Basketball',
@@ -222,7 +222,7 @@ def build_article(n):
 '''+REFBOX+'''
 <div class="pn">'''+prevl+nextl+'''</div>
 <div class="byline">إعداد: الحسين محمود محمد · ملف "16 يومًا من النشاط.. الرياضة في مواجهة العنف القائم على النوع الاجتماعي"</div>
-<div class="byc" style="text-align:center;font-size:13px;color:#6b7280;margin:0 0 12px">للتواصل: <a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;font-weight:700">egyptbasketballhub@gmail.com</a></div>
+<div class="byc" style="text-align:center;font-size:13px;color:#6b7280;margin:0 0 12px">للتواصل: <a href="mailto:info@egybasketball.com" style="color:#E8590C;text-decoration:none;font-weight:700">info@egybasketball.com</a></div>
 </div>
 </div>''')
     open(ROOT+'/p/'+slug(n)+'.html','w',encoding='utf8').write(shell2(

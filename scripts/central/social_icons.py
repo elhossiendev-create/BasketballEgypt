@@ -22,7 +22,7 @@ CSS = ("<style data-soc2='1'>"
 
 X_URL = "https://x.com/egy_basketball"
 WA_URL = "https://whatsapp.com/channel/0029VbEI2bnEAKWAJflsKr16"
-MAIL = "egyptbasketballhub@gmail.com"
+MAIL = "info@egybasketball.com"
 
 def row(en):
     lbl = "Follow us and get in touch" if en else "تابعنا وتواصل معنا"

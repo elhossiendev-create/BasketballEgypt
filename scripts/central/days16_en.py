@@ -416,7 +416,7 @@ def build_hub():
 ''' + REFBOX + sec + '''
 <div class="note"><b>Editorial principle:</b> this dossier is preventive and educational. We do not link any incident of violence or harassment to a specific match, club or player without documented and carefully reviewed information. Our aim is prevention, awareness and access to protection channels.</div>
 <div class="byline">Prepared by: Elhossien Mohamed · Dossier launched 3 December 2026 · Updated daily until 10 December</div>
-<div class="byc" style="text-align:center;font-size:13px;color:#6b7280;margin:0 0 12px">Contact: <a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;font-weight:700">egyptbasketballhub@gmail.com</a></div>
+<div class="byc" style="text-align:center;font-size:13px;color:#6b7280;margin:0 0 12px">Contact: <a href="mailto:info@egybasketball.com" style="color:#E8590C;text-decoration:none;font-weight:700">info@egybasketball.com</a></div>
 </div>''')
     os.makedirs(ROOT + '/en/p', exist_ok=True)
     open(ROOT + '/en/p/' + HUB_EN + '.html', 'w', encoding='utf8').write(shell(
@@ -464,7 +464,7 @@ def build_article(n):
 ''' + REFBOX + '''
 <div class="pn">''' + prevl + nextl + '''</div>
 <div class="byline">Prepared by: Elhossien Mohamed · "16 Days of Activism: sport against gender-based violence" dossier</div>
-<div class="byc" style="text-align:center;font-size:13px;color:#6b7280;margin:0 0 12px">Contact: <a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;font-weight:700">egyptbasketballhub@gmail.com</a></div>
+<div class="byc" style="text-align:center;font-size:13px;color:#6b7280;margin:0 0 12px">Contact: <a href="mailto:info@egybasketball.com" style="color:#E8590C;text-decoration:none;font-weight:700">info@egybasketball.com</a></div>
 </div>
 </div>''')
     open(ROOT + '/en/p/' + slug(n) + '.html', 'w', encoding='utf8').write(shell(

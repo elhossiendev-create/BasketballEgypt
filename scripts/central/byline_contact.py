@@ -23,7 +23,7 @@ for d,pre,txt in (('p','',AR),('en/p','en-',EN)):
         if not editorial(n): continue
         s=open(f,encoding='utf8').read()
         _txt=EN if n.endswith('-en.html') else txt
-        ctxt='للتواصل: <a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;font-weight:700">egyptbasketballhub@gmail.com</a>' if _txt==AR else 'Contact: <a href="mailto:egyptbasketballhub@gmail.com" style="color:#E8590C;text-decoration:none;font-weight:700">egyptbasketballhub@gmail.com</a>'
+        ctxt='للتواصل: <a href="mailto:elhossien@egybasketball.com" style="color:#E8590C;text-decoration:none;font-weight:700">elhossien@egybasketball.com</a>' if _txt==AR else 'Contact: <a href="mailto:elhossien@egybasketball.com" style="color:#E8590C;text-decoration:none;font-weight:700">elhossien@egybasketball.com</a>'
         blk='<!--BY--><p class="by" style="%s">%s</p><p class="byc" style="margin:0 0 10px;font-size:13px;color:#6b7280">%s</p><!--/BY-->'%(STYLE,_txt,ctxt)
         if '<!--BY-->' in s: s2=PAT.sub(blk,s,1)
         else:
