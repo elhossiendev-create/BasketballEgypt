@@ -166,6 +166,14 @@ div.faq details[open] summary{color:#E8590C}
 div.faq details p{margin:6px 0 2px;line-height:1.9;color:#1B2A41}
 </style>"""
 
+def head_insert(s, block):
+    if '</head>' in s:
+        return s.replace('</head>', block + '</head>', 1)
+    i = s.find('<body')
+    if i > 0:
+        return s[:i] + block + s[i:]
+    return block + s
+
 def insert_after_h1(s, block):
     m = re.search(r'</h1>', s)
     return s[:m.end()] + block + s[m.end():] if m else s
@@ -210,13 +218,20 @@ def apply(tid, lang):
         team["location"] = {"@type": "Place", "name": city.get('en') or country.get('en'), "address": addr}
     payload = {"@context": "https://schema.org", "@graph": [team, faq_schema]}
     s = re.sub(r'<!--SEOSCHEMA-->.*?<!--/SEOSCHEMA-->', '', s, flags=re.S)
-    s = s.replace('</head>', '<!--SEOSCHEMA--><script type="application/ld+json">%s</script><!--/SEOSCHEMA-->' % json.dumps(payload, ensure_ascii=False), 1)
+    # drop any other SportsTeam-only block on the page (ours from earlier passes or the page generator)
+    def _drop_old(m):
+        b = m.group(1)
+        if '"SportsTeam"' in b and '"FAQPage"' not in b and '"SportsEvent"' not in b and '"ItemList"' not in b:
+            return ''
+        return m.group(0)
+    s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', _drop_old, s, flags=re.S)
+    s = head_insert(s, '<!--SEOSCHEMA--><script type="application/ld+json">%s</script><!--/SEOSCHEMA-->' % json.dumps(payload, ensure_ascii=False))
     kws = ', '.join([TEAMS[tid]['name_ar'], TEAMS[tid]['name_en']] + alts[:6] + [x for x in (city.get(lang), country.get(lang)) if x] + ['WBLA 2026'])
     kw = '<!--SEOKEYWORDS--><meta name="keywords" content="%s"><!--/SEOKEYWORDS-->' % E(kws)
     s = re.sub(r'<!--SEOKEYWORDS-->.*?<!--/SEOKEYWORDS-->', '', s, flags=re.S)
-    s = s.replace('</head>', kw + '</head>', 1)
+    s = head_insert(s, kw)
     if "data-seopage='1'" not in s:
-        s = s.replace('</head>', PAGE_CSS + '</head>', 1)
+        s = head_insert(s, PAGE_CSS)
     io.open(path, 'w', encoding='utf-8').write(s)
     return True
 
