@@ -1,14 +1,438 @@
 {
-  "615": {"ar": ["الأهلي", "الأهلي المصري", "سيدات الأهلي", "نادي الأهلي"], "en": ["Al Ahly", "Al Ahly SC", "Al Ahly Sporting Club", "Ahly"], "native": [], "abbr": ["ASC"], "misspell": ["الاهلى", "الآهلي", "Alahly", "Al-Ahly"]},
-  "616": {"ar": ["سي إن إس إس", "سي ان اس اس", "كونغو ناشيونال"], "en": ["CNSS", "C.N.S.S.", "Congolaise Nationale de Sécurité Sociale"], "native": ["CNSS"], "abbr": ["CNSS"], "misspell": ["سي إن أس أس", "C.N.S.S", "CNSS Congo"]},
-  "617": {"ar": ["إف بي إيه", "فريندز", "جمعية الأصدقاء لكرة السلة"], "en": ["FBA", "Friends Basketball Association", "Friend's Basketball Association"], "native": ["FBA Abidjan"], "abbr": ["FBA"], "misspell": ["Friends Basketball", "F.B.A.", "فيرندز"]},
-  "618": {"ar": ["بريف هارتس", "بريفهارتس", "بريف هارت"], "en": ["Bravehearts", "Brave Hearts", "Bravehearts Basketball Club"], "native": [], "abbr": ["BHB"], "misspell": ["Bravehearts BC", "بريف هارتس المالاوي"]},
-  "619": {"ar": ["فيروفياريو مابوتو", "فيروفياريو", "فيروفيارو", "فيروفياريو الموزمبيقي"], "en": ["Ferroviario Maputo", "Ferroviário de Maputo", "Ferroviario de Maputo"], "native": ["Ferroviário de Maputo", "CD Ferroviário de Maputo"], "abbr": ["CFM"], "misspell": ["Ferroviaro", "فيروفيريو", "فيروفاريو"]},
-  "620": {"ar": ["فاير بول", "فايربول", "كورة النار"], "en": ["Fireball", "Fire Ball"], "native": [], "abbr": [], "misspell": ["Fireball BC", "فاير بول إفريقيا"]},
-  "621": {"ar": ["هيئة الموانئ الكينية", "كيه بي إيه", "موانئ كينيا"], "en": ["KPA", "KPA Women's Basketball Team", "Kenya Ports Authority"], "native": [], "abbr": ["KPA"], "misspell": ["K.P.A.", "Kenya Ports", "KPA Women"]},
-  "622": {"ar": ["رواندا للطاقة", "آر إي جي", "ريج"], "en": ["REG", "REG Women BBC", "Rwanda Energy Group"], "native": [], "abbr": ["REG"], "misspell": ["R.E.G.", "REG BBC", "رواندا إنرجي"]},
-  "623": {"ar": ["الجيش الرواندي", "أيه بي آر", "إيه بي آر"], "en": ["APR", "APR Women BBC", "APR BBC"], "native": [], "abbr": ["APR"], "misspell": ["A.P.R.", "APR Rwanda", "الجيش الرواندي للسيدات"]},
-  "624": {"ar": ["بريميرو دي أجوستو", "بريميرو", "أغوستو"], "en": ["Primeiro de Agosto", "Clube Desportivo 1° de Agosto", "1° de Agosto"], "native": ["Clube Desportivo Primeiro de Agosto", "1º de Agosto"], "abbr": ["CDA"], "misspell": ["Primeiro", "Primero de Agosto", "بريميرو دي اجوستو"]},
-  "625": {"ar": ["القوات المسلحة والشرطة", "إف إيه بي", "فاب"], "en": ["FAP", "F.A.P Women", "Forces Armées et Police"], "native": ["FAP Yaoundé"], "abbr": ["FAP"], "misspell": ["F.A.P.", "Fap Women", "فاب ياوندي"]},
-  "626": {"ar": ["إم إف إم كوينز", "إم إف إم", "كوينز"], "en": ["MFM Queens", "MFM Queens Basketball", "MFM"], "native": [], "abbr": ["MFM"], "misspell": ["MFM Queen", "M.F.M.", "ام اف ام كوينز"]}
+ "615": {
+  "ar": [
+   "الأهلي",
+   "الأهلي المصري",
+   "سيدات الأهلي",
+   "نادي الأهلي"
+  ],
+  "en": [
+   "Al Ahly",
+   "Al Ahly SC",
+   "Al Ahly Sporting Club",
+   "Ahly"
+  ],
+  "native": [],
+  "abbr": [
+   "ASC"
+  ],
+  "misspell": [
+   "الاهلى",
+   "الآهلي",
+   "Alahly",
+   "Al-Ahly"
+  ],
+  "fr": [
+   "Al Ahly SC",
+   "Al Ahly Sporting Club",
+   "club du Caire"
+  ],
+  "city": {
+   "ar": "القاهرة",
+   "en": "Cairo",
+   "fr": "Le Caire",
+   "country_ar": "مصر",
+   "country_en": "Egypt",
+   "country_fr": "Égypte",
+   "src": "FIBA: Al Ahly hosts the 2026 WBLA in Cairo"
+  },
+  "country": {
+   "ar": "مصر",
+   "en": "Egypt",
+   "fr": "Égypte"
+  }
+ },
+ "616": {
+  "ar": [
+   "سي إن إس إس",
+   "سي ان اس اس",
+   "كونغو ناشيونال"
+  ],
+  "en": [
+   "CNSS",
+   "C.N.S.S.",
+   "Congolaise Nationale de Sécurité Sociale"
+  ],
+  "native": [
+   "CNSS"
+  ],
+  "abbr": [
+   "CNSS"
+  ],
+  "misspell": [
+   "سي إن أس أس",
+   "C.N.S.S",
+   "CNSS Congo"
+  ],
+  "fr": [
+   "C.N.S.S.",
+   "CNSS"
+  ],
+  "country": {
+   "country_ar": "جمهورية الكونغو الديمقراطية",
+   "country_en": "DR Congo",
+   "country_fr": "RD Congo"
+  }
+ },
+ "617": {
+  "ar": [
+   "إف بي إيه",
+   "فريندز",
+   "جمعية الأصدقاء لكرة السلة"
+  ],
+  "en": [
+   "FBA",
+   "Friends Basketball Association",
+   "Friend's Basketball Association"
+  ],
+  "native": [
+   "FBA Abidjan"
+  ],
+  "abbr": [
+   "FBA"
+  ],
+  "misspell": [
+   "Friends Basketball",
+   "F.B.A.",
+   "فيرندز"
+  ],
+  "fr": [
+   "Friend's Basketball Association",
+   "FBA"
+  ],
+  "country": {
+   "country_ar": "كوت ديفوار",
+   "country_en": "Côte d'Ivoire",
+   "country_fr": "Côte d'Ivoire"
+  }
+ },
+ "618": {
+  "ar": [
+   "بريف هارتس",
+   "بريفهارتس",
+   "بريف هارت"
+  ],
+  "en": [
+   "Bravehearts",
+   "Brave Hearts",
+   "Bravehearts Basketball Club"
+  ],
+  "native": [],
+  "abbr": [
+   "BHB"
+  ],
+  "misspell": [
+   "Bravehearts BC",
+   "بريف هارتس المالاوي"
+  ],
+  "fr": [
+   "Bravehearts Basketball Club"
+  ],
+  "city": {
+   "ar": "ليلونغوي",
+   "en": "Lilongwe",
+   "fr": "Lilongwe",
+   "country_ar": "مالاوي",
+   "country_en": "Malawi",
+   "country_fr": "Malawi",
+   "src": "FIBA meet-the-team: Based in Lilongwe, Malawi"
+  },
+  "country": {
+   "ar": "مالاوي",
+   "en": "Malawi",
+   "fr": "Malawi"
+  }
+ },
+ "619": {
+  "ar": [
+   "فيروفياريو مابوتو",
+   "فيروفياريو",
+   "فيروفيارو",
+   "فيروفياريو الموزمبيقي"
+  ],
+  "en": [
+   "Ferroviario Maputo",
+   "Ferroviário de Maputo",
+   "Ferroviario de Maputo"
+  ],
+  "native": [
+   "Ferroviário de Maputo",
+   "CD Ferroviário de Maputo"
+  ],
+  "abbr": [
+   "CFM"
+  ],
+  "misspell": [
+   "Ferroviaro",
+   "فيروفيريو",
+   "فيروفاريو"
+  ],
+  "fr": [
+   "Ferroviário de Maputo",
+   "CD Ferroviário de Maputo",
+   "CFM"
+  ],
+  "city": {
+   "ar": "مابوتو",
+   "en": "Maputo",
+   "fr": "Maputo",
+   "country_ar": "موزمبيق",
+   "country_en": "Mozambique",
+   "country_fr": "Mozambique",
+   "src": "FIBA: Ferroviario de Maputo"
+  },
+  "country": {
+   "ar": "موزمبيق",
+   "en": "Mozambique",
+   "fr": "Mozambique"
+  }
+ },
+ "620": {
+  "ar": [
+   "فاير بول",
+   "فايربول",
+   "كورة النار"
+  ],
+  "en": [
+   "Fireball",
+   "Fire Ball"
+  ],
+  "native": [],
+  "abbr": [],
+  "misspell": [
+   "Fireball BC",
+   "فاير بول إفريقيا"
+  ],
+  "fr": [
+   "FireBall"
+  ],
+  "city": {
+   "ar": "كوناكري",
+   "en": "Conakry",
+   "fr": "Conakry",
+   "country_ar": "غينيا",
+   "country_en": "Guinea",
+   "country_fr": "Guinée",
+   "src": "FIBA meet-the-team: the Conakry-based club"
+  },
+  "country": {
+   "ar": "غينيا",
+   "en": "Guinea",
+   "fr": "Guinée"
+  }
+ },
+ "621": {
+  "ar": [
+   "هيئة الموانئ الكينية",
+   "كيه بي إيه",
+   "موانئ كينيا"
+  ],
+  "en": [
+   "KPA",
+   "KPA Women's Basketball Team",
+   "Kenya Ports Authority"
+  ],
+  "native": [],
+  "abbr": [
+   "KPA"
+  ],
+  "misspell": [
+   "K.P.A.",
+   "Kenya Ports",
+   "KPA Women"
+  ],
+  "fr": [
+   "KPA Women's Basketball Team",
+   "Kenya Ports Authority",
+   "KPA"
+  ],
+  "city": {
+   "ar": "مومباسا",
+   "en": "Mombasa",
+   "fr": "Mombasa",
+   "country_ar": "كينيا",
+   "country_en": "Kenya",
+   "country_fr": "Kenya",
+   "src": "FIBA meet-the-team: KPA Makande Gymnasium in Mombasa"
+  },
+  "country": {
+   "ar": "كينيا",
+   "en": "Kenya",
+   "fr": "Kenya"
+  }
+ },
+ "622": {
+  "ar": [
+   "رواندا للطاقة",
+   "آر إي جي",
+   "ريج"
+  ],
+  "en": [
+   "REG",
+   "REG Women BBC",
+   "Rwanda Energy Group"
+  ],
+  "native": [],
+  "abbr": [
+   "REG"
+  ],
+  "misspell": [
+   "R.E.G.",
+   "REG BBC",
+   "رواندا إنرجي"
+  ],
+  "fr": [
+   "REG Women BBC",
+   "Rwanda Energy Group"
+  ],
+  "country": {
+   "country_ar": "رواندا",
+   "country_en": "Rwanda",
+   "country_fr": "Rwanda"
+  }
+ },
+ "623": {
+  "ar": [
+   "الجيش الرواندي",
+   "أيه بي آر",
+   "إيه بي آر"
+  ],
+  "en": [
+   "APR",
+   "APR Women BBC",
+   "APR BBC"
+  ],
+  "native": [],
+  "abbr": [
+   "APR"
+  ],
+  "misspell": [
+   "A.P.R.",
+   "APR Rwanda",
+   "الجيش الرواندي للسيدات"
+  ],
+  "fr": [
+   "APR Women BBC",
+   "Armée Patriotique Rwandaise"
+  ],
+  "country": {
+   "country_ar": "رواندا",
+   "country_en": "Rwanda",
+   "country_fr": "Rwanda"
+  }
+ },
+ "624": {
+  "ar": [
+   "بريميرو دي أجوستو",
+   "بريميرو",
+   "أغوستو"
+  ],
+  "en": [
+   "Primeiro de Agosto",
+   "Clube Desportivo 1° de Agosto",
+   "1° de Agosto"
+  ],
+  "native": [
+   "Clube Desportivo Primeiro de Agosto",
+   "1º de Agosto"
+  ],
+  "abbr": [
+   "CDA"
+  ],
+  "misspell": [
+   "Primeiro",
+   "Primero de Agosto",
+   "بريميرو دي اجوستو"
+  ],
+  "fr": [
+   "Clube Desportivo 1° de Agosto",
+   "Primeiro de Agosto",
+   "1º de Agosto"
+  ],
+  "city": {
+   "ar": "لواندا",
+   "en": "Luanda",
+   "fr": "Luanda",
+   "country_ar": "أنجولا",
+   "country_en": "Angola",
+   "country_fr": "Angola",
+   "src": "FIBA meet-the-team: home court in Luanda"
+  },
+  "country": {
+   "ar": "أنجولا",
+   "en": "Angola",
+   "fr": "Angola"
+  }
+ },
+ "625": {
+  "ar": [
+   "القوات المسلحة والشرطة",
+   "إف إيه بي",
+   "فاب"
+  ],
+  "en": [
+   "FAP",
+   "F.A.P Women",
+   "Forces Armées et Police"
+  ],
+  "native": [
+   "FAP Yaoundé"
+  ],
+  "abbr": [
+   "FAP"
+  ],
+  "misspell": [
+   "F.A.P.",
+   "Fap Women",
+   "فاب ياوندي"
+  ],
+  "fr": [
+   "F.A.P Women",
+   "Forces Armées et Police"
+  ],
+  "city": {
+   "ar": "ياوندي",
+   "en": "Yaoundé",
+   "fr": "Yaoundé",
+   "country_ar": "الكاميرون",
+   "country_en": "Cameroon",
+   "country_fr": "Cameroun",
+   "src": "FIBA meet-the-team: Palais des Sports in Yaounde"
+  },
+  "country": {
+   "ar": "الكاميرون",
+   "en": "Cameroon",
+   "fr": "Cameroun"
+  }
+ },
+ "626": {
+  "ar": [
+   "إم إف إم كوينز",
+   "إم إف إم",
+   "كوينز"
+  ],
+  "en": [
+   "MFM Queens",
+   "MFM Queens Basketball",
+   "MFM"
+  ],
+  "native": [],
+  "abbr": [
+   "MFM"
+  ],
+  "misspell": [
+   "MFM Queen",
+   "M.F.M.",
+   "ام اف ام كوينز"
+  ],
+  "fr": [
+   "MFM Queens Basketball",
+   "Mountain Fire and Miracles"
+  ],
+  "country": {
+   "country_ar": "نيجيريا",
+   "country_en": "Nigeria",
+   "country_fr": "Nigeria"
+  }
+ }
 }
