@@ -84,10 +84,10 @@ for tid in TIDS:
                    ' الصفحة دي فيها نظام البطولة وترتيب كل مجموعة وكل النتائج وروابط الفرق.' if ms else ''))
     chips = []
     for oid in TIDS:
-        o = db.execute("select a.code,r.name_ar from tournaments t join age_groups a on a.id=t.age_group_id left join regions r on r.id=t.region_id where t.id=?", (oid,)).fetchone()
+        o = db.execute("select a.code,r.name_ar,a.name_ar from tournaments t join age_groups a on a.id=t.age_group_id left join regions r on r.id=t.region_id where t.id=?", (oid,)).fetchone()
         if not o: continue
         opage = 'c-%s-%s.html' % (slugify_reg(o[1]), o[0])
-        chips.append('<a class="chip" href="%s"%s>%s</a>' % (opage, ' style="outline:3px solid #1B2A41"' if oid == tid else '', E(o[0])))
+        chips.append('<a class="chip" href="%s"%s>%s</a>' % (opage, ' style="outline:3px solid #1B2A41"' if oid == tid else '', E(o[2].replace(' سنة',''))))
     if len(chips) > 1:
         body.append('<p>%s</p>' % ''.join(chips))
     # stages
@@ -160,7 +160,7 @@ for tid in TIDS:
     body.append('</div>')
     newbody = ''.join(body)
 
-    s = SHELL
+    s = re.sub(r'<!--CAIRO-U16G-R2-DEC08-->.*?</div>', '', SHELL, flags=re.S)
     i0 = s.find('<span id="results"></span>')
     i1 = s.find('<!--SHR-->')
     assert i0 > 0 and i1 > i0, 'shell markers'
