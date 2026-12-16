@@ -391,6 +391,8 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#FAF6F1;color:#1B
     extra = ld_items(table('1-4'), 'تحديد المراكز من 1 إلى 4') + ld_items(table('5-8'), 'تحديد المراكز من 5 إلى 8') + ld_video()
     head = head.replace('</head>', extra + '</head>')
     page = head + body
+    # owner: the club name is written with a hamza in visible text (2026-12-17)
+    page = page.replace('الاهلي', 'الأهلي')
     # owner rule: no technical spec wording in the VISIBLE text. Tags, attributes and JSON-LD are
     # not visible text, so strip them before checking (type="video/mp4" must not trip the guard).
     import re as _re
