@@ -246,9 +246,12 @@ def group_table(gid):
         rows[t['id']] = dict(id=t['id'], ar=t['ar'], en=EN_NAME.get(t['ar'], t['ar']), p=0, w=0, l=0, pf=0, pa=0,
                              car=TDATA[t['id']]['country_ar'], cen=TDATA[t['id']]['country_en'])
     walk_loss = set()
+    _wd0 = {r[0] for r in db.execute("select team_id from standings where group_id=? and coalesce(withdrawn,0)=1", (gid,))}
     for m in db.execute("""select team_a_id a, team_b_id b, score_a sa, score_b sb, is_walkover wo from matches
                            where group_id=? and status='finished'
                              and score_a is not null and score_b is not null""", (gid,)):
+        if m['a'] in _wd0 or m['b'] in _wd0:   # FIBA voids a withdrawn team's games; the table must match the official standings
+            continue
         A, B = rows.get(m['a']), rows.get(m['b'])
         if not A or not B: continue
         A['p'] += 1; B['p'] += 1

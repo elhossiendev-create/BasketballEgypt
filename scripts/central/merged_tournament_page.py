@@ -181,13 +181,14 @@ for tid in TIDS:
                 r'(<meta[^>]*property="og:description" content=")[^"]*(")']:
         s = re.sub(pat, lambda m: m.group(1) + E(dsc) + m.group(2), s, count=1)
     s = re.sub(r'(<meta[^>]*property="og:title" content=")[^"]*(")', lambda m: m.group(1) + E(ttl) + m.group(2), s, count=1)
+    s = re.sub(r'(<meta[^>]*name="twitter:title" content=")[^"]*(")', lambda m: m.group(1) + E(ttl) + m.group(2), s, count=1)
     s = re.sub(r'<link rel="alternate" hreflang="en"[^>]*>\s*', '', s, count=1)
     s = s.replace(up.quote(oldtitle), up.quote(newtitle))
     tgt = R + 'p/' + page
     if os.path.exists(tgt):
         prev = open(tgt, encoding='utf8').read()
         mprev = re.search(r"<h1 class='post-title entry-title'>(.*?)</h1>", prev, re.S)
-        prev_name = re.sub(r'^\s*نتائج وترتيب\s*', '', mprev.group(1)).strip() if mprev else ''
+        prev_name = re.sub(r'^\s*نتائج وترتيب\s*|^\s*نتائج\s*', '', mprev.group(1)).strip() if mprev else ''
         if mprev and prev_name != name.strip():
             print('SKIP %s: already holds another tournament (%s)' % (page, mprev.group(1).strip()[:40]))
             continue
