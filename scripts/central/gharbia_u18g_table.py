@@ -50,8 +50,15 @@ block = build()
 if START in s:
     s = s[:s.index(START)] + block + s[s.index(END) + len(END):]
 else:
-    anchor = '<h2>المباريات</h2>'
-    assert anchor in s, 'match heading not found'
-    s = s.replace(anchor, block + anchor, 1)
+    for anchor in ('<h2>المباريات</h2>', '<div class="mc'):
+        if anchor in s:
+            s = s.replace(anchor, block + anchor, 1)
+            break
+    else:
+        i = s.find('<div class="nw">')
+        if i == -1:
+            print('st-225.html: no insertion point, table not written'); raise SystemExit(0)
+        j = s.find('</div>', i) + 6
+        s = s[:j] + block + s[j:]
 io.open(PAGE, 'w', encoding='utf-8').write(s)
 print('st-225.html: preliminary table written')
