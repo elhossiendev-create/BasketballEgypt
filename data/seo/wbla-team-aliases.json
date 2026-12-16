@@ -1,0 +1,14 @@
+{
+  "615": {"ar": ["الأهلي", "الأهلي المصري", "سيدات الأهلي", "نادي الأهلي"], "en": ["Al Ahly", "Al Ahly SC", "Al Ahly Sporting Club", "Ahly"], "native": [], "abbr": ["ASC"], "misspell": ["الاهلى", "الآهلي", "Alahly", "Al-Ahly"]},
+  "616": {"ar": ["سي إن إس إس", "سي ان اس اس", "كونغو ناشيونال"], "en": ["CNSS", "C.N.S.S.", "Congolaise Nationale de Sécurité Sociale"], "native": ["CNSS"], "abbr": ["CNSS"], "misspell": ["سي إن أس أس", "C.N.S.S", "CNSS Congo"]},
+  "617": {"ar": ["إف بي إيه", "فريندز", "جمعية الأصدقاء لكرة السلة"], "en": ["FBA", "Friends Basketball Association", "Friend's Basketball Association"], "native": ["FBA Abidjan"], "abbr": ["FBA"], "misspell": ["Friends Basketball", "F.B.A.", "فيرندز"]},
+  "618": {"ar": ["بريف هارتس", "بريفهارتس", "بريف هارت"], "en": ["Bravehearts", "Brave Hearts", "Bravehearts Basketball Club"], "native": [], "abbr": ["BHB"], "misspell": ["Bravehearts BC", "بريف هارتس المالاوي"]},
+  "619": {"ar": ["فيروفياريو مابوتو", "فيروفياريو", "فيروفيارو", "فيروفياريو الموزمبيقي"], "en": ["Ferroviario Maputo", "Ferroviário de Maputo", "Ferroviario de Maputo"], "native": ["Ferroviário de Maputo", "CD Ferroviário de Maputo"], "abbr": ["CFM"], "misspell": ["Ferroviaro", "فيروفيريو", "فيروفاريو"]},
+  "620": {"ar": ["فاير بول", "فايربول", "كورة النار"], "en": ["Fireball", "Fire Ball"], "native": [], "abbr": [], "misspell": ["Fireball BC", "فاير بول إفريقيا"]},
+  "621": {"ar": ["هيئة الموانئ الكينية", "كيه بي إيه", "موانئ كينيا"], "en": ["KPA", "KPA Women's Basketball Team", "Kenya Ports Authority"], "native": [], "abbr": ["KPA"], "misspell": ["K.P.A.", "Kenya Ports", "KPA Women"]},
+  "622": {"ar": ["رواندا للطاقة", "آر إي جي", "ريج"], "en": ["REG", "REG Women BBC", "Rwanda Energy Group"], "native": [], "abbr": ["REG"], "misspell": ["R.E.G.", "REG BBC", "رواندا إنرجي"]},
+  "623": {"ar": ["الجيش الرواندي", "أيه بي آر", "إيه بي آر"], "en": ["APR", "APR Women BBC", "APR BBC"], "native": [], "abbr": ["APR"], "misspell": ["A.P.R.", "APR Rwanda", "الجيش الرواندي للسيدات"]},
+  "624": {"ar": ["بريميرو دي أجوستو", "بريميرو", "أغوستو"], "en": ["Primeiro de Agosto", "Clube Desportivo 1° de Agosto", "1° de Agosto"], "native": ["Clube Desportivo Primeiro de Agosto", "1º de Agosto"], "abbr": ["CDA"], "misspell": ["Primeiro", "Primero de Agosto", "بريميرو دي اجوستو"]},
+  "625": {"ar": ["القوات المسلحة والشرطة", "إف إيه بي", "فاب"], "en": ["FAP", "F.A.P Women", "Forces Armées et Police"], "native": ["FAP Yaoundé"], "abbr": ["FAP"], "misspell": ["F.A.P.", "Fap Women", "فاب ياوندي"]},
+  "626": {"ar": ["إم إف إم كوينز", "إم إف إم", "كوينز"], "en": ["MFM Queens", "MFM Queens Basketball", "MFM"], "native": [], "abbr": ["MFM"], "misspell": ["MFM Queen", "M.F.M.", "ام اف ام كوينز"]}
+}
