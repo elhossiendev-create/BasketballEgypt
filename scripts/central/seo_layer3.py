@@ -227,7 +227,11 @@ def apply(tid, lang):
         return m.group(0)
     s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', _drop_old, s, flags=re.S)
     s = head_insert(s, '<!--SEOSCHEMA--><script type="application/ld+json">%s</script><!--/SEOSCHEMA-->' % json.dumps(payload, ensure_ascii=False))
-    kws = ', '.join([TEAMS[tid]['name_ar'], TEAMS[tid]['name_en']] + alts[:6] + [x for x in (city.get(lang), country.get(lang)) if x] + ['WBLA 2026'])
+    if lang == 'ar':
+        kws = ', '.join([TEAMS[tid]['name_ar'], TEAMS[tid]['name_en']] + alts[:6] + [x for x in (city.get(lang), country.get(lang)) if x] + ['WBLA 2026'])
+    else:
+        latin = [x for x in alts if not re.search(r'[\u0600-\u06FF]', x)]
+        kws = ', '.join([TEAMS[tid]['name_en']] + latin[:8] + [x for x in (city.get('en'), country.get('en')) if x] + ['WBLA 2026'])
     kw = '<!--SEOKEYWORDS--><meta name="keywords" content="%s"><!--/SEOKEYWORDS-->' % E(kws)
     s = re.sub(r'<!--SEOKEYWORDS-->.*?<!--/SEOKEYWORDS-->', '', s, flags=re.S)
     s = head_insert(s, kw)
