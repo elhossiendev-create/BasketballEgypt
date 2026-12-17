@@ -71,7 +71,7 @@ def cell(m, with_score):
     b = team(m['b'], m['score_b'] if with_score else None, m['score_a'] if with_score else None)
     out = '%s × %s' % (a, b)
     if with_score:
-        out += ' — <b>%s مقابل %s</b>' % (m['score_a'], m['score_b'])
+        out += '<br><b>%s مقابل %s</b>' % (m['score_a'], m['score_b'])
         if m['is_walkover']:
             out += ' <small>(فوز بالانسحاب)</small>'
     return out

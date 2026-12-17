@@ -87,7 +87,7 @@ def match_cell(m, with_score):
     b = team_cell(m['ib'], m['b'], m['score_b'] if with_score else None, m['score_a'] if with_score else None)
     body = '%s × %s' % (a, b)
     if with_score:
-        body += ' — <b>%s مقابل %s</b>' % (m['score_a'], m['score_b'])
+        body += '<br><b>%s مقابل %s</b>' % (m['score_a'], m['score_b'])
     return body
 
 
