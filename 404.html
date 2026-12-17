@@ -166,7 +166,7 @@ footer{font-size:12px;color:#8a97a8;text-align:center;padding:10px 16px 24px}
     var t = (term || '').trim();
     if (!t) return;
     if (push) {
-      try { history.replaceState(null, '', '?q=' + encodeURIComponent(t)); } catch (err) {}
+      try { history.replaceState(null, '', '/404.html?q=' + encodeURIComponent(t)); } catch (err) {}
     }
     load(function(){ search(t); }, fail);
   }
