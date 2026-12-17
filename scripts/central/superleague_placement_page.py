@@ -230,7 +230,7 @@ def build(cfg):
 
     shell = clean_shell(io.open(ROOT + '/p/s-cairo-u14g.html', encoding='utf-8').read())
     hero = ('<div class="hero"><div class="ribbon">دوري السوبر المصري رجال · <bdi>2026–2027</bdi></div>'
-            '<h1>دوري السوبر المصري لكرة السلة رجال <bdi>2026–2027</bdi> — جدول مباريات ' + cfg['group'] + '</h1>'
+            '<h1>جدول مباريات دوري السوبر رجال <bdi>2026–2027</bdi> – ' + cfg['group'] + '</h1>'
             '<p>مركز البطولة: الترتيب، جدول المباريات جولة بجولة، النتائج، والماتشات القادمة — '
             '%d ماتش في %d جولة بين ٨ فرق</p></div>' % (len(ms), len(rounds)))
     shell = re.sub(r'<div class="hero">.*?(?=<div class="wrap">)', hero, shell, count=1, flags=re.S)
@@ -239,7 +239,7 @@ def build(cfg):
     assert start > 0 and end > start, 'shell markers not found'
     out = shell[:start] + BODY + '\n' + shell[end:]
 
-    TITLE = ('جدول مباريات ' + cfg['group'] + ' — دوري السوبر المصري لكرة السلة رجال 2026–2027 | Egy Basketball')
+    TITLE = ('جدول مباريات دوري السوبر رجال 2026–2027 – ' + cfg['group'])
     DESC = ('دوري السوبر المصري لكرة السلة رجال 2026–2027: جدول دوري السوبر لكرة السلة جولة بجولة في ' + cfg['group'] +
             '، ترتيب دوري السوبر المصري، نتائج دوري السوبر رجال، الماتشات القادمة ومواعيدها — ' +
             '، '.join(v['name'] for _, v in order) + '.')

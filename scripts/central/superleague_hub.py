@@ -73,6 +73,8 @@ def block(title, stage, slug, other_label):
     h.append('<p style="margin:0 0 8px;font-size:15px;line-height:1.9">%d ماتش في 14 جولة بين 8 فرق — '
              '<a href="%s.html"><b>الجدول الكامل %s</b></a> (ترتيب، جولات، نتائج، مواعيد).</p>'
              % (len(ms), slug, E(other_label)))
+    h.append('<p style="margin:0 0 8px;font-size:14.5px;line-height:2">أندية المجموعة: '
+             + ' · '.join(tlink(v['slug'], v['name']) for v in sorted(order, key=lambda x: x['name'])) + '</p>')
     h.append('<div style="overflow-x:auto"><table class="stt"><thead><tr><th>#</th><th>الفريق</th><th>لعب</th>'
              '<th>فاز</th><th>خسر</th><th>النقاط</th></tr></thead><tbody>')
     for i, v in enumerate(order, 1):
@@ -105,6 +107,13 @@ DATA.append('<ul style="line-height:2;font-size:15px"><li>16 فريقًا في �
 b1, ms1, played1 = block('المجموعة الأولى — الترتيب وأحدث النتائج', 279, G1, 'للمجموعة الأولى')
 b2, ms2, played2 = block('المجموعة الثانية — الترتيب وأحدث النتائج', 278, G2, 'للمجموعة الثانية')
 DATA.append(b1); DATA.append(b2)
+DATA.append('<h2 style="font-size:20px;color:#1B2A41;margin:26px 0 8px">بعد المرحلة الترتيبية: نظام دور الثمانية</h2>')
+DATA.append('<p style="margin:0 0 8px;font-size:15px;line-height:1.9">حسب النظام الذي أعلنه الاتحاد المصري لكرة السلة '
+            'لموسم 2026–2027 (منشور في القاهرة ٢٤، ٨ أكتوبر ٢٠٢٦): تُقام مواجهات <b>دور الثمانية</b> بنظام الأفضل من '
+            '٣ مباريات (Best of 3)، ويستضيف صاحب الترتيب الأفضل المباراة الأولى والثالثة إذا احتاجت المواجهة إليها. '
+            'الفائزون يتأهلون إلى نصف النهائي للمنافسة على اللقب والمراكز الأربعة الأولى، والخاسرون يخوضون مواجهات '
+            'تحديد المراكز مع الفرق المتنافسة على المراكز من التاسع إلى السادس عشر حتى تحديد مركز الهبوط. '
+            '<b>مواعيد وصالات أدوار خروج المغلوب لم تُعلن رسميًا بعد</b> — الصفحة هتتحدث أول ما تُنشر.</p>')
 DATA.append('<p style="margin:18px 0;font-size:15px;line-height:1.9;background:#FFF7F1;border:2px solid #E8590C;'
             'border-radius:12px;padding:12px 14px">📊 الجدول الكامل لكل مجموعة على صفحاتها: '
             '<a href="%s.html"><b>جدول مباريات المجموعة الأولى</b></a> · '
@@ -121,7 +130,7 @@ anchor = '<h2 style="font-size:20px;color:#1B2A41;margin:20px 0 6px">إزاي ت
 assert anchor in s, 'hub anchor not found'
 s = s.replace(anchor, BLOCK_HTML + anchor, 1)
 
-TITLE = 'دوري السوبر المصري لكرة السلة رجال 2026–2027 — الترتيب والنتائج والجدول'
+TITLE = 'دوري السوبر المصري لكرة السلة رجال 2026–2027: المجموعات والنتائج والترتيب'
 DESC = ('دوري السوبر المصري لكرة السلة رجال 2026–2027: 16 فريقًا في مجموعتين، ترتيب كل مجموعة، آخر النتائج، '
         'المباريات القادمة، ولينك جدول المباريات الكامل لكل مجموعة.')
 s = re.sub(r'<title>.*?</title>', lambda m: '<title>%s | Egy Basketball</title>' % E(TITLE), s, count=1, flags=re.S)
