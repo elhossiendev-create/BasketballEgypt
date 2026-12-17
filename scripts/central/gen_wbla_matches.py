@@ -15,6 +15,12 @@ TID = 115
 GROUPS = [(g['id'], g['name_ar']) for g in db.execute(
     "select g.id,g.name_ar from groups g join stages s on s.id=g.stage_id where s.tournament_id=? order by g.id", (TID,))]
 LETTER = {GROUPS[0][0]: 'A', GROUPS[1][0]: 'B', GROUPS[2][0]: 'C'}
+
+class _LetterMap(dict):
+    # knockout / classification matches have no group: never crash, show a dash
+    def __missing__(self, k):
+        return '—'
+LETTER = _LetterMap(LETTER)
 teams = {}
 for r in db.execute("""select t.id,t.name_ar from group_teams gt join teams t on t.id=gt.team_id
                        join groups g on g.id=gt.group_id join stages s on s.id=g.stage_id where s.tournament_id=?""", (TID,)):
@@ -23,7 +29,13 @@ for r in db.execute("""select t.id,t.name_ar from group_teams gt join teams t on
 SCHED = db.execute("""select m.id,m.match_date,m.match_time,m.group_id,m.venue_id,m.team_a_id,m.team_b_id,
                       m.status,m.score_a,m.score_b,m.is_walkover
                       from matches m where m.tournament_id=? and m.status in ('scheduled','finished')
+                      and m.team_a_id is not null and m.team_b_id is not null
                       order by m.match_date,m.match_time,m.id""", (TID,)).fetchall()
+def at_group_ar(g):
+    # a knockout/classification match has no group letter
+    return 'الأدوار الإقصائية' if g == '—' else 'المجموعة %s' % g
+
+
 VEN_AR = 'صالة الأمير عبد الله الفيصل – الجزيرة'
 VEN_EN = 'Prince Abdullah Al-Faisal Hall, Gezira'
 CITY_AR = 'القاهرة'
@@ -275,7 +287,7 @@ for m in SCHED:
     # Arabic
     b = ['<div dir="rtl" style="text-align:right">', CSS]
     b.append('<p style="font-size:13px;margin:0 0 8px"><a class="wm-a" href="wbla-2026.html">%s</a> › <a class="wm-a" href="wbla-2026-matches.html">مباريات البطولة</a> › المجموعة %s</p>' % (COMP_AR, g))
-    b.append('<div class="wm-h"><div class="wm-comp">%s · دور المجموعات — المجموعة %s</div><div class="wm-mid">' % (COMP_AR, g))
+    b.append('<div class="wm-h"><div class="wm-comp">%s · %s</div><div class="wm-mid">' % (COMP_AR, at_group_ar(g)))
     b.append('<div class="wm-team"><a href="%s">%s</a><small>%s</small></div>' % (tslug(m['team_a_id']), E(a_ar), E(a_en)))
     fin = has_result(m)
     if fin:
@@ -287,8 +299,8 @@ for m in SCHED:
     b.append('<div class="tw"><table class="wm-t"><tbody>'
              '<tr><th>الصالة</th><td>%s</td></tr>'
              '<tr><th>المدينة</th><td>%s</td></tr>'
-             '<tr><th>المرحلة</th><td>دور المجموعات — المجموعة %s</td></tr>'
-             '<tr><th>التوقيت</th><td>القاهرة (UTC+2)</td></tr></tbody></table></div>' % (VEN_AR, CITY_AR, g))
+             '<tr><th>المرحلة</th><td>%s</td></tr>'
+             '<tr><th>التوقيت</th><td>القاهرة (UTC+2)</td></tr></tbody></table></div>' % (VEN_AR, CITY_AR, at_group_ar(g)))
     b.append('<h3>بيانات الفريقين</h3><div class="wm-two">%s%s</div>' % (tbox_ar(m['team_a_id'], g), tbox_ar(m['team_b_id'], g)))
     if fin:
         b.append('<h3>النتيجة</h3><div class="wm-note">%s %d - %d %s%s. النتيجة من صفحة مباريات فيبا الرسمية.</div>' % (E(a_ar), m['score_a'], m['score_b'], E(b_ar), ' — فسخ (فورفيت)' if m['is_walkover'] else ''))
@@ -387,10 +399,6 @@ def card_ar(m):
                 g, E(k), mslug(m['id']), E(a_ar), sc, E(b_ar), at_group_ar(g), done_ar(m), VEN_AR, CITY_AR, ar_time(m['match_time'])))
 
 
-def at_group_ar(g):
-    return 'المجموعة %s' % g
-
-
 def card_en(m):
     g = LETTER[m['group_id']]
     a_en, b_en = en_name(m['team_a_id'], teams[m['team_a_id']]), en_name(m['team_b_id'], teams[m['team_b_id']])
@@ -398,8 +406,10 @@ def card_en(m):
     sc = score_chip_en(m)
     return ('<div class="wm-mc" data-g="%s" data-k="%s"><a class="wm-mt" href="%s">'
             '<span class="wm-tm">%s</span>%s<span class="wm-tm">%s</span>'
-            '<span class="wm-g">Group %s</span></a><div class="wm-v">%s📍 %s — %s · %s</div></div>' % (
-                g, E(k), mslug(m['id']), E(a_en), sc, E(b_en), g, done_en(m), VEN_EN, CITY_EN, en_time(m['match_time'])))
+            '<span class="wm-g">%s</span></a><div class="wm-v">%s📍 %s — %s · %s</div></div>' % (
+                g, E(k), mslug(m['id']), E(a_en), sc, E(b_en),
+                'Knockout stage' if g == '—' else 'Group %s' % g,
+                done_en(m), VEN_EN, CITY_EN, en_time(m['match_time'])))
 
 
 def listing_ar():

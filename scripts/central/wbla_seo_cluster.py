@@ -43,6 +43,12 @@ GROUPS = [(r['id'], r['name_ar']) for r in db.execute(
     'where s.tournament_id = ? order by g.ordinal, g.id', (TID,))]
 LETTER = {gid: 'ABC'[i] for i, (gid, _) in enumerate(GROUPS)}
 
+class _LetterMap(dict):
+    # knockout / classification matches have no group: never crash, show a dash
+    def __missing__(self, k):
+        return '—'
+LETTER = _LetterMap(LETTER)
+
 TEAMS = {}
 for gid, _ in GROUPS:
     for r in db.execute(
@@ -68,6 +74,7 @@ SHORT_AR = {
 MATCHES = [dict(r) for r in db.execute(
     'select m.id, m.match_date, m.match_time, m.group_id, m.team_a_id a, m.team_b_id b, '
     "m.score_a, m.score_b, m.status, m.is_walkover wo from matches m where m.tournament_id = ? and m.status in ('scheduled','finished') "
+    "and m.team_a_id is not null and m.team_b_id is not null "
     'order by m.match_date, m.match_time, m.id', (TID,))]
 
 # FIBA voids a withdrawn team's games: its results count for neither side, so the group table
