@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import sqlite3,sys,html,re,os
+import sqlite3,sys,html,re,os,io,json
 sys.path.insert(0,'/tmp/central')
 import match_state as MS  # single source of truth for match state
 R=(sys.argv[1] if len(sys.argv)>1 else '/tmp/gm').rstrip('/')+'/'
@@ -74,25 +74,18 @@ HIST_URL = 'https://www.fiba.basketball/en/history/177-fiba-africa-womens-basket
 MEDAL_URL = HIST_URL + '/medalcount'
 RECORDS_URL = ('https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2025/news/'
                'records-set-in-the-wbla-2022-2024')
-FIBA_NEWS_BASE = 'https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/news/'
-
-# FIBA's own news for the 2026 edition: (date, headline, slug), newest first
-FIBA_NEWS = [
-    ('2026-12-07', '2026 WBLA: Meet the Team - Al Ahly Sporting Club', '2026-wbla-meet-the-team-al-ahly-sc'),
-    ('2026-12-07', '2026 WBLA: Meet the Team - FireBall', '2026-wbla-meet-the-team-fireball'),
-    ('2026-12-06', '2026 WBLA: Meet the Team - Ferroviario de Maputo', '2026-wbla-meet-the-team-ferroviario-de-maputo'),
-    ('2026-12-06', '2026 WBLA: Meet the Team - KPA', '2026-wbla-meet-the-team-kpa'),
-    ('2026-12-05', '2026 WBLA: Meet the Team - MFM Queens Basketball', '2026-wbla-meet-the-team-mfm-queens'),
-    ('2026-12-05', '2026 WBLA: Meet the Team - Clube Desportivo 1° de Agosto', '2026-wbla-meet-the-team-primeiro-de-agosto'),
-    ('2026-12-04', '2026 WBLA: Meet the Team - CNSS', '2026-wbla-meet-the-team-cnss'),
-    ('2026-12-04', '2026 WBLA: Meet the Team - REG', '2026-wbla-meet-the-team-reg'),
-    ('2026-12-02', '2026 WBLA: Meet the Team - FBA', '2026-wbla-meet-the-team-fba'),
-    ('2026-12-02', '2026 WBLA: Meet the team - BRAVEHEARTS Basketball Club', '2026-wbla-meet-the-team-bravehearts'),
-    ('2026-12-01', '2026 WBLA: Meet the team - APR', '2026-wbla-meet-the-team-apr'),
-    ('2026-12-01', '2026 WBLA: Meet the Team - FAP', '2026-wbla-meet-the-team-fap'),
-    ('2026-11-27', '2026 WBLA Lineup Complete', '2026-wbla-lineup-complete'),
-    ('2026-11-25', "Maputo and D'Agosto qualify for the 2026 WBLA", 'maputo-and-dagosto-qualify-for-the-2026-wbla'),
+# FIBA's 2026 "Meet the team" posts, each pointing at our own club page instead of an external link
+# (owner via Main 17 Dec 2026: no card may send the visitor off the site).
+FIBA_TEAMS = [
+    ('2026-12-07', 'al-ahly'), ('2026-12-07', 'fireball'), ('2026-12-06', 'ferroviario-maputo'),
+    ('2026-12-06', 'kpa'), ('2026-12-05', 'mfm-queens'), ('2026-12-05', 'primeiro-de-agosto'),
+    ('2026-12-04', 'cnss'), ('2026-12-04', 'reg'), ('2026-12-02', 'fba'),
+    ('2026-12-02', 'bravehearts'), ('2026-12-01', 'apr'), ('2026-12-01', 'fap'),
 ]
+try:
+    _CLUBS = {c['slug']: c for c in json.load(io.open(os.path.join(R, 'scripts/central/wbla_clubs_i18n.json'), encoding='utf8'))['clubs']}
+except Exception:
+    _CLUBS = {}
 
 # every edition FIBA lists, with the competition's own name that season, host and winner
 # (all taken from the FIBA edition page for that season; runner-up only where FIBA states it in words)
@@ -212,6 +205,29 @@ for sl, dt in OUR_NEWS:
     has_en = os.path.exists(en_path)
     te = page_h1(en_path) if has_en else ''
     OURS.append(dict(slug=sl, date=dt, ar=ta, en=te or ta, has_en=has_en))
+_T115 = set(r[0] for r in db.execute("select id from matches where tournament_id=?", (TID,)))
+# code map (AHL/CNSS/... per club) so a result story can be pointed at its own match page
+_CTID = {c['code'].upper(): c['team_id'] for c in _CLUBS.values() if c.get('code')}
+_PAIRS = {}
+for _r in db.execute("select id,match_date,team_a_id a,team_b_id b from matches where tournament_id=? and team_a_id is not null and team_b_id is not null", (TID,)):
+    _ca = [k for k, v in _CTID.items() if v == _r['a']]
+    _cb = [k for k, v in _CTID.items() if v == _r['b']]
+    if _ca and _cb:
+        _PAIRS.setdefault((_r['match_date'], frozenset(_ca + _cb)), _r['id'])
+for _it in OURS:
+    _mid = None
+    _fp = R + 'p/news-%s.html' % _it['slug']
+    if os.path.exists(_fp):
+        for _c in re.findall(r'm-(\d+)\.html', io.open(_fp, encoding='utf-8').read()):
+            if int(_c) in _T115:
+                _mid = int(_c); break
+    if not _mid:
+        _m = re.match(r'wbla-(.+)-(\d{4}-\d{2}-\d{2})$', _it['slug'])
+        if _m:
+            _codes = frozenset(x.upper() for x in _m.group(1).split('-') if x.upper() in _CTID)
+            if len(_codes) == 2:
+                _mid = _PAIRS.get((_m.group(2), _codes))
+    _it['mid'] = _mid
 
 HUB_CSS = ('.wb-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start;margin:10px 0 16px}'
  '.wb-cg{min-width:0;overflow:hidden}.wb-cm{min-width:0}.wb-cm .wb-mn{font-size:14px}'
@@ -230,7 +246,7 @@ HUB_CSS = ('.wb-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:
  '.wb-mg{display:inline-block;background:#1B2A41;color:#fff;border-radius:6px;padding:0 5px;font-size:11px;margin:3px 0}'
  '.wb-news{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}'
  '.wb-news a{display:block;border:1px solid #f2d9bf;border-radius:10px;padding:8px 10px;text-decoration:none;color:#1B2A41;font-weight:700;font-size:14px}'
- '.wb-news a:hover{background:#FFF4E8}.wb-nd{display:block;font-size:12px;color:#8a6d3b;font-weight:400;margin-top:3px}'
+ '.wb-news a:hover{background:#FFF4E8}.wb-nd{display:block;font-size:12px;color:#8a6d3b;font-weight:400;margin-top:3px}' '.wb-news .wb-np{display:block;border:1px dashed #e2cbb0;border-radius:10px;padding:8px 10px;color:#1B2A41;font-weight:700;font-size:14px;background:#fffdfa}'
  '.wb-h4{margin:14px 0 6px;color:#1B2A41;font-size:16px}'
  '@media(max-width:820px){.wb-grid{grid-template-columns:1fr}'
  '.wb-cg,.wb-cm{grid-column:1!important;grid-row:auto!important}.wb-cg{order:1}.wb-cm{order:2}'
@@ -335,11 +351,16 @@ b.append('</div></div>')
 b.append('<h2>الأخبار</h2>')
 b.append('<div class="wb-news">')
 for it in OURS:
-    b.append('<a href="news-%s.html"><span class="wb-nt">%s</span><span class="wb-nd">%s</span></a>'%(it['slug'],E(it['ar']),ar_day(it['date'])))
+    if it.get('mid'):
+        b.append('<a href="m-%d.html"><span class="wb-nt">%s</span><span class="wb-nd">%s · صفحة الماتش</span></a>'%(it['mid'],E(it['ar']),ar_day(it['date'])))
+    else:
+        b.append('<span class="wb-np"><span class="wb-nt">%s</span><span class="wb-nd">%s</span></span>'%(E(it['ar']),ar_day(it['date'])))
 b.append('</div>')
-b.append('<h3 class="wb-h4">أخبار فيبا</h3><div class="wb-news">')
-for dt,ti,sl in FIBA_NEWS:
-    b.append('<a href="%s%s" target="_blank" rel="noopener"><bdi class="wb-nt">%s</bdi><span class="wb-nd">%s · فيبا</span></a>'%(FIBA_NEWS_BASE,sl,E(ti),ar_day(dt)))
+b.append('<h3 class="wb-h4">ملفات الأندية</h3><div class="wb-news">')
+for dt,sl in FIBA_TEAMS:
+    if sl not in _CLUBS:
+        continue
+    b.append('<a href="wbla-club-%s.html"><span class="wb-nt">تعرّف على فريق %s</span><span class="wb-nd">%s · ملف النادي</span></a>'%(sl,E(_CLUBS[sl]['ar']),ar_day(dt)))
 b.append('</div>')
 hb=[]
 # tournament history
@@ -432,12 +453,16 @@ e.append('</div>')
 e.append('</div></div>')
 e.append('<h2>News</h2><div class="wb-news">')
 for it in OURS:
-    href = 'en-news-%s.html'%it['slug'] if it['has_en'] else '../p/news-%s.html'%it['slug']
-    e.append('<a href="%s"><span class="wb-nt">%s</span><span class="wb-nd">%s</span></a>'%(href,E(it['en']),en_day(it['date'])))
+    if it.get('mid'):
+        e.append('<a href="m-%d.html"><span class="wb-nt">%s</span><span class="wb-nd">%s · match page</span></a>'%(it['mid'],E(it['en']),en_day(it['date'])))
+    else:
+        e.append('<span class="wb-np"><span class="wb-nt">%s</span><span class="wb-nd">%s</span></span>'%(E(it['en']),en_day(it['date'])))
 e.append('</div>')
-e.append('<h3 class="wb-h4">FIBA news</h3><div class="wb-news">')
-for dt,ti,sl in FIBA_NEWS:
-    e.append('<a href="%s%s" target="_blank" rel="noopener"><span class="wb-nt">%s</span><span class="wb-nd">%s · FIBA</span></a>'%(FIBA_NEWS_BASE,sl,E(ti),en_day(dt)))
+e.append('<h3 class="wb-h4">Club profiles</h3><div class="wb-news">')
+for dt,sl in FIBA_TEAMS:
+    if sl not in _CLUBS:
+        continue
+    e.append('<a href="wbla-club-%s.html"><span class="wb-nt">Meet the team: %s</span><span class="wb-nd">%s · club profile</span></a>'%(sl,E(_CLUBS[sl]['en']),en_day(dt)))
 e.append('</div>')
 he=[]
 he.append('<h2>Past editions</h2>')
