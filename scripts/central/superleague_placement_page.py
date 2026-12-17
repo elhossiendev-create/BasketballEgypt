@@ -133,7 +133,8 @@ for i, (tid, v) in enumerate(order, 1):
 h.append('</tbody></table></div>')
 
 # 3) fixtures by round + round jump links
-h.append('<h2 style="margin:24px 0 6px;color:#1B2A41;font-size:20px" id="fixtures">جدول دوري السوبر لكرة السلة — المباريات حسب الجولات</h2>')
+h.append('<p style="margin:26px 0 6px;color:#1B2A41;font-size:20px;font-weight:800" id="fixtures">'
+         'جدول دوري السوبر لكرة السلة — المباريات حسب الجولات</p>')
 h.append('<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px">'
          + ''.join('<a href="#r%d" style="background:#FFF4E8;border:1px solid #E8590C;color:#1B2A41;'
                    'border-radius:14px;padding:3px 10px;font-size:13px;font-weight:700;text-decoration:none">ج%d</a>'
@@ -141,7 +142,7 @@ h.append('<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px">'
 h.append('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">')
 for rnd in sorted(rounds):
     ordn = ORD.get(rnd, str(rnd))
-    body = ['<h3 style="font-size:17px;margin:0 0 8px;color:#1B2A41" id="r%d">الجولة %s</h3>' % (rnd, ordn)]
+    body = ['<h2 style="font-size:17px;margin:0 0 8px;color:#1B2A41" id="r%d">الجولة %s – مواعيد ونتائج</h2>' % (rnd, ordn)]
     for r in rounds[rnd]:
         body.append(MATCH.format(time=E(ftime(r['match_time'])),
                                  teams='%s <span style="color:#98A2B3">×</span> %s' % (tlink(r['ta']), tlink(r['tb'])),
