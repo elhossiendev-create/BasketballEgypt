@@ -90,13 +90,20 @@ fin = sorted(fin, key=lambda m: (m['match_date'], m['match_time'] or ''), revers
 
 TH = '<th style="text-align:right;padding:7px 6px;border-bottom:2px solid #E8590C">%s</th>'
 TB = '<table style="width:100%%;border-collapse:collapse;font-size:15px;margin:8px 0">%s</table>'
-out = ['<!--FDWHUB-->']
-out.append('<h2 style="font-size:20px;color:#1B2A41;margin:26px 0 8px">آخر النتائج</h2>')
+CSS = ('<style>'
+       '.fdhx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;margin:6px 0 12px}'
+       '.fdhx>section{min-width:0}'
+       '.fdhx h2{font-size:17px;color:#1B2A41;margin:0 0 6px}'
+       '.fdhx table{font-size:13.5px;margin:0;width:100%}'
+       '.fdhx th,.fdhx td{padding:5px 4px!important;line-height:1.5}'
+       '.fdhx td.d{white-space:nowrap;font-size:12.5px}'
+       '.fdhx .ml{font-size:12.5px}'
+       '@media(max-width:860px){.fdhx{grid-template-columns:1fr}}'
+       '</style>')
+out = ['<!--FDWHUB-->', CSS, '<div class="fdhx">']
+out.append('<section><h2>آخر النتائج</h2>')
 if fin:
-    body = ''.join('<tr><td style="padding:7px 6px;border-bottom:1px solid #eee;white-space:nowrap">%s<br>'
-                   '<small style="color:#666">%s</small></td>'
-                   '<td style="padding:7px 6px;border-bottom:1px solid #eee">%s</td>'
-                   '<td style="padding:7px 6px;border-bottom:1px solid #eee">%s</td></tr>'
+    body = ''.join('<tr><td class="d">%s<br><small style="color:#666">%s</small></td><td>%s</td><td class="ml">%s</td></tr>'
                    % (fdate(m['match_date']), E(GROUP_AR.get(m['group_id'], '')), cell(m, True), mlink(m))
                    for m in fin[:10])
     out.append(TB % ('<thead><tr>%s%s%s</tr></thead><tbody>%s</tbody>'
@@ -104,24 +111,24 @@ if fin:
 else:
     out.append('<p style="background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px">'
                'لسه مفيش نتائج مسجلة.</p>')
+out.append('</section>')
 
-out.append('<h2 style="font-size:20px;color:#1B2A41;margin:26px 0 8px">المباريات القادمة</h2>')
+out.append('<section><h2>المباريات القادمة</h2>')
 if up:
-    body = ''.join('<tr><td style="padding:7px 6px;border-bottom:1px solid #eee;white-space:nowrap">%s<br>'
-                   '<small style="color:#666">%s</small></td>'
-                   '<td style="padding:7px 6px;border-bottom:1px solid #eee">%s</td>'
-                   '<td style="padding:7px 6px;border-bottom:1px solid #eee">%s</td></tr>'
+    body = ''.join('<tr><td class="d">%s<br><small style="color:#666">%s</small></td><td>%s</td><td class="ml">%s</td></tr>'
                    % (fdate(m['match_date']), ftime(m['match_time']), cell(m, False), mlink(m))
                    for m in up[:10])
     out.append(TB % ('<thead><tr>%s%s%s</tr></thead><tbody>%s</tbody>'
                      % (TH % 'التاريخ والوقت', TH % 'الماتش', TH % '', body)))
-    out.append('<p style="margin:2px 0 0;font-size:13.5px;color:#555">%d مباراة قادمة مسجلة في قاعدة بيانات الموقع.</p>'
+    out.append('<p style="margin:4px 0 0;font-size:13px;color:#555">%d مباراة قادمة مسجلة في قاعدة بيانات الموقع.</p>'
                % len(up))
 else:
     out.append('<p style="background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px">'
                'مفيش مباريات قادمة معلنة.</p>')
+out.append('</section>')
+out.append('</div>')
 
-out.append('<p style="margin:10px 0 0;font-size:13.5px;color:#555">الترتيب فوق من كروت لجنة المسابقات الرسمية، '
+out.append('<p style="margin:10px 0 0;font-size:13px;color:#555">الترتيب فوق من كروت لجنة المسابقات الرسمية، '
            'والنتائج والمباريات القادمة هنا من قاعدة بيانات الموقع.</p>')
 out.append('<!--/FDWHUB-->')
 BLOCK = '\n'.join(out)

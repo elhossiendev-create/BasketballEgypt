@@ -105,51 +105,60 @@ fin_desc = sorted(fin, key=lambda m: (m['match_date'], m['match_time'] or ''), r
 TH = ('<th style="text-align:right;padding:7px 6px;border-bottom:2px solid #E8590C">%s</th>')
 TB = '<table style="width:100%%;border-collapse:collapse;font-size:15px;margin:8px 0">%s</table>'
 
-out = ['<!--WBLAEXTRA-->']
-out.append('<h2 style="font-size:20px;color:#1B2A41;margin:26px 0 8px">آخر النتائج</h2>')
+CSS = ('<style>'
+       '.wbhx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;margin:6px 0 12px}'
+       '.wbhx>section{min-width:0}'
+       '.wbhx h2{font-size:17px;color:#1B2A41;margin:0 0 6px}'
+       '.wbhx table{font-size:13.5px;margin:0;width:100%}'
+       '.wbhx th,.wbhx td{padding:5px 4px!important;line-height:1.5}'
+       '.wbhx td.d{white-space:nowrap;font-size:12.5px}'
+       '.wbhx .ml{font-size:12.5px}'
+       '@media(max-width:860px){.wbhx{grid-template-columns:1fr}}'
+       '</style>')
+out = ['<!--WBLAEXTRA-->', CSS, '<div class="wbhx">']
+out.append('<section><h2>آخر النتائج</h2>')
 if fin_desc:
-    body = ''.join('<tr><td style="padding:7px 6px;border-bottom:1px solid #eee;white-space:nowrap">%s</td>'
-                   '<td style="padding:7px 6px;border-bottom:1px solid #eee">%s</td>'
-                   '<td style="padding:7px 6px;border-bottom:1px solid #eee">%s</td></tr>'
+    body = ''.join('<tr><td class="d">%s</td><td>%s</td><td class="ml">%s</td></tr>'
                    % (fdate(m['match_date']), match_cell(m, True), match_link(m)) for m in fin_desc[:6])
     out.append(TB % ('<thead><tr>%s%s%s</tr></thead><tbody>%s</tbody>'
                      % (TH % 'التاريخ', TH % 'الماتش والنتيجة', TH % '', body)))
     if len(fin_desc) > 6:
-        out.append('<p style="margin:2px 0 0;font-size:14px"><a href="wbla-2026-results.html" '
+        out.append('<p style="margin:4px 0 0;font-size:13.5px"><a href="wbla-2026-results.html" '
                    'style="color:#E8590C;font-weight:700">كل النتائج ←</a></p>')
 else:
     out.append('<p style="background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px">'
                'لسه مفيش نتائج مسجلة.</p>')
+out.append('</section>')
 
-out.append('<h2 style="font-size:20px;color:#1B2A41;margin:26px 0 8px">المباريات القادمة</h2>')
+out.append('<section><h2>المباريات القادمة</h2>')
 if up:
-    body = ''.join('<tr><td style="padding:7px 6px;border-bottom:1px solid #eee;white-space:nowrap">%s<br>'
-                   '<small style="color:#666">%s</small></td>'
-                   '<td style="padding:7px 6px;border-bottom:1px solid #eee">%s</td>'
-                   '<td style="padding:7px 6px;border-bottom:1px solid #eee">%s</td></tr>'
+    body = ''.join('<tr><td class="d">%s<br><small style="color:#666">%s</small></td><td>%s</td>'
+                   '<td class="ml">%s</td></tr>'
                    % (fdate(m['match_date']), ftime(m['match_time']), match_cell(m, False), match_link(m)) for m in up[:6])
     out.append(TB % ('<thead><tr>%s%s%s</tr></thead><tbody>%s</tbody>'
                      % (TH % 'التاريخ والوقت', TH % 'الماتش', TH % '', body)))
     if len(up) > 6:
-        out.append('<p style="margin:2px 0 0;font-size:14px"><a href="wbla-2026-matches.html" '
+        out.append('<p style="margin:4px 0 0;font-size:13.5px"><a href="wbla-2026-matches.html" '
                    'style="color:#E8590C;font-weight:700">كل المباريات ←</a></p>')
 else:
     out.append('<p style="background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px">'
                'مفيش مباريات قادمة معلنة.</p>')
+out.append('</section>')
+out.append('</div>')
 
-out.append('<h2 style="font-size:20px;color:#1B2A41;margin:26px 0 8px">ملفات الأندية الـ12</h2>')
-out.append('<p style="margin:0 0 8px;font-size:15px;line-height:2">%s</p>' % ' · '.join(
+out.append('<h2 style="font-size:18px;color:#1B2A41;margin:18px 0 6px">ملفات الأندية الـ12</h2>')
+out.append('<p style="margin:0 0 8px;font-size:14.5px;line-height:2">%s</p>' % ' · '.join(
     '<a href="%s">%s</a>' % (CLUB_BY_ID[c['team_id']], E(SHORT.get(c['slug'], c['ar_full'])))
     for c in sorted(CLUBS, key=lambda c: SHORT.get(c['slug'], '')) if c['team_id'] in CLUB_BY_ID))
 
-out.append('<h2 style="font-size:20px;color:#1B2A41;margin:26px 0 8px">المصادر الرسمية</h2>')
-out.append('<ul style="margin:0;padding-inline-start:20px;font-size:15px;line-height:1.9">'
+out.append('<h2 style="font-size:18px;color:#1B2A41;margin:18px 0 6px">المصادر الرسمية</h2>')
+out.append('<ul style="margin:0;padding-inline-start:20px;font-size:14.5px;line-height:1.9">'
            '<li><a href="https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026" '
            'target="_blank" rel="noopener">الصفحة الرسمية للبطولة على فيبا (FIBA)</a></li>'
            '<li><a href="https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/games" '
            'target="_blank" rel="noopener">جدول المباريات والنتائج الرسمي على فيبا</a></li>'
            '</ul>')
-out.append('<p style="margin:6px 0 0;font-size:13.5px;color:#555">الترتيب والنتائج على الصفحة دي بتتحدث من قاعدة '
+out.append('<p style="margin:6px 0 0;font-size:13px;color:#555">الترتيب والنتائج على الصفحة دي بتتحدث من قاعدة '
            'بيانات الموقع، ومصدرها منصة فيبا الرسمية للبطولة.</p>')
 out.append('<!--/WBLAEXTRA-->')
 BLOCK = '\n'.join(out)
