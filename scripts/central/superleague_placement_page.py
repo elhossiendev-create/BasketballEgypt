@@ -64,7 +64,8 @@ for r in ms:
 
 def tlink(tid):
     slug = teams[tid][1]
-    return '<a href="t-%s.html">%s</a>' % (E(slug), E(teams[tid][0]))
+    return ('<a href="t-%s.html" style="color:#1B2A41;font-weight:700;text-decoration:none;'
+            'border-bottom:2px solid #E8590C">%s</a>' % (E(slug), E(teams[tid][0])))
 
 CARD = ('<div style="border:1px solid #E6E9EF;border-radius:14px;padding:14px 16px;background:#fff;'
         'box-shadow:0 1px 3px rgba(16,24,40,.06)">{body}</div>')
@@ -79,7 +80,8 @@ h = ['<div class="wrap"><nav class="crumbs" aria-label="مسار التنقل">'
      '<a href="competitions-2026-27.html">البطولات</a> ← '
      '<a href="egyptian-basketball-superleague-men-2026-2027.html">دوري السوبر رجال</a> ← '
      '<span>المرحلة الترتيبية</span></nav>']
-h.append('<p class="upd">جدول مباريات دوري السوبر لكرة السلة رجال 2026–2027 — المرحلة الترتيبية: ١٤ جولة بين '
+Y = '<bdi>2026–2027</bdi>'
+h.append('<p class="upd">جدول مباريات دوري السوبر لكرة السلة رجال ' + Y + ' — المرحلة الترتيبية: ١٤ جولة بين '
          '١٨ ديسمبر ٢٠٢٦ و١ فبراير ٢٠٢٧ بمشاركة ٨ فرق. كل ماتش معلن مكتوب بموعده وصالته، '
          'واللي لسه مش معلن مكتوب «لم يُعلن» — مفيش مواعيد مفترضة ولا فرق مخمنة. '
          'المصدر: جدول المرحلة الترتيبية المعلن من النادي (صورة الجدول، ١٧ ديسمبر ٢٠٢٦).</p>')
@@ -173,8 +175,8 @@ LD = ''.join('<script type="application/ld+json">%s</script>' % json.dumps(o, en
              for o in events + orgs + [crumbs])
 
 shell = io.open(ROOT + '/p/s-cairo-u14g.html', encoding='utf-8').read()
-hero = ('<div class="hero"><div class="ribbon">دوري السوبر المصري رجال · 2026–2027</div>'
-        '<h1>جدول مباريات دوري السوبر لكرة السلة رجال 2026–2027 — المرحلة الترتيبية</h1>'
+hero = ('<div class="hero"><div class="ribbon">دوري السوبر المصري رجال · <bdi>2026–2027</bdi></div>'
+        '<h1>جدول مباريات دوري السوبر لكرة السلة رجال <bdi>2026–2027</bdi> — المرحلة الترتيبية</h1>'
         '<p>مواعيد المباريات وصالاتها في ١٤ جولة، لقاءات كل جولة، وترتيب الفرق — من ١٨ ديسمبر ٢٠٢٦ '
         'إلى ١ فبراير ٢٠٢٧</p></div>')
 shell = re.sub(r'<div class="hero">.*?(?=<div class="wrap">)', hero, shell, count=1, flags=re.S)
