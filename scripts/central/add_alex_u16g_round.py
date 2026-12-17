@@ -15,7 +15,7 @@ import sqlite3, sys
 
 DB = '/tmp/central/multi_v3.db'
 TID = 8          # بطولة الإسكندرية ناشئات تحت 16 سنة
-STAGE = 56       # الدور قبل النهائي - الجولة الأولى (نفس مرحلة ماتشات ٢٩ نوفمبر و١ و٣ ديسمبر)
+STAGE = None     # بيتحدد تحت: «مرحلة ١٦ سنة ناشئات» زي ما البوستر مكتوب بالحرف
 SRC = ('بوستر منطقة الإسكندرية الرسمي — مرحلة ١٦ سنة ناشئات «الخميس ١٢/١٢/٢٠٢٦» '
        '(وصله المستخدم عبر Main ١٧ ديسمبر ٢٠٢٦). ')
 
@@ -62,6 +62,10 @@ if not dry and (not date or pm == am):
 
 db = sqlite3.connect(DB)
 db.execute('PRAGMA foreign_keys=ON')
+_r = db.execute("SELECT id FROM stages WHERE tournament_id=? AND name_ar='مرحلة ١٦ سنة ناشئات'", (TID,)).fetchone()
+if not _r:
+    sys.exit('مفيش مرحلة باسم «مرحلة ١٦ سنة ناشئات» — لازم تتعمل الأول')
+STAGE = _r[0]
 
 
 def tname(tid):
