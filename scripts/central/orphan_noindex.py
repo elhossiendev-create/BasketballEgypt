@@ -2,7 +2,7 @@
 """Match pages whose match row is gone from the DB (merge redirects and leftovers)
 must not be indexed or submitted in a sitemap.
 
-For every p/m-<id>.html whose id is not in the matches table:
+For every p/m-<id>.html (and its en/p, fr/p twins) whose id is not in the matches table:
   - set <meta name="robots" content="noindex,follow"> (keeps the redirect working)
   - drop its <url> block from sitemap-matches.xml
 Pages are never deleted. Idempotent.
@@ -17,7 +17,8 @@ live = {r[0] for r in db.execute('select id from matches')}
 ROBOTS = re.compile(r'<meta name="robots" content="[^"]*">')
 
 noindexed, removed = [], 0
-for path in glob.glob(ROOT + '/p/m-*.html'):
+for path in (glob.glob(ROOT + '/p/m-*.html') + glob.glob(ROOT + '/en/p/m-*.html')
+             + glob.glob(ROOT + '/fr/p/m-*.html')):
     mid = int(re.search(r'm-(\d+)\.html', path).group(1))
     if mid in live:
         continue
