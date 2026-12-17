@@ -48,14 +48,18 @@ for a in re.finditer(r'<a[^>]*href="((?:t-|tm-|club-)[^"]*\.html)"[^>]*>(.*?)</a
 db = sqlite3.connect(DB)
 db.row_factory = sqlite3.Row
 rows = [dict(r) for r in db.execute("""
-    SELECT m.id, m.match_date, m.match_time, m.score_a, m.score_b, m.is_walkover,
+    SELECT m.id, m.match_date, m.match_time, m.status, m.score_a, m.score_b, m.is_walkover,
            st.name_ar stage, ta.name_ar a, tb.name_ar b, v.name_ar venue, v.map_url
       FROM matches m
       JOIN teams ta ON ta.id = m.team_a_id JOIN teams tb ON tb.id = m.team_b_id
       LEFT JOIN stages st ON st.id = m.stage_id
       LEFT JOIN venues v ON v.id = m.venue_id
-     WHERE m.tournament_id = ? AND m.status = 'finished'""", (TID,))]
-rows.sort(key=lambda r: (r['match_date'] or '', r['match_time'] or ''), reverse=True)
+     WHERE m.tournament_id = ? AND m.status IN ('finished','scheduled')""", (TID,))]
+fin_rows = [r for r in rows if r['status'] == 'finished']
+up_rows = [r for r in rows if r['status'] != 'finished']
+fin_rows.sort(key=lambda r: (r['match_date'] or '', r['match_time'] or ''), reverse=True)
+up_rows.sort(key=lambda r: (r['match_date'] or '', r['match_time'] or ''))
+rows = fin_rows + up_rows
 
 
 def team(nm, score, other):
@@ -74,8 +78,11 @@ for r in rows:
     rel = 'm-%d.html' % mid
     title = ' — '.join(x for x in [r['stage'] or '', adate(r['match_date'])] if x)
     head = ('<a href="%s">%s</a>' % (rel, E(title))) if os.path.exists(os.path.join(ROOT, 'p', rel)) else E(title)
-    meta = ['<span class="fin">انتهت</span>' if r['score_a'] is not None
-            else '<span class="fin">انتهت — النتيجة مش متاحة</span>']
+    if r['status'] != 'finished':
+        meta = ['<span class="fin">قادمة</span>']
+    else:
+        meta = ['<span class="fin">انتهت</span>' if r['score_a'] is not None
+                else '<span class="fin">انتهت — النتيجة مش متاحة</span>']
     if r['match_time']:
         meta.append(atime(r['match_time']))
     if r['venue']:
@@ -86,15 +93,15 @@ for r in rows:
             meta.append('📍 ' + E(r['venue']))
     if r['is_walkover']:
         meta.append('فوز بالانسحاب')
-    if r['score_a'] is None:
+    if r['score_a'] is None or r['status'] != 'finished':
         vs = '<span class="tb">%s</span> × <span class="tb">%s</span>' % (
             ('<a class="tl" href="%s">%s</a>' % (LINKS[r['a']], E(r['a']))) if r['a'] in LINKS else E(r['a']),
             ('<a class="tl" href="%s">%s</a>' % (LINKS[r['b']], E(r['b']))) if r['b'] in LINKS else E(r['b']))
     else:
         vs = '%s<span class="vsm">–</span>%s' % (team(r['a'], r['score_a'], r['score_b']),
                                                  team(r['b'], r['score_b'], r['score_a']))
-    out.append('<div class="mc done" data-mu="%s"><small>%s</small><div class="vs">%s</div>'
-               '<small>%s</small></div>' % (rel, head, vs, ' | '.join(meta)))
+    out.append('<div class="mc%s" data-mu="%s"><small>%s</small><div class="vs">%s</div>'
+               '<small>%s</small></div>' % ('' if r['status'] != 'finished' else ' done', rel, head, vs, ' | '.join(meta)))
 out.append('<!--/MRTWCARDS-->')
 BLOCK = ''.join(out)
 
