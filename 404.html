@@ -67,11 +67,12 @@ footer{font-size:12px;color:#8a97a8;text-align:center;padding:10px 16px 24px}
   <p class="lead">الرابط ده مش موجود على الموقع، أو الصفحة اتنقلت لاسم تاني. دوّر بالاسم، أو ابدأ من قسم من الأقسام اللي تحت.</p>
   <p class="req" id="req"></p>
 
-  <form id="sf" action="https://www.google.com/search" method="get" role="search">
+  <form id="sf" action="https://egybasketball.com/404.html" method="get" role="search">
     <input type="search" id="q" name="q" placeholder="دوّر على فريق، بطولة، ملعب، خبر…" aria-label="بحث في الموقع" autocomplete="off">
     <button type="submit">بحث</button>
   </form>
   <div id="res" aria-live="polite"></div>
+  <p class="hint" id="hint" style="font-size:13px;color:#666;margin:6px 0 0">البحث جوّه الموقع — بيدوّر في كل الصفحات والفِرق والبطولات.</p>
 
   <h2>أهم الأقسام</h2>
   <div class="grid">
@@ -146,28 +147,45 @@ footer{font-size:12px;color:#8a97a8;text-align:center;padding:10px 16px 24px}
     }
     render(hits, term);
   }
-  function load(cb){
+  function load(cb, onerr){
     if (data) return cb();
     if (loading) return;
     loading = true;
     fetch('https://egybasketball.com/data/search-index.json')
       .then(function(r){ return r.json(); })
       .then(function(j){ data = j; loading = false; cb(); })
-      .catch(function(){ loading = false; });
+      .catch(function(){ loading = false; if (onerr) onerr(); });
   }
-  q.addEventListener('focus', function(){ load(function(){ if (wanted) { wanted = false; search(q.value || guess); } }); });
-  q.addEventListener('input', function(){ wanted = true; load(function(){ search(q.value); }); });
+  function fail(){
+    box.className = 'on';
+    box.innerHTML = '<div class="none">البحث مش شغال دلوقتي. جرّب الأقسام اللي تحت، أو افتح ' +
+      '<a href="https://egybasketball.com/p/tournaments.html">البطولات</a> أو ' +
+      '<a href="https://egybasketball.com/p/teams.html">الفرق</a>.</div>';
+  }
+  function run(term, push){
+    var t = (term || '').trim();
+    if (!t) return;
+    if (push) {
+      try { history.replaceState(null, '', '?q=' + encodeURIComponent(t)); } catch (err) {}
+    }
+    load(function(){ search(t); }, fail);
+  }
+  q.addEventListener('focus', function(){ load(function(){ if (wanted) { wanted = false; search(q.value || guess); } }, function(){}); });
+  q.addEventListener('input', function(){ wanted = true; load(function(){ search(q.value); }, function(){}); });
   form.addEventListener('submit', function(e){
-    if (!data) { return; }  // no index yet: let the form fall through to Google
     e.preventDefault();
-    search(q.value);
+    run(q.value, true);
   });
 
-  // auto-suggest from the requested path
-  if (guess && guess.length > 2) {
+  var qs = new URLSearchParams(location.search).get('q');
+  if (qs) {
+    q.value = qs;
+    run(qs, false);
+  } else if (guess && guess.length > 2) {
+    // auto-suggest from the requested path
     q.value = guess;
     wanted = true;
-    load(function(){ search(guess); });
+    run(guess, false);
   }
 })();
 </script>
