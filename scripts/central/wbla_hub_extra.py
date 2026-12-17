@@ -95,7 +95,7 @@ def match_link(m):
     pg = mpage(m['id'])
     if not pg:
         return ''
-    return '<a href="%s" style="color:#E8590C;font-weight:700;white-space:nowrap">صفحة الماتش ←</a>' % pg
+    return '<a class="mlk" href="%s" style="color:#E8590C;font-weight:700">صفحة الماتش ←</a>' % pg
 
 
 fin = [m for m in rows if m['status'] == 'finished' and m['score_a'] is not None and m['score_b'] is not None]
@@ -112,8 +112,8 @@ CSS = ('<style>'
        '.wbhx table{font-size:13.5px;margin:0;width:100%}'
        '.wbhx th,.wbhx td{padding:5px 4px!important;line-height:1.5}'
        '.wbhx td.d{white-space:nowrap;font-size:12.5px}'
-       '.wbhx .ml{font-size:12.5px}'
-       '@media(max-width:860px){.wbhx{grid-template-columns:1fr}.wbhx table{table-layout:fixed}.wbhx th:nth-child(1),.wbhx td:nth-child(1){width:31%}.wbhx th:nth-child(3),.wbhx td:nth-child(3){width:25%}.wbhx td.d{white-space:normal}.wbhx .ml{font-size:11px;white-space:normal}}'
+       '.wbhx .ml{font-size:12.5px}' '.wbhx .mlk{white-space:nowrap}'
+       '@media(max-width:860px){.wbhx{grid-template-columns:1fr}.wbhx table{table-layout:fixed}.wbhx th:nth-child(1),.wbhx td:nth-child(1){width:31%}.wbhx th:nth-child(3),.wbhx td:nth-child(3){width:25%}.wbhx td.d{white-space:normal}.wbhx .ml{font-size:11px;white-space:normal}.wbhx .mlk{white-space:normal;display:inline-block}'
        '</style>')
 out = ['<!--WBLAEXTRA-->', CSS, '<div class="wbhx">']
 out.append('<section><h2>آخر النتائج</h2>')

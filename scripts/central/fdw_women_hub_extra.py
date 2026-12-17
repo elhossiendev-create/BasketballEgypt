@@ -81,7 +81,7 @@ def mlink(m):
     rel = 'm-%d.html' % m['id']
     if not os.path.exists(os.path.join(ROOT, 'p', rel)):
         return ''
-    return '<a href="%s" style="color:#E8590C;font-weight:700;white-space:nowrap">صفحة الماتش ←</a>' % rel
+    return '<a class="mlk" href="%s" style="color:#E8590C;font-weight:700">صفحة الماتش ←</a>' % rel
 
 
 fin = [m for m in rows if m['status'] == 'finished' and m['score_a'] is not None]
@@ -97,8 +97,8 @@ CSS = ('<style>'
        '.fdhx table{font-size:13.5px;margin:0;width:100%}'
        '.fdhx th,.fdhx td{padding:5px 4px!important;line-height:1.5}'
        '.fdhx td.d{white-space:nowrap;font-size:12.5px}'
-       '.fdhx .ml{font-size:12.5px}'
-       '@media(max-width:860px){.fdhx{grid-template-columns:1fr}.fdhx table{table-layout:fixed}.fdhx th:nth-child(1),.fdhx td:nth-child(1){width:31%}.fdhx th:nth-child(3),.fdhx td:nth-child(3){width:25%}.fdhx td.d{white-space:normal}.fdhx .ml{font-size:11px;white-space:normal}}'
+       '.fdhx .ml{font-size:12.5px}' '.fdhx .mlk{white-space:nowrap}'
+       '@media(max-width:860px){.fdhx{grid-template-columns:1fr}.fdhx table{table-layout:fixed}.fdhx th:nth-child(1),.fdhx td:nth-child(1){width:31%}.fdhx th:nth-child(3),.fdhx td:nth-child(3){width:25%}.fdhx td.d{white-space:normal}.fdhx .ml{font-size:11px;white-space:normal}.fdhx .mlk{white-space:normal;display:inline-block}'
        '</style>')
 out = ['<!--FDWHUB-->', CSS, '<div class="fdhx">']
 out.append('<section><h2>آخر النتائج</h2>')
