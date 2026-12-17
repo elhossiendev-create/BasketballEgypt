@@ -256,6 +256,7 @@ fi
 # thin stub pages (empty club pages, redirect stubs) stay out of the index until they carry real content
 $RUN2 && (cd /tmp/gm && python3 $S/central/apply_thin_noindex.py --apply >&2) || true
 $RUN2 && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/orphan_noindex.py /tmp/gm >&2 || true   # match pages whose row left the DB: noindex + out of sitemap-matches
 $RUN2 && python3 $S/news_guard.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/player_guard.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/title_guard.py /tmp/gm check >&2 || true
