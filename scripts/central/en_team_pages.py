@@ -4,6 +4,10 @@ that have no English counterpart. Data is read from the Arabic page (real
 published data: basic-data table + match cards); names come from names_en.
 usage: en_team_pages.py ROOT [slug ...]   (no slugs = every missing one)"""
 import os,re,sys,html,sqlite3
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shell_head import clean_shell, own_ld
+
 ROOT=sys.argv[1] if len(sys.argv)>1 else '/tmp/gm'
 ONLY=sys.argv[2:]
 B='https://egybasketball.com'
@@ -51,7 +55,7 @@ def esc(x): return html.escape(str(x),quote=True)
 def table(headers,rows):
     return "<table class='sup'><thead><tr>"+''.join('<th>%s</th>'%esc(x) for x in headers)+"</tr></thead><tbody>"+\
         ''.join('<tr>'+''.join('<td>%s</td>'%esc(x) for x in r)+'</tr>' for r in rows)+"</tbody></table>"
-sh=open(SHELL,encoding='utf-8').read()
+sh=clean_shell(open(SHELL,encoding='utf-8').read())
 head=sh[:sh.find('<main')]; tail=sh[sh.find('</main>')+len('</main>'):]
 LBL={'اسم الفريق':'Team','النادي':'Club','المنطقة':'Zone','الفئة':'Age group','النوع':'Category','الموسم':'Season','البطولة':'Competition'}
 made=[]

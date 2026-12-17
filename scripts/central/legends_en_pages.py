@@ -5,6 +5,10 @@ source links are carried over from the Arabic page unchanged.
 Usage: legends_en_pages.py ROOT slug [slug ...]
 """
 import os, re, sys, html, json
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shell_head import clean_shell, own_ld
+
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm'
 SLUGS = sys.argv[2:]
@@ -799,7 +803,7 @@ LEDE.update({
 
 LEDE_OLD = {'sami-mansour': 'Sami Mansour played for Egypt at the 1952 Helsinki Olympics and at EuroBasket 1953.', 'george-chalhoub': 'George Chalhoub represented Egypt at the 1952 Olympics, the 1959 World Championship and EuroBasket 1953.', 'ashraf-rabie': 'Ashraf Rabie was a Smouha forward who played for Egypt at the 2014 World Championship.', 'ashraf-sedky': 'Ashraf Sedky played for Egypt at the 1988 Seoul Olympics and the 1990 World Championship.', 'fahti-mohamed-kamel': 'Fahti Mohamed Kamel played for Zamalek and for Egypt at the 1972 and 1976 Olympics.', 'hussain-montassir': "Hussain Montassir was part of the Egypt generation that won the country's first continental title, at EuroBasket 1949.", 'sherif-genedy': 'Sherif Genedy was a Gezira guard who played for Egypt at the 2014 World Championship.', 'zaki-harari': 'Zaki Harari, known as Zouzi, captained Egypt to bronze at EuroBasket 1947.', 'kamal-kamel-mohammed': "Kamal Kamel Mohammed played for Sporting and carried Egypt's flag at the 1972 Munich Olympics.", 'robert-makzoumi': 'Robert Makzoumi played for Egypt at the 1948 London Olympics.'}
 
-sh = open(SHELL, encoding='utf-8').read()
+sh = clean_shell(open(SHELL, encoding='utf-8').read())
 head = sh[:sh.find('<main')]
 tail = sh[sh.find('</main>') + len('</main>'):]
 
@@ -839,6 +843,10 @@ def page(slug, d):
     hd = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % E(title), hd, count=1)
     hd = re.sub(r'(<meta[^>]*name=["\']description["\'][^>]*content=["\'])[^"\']*(["\'])', lambda m: m.group(1) + E(desc) + m.group(2), hd, count=1)
     hd = re.sub(r'(<link[^>]*rel=["\']canonical["\'][^>]*href=["\'])[^"\']*(["\'])', lambda m: m.group(1) + url + m.group(2), hd, count=1)
+    if 'rel="canonical"' not in hd:
+        hd = hd.replace('</head>', '<link rel="canonical" href="%s"></head>' % url, 1)
+    hd = hd.replace('</head>', own_ld(url, title, desc, [('Home', 'https://egybasketball.com/en/index.html'),
+        ('Legends', 'https://egybasketball.com/p/legends.html'), (name, url)], lang='en') + '</head>', 1)
     for code, u in (('ar-EG', ar_url), ('en', url), ('x-default', ar_url)):
         tag = '<link rel="alternate" hreflang="%s" href="%s">' % (code, u)
         pat = r'<link[^>]*hreflang=["\']%s["\'][^>]*>' % re.escape(code)

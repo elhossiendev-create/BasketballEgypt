@@ -5,12 +5,16 @@ from matches; the hall name is left out (venue unconfirmed in Latin form).
 Usage: gen_wbla_fr_pages.py ROOT
 """
 import html, io, os, re, sqlite3, sys, json
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shell_head import clean_shell, own_ld
+
 
 R = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/') + '/'
 E = html.escape
 db = sqlite3.connect('/tmp/central/multi_v3.db'); db.row_factory = sqlite3.Row
 TID = 115
-SHELL = io.open(R + 'fr/p/wbla-2026-resultats.html', encoding='utf-8').read()
+SHELL = clean_shell(io.open(R + 'fr/p/wbla-2026-resultats.html', encoding='utf-8').read())
 
 teams = {r['id']: r['name_en'] for r in db.execute(
     "select id, name_en from teams where id in (select team_a_id from matches where tournament_id=? union select team_b_id from matches where tournament_id=?)", (TID, TID))}

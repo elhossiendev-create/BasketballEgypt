@@ -5,6 +5,10 @@ Idempotent: rewrites the same 14 files every run.
 Usage: wbla_en_pages.py ROOT
 """
 import os, re, sys, html, json, sqlite3
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shell_head import clean_shell, own_ld
+
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm'
 B = 'https://egybasketball.com'
@@ -14,7 +18,7 @@ E = html.escape
 GRP = {'المجموعة الأولى': 'Group A', 'المجموعة الثانية': 'Group B', 'المجموعة الثالثة': 'Group C'}
 GROUPS = {'الأولى': 'Group A', 'الثانية': 'Group B', 'الثالثة': 'Group C'}
 
-sh = open(SHELL, encoding='utf-8').read()
+sh = clean_shell(open(SHELL, encoding='utf-8').read())
 head = sh[:sh.find('<main')]
 tail = sh[sh.find('</main>') + len('</main>'):]
 

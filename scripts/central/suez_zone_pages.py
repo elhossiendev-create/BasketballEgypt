@@ -3,11 +3,15 @@
 Shell cloned from an existing zone page so site chrome stays identical.
 Usage: suez_zone_pages.py ROOT [--apply]"""
 import sqlite3, re, sys, os, html, json, datetime
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shell_head import clean_shell, own_ld
+
 
 ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 APPLY = '--apply' in sys.argv
 DB = '/tmp/central/multi_v3.db'
-SHELL = os.path.join(ROOT, 'p', 'z-gz-u14-boys.html')
+SHELL = clean_shell(open(os.path.join(ROOT, 'p', 'z-gz-u14-boys.html'), encoding='utf-8').read())
 TODAY = datetime.date(2026, 12, 14)
 TODAY_AR = '14 ديسمبر 2026'
 E = html.escape

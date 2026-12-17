@@ -2,11 +2,15 @@
 """Generate venue pages (p/v-ID.html) from the DB. Shell = head/nav/footer of an existing venue page; body is built from
 venues + venue_ads only, so nothing leaks from another venue. Usage: venue_pages.py ID[,ID...]"""
 import re,sys,sqlite3,html,os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shell_head import clean_shell, own_ld
+
 E=html.escape
 ROOT='/tmp/gm'
 db=sqlite3.connect(os.environ.get('CENTRAL_DB','/tmp/central/multi_v3.db')); db.row_factory=sqlite3.Row
 ids=[int(x) for x in sys.argv[1].split(',')] if len(sys.argv)>1 and not sys.argv[1].startswith('-') else []
-SHELL=open(ROOT+'/p/v-201.html',encoding='utf8').read()
+SHELL=clean_shell(open(ROOT+'/p/v-201.html',encoding='utf8').read())
 B0=re.search(r"<div dir=\"rtl\" style=\"text-align:right\"><p><a href=\"match-venues.html\">",SHELL)
 B1=SHELL.find('<div class="nsh">')
 if not B0 or B1<0: raise SystemExit('shell markers not found')

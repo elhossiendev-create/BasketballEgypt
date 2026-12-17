@@ -4,6 +4,10 @@
 # Data comes from the Arabic pages themselves (real published tables) and from
 # the DB name layer (names_en) for club/team English names. No invented rows.
 import sqlite3,re,os,html,unicodedata
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shell_head import clean_shell, own_ld
+
 ROOT='/tmp/gm'
 DB='/tmp/central/multi_v3.db'
 SHELL=os.path.join(ROOT,'en/p/en-premier-men.html')
@@ -73,7 +77,7 @@ def person_en(ar):
     return ' '.join(out)
 
 # ---------- shell ----------
-sh=open(SHELL,encoding='utf-8').read()
+sh=clean_shell(open(SHELL,encoding='utf-8').read())
 i=sh.find("<main")
 head=sh[:i]
 j=sh.find("</main>")

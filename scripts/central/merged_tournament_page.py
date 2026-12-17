@@ -5,6 +5,10 @@ Clones the c-u16-girls.html shell, rebuilds the body from the DB, patches SEO.
 Team links come from data/search-index.json titles (name - age label); no guess, no link when unsure.
 """
 import sqlite3, re, sys, json, html, urllib.parse as up, os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shell_head import clean_shell, own_ld
+
 from datetime import datetime
 
 ROOT = '/tmp/gm'
@@ -15,7 +19,7 @@ TIDS = [int(x) for x in args]
 R = ROOT + '/'
 E = html.escape
 db = sqlite3.connect('/tmp/central/multi_v3.db')
-SHELL = open(R + 'p/c-u16-girls.html', encoding='utf8').read()
+SHELL = clean_shell(open(R + 'p/c-u16-girls.html', encoding='utf8').read())
 
 AR_D = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
 AR_M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']

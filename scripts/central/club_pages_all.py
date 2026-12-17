@@ -6,6 +6,10 @@ Rules: never invent a link (competition/venue/region links only when the target 
 only stored scores (no 0-0, no guessed results), no player names.
 """
 import os,re,sys,html,sqlite3,json,datetime
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shell_head import clean_shell, own_ld
+
 E=html.escape
 args=sys.argv[1:]; ROOT=args[0] if args and not args[0].startswith('--') else '/tmp/gm'
 def opt(n,d=None):
@@ -16,7 +20,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import comp_link
 db=sqlite3.connect(DB); db.row_factory=sqlite3.Row
 TODAY=datetime.date.today().isoformat()
-SHELL=open(ROOT+'/p/club-c1.html',encoding='utf8').read()
+SHELL=clean_shell(open(ROOT+'/p/club-c1.html',encoding='utf8').read())
 B0=SHELL.index("<div class='post-body entry-content float-container'>")
 B1=SHELL.index('<div class="nsh">')
 HEAD=SHELL[:B0]; TAIL=SHELL[B1:]
