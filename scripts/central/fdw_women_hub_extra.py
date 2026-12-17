@@ -100,6 +100,11 @@ CSS = ('<style>'
        '.fdhx .ml{font-size:12.5px}' '.fdhx .mlk{white-space:nowrap}'
        '@media(max-width:860px){.fdhx{grid-template-columns:1fr}.fdhx table{table-layout:fixed}.fdhx th:nth-child(1),.fdhx td:nth-child(1){width:31%}.fdhx th:nth-child(3),.fdhx td:nth-child(3){width:25%}.fdhx td.d{white-space:normal}.fdhx .ml{font-size:11px;white-space:normal}.fdhx .mlk{white-space:normal;display:inline-block}'
        '</style>')
+SRC = ('<h2 style="font-size:19px;color:#1B2A41;margin:22px 0 6px">المصادر</h2>'
+       '<p style="margin:0 0 8px;font-size:14.5px;line-height:1.95">الجهة المنظمة: الاتحاد المصري لكرة السلة — '
+       '<a href="https://egypt.basketball/" target="_blank" rel="noopener">الموقع الرسمي</a>. '
+       'جداول المجموعات الستة على الصفحة دي منشورة من لجنة المسابقات، والنتائج والمباريات بتتحدث من قاعدة بيانات الموقع، '
+       'وكل ماتش ليه صفحة خاصة فيه.</p>')
 out = ['<!--FDWHUB-->', CSS, '<div class="fdhx">']
 out.append('<section><h2>آخر النتائج</h2>')
 if fin:
@@ -131,6 +136,7 @@ out.append('</div>')
 out.append('<p style="margin:10px 0 0;font-size:13px;color:#555">الترتيب فوق من كروت لجنة المسابقات الرسمية، '
            'والنتائج والمباريات القادمة هنا من قاعدة بيانات الموقع.</p>')
 out.append('<!--/FDWHUB-->')
+out.append(SRC)
 BLOCK = '\n'.join(out)
 
 s = re.sub(r'<!--FDWHUB-->.*?<!--/FDWHUB-->\s*', '', page, flags=re.S)
