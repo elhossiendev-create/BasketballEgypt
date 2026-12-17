@@ -118,6 +118,9 @@ def build(cfg):
              + cfg['src_note'] + '.</p>')
              % (len(ms), len(rounds), E(fdate(first_date)), E(fdate(last_date)), n_time, no_time))
 
+    h.append('<p class="upd">تغطية الخبر: <a href="news-super-league-2026-27-start.html"><b>'
+             'دوري السوبر المصري لكرة السلة ينطلق الجمعة.. 112 مباراة تشعل صراع الكبار</b></a> — '
+             'نظام البطولة والمواعيد المعلنة وأهم المواجهات.</p>')
     h.append('<p class="upd">المجموعة التانية في نفس البطولة: <a href="%s.html"><b>%s</b></a> — نفس البنية '
              '(ترتيب، جولات، نتائج، ماتشات قادمة).</p>' % (cfg['other'], cfg['other_name']))
 
