@@ -133,6 +133,8 @@ s = s.replace(anchor, BLOCK_HTML + anchor, 1)
 TITLE = 'دوري السوبر المصري لكرة السلة رجال 2026–2027: المجموعات والنتائج والترتيب'
 DESC = ('دوري السوبر المصري لكرة السلة رجال 2026–2027: 16 فريقًا في مجموعتين، ترتيب كل مجموعة، آخر النتائج، '
         'المباريات القادمة، ولينك جدول المباريات الكامل لكل مجموعة.')
+s = re.sub(r"(<h1[^>]*>)(.*?)(</h1>)",
+           lambda m: m.group(1) + '\n' + E(TITLE) + '\n' + m.group(3), s, count=1, flags=re.S)
 s = re.sub(r'<title>.*?</title>', lambda m: '<title>%s | Egy Basketball</title>' % E(TITLE), s, count=1, flags=re.S)
 s = re.sub(r'<meta[^>]*name="description"[^>]*>', lambda m: '<meta name="description" content="%s">' % E(DESC), s, count=1)
 s = re.sub(r'<link rel="canonical"[^>]*>', lambda m: '<link rel="canonical" href="%s">' % CANON, s, count=1)
