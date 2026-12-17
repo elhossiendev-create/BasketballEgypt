@@ -24,7 +24,7 @@ def exists(url):
         return False
     return os.path.exists(ROOT + '/' + url[len(SITE):].split('?')[0])
 
-alias = broken = fixed = 0
+alias = broken = fixed = nocon = kw = 0
 for f in sorted(glob.glob(ROOT + '/p/*.html') + glob.glob(ROOT + '/en/p/*.html') + glob.glob(ROOT + '/fr/p/*.html')):
     s = io.open(f, encoding='utf-8', errors='ignore').read()
     orig = s
@@ -33,6 +33,10 @@ for f in sorted(glob.glob(ROOT + '/p/*.html') + glob.glob(ROOT + '/en/p/*.html')
     canon = mc.group(1) if mc else None
     if canon and canon.rstrip('/') != me.rstrip('/') and exists(canon):
         alias += 1
+        if APPLY and 'name="keywords"' in s:
+            s2 = re.sub(r'<meta[^>]*name=["\']keywords["\'][^>]*>', '', s, flags=re.I)
+            if s2 != s:
+                io.open(f, 'w', encoding='utf-8').write(s2); kw += 1
         continue
     if canon and canon.rstrip('/') != me.rstrip('/') and not exists(canon):
         s = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + me + m.group(2), s, count=1)
@@ -63,11 +67,19 @@ for f in sorted(glob.glob(ROOT + '/p/*.html') + glob.glob(ROOT + '/en/p/*.html')
         return '<script type="application/ld+json">%s</script>' % json.dumps(j, ensure_ascii=False)
 
     s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix_ld, s, flags=re.S)
+    if not canon:
+        if '<head>' in s:
+            s = s.replace('<head>', '<head><link rel="canonical" href="%s">' % me, 1)
+            nocon += 1
+    if re.search(r'<meta[^>]*name=["\']keywords["\'][^>]*>', s, flags=re.I):
+        s = re.sub(r'<meta[^>]*name=["\']keywords["\'][^>]*>', '', s, flags=re.I)
+        kw += 1
     if re.search(r'<meta property="og:url" content="([^"]*)"', s):
         s = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + me + m.group(2), s, count=1)
     if s != orig:
         fixed += 1
         if APPLY:
             io.open(f, 'w', encoding='utf-8').write(s)
-print('head_selfref_guard: %d fixed, %d broken canonicals repointed, %d alias pages skipped%s'
-      % (fixed, broken, alias, '' if APPLY else ' (check only)'))
+print('head_selfref_guard: %d heads fixed, %d broken canonicals repointed, %d self-canonicals added, '
+      '%d keyword metas removed, %d alias pages skipped%s'
+      % (fixed, broken, nocon, kw, alias, '' if APPLY else ' (check only)'))
