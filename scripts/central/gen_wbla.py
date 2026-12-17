@@ -8,9 +8,22 @@ db=sqlite3.connect('/tmp/central/multi_v3.db'); db.row_factory=sqlite3.Row
 TID=115
 GROUPS=[(g['id'],g['name_ar']) for g in db.execute("select g.id,g.name_ar from groups g join stages s on s.id=g.stage_id where s.tournament_id=? order by g.id",(TID,))]
 LETTER={GROUPS[0][0]:'A',GROUPS[1][0]:'B',GROUPS[2][0]:'C'}
-def glab_ar(gid):
+# FIBA's own round names for knockout matches it has labelled (per match, not per stage)
+CLS_AR={5168:'تحديد المركزين ٩–١٠'}
+CLS_EN={5168:'Classification 9-10'}
+def glab_ar(m):
+    gid=m.get('group_id') if isinstance(m,dict) else m
+    mid=m.get('id') if isinstance(m,dict) else None
+    try: mid=int(mid)
+    except (TypeError,ValueError): pass
+    if mid in CLS_AR: return CLS_AR[mid]
     return ('المجموعة %s' % LETTER[gid]) if gid in LETTER else 'الأدوار الإقصائية'
-def glab_en(gid):
+def glab_en(m):
+    gid=m.get('group_id') if isinstance(m,dict) else m
+    mid=m.get('id') if isinstance(m,dict) else None
+    try: mid=int(mid)
+    except (TypeError,ValueError): pass
+    if mid in CLS_EN: return CLS_EN[mid]
     return ('Group %s' % LETTER[gid]) if gid in LETTER else 'Knockout'
 teams=[]
 for gid,gn in GROUPS:
@@ -315,7 +328,7 @@ b.append('</div>')
 b.append('<div class="wb-cm"><h2><a class="wb-h3a" href="wbla-2026-matches.html">المباريات <span class="wb-h3ar">←</span></a></h2><div class="wb-mrow">')
 for m in FIRST:
     b.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · القاهرة</span><span class="wb-mg">%s</span><span class="wb-mn">%s <span class="wb-cn">· %s</span> <b>×</b> %s <span class="wb-cn">· %s</span></span></a>'
-             %(m['id'],ar_date(m['match_date']),m['match_time'],glab_ar(m['group_id']),E(m['a']),E(C_AR.get(m['a'],'')),E(m['b']),E(C_AR.get(m['b'],''))))
+             %(m['id'],ar_date(m['match_date']),m['match_time'],glab_ar(m),E(m['a']),E(C_AR.get(m['a'],'')),E(m['b']),E(C_AR.get(m['b'],''))))
 b.append('</div>')
 b.append('</div></div>')
 # news: our own stories first, then FIBA's official feed
@@ -377,7 +390,7 @@ if VEN: b.append('<p style="font-size:14px;color:#1B2A41">الملعب: %s · ا
 b.append('<h3 style="color:#E8590C">المباريات القادمة</h3>')
 b.append('<div class="tw"><table class="wb-t"><thead><tr><th>التاريخ</th><th>الوقت</th><th>المجموعة</th><th>المباراة</th><th>الحالة</th></tr></thead><tbody>')
 for m in UP:
-    b.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> × <a class="wb-a" href="%s">%s</a></td><td><b style="color:#E8590C">%s</b></td></tr>'%(ar_date(m['match_date']),m['id'],m['match_time'],glab_ar(m['group_id']),team_slug(tid_of[m['a']]),E(m['a']),team_slug(tid_of[m['b']]),E(m['b']),st_ar(m)))
+    b.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> × <a class="wb-a" href="%s">%s</a></td><td><b style="color:#E8590C">%s</b></td></tr>'%(ar_date(m['match_date']),m['id'],m['match_time'],glab_ar(m),team_slug(tid_of[m['a']]),E(m['a']),team_slug(tid_of[m['b']]),E(m['b']),st_ar(m)))
 if not UP:
     b.append('<tr><td colspan="5">مفيش مباريات قادمة معلنة.</td></tr>')
 b.append('</tbody></table></div>')
@@ -385,7 +398,7 @@ b.append('<h3>نتائج دور المجموعات (من الأحدث للأقد
 b.append('<div class="tw"><table class="wb-t"><thead><tr><th>التاريخ</th><th>الوقت</th><th>المجموعة</th><th>المباراة</th><th>النتيجة</th><th>الحالة</th></tr></thead><tbody>')
 for m in RES:
     _sc = ('<b dir="ltr">%d - %d</b>'%(m['score_a'],m['score_b'])) if has_res(m) else '—'
-    b.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> × <a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(ar_date(m['match_date']),m['id'],m['match_time'],glab_ar(m['group_id']),team_slug(tid_of[m['a']]),E(m['a']),team_slug(tid_of[m['b']]),E(m['b']),_sc,st_ar(m)))
+    b.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> × <a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(ar_date(m['match_date']),m['id'],m['match_time'],glab_ar(m),team_slug(tid_of[m['a']]),E(m['a']),team_slug(tid_of[m['b']]),E(m['b']),_sc,st_ar(m)))
 b.append('</tbody></table></div>')
 b.append('<p style="font-size:13px;color:#555">المصدر: صفحات فيبا الرسمية لبطولة WBLA 2026 (نظام البطولة وقائمة الفرق الـ١٢).</p></div>')
 BODY_AR=''.join(b)
@@ -414,7 +427,7 @@ e.append('</div>')
 e.append('<div class="wb-cm"><h2><a class="wb-h3a" href="wbla-2026-matches.html">Matches <span class="wb-h3ar">→</span></a></h2><div class="wb-mrow">')
 for m in FIRST:
     e.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · Cairo</span><span class="wb-mg">%s</span><span class="wb-mn">%s <span class="wb-cn">· %s</span> <b>vs</b> %s <span class="wb-cn">· %s</span></span></a>'
-             %(m['id'],en_date(m['match_date']),m['match_time'],glab_en(m['group_id']),E(EN_NAME.get(m['a'],m['a'])),E(C_EN.get(m['a'],'')),E(EN_NAME.get(m['b'],m['b'])),E(C_EN.get(m['b'],''))))
+             %(m['id'],en_date(m['match_date']),m['match_time'],glab_en(m),E(EN_NAME.get(m['a'],m['a'])),E(C_EN.get(m['a'],'')),E(EN_NAME.get(m['b'],m['b'])),E(C_EN.get(m['b'],''))))
 e.append('</div>')
 e.append('</div></div>')
 e.append('<h2>News</h2><div class="wb-news">')
@@ -467,7 +480,7 @@ if VEN: e.append('<p style="font-size:14px;color:#1B2A41">Venue: %s · Times are
 e.append('<h3 style="color:#E8590C">Upcoming matches</h3>')
 e.append('<div class="tw"><table class="wb-t"><thead><tr><th>Date</th><th>Time</th><th>Group</th><th>Game</th><th>Status</th></tr></thead><tbody>')
 for m in UP:
-    e.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> vs <a class="wb-a" href="%s">%s</a></td><td><b style="color:#E8590C">%s</b></td></tr>'%(en_date(m['match_date']),m['id'],m['match_time'],glab_en(m['group_id']),team_slug(tid_of[m['a']]),E(EN_NAME.get(m['a'],m['a'])),team_slug(tid_of[m['b']]),E(EN_NAME.get(m['b'],m['b'])),st_en(m)))
+    e.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> vs <a class="wb-a" href="%s">%s</a></td><td><b style="color:#E8590C">%s</b></td></tr>'%(en_date(m['match_date']),m['id'],m['match_time'],glab_en(m),team_slug(tid_of[m['a']]),E(EN_NAME.get(m['a'],m['a'])),team_slug(tid_of[m['b']]),E(EN_NAME.get(m['b'],m['b'])),st_en(m)))
 if not UP:
     e.append('<tr><td colspan="5">No upcoming matches announced.</td></tr>')
 e.append('</tbody></table></div>')
@@ -475,7 +488,7 @@ e.append('<h3>Group phase results (newest first)</h3>')
 e.append('<div class="tw"><table class="wb-t"><thead><tr><th>Date</th><th>Time</th><th>Group</th><th>Game</th><th>Score</th><th>Status</th></tr></thead><tbody>')
 for m in RES:
     _sc = ('<b dir="ltr">%d - %d</b>'%(m['score_a'],m['score_b'])) if has_res(m) else '—'
-    e.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> vs <a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(en_date(m['match_date']),m['id'],m['match_time'],glab_en(m['group_id']),team_slug(tid_of[m['a']]),E(EN_NAME.get(m['a'],m['a'])),team_slug(tid_of[m['b']]),E(EN_NAME.get(m['b'],m['b'])),_sc,st_en(m)))
+    e.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> vs <a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(en_date(m['match_date']),m['id'],m['match_time'],glab_en(m),team_slug(tid_of[m['a']]),E(EN_NAME.get(m['a'],m['a'])),team_slug(tid_of[m['b']]),E(EN_NAME.get(m['b'],m['b'])),_sc,st_en(m)))
 e.append('</tbody></table></div>')
 e.append('<p style="font-size:13px;color:#555">Source: official FIBA WBLA 2026 pages (competition system and the 12-team line-up).</p></div>')
 BODY_EN=''.join(e)
