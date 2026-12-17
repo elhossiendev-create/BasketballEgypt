@@ -81,23 +81,16 @@ h = ['<div class="wrap"><nav class="crumbs" aria-label="مسار التنقل">'
      '<a href="egyptian-basketball-superleague-men-2026-2027.html">دوري السوبر رجال</a> ← '
      '<span>المرحلة الترتيبية</span></nav>']
 Y = '<bdi>2026–2027</bdi>'
-h.append('<p class="upd">جدول مباريات دوري السوبر لكرة السلة رجال ' + Y + ' — المرحلة الترتيبية: ١٤ جولة بين '
-         '١٨ ديسمبر ٢٠٢٦ و١ فبراير ٢٠٢٧ بمشاركة ٨ فرق. كل ماتش معلن مكتوب بموعده وصالته، '
-         'واللي لسه مش معلن مكتوب «لم يُعلن» — مفيش مواعيد مفترضة ولا فرق مخمنة. '
-         'المصدر: جدول المرحلة الترتيبية المعلن من النادي (صورة الجدول، ١٧ ديسمبر ٢٠٢٦).</p>')
+h.append('<p class="upd">دي مش جدول الدوري الكامل — دي الجزء <b>المعلن لحد الآن</b>: ماتشات الزمالك في '
+         'الجولات ١–١٤ (١٤ ماتش بمواعيدها وصالاتها). باقي ماتشات كل جولة لم تُعلن بعد (٣ ماتشات في كل جولة = ٤٢ ماتش)، '
+         'وأول ما تُعلن بتتضاف في مكانها في نفس الجولة. المصدر: جدول المرحلة الترتيبية المعلن من النادي '
+         '(صورة الجدول، ١٧ ديسمبر ٢٠٢٦).</p>')
 
-TEMPL = [
- 'في الجولة {o}: {ms}. وباقي لقاءات الجولة ({n}) لسه مش معلنة.',
- 'جدول مباريات الجولة {o}: {ms}. الـ{n} ماتشات الباقية في الجولة من غير موعد معلن لحد الآن.',
- 'لقاءات الجولة {o} بمواعيدها وصالاتها: {ms}. والباقي ({n} لقاء) لم يُعلن بعد.',
- 'مباريات الجولة {o} المعلنة: {ms}. و{n} لقاءات تانية في نفس الجولة لسه من غير إعلان.',
-]
-unknown_total = 0
 h.append('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0">')
+unknown_total = 0
 for rnd in sorted(rounds):
     ordn = ORD.get(rnd, str(rnd))
-    body = ['<h2 style="font-size:17px;margin:0 0 4px;color:#1B2A41">الجولة %s – مواعيد ونتائج</h2>' % ordn,
-            '<div style="color:#667085;font-size:13px;margin-bottom:6px">%s</div>' % E(fdate(rounds[rnd][0]['match_date']))]
+    body = ['<h2 style="font-size:17px;margin:0 0 8px;color:#1B2A41">الجولة %s – مواعيد ونتائج</h2>' % ordn]
     for r in rounds[rnd]:
         body.append(MATCH.format(time=E(ftime(r['match_time'])),
                                  teams='%s <span style="color:#98A2B3">×</span> %s' % (tlink(r['ta']), tlink(r['tb'])),
@@ -105,12 +98,8 @@ for rnd in sorted(rounds):
     missing = max(0, (len(teams) // 2) - len(rounds[rnd]))
     if missing:
         unknown_total += missing
-        body.append('<div style="padding:9px 0;color:#B54708;font-size:13px">باقي مباريات الجولة (%d ماتش): '
-                    '<b>لم يُعلن</b></div>' % missing)
-    brief = '، '.join('%s × %s (%s، %s)' % (r['a'], r['b'], ftime(r['match_time']), fdate(r['match_date']))
-                      for r in rounds[rnd])
-    body.append('<p style="margin:10px 0 0;font-size:13.5px;line-height:1.8;color:#344054">%s</p>'
-                % E(TEMPL[(rnd - 1) % len(TEMPL)].format(o=ordn, ms=brief, n=missing)))
+        body.append('<div style="padding:9px 0;color:#B54708;font-size:13px">'
+                    'باقي ماتشات الجولة (%d): <b>لم تُعلن</b></div>' % missing)
     h.append(CARD.format(body=''.join(body)))
 h.append('</div>')
 
@@ -176,18 +165,18 @@ LD = ''.join('<script type="application/ld+json">%s</script>' % json.dumps(o, en
 
 shell = io.open(ROOT + '/p/s-cairo-u14g.html', encoding='utf-8').read()
 hero = ('<div class="hero"><div class="ribbon">دوري السوبر المصري رجال · <bdi>2026–2027</bdi></div>'
-        '<h1>جدول مباريات دوري السوبر لكرة السلة رجال <bdi>2026–2027</bdi> — المرحلة الترتيبية</h1>'
-        '<p>مواعيد المباريات وصالاتها في ١٤ جولة، لقاءات كل جولة، وترتيب الفرق — من ١٨ ديسمبر ٢٠٢٦ '
-        'إلى ١ فبراير ٢٠٢٧</p></div>')
+        '<h1>الجدول المعلن لحد الآن: ماتشات الزمالك في المرحلة الترتيبية <bdi>2026–2027</bdi></h1>'
+        '<p>مش الجدول الكامل — المعلن ١٤ ماتش بمواعيدها وصالاتها في الجولات ١–١٤، '
+        'وباقي ماتشات كل جولة (٤٢ ماتش) لم تُعلن بعد</p></div>')
 shell = re.sub(r'<div class="hero">.*?(?=<div class="wrap">)', hero, shell, count=1, flags=re.S)
 start = shell.find('<div class="wrap">')
 end = shell.find('<div class="foot">')
 assert start > 0 and end > start, 'shell markers not found'
 out = shell[:start] + BODY + '\n' + shell[end:]
-TITLE = ('جدول مباريات دوري السوبر لكرة السلة رجال 2026–2027 — مواعيد ونتائج المرحلة الترتيبية '
-         '| Egy Basketball')
-DESC = ('جدول مباريات دوري السوبر لكرة السلة رجال 2026–2027: مواعيد المباريات وصالاتها في المرحلة '
-        'الترتيبية، لقاءات كل جولة من الأولى للرابعة عشرة، نتائج المباريات فور تسجيلها، وترتيب الفرق — القاهرة.')
+TITLE = ('جدول مباريات دوري السوبر لكرة السلة رجال 2026–2027 — المعلن لحد الآن: ماتشات الزمالك '
+         'ومواعيدها | Egy Basketball')
+DESC = ('الجزء المعلن لحد الآن من جدول مباريات دوري السوبر لكرة السلة رجال 2026–2027: مواعيد مباريات '
+        'الزمالك وصالاتها في المرحلة الترتيبية عبر ١٤ جولة، وباقي لقاءات كل جولة لم تُعلن بعد — القاهرة.')
 CANON = '%s/p/%s.html' % (SITE, SLUG)
 out = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % TITLE, out, count=1, flags=re.S)
 out = re.sub(r'(<meta name="description" content=").*?(")', lambda m: m.group(1) + DESC + m.group(2), out, count=1, flags=re.S)
