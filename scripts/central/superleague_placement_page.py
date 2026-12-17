@@ -195,10 +195,24 @@ out = re.sub(r'(<link rel="canonical" href=").*?(")', lambda m: m.group(1) + CAN
 out = re.sub(r'(<meta property="og:url" content=").*?(")', lambda m: m.group(1) + CANON + m.group(2), out, count=1)
 out = re.sub(r'(<meta property="og:title" content=").*?(")', lambda m: m.group(1) + TITLE + m.group(2), out, count=1)
 out = re.sub(r'(<meta property="og:description" content=").*?(")', lambda m: m.group(1) + DESC + m.group(2), out, count=1)
+OGIMG = SITE + '/img/og-default.jpg'
+out = re.sub(r'(<meta name="twitter:title" content=").*?(")', lambda m: m.group(1) + TITLE + m.group(2), out, count=1)
+out = re.sub(r'(<meta name="twitter:description" content=").*?(")', lambda m: m.group(1) + DESC + m.group(2), out, count=1)
+if 'name="twitter:description"' not in out:
+    out = out.replace('</head>', '<meta name="twitter:description" content="%s"/>' % DESC, 1)
+if 'name="twitter:title"' not in out:
+    out = out.replace('</head>', '<meta name="twitter:title" content="%s"/>' % TITLE, 1)
+out = re.sub(r'(<meta property="og:image" content=").*?(")', lambda m: m.group(1) + OGIMG + m.group(2), out, count=1)
+out = re.sub(r'(<meta name="twitter:image" content=").*?(")', lambda m: m.group(1) + OGIMG + m.group(2), out, count=1)
 out = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="index,follow,max-image-preview:large">', out, count=1)
 if 'name="robots"' not in out:
     out = out.replace('</head>', '<meta name="robots" content="index,follow,max-image-preview:large"></head>', 1)
 # hreflang alternates + JSON-LD before </head>
+out = re.sub(r'<script type="application/ld\+json">.*?</script>', '', out, flags=re.S)
+webpage = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': TITLE, 'description': DESC,
+           'url': CANON, 'inLanguage': 'ar', 'isPartOf': {'@type': 'WebSite', 'name': 'Egy Basketball',
+           'url': SITE + '/'}}
+LD = ('<script type="application/ld+json">%s</script>' % json.dumps(webpage, ensure_ascii=False)) + LD
 alt = ('<link rel="alternate" hreflang="ar" href="%s"/>'
        '<link rel="alternate" hreflang="x-default" href="%s"/>' % (CANON, CANON))
 out = out.replace('</head>', alt + LD + '</head>', 1)
