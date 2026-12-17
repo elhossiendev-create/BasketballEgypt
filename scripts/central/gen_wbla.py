@@ -8,6 +8,10 @@ db=sqlite3.connect('/tmp/central/multi_v3.db'); db.row_factory=sqlite3.Row
 TID=115
 GROUPS=[(g['id'],g['name_ar']) for g in db.execute("select g.id,g.name_ar from groups g join stages s on s.id=g.stage_id where s.tournament_id=? order by g.id",(TID,))]
 LETTER={GROUPS[0][0]:'A',GROUPS[1][0]:'B',GROUPS[2][0]:'C'}
+def glab_ar(gid):
+    return ('المجموعة %s' % LETTER[gid]) if gid in LETTER else 'الأدوار الإقصائية'
+def glab_en(gid):
+    return ('Group %s' % LETTER[gid]) if gid in LETTER else 'Knockout'
 teams=[]
 for gid,gn in GROUPS:
     for r in db.execute("""select t.id,t.name_ar,c.name_ar club,c.governorate country from group_teams gt join teams t on t.id=gt.team_id left join clubs c on c.id=t.club_id where gt.group_id=? order by gt.rowid""",(gid,)):
@@ -274,7 +278,22 @@ FIRST = UP[:6]
 
 b=['<div dir="rtl" style="text-align:right;max-width:1000px;margin:0 auto">',CSS,HUB_CARD_CSS]
 b.append('<div class="wb-h"><h1>WBLA 2026</h1><div class="sub2">بطولة إفريقيا للأندية لكرة السلة سيدات 2026</div><div class="sub">القاهرة، مصر · ١١ – ٢٠ ديسمبر ٢٠٢٦ · الأهلي المستضيف وحامل لقب 2025 · ١٢ فريق</div></div>')
-b.append('<p>بطولة إفريقيا للأندية لكرة السلة للسيدات (WBLA) تقام في القاهرة من ١١ إلى ٢٠ ديسمبر ٢٠٢٦ بمشاركة ١٢ فريق: فريقان متأهلان تلقائياً (حامل اللقب والمستضيف) وعشرة فرق تأهلت من تصفيات المناطق. الأهلي المصري مستضيف البطولة وحامل لقب 2025.</p>')
+# owner's own intro (via Main, 17 Dec 2026): published verbatim, not edited or summarised
+INTRO_AR = (
+ '<h2 style="font-size:22px;color:#1B2A41;margin:14px 0 8px">بطولة إفريقيا للأندية لكرة السلة للسيدات 2026 – WBLA</h2>'
+ "<p>تتواصل في القاهرة منافسات بطولة إفريقيا للأندية لكرة السلة للسيدات (Women's Basketball League Africa – WBLA) خلال الفترة من 11 إلى 20 ديسمبر 2026، بمشاركة 12 ناديًا من مختلف أنحاء القارة الإفريقية، في واحدة من أبرز مسابقات كرة السلة النسائية على مستوى الأندية في إفريقيا.</p>"
+ '<p>ويستضيف النادي الأهلي المصري منافسات النسخة الحالية، بصفته حامل لقب البطولة في نسخة 2025، وسط منافسة بين الأندية المشاركة على اللقب الإفريقي.</p>'
+ '<p>وتشهد البطولة مواجهات قوية بين ممثلي مدارس كرة السلة المختلفة في القارة، وتوفر فرصة لمتابعة أبرز الأندية واللاعبات في منافسات تمتد على مدار أيام البطولة، وصولًا إلى تحديد بطل إفريقيا للأندية للسيدات لعام 2026.</p>'
+ '<p>ومن خلال هذه الصفحة، يقدم Egy Basketball تغطية متجددة لبطولة WBLA 2026، تشمل جدول المباريات، والنتائج النهائية، ومواعيد المواجهات، ومتابعة مشوار الأهلي المصري، إلى جانب نتائج بقية الفرق المشاركة.</p>'
+ '<h3 style="font-size:19px;color:#1B2A41;margin:18px 0 6px">مباريات ونتائج بطولة إفريقيا للأندية للسيدات 2026</h3>'
+ '<p>تابعوا جدول مباريات بطولة إفريقيا للأندية للسيدات، ونتائج المواجهات التي أُقيمت، مع تحديث بيانات المباريات فور تسجيل النتائج الرسمية.</p>'
+ '<h3 style="font-size:19px;color:#1B2A41;margin:18px 0 6px">الأهلي المصري في بطولة WBLA 2026</h3>'
+ '<p>يشارك الأهلي المصري في البطولة بصفته ممثل مصر ومستضيف المنافسات، ويدخل النسخة الحالية بصفته حامل لقب 2025، في محاولة للاحتفاظ باللقب الإفريقي أمام أندية القارة.</p>'
+ '<p>تابعوا نتائج الأهلي ومبارياته وأبرز محطات مشواره في البطولة من خلال صفحات المباريات المرتبطة بهذه الصفحة.</p>'
+ '<h3 style="font-size:19px;color:#1B2A41;margin:18px 0 6px">متابعة بطولة إفريقيا لكرة السلة للسيدات</h3>'
+ '<p>تستمر تغطية Egy Basketball لمنافسات البطولة حتى ختامها في 20 ديسمبر 2026، مع متابعة النتائج والمواجهات وتطور المنافسة على اللقب.</p>'
+)
+b.append(INTRO_AR)
 b.append('<div class="wb-grid">')
 b.append('<div class="wb-cg"><h2>الترتيب</h2>')
 for gid,gn,rows in GROUP_TABLES:
@@ -295,8 +314,8 @@ for gid,gn,rows in GROUP_TABLES:
 b.append('</div>')
 b.append('<div class="wb-cm"><h2><a class="wb-h3a" href="wbla-2026-matches.html">المباريات <span class="wb-h3ar">←</span></a></h2><div class="wb-mrow">')
 for m in FIRST:
-    b.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · القاهرة</span><span class="wb-mg">المجموعة %s</span><span class="wb-mn">%s <span class="wb-cn">· %s</span> <b>×</b> %s <span class="wb-cn">· %s</span></span></a>'
-             %(m['id'],ar_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(m['a']),E(C_AR.get(m['a'],'')),E(m['b']),E(C_AR.get(m['b'],''))))
+    b.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · القاهرة</span><span class="wb-mg">%s</span><span class="wb-mn">%s <span class="wb-cn">· %s</span> <b>×</b> %s <span class="wb-cn">· %s</span></span></a>'
+             %(m['id'],ar_date(m['match_date']),m['match_time'],glab_ar(m['group_id']),E(m['a']),E(C_AR.get(m['a'],'')),E(m['b']),E(C_AR.get(m['b'],''))))
 b.append('</div>')
 b.append('</div></div>')
 # news: our own stories first, then FIBA's official feed
@@ -358,7 +377,7 @@ if VEN: b.append('<p style="font-size:14px;color:#1B2A41">الملعب: %s · ا
 b.append('<h3 style="color:#E8590C">المباريات القادمة</h3>')
 b.append('<div class="tw"><table class="wb-t"><thead><tr><th>التاريخ</th><th>الوقت</th><th>المجموعة</th><th>المباراة</th><th>الحالة</th></tr></thead><tbody>')
 for m in UP:
-    b.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> × <a class="wb-a" href="%s">%s</a></td><td><b style="color:#E8590C">%s</b></td></tr>'%(ar_date(m['match_date']),m['id'],m['match_time'],LETTER[m['group_id']],team_slug(tid_of[m['a']]),E(m['a']),team_slug(tid_of[m['b']]),E(m['b']),st_ar(m)))
+    b.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> × <a class="wb-a" href="%s">%s</a></td><td><b style="color:#E8590C">%s</b></td></tr>'%(ar_date(m['match_date']),m['id'],m['match_time'],glab_ar(m['group_id']),team_slug(tid_of[m['a']]),E(m['a']),team_slug(tid_of[m['b']]),E(m['b']),st_ar(m)))
 if not UP:
     b.append('<tr><td colspan="5">مفيش مباريات قادمة معلنة.</td></tr>')
 b.append('</tbody></table></div>')
@@ -366,7 +385,7 @@ b.append('<h3>نتائج دور المجموعات (من الأحدث للأقد
 b.append('<div class="tw"><table class="wb-t"><thead><tr><th>التاريخ</th><th>الوقت</th><th>المجموعة</th><th>المباراة</th><th>النتيجة</th><th>الحالة</th></tr></thead><tbody>')
 for m in RES:
     _sc = ('<b dir="ltr">%d - %d</b>'%(m['score_a'],m['score_b'])) if has_res(m) else '—'
-    b.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> × <a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(ar_date(m['match_date']),m['id'],m['match_time'],LETTER[m['group_id']],team_slug(tid_of[m['a']]),E(m['a']),team_slug(tid_of[m['b']]),E(m['b']),_sc,st_ar(m)))
+    b.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> × <a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(ar_date(m['match_date']),m['id'],m['match_time'],glab_ar(m['group_id']),team_slug(tid_of[m['a']]),E(m['a']),team_slug(tid_of[m['b']]),E(m['b']),_sc,st_ar(m)))
 b.append('</tbody></table></div>')
 b.append('<p style="font-size:13px;color:#555">المصدر: صفحات فيبا الرسمية لبطولة WBLA 2026 (نظام البطولة وقائمة الفرق الـ١٢).</p></div>')
 BODY_AR=''.join(b)
@@ -394,8 +413,8 @@ for gid,gn,rows in GROUP_TABLES:
 e.append('</div>')
 e.append('<div class="wb-cm"><h2><a class="wb-h3a" href="wbla-2026-matches.html">Matches <span class="wb-h3ar">→</span></a></h2><div class="wb-mrow">')
 for m in FIRST:
-    e.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · Cairo</span><span class="wb-mg">Group %s</span><span class="wb-mn">%s <span class="wb-cn">· %s</span> <b>vs</b> %s <span class="wb-cn">· %s</span></span></a>'
-             %(m['id'],en_date(m['match_date']),m['match_time'],LETTER[m['group_id']],E(EN_NAME.get(m['a'],m['a'])),E(C_EN.get(m['a'],'')),E(EN_NAME.get(m['b'],m['b'])),E(C_EN.get(m['b'],''))))
+    e.append('<a class="wb-m" href="wbla-match-%d.html"><span class="wb-mt">%s · %s · Cairo</span><span class="wb-mg">%s</span><span class="wb-mn">%s <span class="wb-cn">· %s</span> <b>vs</b> %s <span class="wb-cn">· %s</span></span></a>'
+             %(m['id'],en_date(m['match_date']),m['match_time'],glab_en(m['group_id']),E(EN_NAME.get(m['a'],m['a'])),E(C_EN.get(m['a'],'')),E(EN_NAME.get(m['b'],m['b'])),E(C_EN.get(m['b'],''))))
 e.append('</div>')
 e.append('</div></div>')
 e.append('<h2>News</h2><div class="wb-news">')
@@ -448,7 +467,7 @@ if VEN: e.append('<p style="font-size:14px;color:#1B2A41">Venue: %s · Times are
 e.append('<h3 style="color:#E8590C">Upcoming matches</h3>')
 e.append('<div class="tw"><table class="wb-t"><thead><tr><th>Date</th><th>Time</th><th>Group</th><th>Game</th><th>Status</th></tr></thead><tbody>')
 for m in UP:
-    e.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> vs <a class="wb-a" href="%s">%s</a></td><td><b style="color:#E8590C">%s</b></td></tr>'%(en_date(m['match_date']),m['id'],m['match_time'],LETTER[m['group_id']],team_slug(tid_of[m['a']]),E(EN_NAME.get(m['a'],m['a'])),team_slug(tid_of[m['b']]),E(EN_NAME.get(m['b'],m['b'])),st_en(m)))
+    e.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> vs <a class="wb-a" href="%s">%s</a></td><td><b style="color:#E8590C">%s</b></td></tr>'%(en_date(m['match_date']),m['id'],m['match_time'],glab_en(m['group_id']),team_slug(tid_of[m['a']]),E(EN_NAME.get(m['a'],m['a'])),team_slug(tid_of[m['b']]),E(EN_NAME.get(m['b'],m['b'])),st_en(m)))
 if not UP:
     e.append('<tr><td colspan="5">No upcoming matches announced.</td></tr>')
 e.append('</tbody></table></div>')
@@ -456,7 +475,7 @@ e.append('<h3>Group phase results (newest first)</h3>')
 e.append('<div class="tw"><table class="wb-t"><thead><tr><th>Date</th><th>Time</th><th>Group</th><th>Game</th><th>Score</th><th>Status</th></tr></thead><tbody>')
 for m in RES:
     _sc = ('<b dir="ltr">%d - %d</b>'%(m['score_a'],m['score_b'])) if has_res(m) else '—'
-    e.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> vs <a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(en_date(m['match_date']),m['id'],m['match_time'],LETTER[m['group_id']],team_slug(tid_of[m['a']]),E(EN_NAME.get(m['a'],m['a'])),team_slug(tid_of[m['b']]),E(EN_NAME.get(m['b'],m['b'])),_sc,st_en(m)))
+    e.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> vs <a class="wb-a" href="%s">%s</a></td><td>%s</td><td>%s</td></tr>'%(en_date(m['match_date']),m['id'],m['match_time'],glab_en(m['group_id']),team_slug(tid_of[m['a']]),E(EN_NAME.get(m['a'],m['a'])),team_slug(tid_of[m['b']]),E(EN_NAME.get(m['b'],m['b'])),_sc,st_en(m)))
 e.append('</tbody></table></div>')
 e.append('<p style="font-size:13px;color:#555">Source: official FIBA WBLA 2026 pages (competition system and the 12-team line-up).</p></div>')
 BODY_EN=''.join(e)
