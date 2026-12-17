@@ -486,10 +486,15 @@ else:
              'بعد نهايتها. جدول المواعيد كامل على <a class="wb-a" href="%s">صفحة جدول المباريات</a>.</div>'
              % SCHED)
 b.append('<h2>ملخص النتائج</h2>')
-b.append('<p>عدد المباريات المنتهية لحد دلوقتي: <b>%d</b> من ١٨ في دور المجموعات. '
+_GRP = [m for m in MATCHES if m.get('group_id')]
+_KO = [m for m in MATCHES if not m.get('group_id')]
+_grp_done = len([m for m in _GRP if m['status'] == 'finished' and m['score_a'] is not None])
+_ko_done = len([m for m in _KO if m['status'] == 'finished' and m['score_a'] is not None])
+b.append('<p>عدد مباريات دور المجموعات المنتهية: <b>%d</b> من %d. '
+         'ومباريات الأدوار الإقصائية المنتهية: <b>%d</b>. '
          'الترتيب بعد النتائج: <a class="wb-a" href="%s">ترتيب المجموعات</a>. '
          'المباريات الجاية: <a class="wb-a" href="%s">جدول المباريات</a>.</p>'
-         % (len(PLAYED), STAND, SCHED))
+         % (_grp_done, len(_GRP), _ko_done, STAND, SCHED))
 b.append('</div>')
 AR[RESULTS] = ('نتائج مباريات بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) | Egy Basketball',
                'نتائج مباريات بطولة إفريقيا للأندية للسيدات 2026 بالقاهرة: كل مباراة انتهت '
