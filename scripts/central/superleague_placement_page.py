@@ -227,9 +227,11 @@ def build(cfg):
               ('دوري السوبر رجال', SITE + '/p/egyptian-basketball-superleague-men-2026-2027.html'),
               ('المرحلة الترتيبية', '%s/p/%s.html' % (SITE, cfg['slug']))]
 
+    ALIAS_LINE = '<p class="also" style="margin:6px 0 10px;font-size:14px;color:#555">يُعرف أيضاً بـ: الدوري الممتاز لكرة السلة، دوري السوبر لكرة السلة، دوري اليانز لكرة السلة.</p>'
+    ALT_JSON = '["الدوري الممتاز لكرة السلة", "دوري السوبر لكرة السلة", "دوري اليانز لكرة السلة", "الدوري التمهيدي لكرة السلة", "دوري السوبر المصري"]'
     shell = clean_shell(io.open(ROOT + '/p/s-cairo-u14g.html', encoding='utf-8').read())
     hero = ('<div class="hero"><div class="ribbon">دوري السوبر المصري رجال · <bdi>2026–2027</bdi></div>'
-            '<h1>جدول مباريات دوري السوبر رجال <bdi>2026–2027</bdi> – ' + cfg['group'] + '</h1>'
+            '<h1>جدول مباريات دوري السوبر رجال <bdi>2026–2027</bdi> – ' + cfg['group'] + '</h1>' + ALIAS_LINE +
             '<p>مركز البطولة: الترتيب، جدول المباريات جولة بجولة، النتائج، والماتشات القادمة — '
             '%d ماتش في %d جولة بين ٨ فرق</p></div>' % (len(ms), len(rounds)))
     shell = re.sub(r'<div class="hero">.*?(?=<div class="wrap">)', hero, shell, count=1, flags=re.S)
@@ -238,9 +240,10 @@ def build(cfg):
     assert start > 0 and end > start, 'shell markers not found'
     out = shell[:start] + BODY + '\n' + shell[end:]
 
-    TITLE = ('جدول مباريات دوري السوبر رجال 2026–2027 – ' + cfg['group'])
+    TITLE = ('جدول مباريات دوري السوبر رجال 2026–2027 – ' + cfg['group'] + ' (دوري اليانز – الدوري الممتاز)')
     DESC = ('دوري السوبر المصري لكرة السلة رجال 2026–2027: جدول دوري السوبر لكرة السلة جولة بجولة في ' + cfg['group'] +
-            '، ترتيب دوري السوبر المصري، نتائج دوري السوبر رجال، الماتشات القادمة ومواعيدها — ' +
+            '، ترتيب دوري السوبر المصري، نتائج دوري السوبر رجال، الماتشات القادمة ومواعيدها — '
+            'وهي نفس البطولة اللي بتتسمى الدوري الممتاز لكرة السلة ودوري اليانز لكرة السلة. الفرق: ' +
             '، '.join(v['name'] for _, v in order) + '.')
     CANON = '%s/p/%s.html' % (SITE, cfg['slug'])
     OGIMG = SITE + '/img/og-default.jpg'
@@ -261,7 +264,8 @@ def build(cfg):
             '<meta name="twitter:image" content="%s">'
             % (CANON, CANON, E(TITLE), E(DESC), OGIMG, E(TITLE), E(DESC), OGIMG))
     out = out.replace('</head>', HEAD + '</head>', 1)
-    LD = own_ld(CANON, TITLE, DESC, crumbs, lang='ar') + ''.join(
+    LD = own_ld(CANON, TITLE, DESC, crumbs, lang='ar')
+    LD = LD.replace('"@type": "WebPage",', '"@type": "WebPage", "alternateName": ' + ALT_JSON + ',', 1) + ''.join(
         '<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False) for o in events + orgs)
     alt = ('<link rel="alternate" hreflang="ar" href="%s"/>'
            '<link rel="alternate" hreflang="x-default" href="%s"/>' % (CANON, CANON))

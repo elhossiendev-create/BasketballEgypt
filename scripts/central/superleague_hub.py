@@ -130,11 +130,14 @@ anchor = '<h2 style="font-size:20px;color:#1B2A41;margin:20px 0 6px">إزاي ت
 assert anchor in s, 'hub anchor not found'
 s = s.replace(anchor, BLOCK_HTML + anchor, 1)
 
-TITLE = 'دوري السوبر المصري لكرة السلة رجال 2026–2027: المجموعات والنتائج والترتيب'
+TITLE = 'دوري السوبر المصري لكرة السلة رجال 2026–2027 (دوري اليانز – الدوري الممتاز): المجموعات والنتائج والترتيب'
 DESC = ('دوري السوبر المصري لكرة السلة رجال 2026–2027: 16 فريقًا في مجموعتين، ترتيب كل مجموعة، آخر النتائج، '
-        'المباريات القادمة، ولينك جدول المباريات الكامل لكل مجموعة.')
+        'المباريات القادمة، ولينك جدول المباريات الكامل لكل مجموعة. البطولة دي هي نفسها اللي بتتسمى '
+        'الدوري الممتاز لكرة السلة ودوري اليانز لكرة السلة والدوري التمهيدي.')
+ALIAS_LINE = '<p class="also" style="margin:6px 0 10px;font-size:14px;color:#555">يُعرف أيضاً بـ: الدوري الممتاز لكرة السلة، دوري السوبر لكرة السلة، دوري اليانز لكرة السلة.</p>'
+ALT_JSON = '["الدوري الممتاز لكرة السلة", "دوري السوبر لكرة السلة", "دوري اليانز لكرة السلة", "الدوري التمهيدي لكرة السلة", "دوري السوبر المصري"]'
 s = re.sub(r"(<h1[^>]*>)(.*?)(</h1>)",
-           lambda m: m.group(1) + '\n' + E(TITLE) + '\n' + m.group(3), s, count=1, flags=re.S)
+           lambda m: m.group(1) + '\n' + E(TITLE) + '\n' + m.group(3) + ALIAS_LINE, s, count=1, flags=re.S)
 s = re.sub(r'<title>.*?</title>', lambda m: '<title>%s | Egy Basketball</title>' % E(TITLE), s, count=1, flags=re.S)
 s = re.sub(r'<meta[^>]*name="description"[^>]*>', lambda m: '<meta name="description" content="%s">' % E(DESC), s, count=1)
 s = re.sub(r'<link rel="canonical"[^>]*>', lambda m: '<link rel="canonical" href="%s">' % CANON, s, count=1)
@@ -146,6 +149,7 @@ s = re.sub(r'<meta[^>]*name="twitter:description"[^>]*>', lambda m: '<meta name=
 if 'rel="canonical"' not in s:
     s = s.replace('</head>', '<link rel="canonical" href="%s">' % CANON, 1)
 LD = own_ld(CANON, TITLE, DESC, [('الرئيسية', SITE + '/'), ('البطولات', SITE + '/p/tournaments.html'), (TITLE, CANON)], lang='ar')
+LD = LD.replace('"@type": "WebPage",', '"@type": "WebPage", "alternateName": ' + ALT_JSON + ',', 1)
 s = s.replace('</head>', LD + '</head>', 1)
 io.open(path, 'w', encoding='utf-8').write(s)
 print('hub updated: p/%s.html — group2 %d matches, group1 %d matches' % (PAGE, len(ms2), len(ms1)))
