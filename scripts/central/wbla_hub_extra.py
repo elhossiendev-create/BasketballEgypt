@@ -113,7 +113,7 @@ CSS = ('<style>'
        '.wbhx th,.wbhx td{padding:5px 4px!important;line-height:1.5}'
        '.wbhx td.d{white-space:nowrap;font-size:12.5px}'
        '.wbhx .ml{font-size:12.5px}'
-       '@media(max-width:860px){.wbhx{grid-template-columns:1fr}}'
+       '@media(max-width:860px){.wbhx{grid-template-columns:1fr}.wbhx table{table-layout:fixed}.wbhx th:nth-child(1),.wbhx td:nth-child(1){width:31%}.wbhx th:nth-child(3),.wbhx td:nth-child(3){width:25%}.wbhx td.d{white-space:normal}.wbhx .ml{font-size:11px;white-space:normal}}'
        '</style>')
 out = ['<!--WBLAEXTRA-->', CSS, '<div class="wbhx">']
 out.append('<section><h2>آخر النتائج</h2>')
