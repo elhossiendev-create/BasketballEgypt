@@ -200,7 +200,8 @@ $RUN2 && python3 $S/central/gen_wbla.py /tmp/gm >&2 || true   # WBLA hub + team 
 $RUN2 && python3 $S/central/wbla_hub_extra.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_cls_label.py /tmp/gm >&2 || true   # FIBA round label for the 17 Dec classification match
 $RUN2 && python3 $S/central/fdw_women_hub_extra.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/alex_first_women_hub_extra.py /tmp/gm >&2 || true   # Alexandria first-division women hub: definition, system, latest results, sources
+$RUN2 && python3 $S/central/alex_first_women_hub_extra.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/murtabit_women_hub_extra.py /tmp/gm >&2 || true   # دوري المرتبط سيدات hub: definition, system, standings link, sources   # Alexandria first-division women hub: definition, system, latest results, sources
 $RUN2 && python3 $S/central/alex_first_women_link.py /tmp/gm >&2 || true   # cross-link the Alexandria first-division women page to the national الدرجة الأولى سيدات hub
    # latest results + next matches on the الدرجة الأولى سيدات hub (official standings tables are left alone)
    # latest results, next matches, 12 club profiles and official sources on the WBLA hub (gen_wbla.py rebuilds the hub, this re-adds the block)
