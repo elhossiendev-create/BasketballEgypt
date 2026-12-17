@@ -196,6 +196,9 @@ for tid in TIDS:
         if mprev and prev_name != name.strip():
             print('SKIP %s: already holds another tournament (%s)' % (page, mprev.group(1).strip()[:40]))
             continue
+    page_url = 'https://egybasketball.com/p/' + os.path.basename(tgt)
+    if 'rel="canonical"' not in s:
+        s = s.replace('</head>', '<link rel="canonical" href="%s">' % page_url + '</head>', 1)
     open(tgt, 'w', encoding='utf8').write(s)
     out.append((page, name, len(ms), len(tn), len(stages), len(rows)))
 for o in out:

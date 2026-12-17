@@ -151,6 +151,8 @@ def write_page(slug, name, body, title, desc, ms):
          "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": "https://egybasketball.com/p/m-%d.html" % m['id']}
                              for n, m in enumerate(ms)]}]
     ld_html = ''.join("<script type='application/ld+json'>%s</script>" % json.dumps(o, ensure_ascii=False) for o in ld)
+    if 'rel="canonical"' not in s:
+        s = s.replace('</head>', '<link rel="canonical" href="%s">' % url + '</head>', 1)
     s = s.replace('</head>', ld_html + '</head>', 1)
     out = os.path.join(ROOT, 'p', slug + '.html')
     if APPLY: open(out, 'w', encoding='utf8').write(s)

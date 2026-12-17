@@ -67,6 +67,8 @@ def page(vid):
     # drop the shell's matches section (this venue's matches come from the DB; a venue ad has none)
     m=re.search(r'<h3 style="color:#1B2A41;margin-top:16px">المباريات في هذا الملعب.*?</table>',h,re.S)
     if m: h=h[:m.start()]+h[m.end():]
+    if 'rel="canonical"' not in h:
+        h = h.replace('</head>', '<link rel="canonical" href="%s">' % url + '</head>', 1)
     open(ROOT+'/p/v-%d.html'%vid,'w',encoding='utf8').write(h)
     return vid
 for vid in ids: print('page v-%d'%vid if page(vid) else 'missing %d'%vid)
