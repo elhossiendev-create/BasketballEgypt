@@ -4,7 +4,20 @@ canonical check, and an internal-links block. Usage: comp_pages_seo.py ROOT [--a
 import re, os, sys, json
 ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 APPLY = '--apply' in sys.argv
-TODAY_AR = '14 ديسمبر 2026'
+# سطر «آخر تحديث» محسوب من الداتابيز (آخر نتيجة مسجلة)، مش تاريخ ثابت. data_freshness.py بيظبطه بعد كده.
+import sqlite3 as _sq
+_MO = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+def _data_date():
+    try:
+        d = _sq.connect('/tmp/central/multi_v3.db').execute(
+            "SELECT max(match_date) FROM matches WHERE status='finished' AND score_a IS NOT NULL AND match_date IS NOT NULL").fetchone()[0]
+    except Exception:
+        return None
+    if not d:
+        return None
+    y, m, day = int(d[:4]), int(d[5:7]), int(d[8:10])
+    return '%d %s %d' % (day, _MO[m - 1], y)
+TODAY_AR = _data_date()
 BASE = 'https://egybasketball.com/p/'
 
 import glob
@@ -26,7 +39,7 @@ for slug in TARGETS:
     changed = []
 
     # 1) last updated
-    if 'آخر تحديث' not in s:
+    if 'آخر تحديث' not in s and TODAY_AR:
         marker = s.find('<!--SHR-->')
         line = '<p class="dt" style="margin:14px 0;font-size:13px;color:#6b7280">آخر تحديث: %s</p>' % TODAY_AR
         if marker > 0:
