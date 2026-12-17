@@ -7,7 +7,11 @@ Usage: wbla_cls_label.py ROOT
 import io, os, re, sys
 
 ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
-LABELS = [(5168, 'الأدوار الإقصائية', 'تحديد المركزين ٩–١٠', 'Knockout', 'Classification 9-10')]
+LABELS = [(5168, 'الأدوار الإقصائية', 'تحديد المركزين ٩–١٠', 'Knockout', 'Classification 9-10'),
+          (5169, 'الأدوار الإقصائية', 'ربع النهائي', 'Knockout', 'Quarter-finals'),
+          (5170, 'الأدوار الإقصائية', 'ربع النهائي', 'Knockout', 'Quarter-finals'),
+          (5171, 'الأدوار الإقصائية', 'ربع النهائي', 'Knockout', 'Quarter-finals'),
+          (5172, 'الأدوار الإقصائية', 'ربع النهائي', 'Knockout', 'Quarter-finals')]
 changed = 0
 for mid, ar_old, ar_new, en_old, en_new in LABELS:
     for rel, old, new in (('p/wbla-2026.html', ar_old, ar_new),
@@ -22,4 +26,11 @@ for mid, ar_old, ar_new, en_old, en_new in LABELS:
         if n:
             io.open(path, 'w', encoding='utf-8').write(s2)
             changed += n
+    # the match page itself carries the stage name in its title, breadcrumb and description
+    mp = os.path.join(ROOT, 'p/m-%d.html' % mid)
+    if os.path.exists(mp):
+        s = io.open(mp, encoding='utf-8').read()
+        if ar_old in s:
+            io.open(mp, 'w', encoding='utf-8').write(s.replace(ar_old, ar_new))
+            changed += 1
 print('cls labels applied:', changed)
