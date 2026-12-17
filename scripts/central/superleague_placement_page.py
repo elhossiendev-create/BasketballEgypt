@@ -73,6 +73,12 @@ for r in ms:
     rounds.setdefault(r['round_no'], []).append(r)
 per_round = max(1, len(teams) // 2)
 unknown_total = sum(max(0, per_round - len(v)) for v in rounds.values())
+no_time = sum(1 for r in ms if not r['match_time'])
+no_venue = sum(1 for r in ms if not r['venue'])
+n_time = len(ms) - no_time
+n_venue = len(ms) - no_venue
+first_date = min(r['match_date'] for r in ms) if ms else None
+last_date = max(r['match_date'] for r in ms) if ms else None
 played = [r for r in ms if r['status'] == 'finished' and r['score_a'] is not None]
 upcoming = sorted([r for r in ms if r['status'] == 'scheduled'],
                   key=lambda r: (r['match_date'], r['match_time'] or '99:99'))[:6]
@@ -100,13 +106,15 @@ h = ['<div class="wrap"><nav class="crumbs" aria-label="مسار التنقل">'
 # 1) intro
 h.append('<h2 style="margin:14px 0 6px;color:#1B2A41;font-size:20px">دوري السوبر المصري لكرة السلة رجال 2026–2027 — المرحلة الترتيبية</h2>')
 h.append('<p class="upd">بطولة دوري السوبر المصري لكرة السلة رجال 2026–2027 بتلعب على مرحلتين: دور مجموعات '
-         'بـ١٦ فريق على مجموعتين، بعدها المرحلة الترتيبية اللي بتحدد المراكز. الصفحة دي مركز بطولة '
-         'دوري السوبر رجال: ترتيب الفرق الثمانية، جدول المباريات جولة بجولة، النتائج، والماتشات القادمة — '
+         'بـ١٦ فريق على مجموعتين، بعدها المرحلة الترتيبية اللي بتحدد المراكز. الصفحة دي مركز البطولة '
+         '(المجموعة الثانية): ترتيب الفرق الثمانية، جدول المباريات جولة بجولة، النتائج، والماتشات القادمة — '
          'كلها بتتولد من قاعدة بيانات الموقع أوتوماتيك.</p>')
-h.append('<p class="upd">⚠️ <b>المعروض هنا هو الجزء المعلن لحد الآن:</b> ١٤ ماتش (ماتشات الزمالك في الجولات ١–١٤) '
-         'بمواعيدها وصالاتها، و<b>%d ماتش لم تُعلن بعد</b> (%d ماتش في كل جولة). أول ما تُعلن بتتضاف في مكانها '
-         'في نفس الجولة تلقائيًا. المصدر: جدول المرحلة الترتيبية المعلن من النادي (صورة الجدول، ١٧ ديسمبر ٢٠٢٦).</p>'
-         % (unknown_total, per_round))
+h.append('<p class="upd"><b>الجدول الكامل للمجموعة الثانية:</b> %d ماتش في %d جولة بين ٨ فرق، من %s إلى %s. '
+         'المواعيد منشورة لـ<b>%d ماتش</b> (الجولة الأولى + ماتشات الزمالك)، والباقي <b>%d ماتش وقته لم يُعلن</b>. '
+         'الصالات منشورة لـ<b>%d ماتش</b> (ماتشات الزمالك)، والباقي <b>%d ماتش صالته لم تُعلن</b> — '
+         'مفيش وقت أو صالة مفترضة. المصدر: منصة الاتحاد المصري لكرة السلة (Genius Sports، مسابقة 50668) '
+         'ووقت وصالة ماتشات الزمالك من جدول النادي المعلن.</p>'
+         % (len(ms), len(rounds), E(fdate(first_date)), E(fdate(last_date)), n_time, no_time, n_venue, no_venue))
 
 # 2) standings
 h.append('<h2 style="margin:24px 0 6px;color:#1B2A41;font-size:20px" id="standings">ترتيب دوري السوبر المصري — المرحلة الترتيبية</h2>')
@@ -210,16 +218,16 @@ crumbs = [('الرئيسية', SITE + '/'), ('البطولات', SITE + '/p/comp
 
 shell = clean_shell(io.open(ROOT + '/p/s-cairo-u14g.html', encoding='utf-8').read())
 hero = ('<div class="hero"><div class="ribbon">دوري السوبر المصري رجال · <bdi>2026–2027</bdi></div>'
-        '<h1>دوري السوبر المصري لكرة السلة رجال <bdi>2026–2027</bdi> — المرحلة الترتيبية</h1>'
+        '<h1>دوري السوبر المصري لكرة السلة رجال <bdi>2026–2027</bdi> — جدول مباريات المجموعة الثانية</h1>'
         '<p>مركز البطولة: الترتيب، جدول المباريات جولة بجولة، النتائج، والماتشات القادمة — '
-        'والمعلن لحد الآن ١٤ ماتش بمواعيدها وصالاتها</p></div>')
+        '٥٦ ماتش في ١٤ جولة بين ٨ فرق</p></div>')
 shell = re.sub(r'<div class="hero">.*?(?=<div class="wrap">)', hero, shell, count=1, flags=re.S)
 start = shell.find('<div class="wrap">')
 end = shell.find('<div class="foot">')
 assert start > 0 and end > start, 'shell markers not found'
 out = shell[:start] + BODY + '\n' + shell[end:]
 
-TITLE = ('دوري السوبر المصري لكرة السلة رجال 2026–2027 — جدول المباريات وترتيب الفرق والنتائج | Egy Basketball')
+TITLE = ('جدول دوري السوبر لكرة السلة رجال 2026–2027 — مواعيد ونتائج المجموعة الثانية | Egy Basketball')
 DESC = ('دوري السوبر المصري لكرة السلة رجال 2026–2027: جدول دوري السوبر لكرة السلة جولة بجولة، ترتيب دوري السوبر '
         'المصري، نتائج دوري السوبر رجال، الماتشات القادمة ومواعيدها — الزمالك، الأهلي، الجزيرة، المصرية للاتصالات، '
         'ألعاب دمنهور، أصحاب الجياد، هليوبوليس، الأوليمبي.')
