@@ -1,0 +1,137 @@
+# -*- coding: utf-8 -*-
+"""Latest results and next matches for the الدرجة الأولى سيدات hub (/p/c-first-women.html).
+
+The group standings on that page come from the official competition-committee cards
+(fdw_women_2026_standings.json) and are NOT touched here. This script only adds the two
+live sections the hub was missing — آخر النتائج and المباريات القادمة — built from the
+database, with each match linking to its own page. Team names reuse the links already
+on the page; a team without a page stays plain text. Idempotent.
+Usage: fdw_women_hub_extra.py ROOT
+"""
+import datetime, html, io, os, re, sqlite3, sys
+
+ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
+DB = '/tmp/central/multi_v3.db'
+TID = 119
+PAGE = 'p/c-first-women.html'
+E = html.escape
+MO = {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل', 5: 'مايو', 6: 'يونيو', 7: 'يوليو', 8: 'أغسطس',
+      9: 'سبتمبر', 10: 'أكتوبر', 11: 'نوفمبر', 12: 'ديسمبر'}
+AR_D = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
+GROUP_AR = {257: 'المجموعة الأولى', 258: 'المجموعة الثانية', 259: 'المجموعة الثالثة',
+            297: 'المجموعة الرابعة', 261: 'المجموعة الخامسة', 296: 'المجموعة السادسة'}
+
+
+def fdate(d):
+    dt = datetime.date.fromisoformat(d)
+    return '%s %d %s %d' % (AR_D[dt.weekday()], dt.day, MO[dt.month], dt.year)
+
+
+def ftime(t):
+    if not t:
+        return 'لم يُعلن'
+    h, mm = t.split(':')[:2]
+    h = int(h)
+    return '%d:%s %s' % (h - 12 if h > 12 else (12 if h == 0 else h), mm, 'م' if h >= 12 else 'ص')
+
+
+path = os.path.join(ROOT, PAGE)
+if not os.path.exists(path):
+    sys.exit('missing %s' % path)
+page = io.open(path, encoding='utf-8').read()
+
+# team name -> existing team page on this page (harvested, never guessed)
+LINKS = {}
+for a in re.finditer(r'<a[^>]*href="((?:t-|tm-|club-)[^"]*\.html)"[^>]*>(.*?)</a>', page, flags=re.S):
+    nm = html.unescape(re.sub(r'<[^>]+>', '', a.group(2))).strip()
+    LINKS.setdefault(nm, a.group(1))
+
+db = sqlite3.connect(DB)
+db.row_factory = sqlite3.Row
+rows = [dict(r) for r in db.execute("""
+    SELECT m.id, m.group_id, m.match_date, m.match_time, m.status, m.score_a, m.score_b, m.is_walkover,
+           ta.name_ar a, tb.name_ar b
+      FROM matches m JOIN teams ta ON ta.id = m.team_a_id JOIN teams tb ON tb.id = m.team_b_id
+     WHERE m.tournament_id = ? AND m.status IN ('finished','scheduled')
+     ORDER BY m.match_date, COALESCE(m.match_time,'99:99'), m.id""", (TID,))]
+
+
+def team(name, score=None, other=None):
+    lab = E(name)
+    href = LINKS.get(name)
+    if href:
+        lab = '<a href="%s">%s</a>' % (href, lab)
+    if score is not None and other is not None and score > other:
+        return '<b style="color:#1a7f37">%s \u2713</b>' % lab
+    return lab
+
+
+def cell(m, with_score):
+    a = team(m['a'], m['score_a'] if with_score else None, m['score_b'] if with_score else None)
+    b = team(m['b'], m['score_b'] if with_score else None, m['score_a'] if with_score else None)
+    out = '%s × %s' % (a, b)
+    if with_score:
+        out += ' — <b>%s مقابل %s</b>' % (m['score_a'], m['score_b'])
+        if m['is_walkover']:
+            out += ' <small>(فوز بالانسحاب)</small>'
+    return out
+
+
+def mlink(m):
+    rel = 'm-%d.html' % m['id']
+    if not os.path.exists(os.path.join(ROOT, 'p', rel)):
+        return ''
+    return '<a href="%s" style="color:#E8590C;font-weight:700;white-space:nowrap">صفحة الماتش ←</a>' % rel
+
+
+fin = [m for m in rows if m['status'] == 'finished' and m['score_a'] is not None]
+up = [m for m in rows if m['status'] == 'scheduled']
+fin = sorted(fin, key=lambda m: (m['match_date'], m['match_time'] or ''), reverse=True)
+
+TH = '<th style="text-align:right;padding:7px 6px;border-bottom:2px solid #E8590C">%s</th>'
+TB = '<table style="width:100%%;border-collapse:collapse;font-size:15px;margin:8px 0">%s</table>'
+out = ['<!--FDWHUB-->']
+out.append('<h2 style="font-size:20px;color:#1B2A41;margin:26px 0 8px">آخر النتائج</h2>')
+if fin:
+    body = ''.join('<tr><td style="padding:7px 6px;border-bottom:1px solid #eee;white-space:nowrap">%s<br>'
+                   '<small style="color:#666">%s</small></td>'
+                   '<td style="padding:7px 6px;border-bottom:1px solid #eee">%s</td>'
+                   '<td style="padding:7px 6px;border-bottom:1px solid #eee">%s</td></tr>'
+                   % (fdate(m['match_date']), E(GROUP_AR.get(m['group_id'], '')), cell(m, True), mlink(m))
+                   for m in fin[:10])
+    out.append(TB % ('<thead><tr>%s%s%s</tr></thead><tbody>%s</tbody>'
+                     % (TH % 'التاريخ', TH % 'الماتش والنتيجة', TH % '', body)))
+else:
+    out.append('<p style="background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px">'
+               'لسه مفيش نتائج مسجلة.</p>')
+
+out.append('<h2 style="font-size:20px;color:#1B2A41;margin:26px 0 8px">المباريات القادمة</h2>')
+if up:
+    body = ''.join('<tr><td style="padding:7px 6px;border-bottom:1px solid #eee;white-space:nowrap">%s<br>'
+                   '<small style="color:#666">%s</small></td>'
+                   '<td style="padding:7px 6px;border-bottom:1px solid #eee">%s</td>'
+                   '<td style="padding:7px 6px;border-bottom:1px solid #eee">%s</td></tr>'
+                   % (fdate(m['match_date']), ftime(m['match_time']), cell(m, False), mlink(m))
+                   for m in up[:10])
+    out.append(TB % ('<thead><tr>%s%s%s</tr></thead><tbody>%s</tbody>'
+                     % (TH % 'التاريخ والوقت', TH % 'الماتش', TH % '', body)))
+    out.append('<p style="margin:2px 0 0;font-size:13.5px;color:#555">%d مباراة قادمة مسجلة في قاعدة بيانات الموقع.</p>'
+               % len(up))
+else:
+    out.append('<p style="background:#FFF4E8;border:1px solid #f2d9bf;border-radius:10px;padding:10px 12px">'
+               'مفيش مباريات قادمة معلنة.</p>')
+
+out.append('<p style="margin:10px 0 0;font-size:13.5px;color:#555">الترتيب فوق من كروت لجنة المسابقات الرسمية، '
+           'والنتائج والمباريات القادمة هنا من قاعدة بيانات الموقع.</p>')
+out.append('<!--/FDWHUB-->')
+BLOCK = '\n'.join(out)
+
+s = re.sub(r'<!--FDWHUB-->.*?<!--/FDWHUB-->\s*', '', page, flags=re.S)
+m = re.search(r'<h2[^>]*>\s*المباريات والنتائج\s*</h2>', s)
+if m:
+    s = s[:m.start()] + BLOCK + '\n' + s[m.start():]
+else:
+    s = s.replace('</body>', BLOCK + '\n</body>', 1)
+io.open(path, 'w', encoding='utf-8').write(s)
+print('fdw_women_hub_extra: results %d, upcoming %d, team links %d, anchor %s'
+      % (len(fin), len(up), len(LINKS), 'found' if m else 'body-end'))

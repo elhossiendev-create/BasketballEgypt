@@ -197,7 +197,9 @@ $RUN2 && python3 $S/central/wbla_seo.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_hub.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_ko_block.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/gen_wbla.py /tmp/gm >&2 || true   # WBLA hub + team pages rebuilt from the DB, so group standings follow results
-$RUN2 && python3 $S/central/wbla_hub_extra.py /tmp/gm >&2 || true   # latest results, next matches, 12 club profiles and official sources on the WBLA hub (gen_wbla.py rebuilds the hub, this re-adds the block)
+$RUN2 && python3 $S/central/wbla_hub_extra.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/fdw_women_hub_extra.py /tmp/gm >&2 || true   # latest results + next matches on the الدرجة الأولى سيدات hub (official standings tables are left alone)
+   # latest results, next matches, 12 club profiles and official sources on the WBLA hub (gen_wbla.py rebuilds the hub, this re-adds the block)
 $RUN2 && python3 $S/central/wbla_team_videos.py /tmp/gm >&2 || true   # gen_wbla.py does not build the team video block; re-insert it so a rebuild cannot drop it
 $RUN2 && python3 $S/central/gen_wbla_matches.py /tmp/gm >&2 || true   # WBLA matches page reads the same finished results as the hub, so it cannot lag behind
 $RUN2 && python3 $S/central/wbla_results_links.py /tmp/gm >&2 || true   # re-add the results/standings links the match-page rebuild drops
