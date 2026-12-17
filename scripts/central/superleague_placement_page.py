@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Placement stage page for the men's Super League 2026/27 (tournament 132, stage 278).
+"""Competition centre for the men's Super League 2026/27 (tournament 132, placement stage 278).
 
-Built from the database only: rounds 1-14, each round's confirmed matches with date, time and hall,
-teams linked to their pages, «لم يُعلن» for fixtures that are not published (no guesses),
-a team record table on the site's scoring rule, SEO headings per round, and JSON-LD
-(SportsEvent per match, SportsOrganization per team, BreadcrumbList).
-Reuses the shell of p/s-cairo-u14g.html. Idempotent.
+One reference page per competition, built from the database only:
+intro → standings → fixtures by round (with round jump links) → completed results →
+next matches → club links. Every match and every team is linked to its own page.
+Fixtures that are not published yet show «لم تُعلن» — no invented pairing, time or venue.
+
+Reuses the shell of p/s-cairo-u14g.html for the site chrome, strips the shell's identity
+(shell_head.clean_shell) and writes its own head, JSON-LD and breadcrumb.
+Idempotent: rewrites the same file from the DB every run.
 Usage: superleague_placement_page.py [ROOT]
 """
-import datetime, html, io, json, re, sqlite3, sys
+import datetime, html, io, json, os, re, sqlite3, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shell_head import clean_shell, own_ld
 
 ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 DB = '/tmp/central/multi_v3.db'
@@ -17,6 +23,7 @@ SITE = 'https://egybasketball.com'
 SLUG = 'super-league-men-placement-2026-2027'
 TID, SID = 132, 278
 E = html.escape
+TODAY = datetime.date(2026, 12, 17)
 
 c = sqlite3.connect(DB); c.row_factory = sqlite3.Row
 rule = dict(c.execute('SELECT * FROM scoring_rules LIMIT 1').fetchone())
@@ -34,17 +41,20 @@ teams = {}
 for r in ms:
     teams[r['ta']] = (r['a'], r['sa'])
     teams[r['tb']] = (r['b'], r['sb'])
-rec = {tid: dict(name=nm, slug=sl, p=0, w=0, l=0, pts=0) for tid, (nm, sl) in teams.items()}
+rec = {tid: dict(name=nm, slug=sl, p=0, w=0, l=0, pf=0, pa=0) for tid, (nm, sl) in teams.items()}
 for r in ms:
     if r['status'] == 'finished' and r['score_a'] is not None:
         a, b = rec[r['ta']], rec[r['tb']]
         a['p'] += 1; b['p'] += 1
+        a['pf'] += r['score_a']; a['pa'] += r['score_b']
+        b['pf'] += r['score_b']; b['pa'] += r['score_a']
         if r['score_a'] > r['score_b']:
             a['w'] += 1; b['l'] += 1
         else:
             b['w'] += 1; a['l'] += 1
 for v in rec.values():
     v['pts'] = v['w'] * WIN + v['l'] * LOSS
+    v['diff'] = v['pf'] - v['pa']
 
 MO = {1:'يناير',2:'فبراير',3:'مارس',4:'أبريل',5:'مايو',6:'يونيو',7:'يوليو',8:'أغسطس',9:'سبتمبر',10:'أكتوبر',11:'نوفمبر',12:'ديسمبر'}
 AR_D = ['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
@@ -54,13 +64,18 @@ def fdate(d):
     dt = datetime.date.fromisoformat(d)
     return '%s %d %s %d' % (AR_D[dt.weekday()], dt.day, MO[dt.month], dt.year)
 def ftime(t):
-    if not t: return 'لم يُعلن'
+    if not t: return 'لم تُعلن'
     h, m = t.split(':')[:2]; h = int(h)
     return '%d:%s %s' % (h - 12 if h > 12 else (12 if h == 0 else h), m, 'م' if h >= 12 else 'ص')
 
 rounds = {}
 for r in ms:
     rounds.setdefault(r['round_no'], []).append(r)
+per_round = max(1, len(teams) // 2)
+unknown_total = sum(max(0, per_round - len(v)) for v in rounds.values())
+played = [r for r in ms if r['status'] == 'finished' and r['score_a'] is not None]
+upcoming = sorted([r for r in ms if r['status'] == 'scheduled'],
+                  key=lambda r: (r['match_date'], r['match_time'] or '99:99'))[:6]
 
 def tlink(tid):
     slug = teams[tid][1]
@@ -68,59 +83,102 @@ def tlink(tid):
             'border-bottom:2px solid #E8590C">%s</a>' % (E(slug), E(teams[tid][0])))
 
 CARD = ('<div style="border:1px solid #E6E9EF;border-radius:14px;padding:14px 16px;background:#fff;'
-        'box-shadow:0 1px 3px rgba(16,24,40,.06)">{body}</div>')
+        'box-shadow:0 1px 3px rgba(16,24,40,.06);scroll-margin-top:90px">{body}</div>')
 MATCH = ('<div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed #EDF0F4">'
          '<span style="flex:0 0 auto;background:#1B2A41;color:#fff;border-radius:8px;font-size:12px;font-weight:700;'
          'padding:3px 8px;white-space:nowrap">{time}</span>'
          '<span style="flex:1 1 auto;line-height:1.75">{teams}<br><span style="color:#667085;font-size:13px">'
-         '📍 {venue} · {date}</span></span></div>')
+         '📍 {venue} · {date} · <a href="m-{mid}.html">صفحة الماتش</a></span></span></div>')
+H2 = '<h2 style="margin:%s;color:#1B2A41;font-size:20px">%s</h2>'
 
 h = ['<div class="wrap"><nav class="crumbs" aria-label="مسار التنقل">'
      '<a href="https://egybasketball.com/">الرئيسية</a> ← '
      '<a href="competitions-2026-27.html">البطولات</a> ← '
      '<a href="egyptian-basketball-superleague-men-2026-2027.html">دوري السوبر رجال</a> ← '
      '<span>المرحلة الترتيبية</span></nav>']
-Y = '<bdi>2026–2027</bdi>'
-h.append('<p class="upd">دي مش جدول الدوري الكامل — دي الجزء <b>المعلن لحد الآن</b>: ماتشات الزمالك في '
-         'الجولات ١–١٤ (١٤ ماتش بمواعيدها وصالاتها). باقي ماتشات كل جولة لم تُعلن بعد (٣ ماتشات في كل جولة = ٤٢ ماتش)، '
-         'وأول ما تُعلن بتتضاف في مكانها في نفس الجولة. المصدر: جدول المرحلة الترتيبية المعلن من النادي '
-         '(صورة الجدول، ١٧ ديسمبر ٢٠٢٦).</p>')
 
-h.append('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0">')
-unknown_total = 0
+# 1) intro
+h.append('<h2 style="margin:14px 0 6px;color:#1B2A41;font-size:20px">دوري السوبر المصري لكرة السلة رجال 2026–2027 — المرحلة الترتيبية</h2>')
+h.append('<p class="upd">بطولة دوري السوبر المصري لكرة السلة رجال 2026–2027 بتلعب على مرحلتين: دور مجموعات '
+         'بـ١٦ فريق على مجموعتين، بعدها المرحلة الترتيبية اللي بتحدد المراكز. الصفحة دي مركز بطولة '
+         'دوري السوبر رجال: ترتيب الفرق الثمانية، جدول المباريات جولة بجولة، النتائج، والماتشات القادمة — '
+         'كلها بتتولد من قاعدة بيانات الموقع أوتوماتيك.</p>')
+h.append('<p class="upd">⚠️ <b>المعروض هنا هو الجزء المعلن لحد الآن:</b> ١٤ ماتش (ماتشات الزمالك في الجولات ١–١٤) '
+         'بمواعيدها وصالاتها، و<b>%d ماتش لم تُعلن بعد</b> (%d ماتش في كل جولة). أول ما تُعلن بتتضاف في مكانها '
+         'في نفس الجولة تلقائيًا. المصدر: جدول المرحلة الترتيبية المعلن من النادي (صورة الجدول، ١٧ ديسمبر ٢٠٢٦).</p>'
+         % (unknown_total, per_round))
+
+# 2) standings
+h.append('<h2 style="margin:24px 0 6px;color:#1B2A41;font-size:20px" id="standings">ترتيب دوري السوبر المصري — المرحلة الترتيبية</h2>')
+if played:
+    h.append('<p class="upd">الترتيب محسوب من نتائج المرحلة المسجلة (فوز %d نقطة، خسارة %d، ثم الفارق ثم المسجّل).</p>' % (WIN, LOSS))
+else:
+    h.append('<p class="upd">المرحلة لسه ما بدأتش فكل الفرق صفر؛ الجدول بيتحدث تلقائيًا مع أول نتيجة تتسجل '
+             '(فوز %d نقطة وخسارة %d).</p>' % (WIN, LOSS))
+h.append('<div style="overflow-x:auto"><table class="stt"><thead><tr><th>#</th><th>الفريق</th><th>لعب</th>'
+         '<th>فاز</th><th>خسر</th><th>له</th><th>عليه</th><th>الفارق</th><th>النقاط</th></tr></thead><tbody>')
+order = sorted(rec.items(), key=lambda kv: (-kv[1]['pts'], -kv[1]['diff'], -kv[1]['pf'], kv[1]['name']))
+for i, (tid, v) in enumerate(order, 1):
+    h.append('<tr><td>%d</td><td class="t"><a href="t-%s.html">%s</a></td><td>%d</td><td>%d</td><td>%d</td>'
+             '<td>%d</td><td>%d</td><td>\u200e%+d\u200e</td><td class="pt">%d</td></tr>'
+             % (i, E(v['slug']), E(v['name']), v['p'], v['w'], v['l'], v['pf'], v['pa'], v['diff'], v['pts']))
+h.append('</tbody></table></div>')
+
+# 3) fixtures by round + round jump links
+h.append('<h2 style="margin:24px 0 6px;color:#1B2A41;font-size:20px" id="fixtures">جدول دوري السوبر لكرة السلة — المباريات حسب الجولات</h2>')
+h.append('<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px">'
+         + ''.join('<a href="#r%d" style="background:#FFF4E8;border:1px solid #E8590C;color:#1B2A41;'
+                   'border-radius:14px;padding:3px 10px;font-size:13px;font-weight:700;text-decoration:none">ج%d</a>'
+                   % (rnd, rnd) for rnd in sorted(rounds)) + '</div>')
+h.append('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">')
 for rnd in sorted(rounds):
     ordn = ORD.get(rnd, str(rnd))
-    body = ['<h2 style="font-size:17px;margin:0 0 8px;color:#1B2A41">الجولة %s – مواعيد ونتائج</h2>' % ordn]
+    body = ['<h3 style="font-size:17px;margin:0 0 8px;color:#1B2A41" id="r%d">الجولة %s</h3>' % (rnd, ordn)]
     for r in rounds[rnd]:
         body.append(MATCH.format(time=E(ftime(r['match_time'])),
                                  teams='%s <span style="color:#98A2B3">×</span> %s' % (tlink(r['ta']), tlink(r['tb'])),
-                                 venue=E(r['venue'] or 'لم يُعلن'), date=E(fdate(r['match_date']))))
-    missing = max(0, (len(teams) // 2) - len(rounds[rnd]))
+                                 venue=E(r['venue'] or 'لم تُعلن'), date=E(fdate(r['match_date'])), mid=r['id']))
+    missing = max(0, per_round - len(rounds[rnd]))
     if missing:
-        unknown_total += missing
-        body.append('<div style="padding:9px 0;color:#B54708;font-size:13px">'
-                    'باقي ماتشات الجولة (%d): <b>لم تُعلن</b></div>' % missing)
+        body.append('<div style="padding:9px 0;color:#B54708;font-size:13px">باقي ماتشات الجولة (%d): '
+                    '<b>لم تُعلن</b></div>' % missing)
     h.append(CARD.format(body=''.join(body)))
 h.append('</div>')
 
-h.append('<h2 style="margin:26px 0 6px;color:#1B2A41">ترتيب الفرق في المرحلة الترتيبية</h2>')
-h.append('<p class="upd">المرحلة لسه ما بدأتش فكل الفرق صفر؛ الجدول بيتحدث تلقائيًا مع كل نتيجة تتسجل '
-         '(فوز %d نقطة وخسارة %d نقطة زي باقي جداول الموقع). كل فريق اسمه لينك لصفحته.' % (WIN, LOSS))
-h.append('<div style="overflow-x:auto"><table class="stt"><thead><tr><th>#</th><th>الفريق</th>'
-         '<th>لعب</th><th>فاز</th><th>خسر</th><th>النقاط</th></tr></thead><tbody>')
-order = sorted(rec.values(), key=lambda v: (-v['pts'], -v['w'], v['name']))
-for i, v in enumerate(order, 1):
-    h.append('<tr><td>%d</td><td class="t"><a href="t-%s.html">%s</a></td><td>%d</td><td>%d</td><td>%d</td>'
-             '<td class="pt">%d</td></tr>' % (i, E(v['slug']), E(v['name']), v['p'], v['w'], v['l'], v['pts']))
-h.append('</tbody></table></div>')
-
-h.append('<h2 style="margin:24px 0 6px;color:#1B2A41">كل مباريات المرحلة الترتيبية</h2><ul class="fx">')
-for rnd in sorted(rounds):
-    for r in rounds[rnd]:
-        h.append('<li><span class="tm">ج%d · %s</span> <a href="m-%d.html">%s × %s</a> '
+# 4) results
+h.append('<h2 style="margin:24px 0 6px;color:#1B2A41;font-size:20px" id="results">نتائج دوري السوبر رجال</h2>')
+if played:
+    h.append('<ul class="fx">')
+    for r in sorted(played, key=lambda r: r['match_date'], reverse=True):
+        h.append('<li><span class="tm">%s</span> <a href="m-%d.html">%s \u200e%d – %d\u200e %s</a> '
                  '<span class="br">%s · %s</span></li>'
-                 % (rnd, E(ftime(r['match_time'])), r['id'], E(r['a']), E(r['b']),
-                    E(r['venue'] or 'لم يُعلن'), E(fdate(r['match_date']))))
+                 % (E(ftime(r['match_time'])), r['id'], E(r['a']), r['score_a'], r['score_b'], E(r['b']),
+                    E(r['venue'] or 'لم تُعلن'), E(fdate(r['match_date']))))
+    h.append('</ul>')
+else:
+    h.append('<p class="upd">لسه مفيش نتائج مسجلة في المرحلة الترتيبية — أول ماتش معلن %s. '
+             'النتايج بتظهر هنا تلقائيًا بعد كل ماتش.</p>' % E(fdate(ms[0]['match_date']) if ms else ''))
+
+# 5) next matches
+h.append('<h2 style="margin:24px 0 6px;color:#1B2A41;font-size:20px" id="next">المباريات القادمة ومواعيدها</h2>')
+if upcoming:
+    h.append('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">')
+    for r in upcoming:
+        h.append('<div style="border:1px solid #E6E9EF;border-radius:12px;padding:12px 14px;background:#fff">'
+                 '<div style="font-size:13px;color:#E8590C;font-weight:700">%s · %s</div>'
+                 '<div style="margin:6px 0;line-height:1.8">%s <span style="color:#98A2B3">×</span> %s</div>'
+                 '<div style="font-size:13px;color:#667085">📍 %s · <a href="m-%d.html">صفحة الماتش</a></div></div>'
+                 % (E(fdate(r['match_date'])), E(ftime(r['match_time'])), tlink(r['ta']), tlink(r['tb']),
+                    E(r['venue'] or 'لم تُعلن'), r['id']))
+    h.append('</div>')
+else:
+    h.append('<p class="upd">مفيش ماتشات قادمة معلنة حاليًا.</p>')
+
+# 6) clubs
+h.append('<h2 style="margin:24px 0 6px;color:#1B2A41;font-size:20px" id="clubs">الأندية المشاركة في المرحلة الترتيبية</h2>')
+h.append('<ul class="fx" style="columns:2;column-gap:24px">')
+for tid, v in sorted(rec.items(), key=lambda kv: kv[1]['name']):
+    h.append('<li><a href="t-%s.html">%s</a></li>' % (E(v['slug']), E(v['name'])))
 h.append('</ul>')
 h.append('<p style="margin:16px 0"><a href="egyptian-basketball-superleague-men-2026-2027.html">صفحة البطولة</a> · '
          '<a href="matches.html">كل المباريات</a> · <a href="results.html">النتائج</a> · '
@@ -129,82 +187,66 @@ BODY = ''.join(h)
 
 # ---------------------------------------------------------------- JSON-LD
 def iso_start(r):
-    if r['match_time']:
-        return '%sT%s:00+02:00' % (r['match_date'], r['match_time'])
-    return r['match_date']
-
+    return '%sT%s:00+02:00' % (r['match_date'], r['match_time']) if r['match_time'] else r['match_date']
 events = []
 for rnd in sorted(rounds):
     for r in rounds[rnd]:
-        events.append({
-            '@context': 'https://schema.org', '@type': 'SportsEvent',
-            'name': '%s × %s — دوري السوبر رجال 2026–2027، الجولة %s' % (r['a'], r['b'], ORD.get(rnd, rnd)),
-            'startDate': iso_start(r),
-            'eventStatus': 'https://schema.org/EventScheduled',
-            'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-            'sport': 'Basketball',
-            'url': '%s/p/m-%d.html' % (SITE, r['id']),
-            'location': {'@type': 'Place', 'name': r['venue'] or 'لم يُعلن',
-                         'address': {'@type': 'PostalAddress', 'addressLocality': 'القاهرة', 'addressCountry': 'EG'}},
-            'homeTeam': {'@type': 'SportsTeam', 'name': r['a'], 'url': '%s/p/t-%s.html' % (SITE, r['sa'])},
-            'awayTeam': {'@type': 'SportsTeam', 'name': r['b'], 'url': '%s/p/t-%s.html' % (SITE, r['sb'])},
-            'organizer': {'@type': 'SportsOrganization', 'name': 'الاتحاد المصري لكرة السلة'},
-            'competitor': [{'@type': 'SportsTeam', 'name': r['a']}, {'@type': 'SportsTeam', 'name': r['b']}],
-        })
+        events.append({'@context': 'https://schema.org', '@type': 'SportsEvent',
+                       'name': '%s × %s — دوري السوبر رجال 2026–2027، الجولة %s' % (r['a'], r['b'], ORD.get(rnd, rnd)),
+                       'startDate': iso_start(r), 'eventStatus': 'https://schema.org/EventScheduled',
+                       'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+                       'sport': 'Basketball', 'url': '%s/p/m-%d.html' % (SITE, r['id']),
+                       'location': {'@type': 'Place', 'name': r['venue'] or 'لم تُعلن',
+                                    'address': {'@type': 'PostalAddress', 'addressLocality': 'القاهرة', 'addressCountry': 'EG'}},
+                       'homeTeam': {'@type': 'SportsTeam', 'name': r['a'], 'url': '%s/p/t-%s.html' % (SITE, r['sa'])},
+                       'awayTeam': {'@type': 'SportsTeam', 'name': r['b'], 'url': '%s/p/t-%s.html' % (SITE, r['sb'])},
+                       'organizer': {'@type': 'SportsOrganization', 'name': 'الاتحاد المصري لكرة السلة'},
+                       'competitor': [{'@type': 'SportsTeam', 'name': r['a']}, {'@type': 'SportsTeam', 'name': r['b']}]})
 orgs = [{'@context': 'https://schema.org', '@type': 'SportsOrganization', 'name': v['name'],
-         'url': '%s/p/t-%s.html' % (SITE, v['slug']), 'sport': 'Basketball'} for v in order]
-crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-    {'@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': SITE + '/'},
-    {'@type': 'ListItem', 'position': 2, 'name': 'البطولات', 'item': SITE + '/p/competitions-2026-27.html'},
-    {'@type': 'ListItem', 'position': 3, 'name': 'دوري السوبر رجال',
-     'item': SITE + '/p/egyptian-basketball-superleague-men-2026-2027.html'},
-    {'@type': 'ListItem', 'position': 4, 'name': 'المرحلة الترتيبية', 'item': '%s/p/%s.html' % (SITE, SLUG)},
-]}
-LD = ''.join('<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False)
-             for o in events + orgs + [crumbs])
+         'url': '%s/p/t-%s.html' % (SITE, v['slug']), 'sport': 'Basketball'} for _, v in order]
+crumbs = [('الرئيسية', SITE + '/'), ('البطولات', SITE + '/p/competitions-2026-27.html'),
+          ('دوري السوبر رجال', SITE + '/p/egyptian-basketball-superleague-men-2026-2027.html'),
+          ('المرحلة الترتيبية', '%s/p/%s.html' % (SITE, SLUG))]
 
-shell = io.open(ROOT + '/p/s-cairo-u14g.html', encoding='utf-8').read()
+shell = clean_shell(io.open(ROOT + '/p/s-cairo-u14g.html', encoding='utf-8').read())
 hero = ('<div class="hero"><div class="ribbon">دوري السوبر المصري رجال · <bdi>2026–2027</bdi></div>'
-        '<h1>الجدول المعلن لحد الآن: ماتشات الزمالك في المرحلة الترتيبية <bdi>2026–2027</bdi></h1>'
-        '<p>مش الجدول الكامل — المعلن ١٤ ماتش بمواعيدها وصالاتها في الجولات ١–١٤، '
-        'وباقي ماتشات كل جولة (٤٢ ماتش) لم تُعلن بعد</p></div>')
+        '<h1>دوري السوبر المصري لكرة السلة رجال <bdi>2026–2027</bdi> — المرحلة الترتيبية</h1>'
+        '<p>مركز البطولة: الترتيب، جدول المباريات جولة بجولة، النتائج، والماتشات القادمة — '
+        'والمعلن لحد الآن ١٤ ماتش بمواعيدها وصالاتها</p></div>')
 shell = re.sub(r'<div class="hero">.*?(?=<div class="wrap">)', hero, shell, count=1, flags=re.S)
 start = shell.find('<div class="wrap">')
 end = shell.find('<div class="foot">')
 assert start > 0 and end > start, 'shell markers not found'
 out = shell[:start] + BODY + '\n' + shell[end:]
-TITLE = ('جدول مباريات دوري السوبر لكرة السلة رجال 2026–2027 — المعلن لحد الآن: ماتشات الزمالك '
-         'ومواعيدها | Egy Basketball')
-DESC = ('الجزء المعلن لحد الآن من جدول مباريات دوري السوبر لكرة السلة رجال 2026–2027: مواعيد مباريات '
-        'الزمالك وصالاتها في المرحلة الترتيبية عبر ١٤ جولة، وباقي لقاءات كل جولة لم تُعلن بعد — القاهرة.')
+
+TITLE = ('دوري السوبر المصري لكرة السلة رجال 2026–2027 — جدول المباريات وترتيب الفرق والنتائج | Egy Basketball')
+DESC = ('دوري السوبر المصري لكرة السلة رجال 2026–2027: جدول دوري السوبر لكرة السلة جولة بجولة، ترتيب دوري السوبر '
+        'المصري، نتائج دوري السوبر رجال، الماتشات القادمة ومواعيدها — الزمالك، الأهلي، الجزيرة، المصرية للاتصالات، '
+        'ألعاب دمنهور، أصحاب الجياد، هليوبوليس، الأوليمبي.')
 CANON = '%s/p/%s.html' % (SITE, SLUG)
+OGIMG = SITE + '/img/og-default.jpg'
 out = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % TITLE, out, count=1, flags=re.S)
 out = re.sub(r'(<meta name="description" content=").*?(")', lambda m: m.group(1) + DESC + m.group(2), out, count=1, flags=re.S)
-out = re.sub(r'(<link rel="canonical" href=").*?(")', lambda m: m.group(1) + CANON + m.group(2), out, count=1)
-out = re.sub(r'(<meta property="og:url" content=").*?(")', lambda m: m.group(1) + CANON + m.group(2), out, count=1)
-out = re.sub(r'(<meta property="og:title" content=").*?(")', lambda m: m.group(1) + TITLE + m.group(2), out, count=1)
-out = re.sub(r'(<meta property="og:description" content=").*?(")', lambda m: m.group(1) + DESC + m.group(2), out, count=1)
-OGIMG = SITE + '/img/og-default.jpg'
-out = re.sub(r'(<meta name="twitter:title" content=").*?(")', lambda m: m.group(1) + TITLE + m.group(2), out, count=1)
-out = re.sub(r'(<meta name="twitter:description" content=").*?(")', lambda m: m.group(1) + DESC + m.group(2), out, count=1)
-if 'name="twitter:description"' not in out:
-    out = out.replace('</head>', '<meta name="twitter:description" content="%s"/>' % DESC, 1)
-if 'name="twitter:title"' not in out:
-    out = out.replace('</head>', '<meta name="twitter:title" content="%s"/>' % TITLE, 1)
-out = re.sub(r'(<meta property="og:image" content=").*?(")', lambda m: m.group(1) + OGIMG + m.group(2), out, count=1)
-out = re.sub(r'(<meta name="twitter:image" content=").*?(")', lambda m: m.group(1) + OGIMG + m.group(2), out, count=1)
-out = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="index,follow,max-image-preview:large">', out, count=1)
-if 'name="robots"' not in out:
-    out = out.replace('</head>', '<meta name="robots" content="index,follow,max-image-preview:large"></head>', 1)
-# hreflang alternates + JSON-LD before </head>
-out = re.sub(r'<script type="application/ld\+json">.*?</script>', '', out, flags=re.S)
-webpage = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': TITLE, 'description': DESC,
-           'url': CANON, 'inLanguage': 'ar', 'isPartOf': {'@type': 'WebSite', 'name': 'Egy Basketball',
-           'url': SITE + '/'}}
-LD = ('<script type="application/ld+json">%s</script>' % json.dumps(webpage, ensure_ascii=False)) + LD
+# clean_shell already removed the shell's identity tags; write this page's own set
+out = re.sub(r'<link rel="canonical"[^>]*>', '', out)
+out = re.sub(r'<meta[^>]*(?:property|name)=["\'](?:og:url|og:title|og:description|og:image|twitter:title|'
+             r'twitter:description|twitter:image|robots)["\'][^>]*>', '', out)
+HEAD = ('<link rel="canonical" href="%s">'
+        '<meta name="robots" content="index,follow,max-image-preview:large">'
+        '<meta property="og:url" content="%s">'
+        '<meta property="og:title" content="%s">'
+        '<meta property="og:description" content="%s">'
+        '<meta property="og:image" content="%s">'
+        '<meta name="twitter:title" content="%s">'
+        '<meta name="twitter:description" content="%s">'
+        '<meta name="twitter:image" content="%s">'
+        % (CANON, CANON, E(TITLE), E(DESC), OGIMG, E(TITLE), E(DESC), OGIMG))
+out = out.replace('</head>', HEAD + '</head>', 1)
+LD = own_ld(CANON, TITLE, DESC, crumbs, lang='ar') + ''.join(
+    '<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False) for o in events + orgs)
 alt = ('<link rel="alternate" hreflang="ar" href="%s"/>'
        '<link rel="alternate" hreflang="x-default" href="%s"/>' % (CANON, CANON))
 out = out.replace('</head>', alt + LD + '</head>', 1)
 io.open(ROOT + '/p/' + SLUG + '.html', 'w', encoding='utf-8').write(out)
-print('wrote p/%s.html — %d rounds, %d matches, %d unknown slots, %d teams, %d json-ld blocks'
-      % (SLUG, len(rounds), len(ms), unknown_total, len(teams), len(events) + len(orgs) + 1))
+print('wrote p/%s.html — %d rounds, %d matches, %d results, %d upcoming, %d unknown slots, %d teams, %d json-ld'
+      % (SLUG, len(rounds), len(ms), len(played), len(upcoming), unknown_total, len(teams), len(events) + len(orgs) + 2))
