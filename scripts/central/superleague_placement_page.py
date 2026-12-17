@@ -118,6 +118,9 @@ def build(cfg):
              + cfg['src_note'] + '.</p>')
              % (len(ms), len(rounds), E(fdate(first_date)), E(fdate(last_date)), n_time, no_time))
 
+    h.append('<p class="upd">الصفحة الرئيسية للبطولة (الترتيب والنتائج والماتشات القادمة للمجموعتين): '
+             '<a href="egyptian-basketball-superleague-men-2026-2027.html"><b>دوري السوبر المصري لكرة السلة رجال '
+             '2026–2027</b></a>.</p>')
     h.append('<p class="upd">تغطية الخبر: <a href="news-super-league-2026-27-start.html"><b>'
              'دوري السوبر المصري لكرة السلة ينطلق الجمعة.. 112 مباراة تشعل صراع الكبار</b></a> — '
              'نظام البطولة والمواعيد المعلنة وأهم المواجهات.</p>')
@@ -236,7 +239,7 @@ def build(cfg):
     assert start > 0 and end > start, 'shell markers not found'
     out = shell[:start] + BODY + '\n' + shell[end:]
 
-    TITLE = ('جدول دوري السوبر لكرة السلة رجال 2026–2027 — مواعيد ونتائج ' + cfg['group'] + ' | Egy Basketball')
+    TITLE = ('جدول مباريات ' + cfg['group'] + ' — دوري السوبر المصري لكرة السلة رجال 2026–2027 | Egy Basketball')
     DESC = ('دوري السوبر المصري لكرة السلة رجال 2026–2027: جدول دوري السوبر لكرة السلة جولة بجولة في ' + cfg['group'] +
             '، ترتيب دوري السوبر المصري، نتائج دوري السوبر رجال، الماتشات القادمة ومواعيدها — ' +
             '، '.join(v['name'] for _, v in order) + '.')

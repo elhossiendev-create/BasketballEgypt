@@ -85,15 +85,19 @@ body.append('<p><b>المجموعة الثانية:</b> %s، %s، %s، %s، %s،
             % (T(AHL, 'الأهلي'), T(GZ, 'الجزيرة'), T(TEL, 'المصرية للاتصالات'), T(ZAM, 'الزمالك'),
                T(DKH, 'ألعاب دمنهور'), T(GYD, 'أصحاب الجياد'), T(HEL, 'هليوبوليس'), T(OLY, 'الأوليمبي')))
 body.append('<p>الجماهير تتابع جدول دوري السوبر بالتفصيل على Egy Basketball من خلال صفحتين مخصصتين لكل مجموعة، '
-            'تشملان ترتيب الفرق وجدول المباريات حسب الجولات والنتائج والمواجهات القادمة:</p>')
-body.append('<ul><li><a href="%s/p/super-league-men-group1-2026-2027.html">جدول المجموعة الأولى – دوري السوبر رجال</a></li>'
+            'تشملان ترتيب الفرق وجدول المباريات حسب الجولات والنتائج والمواجهات القادمة، والصفحة الرئيسية للبطولة '
+            'تجمع ترتيب المجموعتين وأحدث النتائج والمباريات القادمة:</p>')
+body.append('<ul><li><a href="%s/p/egyptian-basketball-superleague-men-2026-2027.html">دوري السوبر المصري لكرة السلة رجال 2026–2027 — الصفحة الرئيسية</a></li>'
+            '<li><a href="%s/p/super-league-men-group1-2026-2027.html">جدول المجموعة الأولى – دوري السوبر رجال</a></li>'
             '<li><a href="%s/p/super-league-men-placement-2026-2027.html">جدول المجموعة الثانية – دوري السوبر رجال</a></li></ul>'
-            % (SITE, SITE))
+            % (SITE, SITE, SITE))
 body.append('<h2>الجولة الأولى.. 8 مواجهات تفتتح المشوار الجمعة</h2>')
 body.append('<p>لا وقت لالتقاط الأنفاس؛ فمع انطلاق المنافسات يوم الجمعة 18 ديسمبر، تنتظر الجماهير 8 مباريات في الجولة '
             'الأولى، بواقع 4 مواجهات في كل مجموعة، وجميعها في السادسة مساءً وفق المواعيد المعلنة من الاتحاد. '
             'وتفاصيل بقية الجولات في <a href="%s/p/super-league-men-placement-2026-2027.html">جدول المجموعة الثانية</a> '
-            'و<a href="%s/p/super-league-men-group1-2026-2027.html">جدول المجموعة الأولى</a>.</p>' % (SITE, SITE))
+            'و<a href="%s/p/super-league-men-group1-2026-2027.html">جدول المجموعة الأولى</a>، والترتيب وأحدث النتائج '
+            'في <a href="%s/p/egyptian-basketball-superleague-men-2026-2027.html">الصفحة الرئيسية للبطولة</a>.</p>'
+            % (SITE, SITE, SITE))
 body.append('<p><b>مواجهات المجموعة الثانية:</b></p>')
 body.append('<ul><li>%s – صالة الزمالك.</li>'
             '<li>%s – صالة لم يُعلن عنها.</li>'
@@ -151,8 +155,9 @@ body.append('<p>تابعوا دوري السوبر المصري لكرة الس�
 body.append('<p style="background:#FFF7F1;border:2px solid #E8590C;border-radius:12px;padding:12px 14px;'
             'font-weight:700;line-height:1.9">📊 تابع دوري السوبر على Egy Basketball — جداول المباريات، النتائج المحدثة، '
             'ترتيب الفرق، ومواعيد المواجهات القادمة في المجموعتين، في تغطية مستمرة طوال البطولة.<br>'
+            '<a href="%s/p/egyptian-basketball-superleague-men-2026-2027.html">الصفحة الرئيسية للبطولة</a> · '
             '<a href="%s/p/super-league-men-placement-2026-2027.html">جدول المجموعة الثانية</a> · '
-            '<a href="%s/p/super-league-men-group1-2026-2027.html">جدول المجموعة الأولى</a></p>' % (SITE, SITE))
+            '<a href="%s/p/super-league-men-group1-2026-2027.html">جدول المجموعة الأولى</a></p>' % (SITE, SITE, SITE))
 BODY = ''.join(body)
 
 # ---------------------------------------------------------------- page
