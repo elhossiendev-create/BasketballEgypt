@@ -24,7 +24,7 @@ def match_rows(stage_id):
     for m in db.execute("select m.match_date,ta.name_ar,tb.name_ar,m.score_a,m.score_b,m.status,m.is_walkover,v.name_ar,m.match_time,m.id from matches m join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id left join venues v on v.id=m.venue_id where m.stage_id=? order by m.match_date is null,m.match_date,m.id",(stage_id,)):
         d,a,b,sa,sb,st,wo,v,tm,_=m
         if d!=last: rows.append('<tr><td colspan="6" style="%s">%s</td></tr>'%(DS,dfmt(d) if d else 'التاريخ غير محدد')); last=d
-        ven=E(v or 'يُعلن لاحقاً')
+        ven=E(v or '')
         if st=='postponed': rows.append('<tr><td style="%s">%s</td><td colspan="2" style="%s">مؤجلة</td><td style="%s">%s</td><td style="%s">%s</td></tr>'%(CS,tl(a),CS,CS,tl(b),CS,ven))
         elif st=='scheduled': rows.append('<tr><td style="%s">%s</td><td style="%s">%s</td><td style="%s">%s<br><small>لم تُضف النتيجة بعد</small></td><td style="%s">%s</td></tr>'%(CS,tl(a),CS,tm or '',CS,tl(b),CS,ven))
         else: rows.append('<tr><td style="%s">%s</td><td style="%s"><b>%d</b></td><td style="%s"><b>%d</b></td><td style="%s">%s%s</td><td style="%s">%s</td></tr>'%(CS,tl(a),CS,sa,CS,sb,CS,tl(b),'<br><small>(فوز بالانسحاب)</small>' if wo else '',CS,ven))

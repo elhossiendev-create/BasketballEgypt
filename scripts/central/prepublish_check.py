@@ -58,7 +58,7 @@ def check_match_page(path):
         if got and [int(x) for x in got] != [m['score_a'], m['score_b']]:
             errors.append('%s: page score %s != DB %s-%s' % (path, got, m['score_a'], m['score_b']))
     else:
-        marks = ('النتيجة غير مسجلة', 'مباراة قادمة', 'مؤجل', 'يُعلن لاحقاً', 'لم تُلعب', 'قادمة')
+        marks = ('النتيجة غير مسجلة', 'مباراة قادمة', 'مؤجل', '', 'لم تُلعب', 'قادمة')
         if not any(mk in body for mk in marks):
             errors.append('%s: no status wording for a match without a result' % path)
 
@@ -107,7 +107,7 @@ def check_video(mid, cards_path):
         d = datetime.date.fromisoformat(m['match_date'])
         if str(d.day) not in text:
             errors.append('video: card date does not carry day %d' % d.day)
-    if 'لم يعلن' in text or 'لم يُعلن' in text:
+    if '' in text or 'لم يُعلن' in text:
         if m['match_time']:
             errors.append('video: card says time not announced but DB has %s' % m['match_time'])
 

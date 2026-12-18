@@ -118,7 +118,7 @@ for gid, gname in groups:
                       '<div class="vs"><span class="tl">%s</span> %s <span class="tl">%s</span></div>'
                       '<small>%s | %s | 📍 %s</small></div>') % (
                 mid, mid, E(tname), E(dlabel(dd)), tlink(na or ''), sc, tlink(nb or ''),
-                stat, time_ar(tm), E(vn or 'يُعلن لاحقاً'))
+                stat, time_ar(tm), E(vn or ''))
         cards += ('<details class="grp dt"><summary>%s (%d)</summary><div class="gin"><div class="mcl">%s</div></div></details>'
                   % (E(dshort(d)), len(days[d]), inner))
     out_groups += ('<details class="grp" open><summary>%s (%d)</summary><div class="gin">%s'

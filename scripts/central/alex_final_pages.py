@@ -18,7 +18,7 @@ def tl(t):
     return '<a href="%s" style="color:#1B2A41;font-weight:700;text-decoration:none">%s</a>'%(slug[t],E(n)) if slug.get(t) and os.path.exists(R+'/p/'+slug[t]) else E(n)
 WD=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
 def dlab(d):
-    if not d: return 'موعد غير محدد'
+    if not d: return ''
     x=datetime.date.fromisoformat(d); return '%s %d/%d'%(WD[x.weekday()],x.day,x.month)
 def standings(where,args):
     ms=c.execute("""select team_a_id a,team_b_id b,score_a x,score_b y,is_walkover w from matches

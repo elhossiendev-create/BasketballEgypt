@@ -30,9 +30,9 @@ def add(tid,sid,gid,rnd,date,time,a,b,sc=None):
     sa=sb=None; ta=tb=a,b
     ta,tb=(a,b)
     ka={'team_a_id':None,'slot_a':None,'team_b_id':None,'slot_b':None}
-    if a=='?': ka['slot_a']='يُعلن لاحقاً'
+    if a=='?': ka['slot_a']=''
     else: ka['team_a_id']=a
-    if b=='?': ka['slot_b']='يُعلن لاحقاً'
+    if b=='?': ka['slot_b']=''
     else: ka['team_b_id']=b
     st='finished' if sc else 'scheduled'
     n.execute("insert into matches(tournament_id,stage_id,group_id,match_date,match_time,team_a_id,team_b_id,slot_a,slot_b,score_a,score_b,status,round_no) values(?,?,?,?,?,?,?,?,?,?,?,?,?)",

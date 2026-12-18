@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Append match cards for dateless matches to their group pages p/g-<id>.html (owner via Main 2026-12-14).
-Existing cards are left untouched; the date on the new cards reads «التاريخ يُعلن لاحقاً»."""
+Existing cards are left untouched; the date on the new cards reads «التاريخ »."""
 import sqlite3,sys,os,re,importlib.util
 ROOT=sys.argv[1] if len(sys.argv)>1 else '/tmp/gm'
 ids=[int(x) for x in sys.argv[2:]]
@@ -30,7 +30,7 @@ for gid,ms in byg.items():
         if not ra and r['st']=='finished': continue
         tourn=TN.get(tid,'')
         lab=MC.label_for(tid,r['sid']) if hasattr(MC,'label_for') else tourn
-        lab=tourn+' | التاريخ يُعلن لاحقاً'
+        lab=tourn+' | التاريخ '
         sc=(r['sa'],r['sb'],bool(r['wo'])) if (r['st']=='finished' and ra and r['sa'] is not None) else None
         new.append(MC.card(lab,'',r['tm'],r['na'],TL.get(ROOT,tid,r['ia']),r['nb'],TL.get(ROOT,tid,r['ib']),r['vn'],r['vmu'],r['st']=='postponed',pref='',score=sc,mid=r['id'],tids=(r['ia'],r['ib'])))
     if not new: continue

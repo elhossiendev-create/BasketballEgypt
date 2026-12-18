@@ -31,7 +31,7 @@ DAYS = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 
 def d_ar(iso):
-    if not iso: return 'يُعلن لاحقاً'
+    if not iso: return ''
     d = datetime.date.fromisoformat(iso)
     return '%s %d %s %d' % (DAYS[d.weekday()], d.day, MONTHS[d.month - 1], d.year)
 

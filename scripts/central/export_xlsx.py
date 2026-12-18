@@ -20,7 +20,7 @@ for r in db.execute('''select m.competition_id,s.name_ar,m.match_date,m.match_ti
     note=[]; 
     if rm: note.append('لم تُضف النتيجة بعد')
     if wo: note.append('فوز بالانسحاب (20-0)')
-    rows.append([lab[comp[cid]],stg,dfmt(d),t or '',court or '',venue or 'يُعلن لاحقاً',la,lb,pa,pb,ST[st],'، '.join(note),mid])
+    rows.append([lab[comp[cid]],stg,dfmt(d),t or '',court or '',venue or '',la,lb,pa,pb,ST[st],'، '.join(note),mid])
 # standings computed from the matches (site rule: win 2, loss 1)
 H_S=['الفئة','المرحلة','الترتيب','الفريق','لعب','فوز','خسارة','له','عليه','الفارق','النقاط']
 srows=[]

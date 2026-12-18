@@ -87,7 +87,7 @@ for d in sorted(days):
         inner += ('<div class="mc done" data-mu="m-%d.html"><small><a href="m-%d.html">%s | %s</a></small>'
                   '<div class="vs"><span class="tl">%s</span> %s <span class="tl">%s</span></div>'
                   '<small>%s | %s | 📍 %s%s</small></div>') % (
-            mid, mid, E(tname), E(dlabel(dd)), tlink(na or ''), sc, tlink(nb or ''), stat, time_ar(tm), E(vn or 'يُعلن لاحقاً'), mp)
+            mid, mid, E(tname), E(dlabel(dd)), tlink(na or ''), sc, tlink(nb or ''), stat, time_ar(tm), E(vn or ''), mp)
     cards += '<details class="grp dt"><summary>%s (%d)</summary><div class="gin"><div class="mcl">%s</div></div></details>' % (E(dshort(d)), len(days[d]), inner)
 matches_block = '<details class="grp"><summary>المباريات (%d)</summary><div class="gin">%s</div></details>' % (len(ms), cards)
 

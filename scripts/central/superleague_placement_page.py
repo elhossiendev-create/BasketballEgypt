@@ -5,7 +5,7 @@
 One reference page per competition, built from the database only:
 intro → standings → fixtures by round (with round jump links) → completed results →
 next matches → club links. Every match and every team is linked to its own page.
-Fixtures that are not published yet show «لم تُعلن» — no invented pairing, time or venue.
+Fixtures that are not published yet show «» — no invented pairing, time or venue.
 
 Reuses the shell of p/s-cairo-u14g.html for the site chrome, strips the shell's identity
 (shell_head.clean_shell) and writes its own head, JSON-LD and breadcrumb.
@@ -65,7 +65,7 @@ def build(cfg):
         dt = datetime.date.fromisoformat(d)
         return '%s %d %s %d' % (AR_D[dt.weekday()], dt.day, MO[dt.month], dt.year)
     def ftime(t):
-        if not t: return 'لم تُعلن'
+        if not t: return ''
         h, m = t.split(':')[:2]; h = int(h)
         return '%d:%s %s' % (h - 12 if h > 12 else (12 if h == 0 else h), m, 'م' if h >= 12 else 'ص')
 
@@ -174,7 +174,7 @@ def build(cfg):
         missing = max(0, per_round - len(rounds[rnd]))
         if missing:
             body.append('<div style="padding:9px 0;color:#B54708;font-size:13px">باقي ماتشات الجولة (%d): '
-                        '<b>لم تُعلن</b></div>' % missing)
+                        '<b></b></div>' % missing)
         h.append(CARD.format(body=''.join(body)))
     h.append('</div>')
 
@@ -186,7 +186,7 @@ def build(cfg):
             h.append('<li><span class="tm">%s</span> <a href="m-%d.html">%s \u200e%d – %d\u200e %s</a> '
                      '<span class="br">%s · %s</span></li>'
                      % (E(ftime(r['match_time'])), r['id'], E(r['a']), r['score_a'], r['score_b'], E(r['b']),
-                        E(r['venue'] or 'لم تُعلن'), E(fdate(r['match_date']))))
+                        E(r['venue'] or ''), E(fdate(r['match_date']))))
         h.append('</ul>')
     else:
         h.append('<p class="upd">لسه مفيش نتائج مسجلة في المرحلة الترتيبية — أول ماتش معلن %s. '
@@ -229,7 +229,7 @@ def build(cfg):
                            'startDate': iso_start(r), 'eventStatus': 'https://schema.org/EventScheduled',
                            'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
                            'sport': 'Basketball', 'url': '%s/p/m-%d.html' % (SITE, r['id']),
-                           'location': {'@type': 'Place', 'name': r['venue'] or 'لم تُعلن',
+                           'location': {'@type': 'Place', 'name': r['venue'] or '',
                                         'address': {'@type': 'PostalAddress', 'addressLocality': 'القاهرة', 'addressCountry': 'EG'}},
                            'homeTeam': {'@type': 'SportsTeam', 'name': r['a'], 'url': '%s/p/t-%s.html' % (SITE, r['sa'])},
                            'awayTeam': {'@type': 'SportsTeam', 'name': r['b'], 'url': '%s/p/t-%s.html' % (SITE, r['sb'])},

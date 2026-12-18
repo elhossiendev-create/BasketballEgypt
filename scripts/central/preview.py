@@ -59,9 +59,9 @@ for cid,ag,wp_,lp_,wop in comps:
             lab_wo=' <small>(فوز بالانسحاب)</small>' if wo else ''
             if ra:
                 mid='<td><b>%s</b></td><td><b>%s</b></td>'%(sa,sb) if st=='finished' else '<td colspan="2">%s</td>'%('مؤجلة' if st=='postponed' else ((tm or '')+('<br><small>لم تُضف النتيجة بعد</small>' if rm else '')))
-                tr+='<tr><td>%s</td>%s<td>%s%s</td><td>%s</td></tr>'%(tlink(a,la),mid,tlink(b,lb),lab_wo,E(ven or 'يُعلن لاحقاً'))
+                tr+='<tr><td>%s</td>%s<td>%s%s</td><td>%s</td></tr>'%(tlink(a,la),mid,tlink(b,lb),lab_wo,E(ven or ''))
             else:
-                tr+='<tr><td>%s</td><td>%s</td><td>%s × %s</td><td>%s</td></tr>'%(E(court or ''),E(tm or ''),tlink(a,la),tlink(b,lb),E(ven or 'يُعلن لاحقاً'))
+                tr+='<tr><td>%s</td><td>%s</td><td>%s × %s</td><td>%s</td></tr>'%(E(court or ''),E(tm or ''),tlink(a,la),tlink(b,lb),E(ven or ''))
         body+=tbl(['الفريق الأول','نقاطه','نقاط الثاني','الفريق الثاني','الملعب'] if ra else ['الملعب','الوقت','المباراة','المكان'],tr)
         if ra and sn!='الدور قبل النهائي':
             ms=[(a,b,la,lb,sa,sb,wo) for (d,tm,court,ven,a,b,la,lb,sa,sb,st,rm,wo) in rows if st=='finished']

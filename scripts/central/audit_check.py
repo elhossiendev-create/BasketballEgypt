@@ -30,7 +30,7 @@ for g,in c.execute("select distinct group_id from standings"):
         if (p,w,l,pf,pa,pts)!=tuple(T.get(t,[0]*6)[i] for i in (0,1,2,3,4,5)):bad+=1;print('ALERT DB standings differ from matches: group',g,'team',t)
 print('db check groups',n,'bad',bad)
 
-# date/time format gate (specialist point 5): canonical = YYYY-MM-DD / HH:MM, NULL = "يُعلن لاحقاً"
+# date/time format gate (specialist point 5): canonical = YYYY-MM-DD / HH:MM, NULL = ""
 bd=c.execute("SELECT count(*) FROM matches WHERE match_date IS NOT NULL AND match_date NOT GLOB '????-??-??'").fetchone()[0]
 bt=c.execute("SELECT count(*) FROM matches WHERE match_time IS NOT NULL AND match_time NOT GLOB '??:??'").fetchone()[0]
 import datetime as _dt

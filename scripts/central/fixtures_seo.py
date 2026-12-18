@@ -63,7 +63,7 @@ def build(lang):
         last=None
         for d,a,b,v,t in rows:
             if d[1]!=last: out+='<tr><td colspan="3" style="border:1px solid #bbb;padding:5px 8px;background:#FFD9BF;color:#1B2A41;font-weight:800">%s</td></tr>'%E(d[1]); last=d[1]
-            v=v or ('يُعلن لاحقاً' if ar else 'To be announced')
+            v=v or ('' if ar else 'To be announced')
             out+='<tr>'+''.join('<td style="%s;background:#FFF3EA">%s</td>'%(CS,x) for x in (E(t),'%s × %s'%(tlink(a,ar),tlink(b,ar)),E(v)))+'</tr>'
         return out+'</tbody></table></div>'
     td=[(n,[x for x in g if x[0][0]==TODAY]) for _,n,g in allg]
@@ -91,7 +91,7 @@ def build(lang):
                 e["description"]=(('مباراة %s و%s في دوري القاهرة للمراحل السنية 2026/2027، %s.'%(a,b,name)) if ar else ('%s vs %s in the Cairo Youth Stages 2026/2027, %s.'%(a,b,name)))
                 e["image"]="https://egybasketball.com/img/og-cover.webp"
                 e["organizer"]={"@type":"Organization","name":"منطقة القاهرة لكرة السلة" if ar else "Cairo Basketball Region"}
-                e["location"]={"@type":"Place","name":v or ('يُعلن لاحقاً' if ar else 'To be announced'),"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"}}
+                e["location"]={"@type":"Place","name":v or ('' if ar else 'To be announced'),"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"}}
                 ev.append(e)
     sec+='<p style="font-size:13px;color:#666">%s</p>'%('مباريات تحت 13 سنة وأصغر في الأقسام فوق: مواعيد فقط بدون نتائج أو ترتيب.' if ar else 'Under-13 and younger matches are shown above as fixtures only, with no results or standings.')
     sec+='</section>'

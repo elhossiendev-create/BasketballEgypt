@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Build p/m-<id>.html for matches that have no date in the DB (owner via Main 2026-12-13):
-every match in the DB gets a link, with the date shown as «التاريخ يُعلن لاحقاً» and NO startDate in the
+every match in the DB gets a link, with the date shown as «التاريخ » and NO startDate in the
 SportsEvent JSON-LD (never invent a date). Usage: mk_dateless_pages.py ROOT id1 id2 ..."""
 import os,sys,subprocess
 ROOT=sys.argv[1]; ids=[x for x in sys.argv[2:] if x.isdigit()]
@@ -16,7 +16,7 @@ assert oldw in src
 src=src.replace(oldw,"where (m.match_date is not null or m.id in (%s)) and m.status in('scheduled','finished','postponed')"%','.join(ids),1)
 # 3) date shown as 'to be announced' when unknown
 anchor="for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn,rn,tid,slot_a,slot_b) in rows:\n"
-src=src.replace(anchor,"_SD=shortdate\ndef shortdate(x):\n    return _SD(x) if x else 'التاريخ يُعلن لاحقاً'\n_LD=longdate\ndef longdate(x):\n    return _LD(x) if x else 'التاريخ يُعلن لاحقاً'\n"+anchor,1)
+src=src.replace(anchor,"_SD=shortdate\ndef shortdate(x):\n    return _SD(x) if x else 'التاريخ '\n_LD=longdate\ndef longdate(x):\n    return _LD(x) if x else 'التاريخ '\n"+anchor,1)
 # 4) never emit a startDate we do not have
 oldsd='"startDate":d+(\'T\'+hm(tm)+\':00+02:00\' if tm else \'\'),'
 assert oldsd in src

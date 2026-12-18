@@ -104,7 +104,7 @@ if old_ty:
     new_ty = ('<div class="mc done" data-mu="m-4618.html"><small>'
               '<a href="m-4618.html">دوري الممتاز ب رجال | الجمعة 4 ديسمبر 2026</a></small>'
               '<div class="vs">%s <span class="sc">66 - 56</span> %s</div>'
-              '<small><span class="fin">انتهت</span> | 📍 يُعلن لاحقاً</small></div>'
+              '<small><span class="fin">انتهت</span> | 📍 </small></div>'
               % (name_html('الطيران'), name_html('الكهرباء')))
     s = s[:old_ty.start()] + new_ty + s[old_ty.end():]
     print('turned m-4618 into a finished 66-56 card')
@@ -114,12 +114,12 @@ cards = []
 for a, sa, b, sb in RES:
     cards.append('<div class="mc done"><small>دوري الممتاز ب رجال | الثلاثاء 8 ديسمبر 2026</small>'
                  '<div class="vs">%s <span class="sc">%d - %d</span> %s</div>'
-                 '<small><span class="fin">انتهت</span> | 📍 يُعلن لاحقاً</small></div>'
+                 '<small><span class="fin">انتهت</span> | 📍 </small></div>'
                  % (name_html(a), sa, sb, name_html(b)))
 for a, b in POST:
     cards.append('<div class="mc"><small>دوري الممتاز ب رجال | الثلاثاء 8 ديسمبر 2026</small>'
                  '<div class="vs">%s × %s</div>'
-                 '<small><span class="pst">مؤجلة إلى الثلاثاء 15 ديسمبر 2026</span> | 📍 يُعلن لاحقاً</small></div>'
+                 '<small><span class="pst">مؤجلة إلى الثلاثاء 15 ديسمبر 2026</span> | 📍 </small></div>'
                  % (name_html(a), name_html(b)))
 anchor = '<p style="margin:14px 0"><a href="results.html">كل النتائج</a>'
 if 'مؤجلة إلى الثلاثاء 15 ديسمبر 2026' not in s:

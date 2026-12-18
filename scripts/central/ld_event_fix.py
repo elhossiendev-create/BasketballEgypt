@@ -3,7 +3,7 @@
 import re,json,sys,glob,os
 ROOT=sys.argv[1] if len(sys.argv)>1 else '/tmp/gm'
 SITE='https://egybasketball.com/'
-BAD={'يُعلن لاحقاً','يعلن لاحقا','To be announced','TBA',''}
+BAD={'','يعلن لاحقا','To be announced','TBA',''}
 PAT=re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)',re.S)
 
 # ---- address enrichment from the DB (venue gov/area, else single-region tournament); never invents a street

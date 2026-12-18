@@ -23,7 +23,7 @@ def results(ms):
             last=d;k+=1
             if d:
                 x=datetime.date.fromisoformat(d); lab='%s %d/%d'%(WD[x.weekday()],x.day,x.month)
-            else: lab='موعد غير محدد'
+            else: lab=''
             h+='<tr><td colspan="3" style="%s;padding:5px 8px;background:%s;color:#1B2A41;font-weight:800">%s</td></tr>'%(TD,PAL[k%3][0],lab)
         bg=PAL[k%3][1]
         if m['status']=='finished' and m['score_a'] is not None:

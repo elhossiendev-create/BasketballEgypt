@@ -49,7 +49,7 @@ def cards_for(db, day):
         else:
             vs = '%s <span class="vsm">×</span> %s' % (M.tlink(db, r['team_a_id'], r['a'], slug),
                                                        M.tlink(db, r['team_b_id'], r['b'], slug))
-            tail.append(artime(r['match_time']) if r['match_time'] else 'الوقت يُعلن لاحقاً')
+            tail.append(artime(r['match_time']) if r['match_time'] else '')
         if r['venue']:
             tail.append('📍 %s' % E(r['venue']))
         out.append('<div class="mc%s" data-mu="m-%d.html"><small><a href="m-%d.html">%s</a></small>'

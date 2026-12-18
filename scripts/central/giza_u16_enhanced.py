@@ -28,7 +28,7 @@ body=body.replace('الدور التمهيدي (%d)'%tot,'الدور التمه�
 yr=db.execute("select min(substr(match_date,1,4)),max(substr(match_date,1,4)) from matches where tournament_id=?",(TID,)).fetchone(); assert yr[0]==yr[1]
 body=re.sub(r'(>(?:الإثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|الأحد) \d\d/\d\d)(</td>)',r'\1/%s\2'%yr[0],body)
 # 4) postponed badge
-body=re.sub(r'<td colspan="2" style="([^"]*)">مؤجلة</td>',r'<td colspan="2" style="\1"><span style="display:inline-block;background:#FFE3CC;color:#9A3B00;border:1px solid #E8590C;border-radius:10px;padding:2px 8px;font-weight:800">⏸ مؤجلة</span><br><small>الموعد الجديد يُعلن لاحقاً</small></td>',body)
+body=re.sub(r'<td colspan="2" style="([^"]*)">مؤجلة</td>',r'<td colspan="2" style="\1"><span style="display:inline-block;background:#FFE3CC;color:#9A3B00;border:1px solid #E8590C;border-radius:10px;padding:2px 8px;font-weight:800">⏸ مؤجلة</span><br><small>الموعد الجديد </small></td>',body)
 # 5) walkover status: the team with 0 withdrew (national rule: 20-0)
 def wo(m):
     row=m.group(0)

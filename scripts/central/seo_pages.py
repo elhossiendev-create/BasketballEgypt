@@ -72,7 +72,7 @@ def mk(fn,h1,title,desc,body,crumb,ld=None,idx='index',og='img/og-default-ar.jpg
 def hm(t):
     return None if not t else t[:5]
 def timetxt(t):
-    if not t: return 'يُعلن لاحقاً'
+    if not t: return ''
     h,m=map(int,t.split(':')[:2]); return '%d:%02d %s'%((h-1)%12+1,m,'م' if h>=12 else 'ص')
 def shortdate(d):
     x=datetime.date.fromisoformat(d); MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
@@ -100,7 +100,7 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
     if fin and not nos and not wo and sa!=sb: win=na if sa>sb else nb
     tourn=tn if (rn in tn or 'الدوريات الوطنية' in rn) else tn+' '+rn
     if tid in _MC.MULTI and stid in _MC.STG: tourn=tourn+' — '+_MC.STG[stid]
-    ctx=dict(a=na,b=nb,date=shortdate(d),longdate=longdate(d),tour=tourn,season=sea,venue=vn or 'يُعلن لاحقاً',time=timetxt(tm),winner=win or '',sa=sa,sb=sb)
+    ctx=dict(a=na,b=nb,date=shortdate(d),longdate=longdate(d),tour=tourn,season=sea,venue=vn or '',time=timetxt(tm),winner=win or '',sa=sa,sb=sb)
     if miss: title=('مباراة %s × %s %s | %s %s — انتهت والنتيجة مش متاحة'%(na,nb,shortdate(d),tourn,sea));desc=T['match','desc_finished_noscore']
     elif fin and not nos and win: title=T['match','title_finished_winner'];desc=T['match','desc_finished']
     elif fin and not nos and not wo: title=T['match','title_finished'];desc=T['match','desc_finished'].replace(' بطل المباراة: {winner}.','')

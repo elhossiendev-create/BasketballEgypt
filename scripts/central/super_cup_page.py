@@ -46,7 +46,7 @@ if tm:
     h = int(h)
     tlabel = '%d:%s %s' % (h % 12 or 12, mi, 'م' if h >= 12 else 'ص')
 else:
-    tlabel = 'يُعلن لاحقاً'
+    tlabel = ''
 done = st == 'finished' and sa is not None and sb is not None
 mid_txt = '<span class="sc" style="font-size:22px">%d - %d</span>' % (sa, sb) if done else '<span class="sc">×</span>'
 status = '<b>انتهت المباراة</b>' if done else state_label(st, None, done, False)
@@ -63,7 +63,7 @@ LAST = MEET[-1]
 body = '<style>.mc{border:1px solid #f2d9bf;border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#FFF4E8;font-size:14px}.mc small{display:block;color:#555}.mc .vs{font-weight:800;color:#1B2A41;margin:2px 0;font-size:18px}.mc .vs a{color:#1B2A41!important}.mc .sc{color:#E8590C}.sup td,.sup th{border:1px solid #bbb;padding:4px}.sup{width:100%;border-collapse:collapse;font-size:14px}</style><div class="nw">'
 body += '<p>هذه صفحة قمة الأهلي والزمالك في كأس السوبر المصري لكرة السلة رجال (ديربي السلة، أو ماتش السوبر كما يسميه الجمهور): مباراة واحدة أعلن الاتحاد المصري لكرة السلة موعدها يوم 12 نوفمبر 2026. تجد هنا الموعد والمكان والنتيجة بعد المباراة، وسجل المواجهات السابقة بمصادرها، وأسئلة شائعة.</p>'
 body += '<h2>المباراة</h2><div class="mc"><small>كأس السوبر المصري (موسم 2025-2026) | %s</small><div class="vs"><a class="tl" href="club-c1.html">%s</a> %s <a class="tl" href="club-c127.html">%s</a></div><small>الوقت: %s | 📍 %s</small><small>%s | <a href="m-%d.html">صفحة المباراة</a></small></div>' % (
-    E(dlabel), E(na), mid_txt, E(nb), E(tlabel), E(vn or 'يُعلن لاحقاً'), status, MID)
+    E(dlabel), E(na), mid_txt, E(nb), E(tlabel), E(vn or ''), status, MID)
 body += '<p>بحسب إعلان الاتحاد، يسمح لكل فريق بمشاركة اللاعب المحترف بدءًا من هذه المباراة، وينطلق دوري الممتاز رجال 2026-2027 يوم الجمعة 18 ديسمبر 2026.</p>'
 body += '<p class="src">مصدر الإعلان: ' + ' | '.join('<a href="%s" rel="noopener" target="_blank">%s</a>' % (u, E(n)) for n, u in ANN) + '</p>'
 body += '<h2>المواجهات السابقة (موثقة بمصادرها)</h2><table class="sup"><thead><tr><th>التاريخ</th><th>البطولة والمرحلة</th><th>النتيجة</th><th>المصدر</th></tr></thead><tbody>'
@@ -81,8 +81,8 @@ body += '<h2>مقالات عن الفريقين</h2><ul>' + ''.join('<li><a href
 lp = LAST
 win = (na if sa > sb else nb) if done else None
 FAQ = [
- ('متى مباراة الأهلي والزمالك في كأس السوبر لكرة السلة؟', 'يوم %s. %s' % (dlabel, ('توقيت المباراة: ' + tlabel + '.') if tm else 'توقيت بدء المباراة لم يعلن بعد.')),
- ('أين تقام مباراة الأهلي والزمالك؟', 'على %s.' % (vn or 'ملعب لم يعلن بعد')),
+ ('متى مباراة الأهلي والزمالك في كأس السوبر لكرة السلة؟', 'يوم %s. %s' % (dlabel, ('توقيت المباراة: ' + tlabel + '.') if tm else 'توقيت بدء المباراة  بعد.')),
+ ('أين تقام مباراة الأهلي والزمالك؟', 'على %s.' % (vn or 'ملعب  بعد')),
  ('ما نتيجة مباراة الأهلي والزمالك في كأس السوبر؟', ('انتهت المباراة بنتيجة %s %d - %d %s.' % (na, sa, sb, nb)) if done else 'المباراة لم تلعب بعد. سنضيف النتيجة هنا بعد انتهائها.'),
  ('من بطل كأس السوبر المصري لكرة السلة؟', ('الفائز بالمباراة: %s.' % win) if done else 'سيعرف البطل بعد المباراة. الصفحة تتحدث بالنتيجة.'),
  ('ما نتيجة آخر مواجهة سابقة بين الأهلي والزمالك؟', 'آخر مواجهة موثقة: %s في %s (%s)، %s، بحسب %s.' % (lp[1], lp[2], lp[3], RES(lp), lp[6])),
@@ -151,7 +151,7 @@ for comp in ('دوري السوبر', 'دوري المرتبط', 'كأس مصر'
             hb += '<tr><td>%s</td><td>%s</td><td><b>%s</b></td><td>%s</td></tr>' % (E(dd), E(stg), E('الأهلي %d - %d الزمالك' % (ap, zp)), ('<a href="%s" rel="noopener" target="_blank">%s</a>' % (su, E(sn))) if su else E(sn))
         hb += '</tbody></table>'
 hb += '<h2>تاريخ المواجهات قبل 2026</h2><p>غير متاح حاليًا: الموقع يغطي موسمي 2026 و2027 فقط، ولا ننشر أعداد انتصارات أو بطولات لسنوات سابقة دون مصدر نتحقق منه.</p>'
-hb += '<h2>المواجهة القادمة</h2><p>%s: %s</p><p><a href="%s">صفحة مباراة الأهلي والزمالك في كأس السوبر</a> (الموعد والمكان والنتيجة والأسئلة الشائعة).</p>' % (E(dlabel), ('انتهت بنتيجة %s %d - %d %s.' % (E(na), sa, sb, E(nb))) if done else 'كأس السوبر المصري على %s، والتوقيت %s.' % (E(vn or 'ملعب لم يعلن'), E(tlabel)), SLUG)
+hb += '<h2>المواجهة القادمة</h2><p>%s: %s</p><p><a href="%s">صفحة مباراة الأهلي والزمالك في كأس السوبر</a> (الموعد والمكان والنتيجة والأسئلة الشائعة).</p>' % (E(dlabel), ('انتهت بنتيجة %s %d - %d %s.' % (E(na), sa, sb, E(nb))) if done else 'كأس السوبر المصري على %s، والتوقيت %s.' % (E(vn or 'ملعب '), E(tlabel)), SLUG)
 hb += '<h2>تقارير ومقالات</h2><ul>' + ''.join('<li><a href="news-%s.html">%s</a></li>' % (a, E(t)) for a, t in ARTS) + '</ul>'
 hb += '<h2>القوائم والمدربون</h2><p>لم ننشر قوائم الفريقين أو أسماء المدربين لأننا لم نجد مصدرًا منشورًا لها في هذه المواجهات. سنضيفها عند توفر مصدر.</p>'
 hb += '<p class="src">الوسوم: الأهلي | الزمالك | كرة السلة المصرية | قمة السلة | دوري السوبر | دوري المرتبط | كأس مصر | Al Ahly | Zamalek | Egyptian Basketball</p>'

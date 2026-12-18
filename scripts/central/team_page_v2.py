@@ -29,7 +29,7 @@ bt=tp.table(['البيانات الأساسية',''],['<tr><td style="%s;font-we
 ms=db.execute("select m.id,m.match_date,m.match_time,m.status,m.is_walkover,m.score_a,m.score_b,ta.name_ar,tb.name_ar,v.name_ar,s.name_ar,m.team_a_id from matches m join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id join stages s on s.id=m.stage_id left join venues v on v.id=m.venue_id where m.tournament_id=? and (m.team_a_id=? or m.team_b_id=?) order by m.match_date,m.id",(TID,TEAM,TEAM)).fetchall()
 past=[];up=[];W=L=0
 for mid,d,tm,st,wo,sa,sb,na,nb,v,stg,ta in ms:
-    ven=E(v or 'يُعلن لاحقاً')
+    ven=E(v or '')
     if st=='finished':
         mine,theirs=(sa,sb) if ta==TEAM else (sb,sa); win=mine>theirs; W+=win; L+=(not win)
         wn=na if sa>sb else nb
@@ -40,7 +40,7 @@ for mid,d,tm,st,wo,sa,sb,na,nb,v,stg,ta in ms:
         link=('<td style="%s"><a href="%s">تفاصيل</a></td>'%(CS,MATCHPAGE[mid])) if mid in MATCHPAGE else ''
         past.append('<tr><td style="%s">%s<br><small>%s</small></td><td style="%s">%s</td><td style="%s">%s</td><td style="%s">%s</td><td style="%s">%s</td><td style="%s">%s</td>%s</tr>'%(CS,dfull(d),E(stg),CS,tl(na,sa>sb),CS,sc,CS,tl(nb,sb>sa),CS,badge,CS,ven,link))
     else:
-        up.append('<tr><td style="%s">%s</td><td style="%s">%s</td><td style="%s">%s</td><td style="%s">%s</td><td style="%s">%s</td></tr>'%(CS,dfull(d),CS,tl(na),CS,tl(nb),CS,'مؤجلة' if st=='postponed' else (tm or 'يُعلن لاحقاً'),CS,ven))
+        up.append('<tr><td style="%s">%s</td><td style="%s">%s</td><td style="%s">%s</td><td style="%s">%s</td><td style="%s">%s</td></tr>'%(CS,dfull(d),CS,tl(na),CS,tl(nb),CS,'مؤجلة' if st=='postponed' else (tm or ''),CS,ven))
 g=db.execute('select g.id,g.ordinal from group_teams gt join groups g on g.id=gt.group_id where gt.team_id=? and g.stage_id in (select id from stages where tournament_id=?)',(TEAM,TID)).fetchone()
 srows=db.execute("select s.rank,tm.name_ar,s.played,s.wins,s.losses,s.pf,s.pa,s.diff,s.pts from standings s join teams tm on tm.id=s.team_id where s.group_id=? order by s.rank",(g[0],)).fetchall()
 me=[r for r in srows if r[1]==name][0]

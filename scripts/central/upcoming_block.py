@@ -37,7 +37,7 @@ def date_ar(iso):
 
 def time_ar(t):
     if not t:
-        return 'الوقت يُعلن لاحقاً'
+        return ''
     h, m = t.split(':')[:2]
     h, m = int(h), int(m)
     return '%s:%s %s' % (h % 12 or 12, '%02d' % m, 'صباحاً' if h < 12 else 'مساءً')
@@ -66,7 +66,7 @@ def block(db, tids):
         return ''
     out = ['<!--UPCOMING--><div class="nw" style="direction:rtl;text-align:right;margin:14px 0 18px">',
            '<h2 style="margin:6px 0 2px;color:#1B2A41">مباريات اليوم والقادمة</h2>',
-           '<p style="font-size:14px;color:#666;margin:0 0 8px">من قاعدة بيانات الموقع، %s إلى %s. المواعيد من الجدول الرسمي؛ اللي ملهوش وقت مسجّل بيظهر «الوقت يُعلن لاحقاً».</p>' % (date_ar(start), date_ar(end)),
+           '<p style="font-size:14px;color:#666;margin:0 0 8px">من قاعدة بيانات الموقع، %s إلى %s. المواعيد من الجدول الرسمي؛ اللي ملهوش وقت مسجّل بيظهر «».</p>' % (date_ar(start), date_ar(end)),
            '<div style="overflow-x:auto"><table class="stt"><thead><tr><th style="width:30%">التاريخ</th><th>المباراة</th><th style="width:20%">الحالة</th></tr></thead><tbody>']
     for r in rs:
         when = '%s<br><small>%s</small>' % (date_ar(r['match_date']), time_ar(r['match_time']))

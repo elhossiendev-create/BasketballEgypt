@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """The owner asked (17 Dec 2026) that a missing time or hall is left empty — the words
-«لم يُعلن» / «لم تُعلن» must never appear on the site, and no stand-in phrase replaces them.
+«لم يُعلن» / «» must never appear on the site, and no stand-in phrase replaces them.
 This strips them from the generated pages: empty table cells, dropped «📍 …» prefixes,
 dropped placeholder badges, dropped JSON-LD location objects and dropped sentences that only
 say something is not announced yet. Idempotent. Usage: strip_unknown_labels.py [ROOT]

@@ -17,7 +17,7 @@ def enhance(s,db,TID=30):
     body=re.sub(r'(<summary>[^<]*?)الدور التمهيدي \([^)]*\)',lambda m:m.group(1)+'الدور التمهيدي (%d مباراة، منها %s)'%(tot,'مباراة مؤجلة واحدة' if post==1 else ('%d مؤجلة'%post if post else 'لا مؤجلة')),body,count=1)
     yr=db.execute("select min(substr(match_date,1,4)),max(substr(match_date,1,4)) from matches where tournament_id=?",(TID,)).fetchone(); assert yr[0]==yr[1]
     body=re.sub(r'(>(?:الإثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|الأحد) \d\d/\d\d)(</td>)',r'\1/%s\2'%yr[0],body)
-    body=re.sub(r'<td colspan="2" style="([^"]*)">مؤجلة</td>',r'<td colspan="2" style="\1"><span style="display:inline-block;background:#FFE3CC;color:#9A3B00;border:1px solid #E8590C;border-radius:10px;padding:2px 8px;font-weight:800">⏸ مؤجلة</span><br><small>الموعد الجديد يُعلن لاحقاً</small></td>',body)
+    body=re.sub(r'<td colspan="2" style="([^"]*)">مؤجلة</td>',r'<td colspan="2" style="\1"><span style="display:inline-block;background:#FFE3CC;color:#9A3B00;border:1px solid #E8590C;border-radius:10px;padding:2px 8px;font-weight:800">⏸ مؤجلة</span><br><small>الموعد الجديد </small></td>',body)
     def wo(m):
         row=m.group(0); cells=re.findall(r'<td[^>]*>(.*?)</td>',row,re.S)
         sa=int(re.sub(r'<[^>]+>','',cells[1])); sb=int(re.sub(r'<[^>]+>','',cells[2]))

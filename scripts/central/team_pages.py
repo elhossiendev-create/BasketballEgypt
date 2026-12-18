@@ -43,7 +43,7 @@ def page(name):
     past=[];up=[];W=L=0;pts=0
     for d,tm,st,wo,sa,sb,na,nb,v,ta_,stg,mid_,vid_,vmu_,tb_,sid_ in ms:
         home=(ta_==t); opp=nb if home else na; us,them=(sa,sb) if home else (sb,sa)
-        ven=E(v or 'يُعلن لاحقاً')
+        ven=E(v or '')
         if st=='finished':
             win=us>them
             sc='<span style="font-size:16px"><b style="color:%s">%d</b> - <b style="color:%s">%d</b></span>'%('#E8590C' if sa>sb else '#555',sa,'#E8590C' if sb>sa else '#555',sb)

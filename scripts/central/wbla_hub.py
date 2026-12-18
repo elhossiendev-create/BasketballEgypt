@@ -53,7 +53,7 @@ if GRP:
     gsec = gtb + ('<p class="src" style="font-size:.85em;color:#555">نتائج القرعة التي أُجريت في أبيدجان ونشرتها كورة بلس و3alTrack في 8 ديسمبر 2026، '
                   '(منشورة في 8 ديسمبر 2026). التوزيع مطابق لما نشرته مصادر أفريقية عن فيروفيارو وCNSS.</p>')
 else:
-    gsec = EMPTY('لم تُعلن المجموعات بعد.')
+    gsec = EMPTY(' المجموعات بعد.')
 
 ahly_group = [g for g, n, k in GRP if 'الأهلي' in n]
 ahly_group = ahly_group[0] if ahly_group else ''

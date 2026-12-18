@@ -7,7 +7,7 @@ try:
 except Exception:
     import sys as _s; _s.path.insert(0,'/tmp/central'); import match_state as MS
 EN=(os.environ.get('MC_LANG')=='en')
-T_EN={'موعد فقط':'Fixture only','يُعلن لاحقاً':'TBA','الوقت يُعلن لاحقاً':'Time TBA','قادمة':'Upcoming','بانتظار النتيجة':'Awaiting result','انتهت — النتيجة مش متاحة':'Final — result unavailable','مؤجلة':'Postponed','مباشرة':'Live','انتهت':'Final',' (انسحاب)':' (walkover)'}
+T_EN={'موعد فقط':'Fixture only','':'TBA','':'Time TBA','قادمة':'Upcoming','بانتظار النتيجة':'Awaiting result','انتهت — النتيجة مش متاحة':'Final — result unavailable','مؤجلة':'Postponed','مباشرة':'Live','انتهت':'Final',' (انسحاب)':' (walkover)'}
 def tr(x): return T_EN.get(x,x) if EN else x
 _FO_MIDS=None
 def _fo_mids():
@@ -72,7 +72,7 @@ def longdate(ds):
     if EN: return d.strftime('%A %-d %B %Y')
     return '%s %d %s %d'%(WD[d.weekday()],d.day,MO[d.month],d.year)
 def timetxt(tm):
-    if not tm: return tr('الوقت يُعلن لاحقاً')
+    if not tm: return tr('')
     if EN:
         h,m=map(int,tm.split(':')[:2]); return '%d:%02d %s'%((h-1)%12+1,m,'PM' if h>=12 else 'AM')
     h,m=map(int,tm.split(':')[:2]); return '%d:%02d %s'%((h-1)%12+1,m,'م' if h>=12 else 'ص')
@@ -114,7 +114,7 @@ def card(label,ds,tm,a,pa,b,pb,venue=None,map_url=None,postponed=False,pref='p/'
     if score is not None:
         sa,sb,wo=score
         vs=('%s × %s'%(team(a,pa,pref),team(b,pb,pref))) if sa is None else '<span class="tb">%s<b class="sv">%s</b></span><span class="vsm">–</span><span class="tb">%s<b class="sv">%s</b></span>'%(team(a,pa,pref),sa,team(b,pb,pref),sb)
-        t='<span class="fin">انتهت</span>'+(' <span class="pst">(انسحاب)</span>' if wo else '')+' | '+timetxt(tm if tm else None).replace('الوقت يُعلن لاحقاً','')
+        t='<span class="fin">انتهت</span>'+(' <span class="pst">(انسحاب)</span>' if wo else '')+' | '+timetxt(tm if tm else None).replace('','')
         t=t.rstrip(' |')
         return '<div class="mc done"%s><small>%s</small><div class="vs">%s</div>%s<small>%s</small></div>'%(du,lab,vs,co,t+((' | 📍 '+v) if v else ''))
     return '<div class="mc"%s><small>%s</small><div class="vs">%s × %s</div>%s<small>%s</small></div>'%(du,lab,team(a,pa,pref),team(b,pb,pref),co,t+((' | 📍 '+v) if v else ''))

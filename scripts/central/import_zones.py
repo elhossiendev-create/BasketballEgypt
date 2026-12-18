@@ -36,7 +36,7 @@ def team_factory(region,tid):
     return team
 VEN={}
 def venue(region,v):
-    if not v or v=='يُعلن لاحقاً': return None
+    if not v or v=='': return None
     if (region,v) not in VEN:
         r=n.execute('select id from venues where name_ar=? and region_id=?',(v,region)).fetchone()
         VEN[(region,v)]=r[0] if r else n.execute('insert into venues(name_ar,region_id) values(?,?)',(v,region)).lastrowid

@@ -12,7 +12,7 @@ def dfmt(d,ar): return '%s %02d/%02d'%(DAYS_AR[d.weekday()],d.day,d.month) if ar
 def tfmt(t,ar,age_pm=True):
     h,m=t.split(':'); return ('%02d:%s م'%(int(h),m)) if ar else '%s:%s PM'%(h,m)
 CS='border:1px solid #bbb;padding:4px'
-TBA_AR='يُعلن لاحقاً'; TBA_EN='To be announced'
+TBA_AR=''; TBA_EN='To be announced'
 GEND={'b':('أولاد','boys'),'g':('بنات','girls')}
 ACC=re.search(r"<style data-acc='1'>.*?</style>",open(R+'p/c-u14-boys.html',encoding='utf-8').read(),flags=re.S).group(0)
 SRC={('cat','ar'):('p/c-u14-boys.html','c-u14-boys.html'),('cat','en'):('en/p/en-c-u14-boys.html','en-c-u14-boys.html'),('team','ar'):('p/t-remo.html','t-remo.html'),('team','en'):('en/p/t-remo.html','t-remo.html')}

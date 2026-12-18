@@ -17,7 +17,7 @@ datestr='%s %02d/%02d/%d'%(WD[dd.weekday()],dd.day,dd.month,dd.year)
 winner=na if sa>sb else nb
 def box(n,s_,win): return '<div style="flex:1;text-align:center"><div style="font-weight:800;font-size:15px">%s</div><div style="font-size:40px;font-weight:900;color:%s">%d</div></div>'%(tl(n),'#E8590C' if win else '#1B2A41',s_)
 score=('<div dir="rtl" style="display:flex;align-items:center;gap:6px;background:#FFF4E8;border:2px solid #E8590C;border-radius:14px;padding:12px 8px;margin:8px 0">'+box(na,sa,sa>sb)+'<div style="font-size:24px;color:#888">-</div>'+box(nb,sb,sb>sa)+'</div>')
-facts=[('الحالة','<b>انتهت</b>'),('التاريخ',datestr),('الوقت',E(tm) if tm else 'يُعلن لاحقاً'),('الملعب',E(ven or 'يُعلن لاحقاً')),('البطولة','ناشئين تحت 16 سنة، منطقة الجيزة، موسم 2026/2027'),('المرحلة',E(stg)),('الفائز',tl(winner)+' (يحصل على نقطتين، والخاسر على نقطة)')]
+facts=[('الحالة','<b>انتهت</b>'),('التاريخ',datestr),('الوقت',E(tm) if tm else ''),('الملعب',E(ven or '')),('البطولة','ناشئين تحت 16 سنة، منطقة الجيزة، موسم 2026/2027'),('المرحلة',E(stg)),('الفائز',tl(winner)+' (يحصل على نقطتين، والخاسر على نقطة)')]
 ft=tp.table(['البند','التفاصيل'],['<tr><td style="%s;font-weight:700">%s</td><td style="%s">%s</td></tr>'%(CS,k,CS,v) for k,v in facts])
 # each team's record from finished matches of this tournament
 def rec(t):

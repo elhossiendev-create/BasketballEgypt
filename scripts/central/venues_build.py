@@ -42,7 +42,7 @@ places={}  # key -> dict
 def getp(key,name,gov,kind):
     if key not in places:places[key]={'name':name,'gov':gov,'kind':kind,'area':None,'map':None,'locsrc':None,'courts':0,'aliases':[], 'notes':[]}
     return places[key]
-V=c.execute("select v.id,v.name_ar,r.name_ar gov,v.map_url from venues v join regions r on r.id=v.region_id where v.name_ar!='يُعلن لاحقاً' order by v.id").fetchall()
+V=c.execute("select v.id,v.name_ar,r.name_ar gov,v.map_url from venues v join regions r on r.id=v.region_id where v.name_ar!='' order by v.id").fetchall()
 for v in V:
     n=v['name_ar'];mm=re.search(r'ملعب\s*(\d+)',n)
     base=re.sub(r'\s*-\s*ملعب\s*\d+','',n).strip()

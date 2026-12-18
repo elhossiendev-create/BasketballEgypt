@@ -64,7 +64,7 @@ for mid, d, tm, st, sa, sb, ia, na, ib, nb, vn in ms:
         rows.append('<tr><td colspan="4" style="%s">%s %02d/%02d | لم تُضف النتيجة بعد</td></tr>'
                     % (HEAD, WD[dt.weekday()], dt.day, dt.month))
     rows.append('<tr><td style="%s">%s</td><td style="%s">%s</td><td style="%s">%s</td><td style="%s">%s</td></tr>'
-                % (CELL, time_ar(tm), CELL, team_cell(ia, na), CELL, team_cell(ib, nb), CELL, E(vn) if vn else 'يُعلن لاحقاً'))
+                % (CELL, time_ar(tm), CELL, team_cell(ia, na), CELL, team_cell(ib, nb), CELL, E(vn) if vn else ''))
 tbody = ''.join(rows)
 
 s = open(P, encoding='utf8').read()
