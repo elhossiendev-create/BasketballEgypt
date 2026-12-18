@@ -16,6 +16,9 @@ h1,h2,h3,.post-title,.h1x,.brand,.v2-h{
   font-family:'Manrope','Cairo',sans-serif !important;
 }
 body{line-height:1.75; color:var(--ink)}
+/* symbols & emoji never rely on the Arabic webfont */
+.sym{font-family:'Segoe UI Symbol','Noto Sans Symbols 2','Noto Sans Symbols','DejaVu Sans','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif !important;font-weight:400 !important}
+.v2-mh .burger svg,.v2-mh .search svg{width:20px;height:20px;display:block}
 
 /* ---------- unified section header ---------- */
 .v2-sec{display:flex;align-items:center;gap:10px;margin:26px 0 12px}

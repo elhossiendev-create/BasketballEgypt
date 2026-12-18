@@ -5,9 +5,9 @@
   function build(){
     if(document.querySelector('.v2-mh')) return;
     var h=document.createElement('div'); h.className='v2-mh';
-    h.innerHTML='<button class="burger" type="button" aria-label="القائمة">\u2630</button>'+
+    h.innerHTML='<button class="burger" type="button" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'+
       '<div class="ttl">Egy Basketball<small>كرة السلة في مصر</small></div>'+
-      '<button class="search" type="button" aria-label="بحث">\u2315</button>';
+      '<button class="search" type="button" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>';
     document.body.insertBefore(h, document.body.firstChild);
     var d=document.createElement('div'); d.className='v2-drawer';
     d.innerHTML='<div class="panel"><h3>القائمة</h3>'+
@@ -90,6 +90,35 @@
   }
 
 
+
+  function symbols(){
+    var map={'0':'\u0660','1':'\u0661','2':'\u0662','3':'\u0663','4':'\u0664','5':'\u0665','6':'\u0666','7':'\u0667','8':'\u0668','9':'\u0669'};
+    var isAr=!/^\/en\/|\/en\/|^\/fr\//.test(location.pathname);
+    var re=/[\u00d7\u2713\u2714\u2190-\u21ff\u2022\u2013\u2014\ud83c\udf00-\ud83e\udfff\ufe0f\u2315\u2630\u2192]/g;
+    var skip={SCRIPT:1,STYLE:1,CODE:1,PRE:1,NOSCRIPT:1,TEXTAREA:1};
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(!n.nodeValue) return NodeFilter.FILTER_REJECT;
+      if(!re.test(n.nodeValue)){re.lastIndex=0;return NodeFilter.FILTER_REJECT;}
+      re.lastIndex=0;
+      var p=n.parentNode;
+      if(!p||skip[p.nodeName]) return NodeFilter.FILTER_REJECT;
+      if(p.closest&&p.closest('script,style,code,pre,noscript,textarea,.sym')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+    var nodes=[],n; while(n=w.nextNode()) nodes.push(n);
+    nodes.forEach(function(t){
+      var txt=t.nodeValue, frag=document.createDocumentFragment(), last=0, m;
+      re.lastIndex=0;
+      while((m=re.exec(txt))){
+        if(m.index>last) frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+        var sp=document.createElement('span'); sp.className='sym';
+        sp.textContent=m[0]; frag.appendChild(sp); last=m.index+m[0].length;
+      }
+      if(last<txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      t.parentNode.replaceChild(frag,t);
+    });
+  }
+
   function arabicDigits(){
     var path=location.pathname;
     if(/^\/en\/|\/en\/|^\/fr\//.test(path)) return;          // English/French pages keep Latin digits
@@ -106,5 +135,5 @@
     nodes.forEach(function(t){ t.nodeValue=t.nodeValue.replace(/[0-9]/g,function(d){return map[d];}); });
   }
 
-  document.addEventListener('DOMContentLoaded',function(){build();tables();reorder();dedupeHome();share();navDup();arabicDigits();});
+  document.addEventListener('DOMContentLoaded',function(){build();tables();reorder();dedupeHome();share();navDup();symbols();arabicDigits();});
 })();
