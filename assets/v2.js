@@ -89,5 +89,22 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded',function(){build();tables();reorder();dedupeHome();share();navDup();});
+
+  function arabicDigits(){
+    var path=location.pathname;
+    if(/^\/en\/|\/en\/|^\/fr\//.test(path)) return;          // English/French pages keep Latin digits
+    if(!(document.documentElement.lang||'').match(/^ar/i) && !document.querySelector('[dir="rtl"]')) return;
+    var map={'0':'\u0660','1':'\u0661','2':'\u0662','3':'\u0663','4':'\u0664','5':'\u0665','6':'\u0666','7':'\u0667','8':'\u0668','9':'\u0669'};
+    var skip={SCRIPT:1,STYLE:1,CODE:1,PRE:1,NOSCRIPT:1,TEXTAREA:1};
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(!n.nodeValue||!/[0-9]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      var p=n.parentNode; if(!p||skip[p.nodeName]) return NodeFilter.FILTER_REJECT;
+      if(p.closest&&p.closest('script,style,code,pre,noscript,textarea,.v2-tabs,.num')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+    var nodes=[],n; while(n=w.nextNode()) nodes.push(n);
+    nodes.forEach(function(t){ t.nodeValue=t.nodeValue.replace(/[0-9]/g,function(d){return map[d];}); });
+  }
+
+  document.addEventListener('DOMContentLoaded',function(){build();tables();reorder();dedupeHome();share();navDup();arabicDigits();});
 })();
