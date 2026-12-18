@@ -114,7 +114,12 @@
       };
       for(var ch of t.nodeValue){
         var cp=ch.codePointAt(0);
-        if(cp===0x00d7){ flush(); frag.appendChild(document.createTextNode('\u2013')); continue; }   // × -> en dash (font-safe)
+        if(cp===0x00d7){
+          flush();
+          var inHead=t.parentNode&&t.parentNode.closest&&t.parentNode.closest('h1,h2,h3,.post-title');
+          frag.appendChild(document.createTextNode(inHead?' \u0636\u062f ':'\u2013'));   // × in a heading -> «ضد», elsewhere -> en dash
+          continue;
+        }
         if((cp>=0x1f000&&cp<=0x1faff)||(cp>=0x2600&&cp<=0x27bf&&cp!==0x2713&&cp!==0x2714)){ flush(); continue; } // drop decorative emoji
         if(isSym(cp)){ flush(); buf=ch; }
         else { if(buf){ flush(); } frag.appendChild(document.createTextNode(ch)); }
