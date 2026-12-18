@@ -60,6 +60,13 @@ def main():
                 if new_h1 != m.group(1):
                     s = s[:m.start(1)] + new_h1 + s[m.end(1):]
                     n_vs += 1
+            # keep a single .nsh1 block per page
+            if s.count('class="nsh1"') > 1:
+                _seen = [0]
+                def _keep(m):
+                    _seen[0] += 1
+                    return m.group(0) if _seen[0] == 1 else ''
+                s = re.sub(r'<div class="nsh1">.*?</div>', _keep, s, flags=re.S)
             if s != orig:
                 io.open(p, 'w', encoding='utf-8').write(s)
     print('share blocks normalised:', n_share, '| headings fixed:', n_vs)
