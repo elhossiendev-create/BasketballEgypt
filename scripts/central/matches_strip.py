@@ -64,7 +64,8 @@ def comp(pref,allbase,title_tag,cap=None):
         if True: strip.append('<button type="button" class="dy%s%s" data-d="%s"><small>%s</small><b>%d</b><i>%s</i></button>'%(' on' if k==ON else '',' has' if has else '',ds,lab,d.day,MO[d.month]))
         if has:
             cards='<div class="dh dh%d">%s %d %s %d</div>'%(k%2,WD[d.weekday()],d.day,MO[d.month],d.year) if title_tag=='x' else ''
-            day=sorted(M[ds],key=lambda x:((x[13] if x[13] is not None else 9999),x[0],x[1],x[2]))
+            from match_rank import rank as _rank
+            day=sorted(M[ds],key=lambda x:(_rank((x[12] or {}).get('catg',''),(x[12] or {}).get('comp',''),(x[12] or {}).get('stage',''),(x[12] or {}).get('age',''),ds,x[0])))
             show=day if cap is None else day[:cap]
             if title_tag in ('m','x'):
                 NOWD=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2)))
