@@ -202,13 +202,22 @@ def build_match(mid):
     if not r: raise SystemExit('no match %s' % mid)
     en_url = SITE + '/en/p/m-%d.html' % mid
     ar_url = SITE + '/p/m-%d.html' % mid
-    a, b = r['tan'], r['tbn']
+    def en_name(ar):
+        row = db.execute("select name_en from names_en where kind='team' and name_ar=? and name_en is not null and name_en<>'' limit 1", (ar,)).fetchone()
+        return row[0] if row else ar
+    a, b = en_name(r['tan']), en_name(r['tbn'])
     head1 = '%s × %s' % (a, b)
     plain1 = head1
-    title = '%s — %s | %s | Egy Basketball' % (plain1, r['tour'] or 'Basketball', en_date(r['match_date']))
+    if r['score_a'] is not None:
+        plain1 = '%s %d-%d %s' % (a, r['score_a'], r['score_b'], b)
+    def en_tour(ar):
+        row = db.execute("select name_en from names_en where kind='tournament' and name_ar=? and name_en is not null and name_en<>'' limit 1", (ar,)).fetchone()
+        return row[0] if row else (ar or 'Basketball')
+    tour_en = en_tour(r['tour'])
+    title = '%s — %s | %s | Egy Basketball' % (plain1, tour_en, en_date(r['match_date']))
     sc_txt = (' Final score: %s %d - %s %d.' % (a, r['score_a'], b, r['score_b'])) if r['score_a'] is not None else ''
     desc = '%s vs %s on %s%s.%s Match details, venue and coach.' % (
-        a, b, en_date(r['match_date']), (', ' + r['tour']) if r['tour'] else '', sc_txt)
+        a, b, en_date(r['match_date']), (', ' + tour_en) if r['tour'] else '', sc_txt)
     crumb = '<a href="en-match-center.html">Match centre</a> &#8592; <span>%s</span>' % E(plain1)
     head, tail = head_for(title, desc, en_url, ar_url, crumb)
     o = ['<div dir="ltr" style="text-align:left"><h1 class="pt">%s</h1>' % head1]
