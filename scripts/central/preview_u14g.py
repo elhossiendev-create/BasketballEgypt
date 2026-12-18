@@ -21,7 +21,7 @@ stages = q("""select s.id,s.name_ar,s.ordinal,(select count(*) from matches m wh
                      (select max(match_date) from matches m where m.stage_id=s.id),
                      (select count(distinct team_id) from (select team_a_id team_id from matches where stage_id=s.id union select team_b_id from matches where stage_id=s.id))
               from stages s where s.tournament_id=? order by ((select min(match_date) from matches m2 where m2.stage_id=s.id) is null), 5""", (TID,)).fetchall()
-stages = [s for s in stages if s[3]]
+stages = [s for s in stages if s[3] and s[0] != 275]  # 275 = standalone 'final' stage, not part of the path
 teams = {r[0]: r[1] for r in q("select id,name_ar from teams")}
 today = datetime.now().strftime('%Y-%m-%d')
 
@@ -31,7 +31,7 @@ def status(s):
     if fin['c'] and fin['f'] == fin['c']: return ('انتهت', '#2e7d32')
     if a and b and b < today: return ('انتهت', '#2e7d32')
     if a and a <= today <= (b or a): return ('جارية', '#E8590C')
-    return ('قادمة', '#6b7280')
+    return ('', '#6b7280')
 
 def tlink(tid):
     r = q("select name_ar, slug from teams where id=?", (tid,)).fetchone()
@@ -44,38 +44,40 @@ def tlink(tid):
 # leader: best record in the latest stage that has standings
 leader = None
 row = q("""select t.name_ar, st.wins, st.losses from standings st join teams t on t.id=st.team_id
-           where st.group_id in (select g.id from groups g where g.stage_id=(select stage_id from matches where tournament_id=? and match_date is not null order by match_date desc limit 1))
-           order by st.pts desc, st.diff desc limit 1""", (TID,)).fetchone()
+           where st.group_id=(select id from groups where stage_id=219 and name_ar like '%١–٤%')
+           order by st.pts desc, st.diff desc limit 1""").fetchone()
 if row: leader = '%s (%d–%d)' % (row[0], row[1], row[2])
 
 body = []
 body.append('<div class="pv-card">')
 body.append('<div class="pv-k"><span>البطولة</span><b>%s</b></div>' % E(name))
-body.append('<div class="pv-k"><span>المتصدر</span><b>%s</b></div>' % E(leader or '—'))
+body.append('<div class="pv-k"><span>البطل</span><b>%s</b></div>' % E(leader or '—'))
 body.append('<div class="pv-k"><span>آخر تحديث</span><b>%s</b></div>' % adate(today))
 body.append('</div>')
 
-PATH = [('الدور التمهيدي','st13','47 فريقًا · 8 مجموعات · 115 مباراة'),
-        ('فاصلة الثواني','st15','8 فرق · 4 مباريات'),
-        ('دوري السوبر (مجموعتان × ٦)','st16','12 فريقًا · 30 مباراة'),
-        ('الدور قبل النهائي','st18','8 فرق · 28 مباراة'),
-        ('الدور النهائي ١–٤ + تحديد المراكز ٥–٨','st219','8 فرق · 24 مباراة'),
-        ('النخبة: الدور التمهيدي','st17','35 فريقًا · 8 مجموعات · 60 مباراة'),
-        ('ربع نهائي النخبة','st14','16 فريقًا · 8 مباريات (المسجّل عندنا 4)'),
-        ('قبل نهائي النخبة','','ناقص في الداتابيز'),
-        ('نهائي النخبة','st274','4 فرق')]
+PATH = [('الدور التمهيدي','st13','47 فريقًا · 8 مجموعات · 115 مباراة','يتأهل أول كل مجموعة (٨) لدوري السوبر، والثواني لفاصلة'),
+        ('فاصلة الثواني','st15','8 فرق · 4 مباريات','الفائزون الأربعة يكملون دوري السوبر'),
+        ('دوري السوبر','st16','12 فريقًا · مجموعتان × 6 · 30 مباراة','أول 4 من كل مجموعة إلى الدور قبل النهائي'),
+        ('الدور قبل النهائي','st18','8 فرق · دوري من دور واحد · 28 مباراة','دوري واحد بين الـ8 بيحدد ترتيبهم وتقسيمهم'),
+        ('الدور النهائي','st219','مجموعتان: المراكز ١–٤ والمراكز ٥–٨ · دورتان مجمعتان','البطل من مجموعة المراكز ١–٤'),
+        ('النخبة: الدور التمهيدي','st17','35 فريقًا · 8 مجموعات · 60 مباراة','أول وثاني كل مجموعة إلى ربع النهائي (١٦ فريقًا)'),
+        ('النخبة: ربع النهائي','st14','16 فريقًا · 8 مباريات','الفائزون إلى قبل النهائي'),
+        ('النخبة: قبل النهائي','st287','8 فرق','الفائزون إلى النهائي'),
+        ('النخبة: النهائي','st274','4 فرق','البطل')]
 byst = {s[0]: s for s in stages}
 body.append('<div class="pv-path">')
-for lbl, sid, sub in PATH:
+for lbl, sid, sub, adv in PATH:
     s = byst.get(int(sid[2:])) if sid else None
     col = status(s)[1] if s else '#6b7280'
-    state = status(s)[0] if s else 'قادمة'
-    body.append('<a class="pv-step"%s style="border-color:%s"><b>%s</b><small>%s</small><i style="color:%s">%s</i></a>' % (' href="#%s"' % sid if sid else '', col, E(lbl), E(sub), col, state))
+    state = status(s)[0] if s else ''
+    body.append('<a class="pv-step"%s style="border-color:%s"><b>%s</b><small>%s</small><i style="color:%s">%s</i><em style="font-style:normal;font-size:11px;color:#4b5563;margin-top:4px">%s</em></a>' % (' href="#%s"' % sid if sid else '', col, E(lbl), E(sub), col, state, E(adv)))
 body.append('</div>')
 
 for s in stages:
     lbl, col = status(s)
+    adv = next((x[3] for x in PATH if x[1] == 'st%d' % s[0]), '')
     body.append('<details class="pv-stg"%s id="st%d"><summary><span>%s</span><small style="color:%s">%s · %d فريق · %d مباراة</small></summary>' % (' open' if s is stages[0] else '', s[0], E(s[1]), col, lbl, s[6], s[3]))
+    if adv: body.append('<p class="pv-rule">%s</p>' % E(adv))
     # standings for this stage's groups
     for g in q("select id,name_ar from groups where stage_id=? order by ordinal", (s[0],)):
         rows = q("""select st.rank,t.name_ar,st.played,st.wins,st.losses,st.pf,st.pa,st.diff,st.pts
@@ -108,7 +110,8 @@ CSS = """<style>
 .pv-stg{border:1px solid #e5d5c2;border-radius:12px;margin:10px 0;background:#fff}
 .pv-stg>summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;padding:12px 14px;font-weight:700}
 .pv-stg>summary small{font-weight:400;font-size:12px}
-.pv-g{padding:0 12px}.pv-g h4{margin:10px 0 6px;font-size:14px;color:#1B2A41}
+.pv-g{padding:0 12px}
+.pv-rule{margin:0 14px 10px;padding:8px 12px;border-radius:10px;background:#F4F7FB;color:#1B2A41;font-size:13px;font-weight:600}.pv-g h4{margin:10px 0 6px;font-size:14px;color:#1B2A41}
 .pv-g table{width:100%;border-collapse:collapse;font-size:13px}.pv-g th,.pv-g td{border:1px solid #ddd;padding:4px 6px;text-align:center}
 .pv-g tr.q{background:#eaf6ea}
 .pv-ms{padding:6px 12px 12px}.pv-m{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #eee;padding:6px 0;font-size:13px}
