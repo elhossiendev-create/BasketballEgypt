@@ -46,7 +46,13 @@ def main():
                 title = re.sub(r'\s+', ' ', mt.group(1)).strip() if mt else 'Egy Basketball'
             # 1) share block
             if 'class="nsh"' in s:
-                s = re.sub(r'<div class="nsh">.*?</div>', lambda _m: share_block(title, url), s, count=1, flags=re.S)
+                _first = [True]
+                def _rep(_m):
+                    if _first[0]:
+                        _first[0] = False
+                        return share_block(title, url)
+                    return ''
+                s = re.sub(r'<div class="nsh">.*?</div>', _rep, s, flags=re.S)
                 n_share += 1
             # 2) heading separator
             if not is_en and m:
