@@ -57,6 +57,24 @@ def slugify_reg(region):
             'الغربية': 'gharbia', 'الشرقية': 'sharqia', 'البحيرة': 'beheira', 'كفر الشيخ': 'kfs',
             'بورسعيد': 'portsaid', 'أسيوط': 'assiut'}.get(region, re.sub(r'\s+', '-', region))
 
+
+def _strip_legacy(html_src):
+    """Remove legacy <details class="grp" id="stNN"> blocks (balanced, they nest)."""
+    out = html_src
+    while True:
+        m = re.search(r'<details[^>]*\bid="st\d+"[^>]*>', out)
+        if not m: break
+        i = m.start(); depth = 0; j = i
+        while True:
+            nxt = re.search(r'<details\b|</details>', out[j:])
+            if not nxt: j = len(out); break
+            tok = nxt.group(0); j += nxt.end()
+            if tok.startswith('</'): depth -= 1
+            else: depth += 1
+            if depth == 0: break
+        out = out[:i] + out[j:]
+    return out
+
 out = []
 for tid in TIDS:
     t = db.execute("""select t.name_ar,a.code,a.name_ar,r.name_ar,t.region_id
@@ -69,6 +87,8 @@ for tid in TIDS:
                                   (select count(*) from matches m where m.stage_id=s.id)
                            from stages s where s.tournament_id=? order by s.ordinal""", (tid,)).fetchall()
     stages = [s for s in stages if s[4] > 0]
+    _first = {r[0]: r[1] for r in db.execute("select stage_id, min(match_date) from matches where tournament_id=? group by stage_id", (tid,))}
+    stages = sorted(stages, key=lambda x: (_first.get(x[0]) or '9999', x[2]))
     ms = db.execute("""select m.id,m.stage_id,m.match_date,m.match_time,m.score_a,m.score_b,m.status,
                               m.is_walkover,m.team_a_id,m.team_b_id,m.venue_id,m.group_id
                        from matches m where m.tournament_id=?
@@ -167,6 +187,8 @@ for tid in TIDS:
     newbody = ''.join(body)
 
     s = re.sub(r'<!--CAIRO-U16G-R2-DEC08-->.*?</div>', '', SHELL, flags=re.S)
+    # drop legacy per-stage blocks (they duplicate the matches and carry stale pf/pa/diff)
+    s = _strip_legacy(s)
     i0 = s.find('<span id="results"></span>')
     i1 = s.find('<!--SHR-->')
     assert i0 > 0 and i1 > i0, 'shell markers'
