@@ -26,6 +26,19 @@ TITLE = 'دوري منطقة الجيزة درجة أولى رجال 2026/2027 �
 DESC = 'دوري منطقة الجيزة درجة أولى رجال موسم 2026/2027: الترتيب النهائي — صيد الدقي البطل، نيو جيزة ثاني، 6 أكتوبر ثالث.'
 E = lambda s: html.escape(s or '')
 
+def set_social(head, title):
+    """Keep og:title / twitter:title in step with the page's own <title>."""
+    plain = title.replace(' | Egy Basketball', '')
+    for pat, tag in ((r'<meta[^>]*property=["\']og:title["\'][^>]*>', 'property="og:title"'),
+                     (r'<meta[^>]*name=["\']twitter:title["\'][^>]*>', 'name="twitter:title"')):
+        new = '<meta %s content="%s">' % (tag, plain)
+        if re.search(pat, head):
+            head = re.sub(pat, new, head, count=1)
+        else:
+            head = head.replace('</title>', '</title>' + new, 1)
+    return head
+
+
 # published final order lives in imported_standings (rank + team_name, no numbers).
 # club page per club name, for the link on each row.
 CLUB_PAGE = {'صيد الدقي': 'club-c126.html', 'نيو جيزة': 'club-c128.html', '6 أكتوبر': 'club-c125.html'}
@@ -109,6 +122,7 @@ if i < 0 or k < 0 or k < i:
     raise SystemExit('shell markers not found in ' + src)
 head, tail = h[:i], h[k:]
 head = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % TITLE, head, count=1)
+head = set_social(head, TITLE)
 head = re.sub(r'<link[^>]*rel="canonical"[^>]*>', '<link rel="canonical" href="%s">' % URL, head, count=1)
 head = re.sub(r'<meta[^>]*name="description"[^>]*>', '<meta name="description" content="%s">' % DESC, head, count=1)
 head = re.sub(r'<link[^>]*rel="alternate"[^>]*hreflang[^>]*>', '', head)
@@ -122,6 +136,7 @@ for comp in COMPS:
     body = content_for(tid, comp['name'], comp['standings'])
     head = h[:i]
     head = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % comp['title'], head, count=1)
+    head = set_social(head, comp['title'])
     head = re.sub(r'<link[^>]*rel="canonical"[^>]*>', '<link rel="canonical" href="https://egybasketball.com/p/%s">' % comp['slug'], head, count=1)
     head = re.sub(r'<meta[^>]*name="description"[^>]*>', '<meta name="description" content="%s">' % comp['desc'], head, count=1)
     head = re.sub(r'<link[^>]*rel="alternate"[^>]*hreflang[^>]*>', '', head)

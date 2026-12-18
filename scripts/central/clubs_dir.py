@@ -89,5 +89,6 @@ if 'name="description"' not in out: out=out.replace('</head>','<meta name="descr
 out=re.sub(r'<meta[^>]*property="og:description"[^>]*>','<meta property="og:description" content="%s">'%DESC,out,count=1)
 out=re.sub(r'<meta[^>]*name="twitter:description"[^>]*>','<meta name="twitter:description" content="%s">'%DESC,out,count=1)
 out=re.sub(r'<meta[^>]*property="og:title"[^>]*>','<meta property="og:title" content="دليل أندية كرة السلة المصرية | Egy Basketball">',out,count=1)
+out=re.sub(r'<meta[^>]*name="twitter:title"[^>]*>','<meta name="twitter:title" content="دليل أندية كرة السلة المصرية">',out,count=1)
 open(ROOT+'/p/clubs.html','w',encoding='utf8').write(out)
 print(len(L),nteam,nz,len(nat),len(letters))
