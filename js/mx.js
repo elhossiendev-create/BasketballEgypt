@@ -81,7 +81,7 @@ function copyBtns(){document.querySelectorAll('.mc[data-mu]').forEach(function(m
   if(mc.querySelector('a.cp'))return;var u='https://egybasketball.com/p/'+mc.getAttribute('data-mu')+'?s=2';
   var box=mc.querySelector('.mx');if(!box){box=document.createElement('div');box.className='mx';mc.appendChild(box)}
   if(mc.classList.contains('done')&&!box.querySelector('a.rwa')){var tl=mc.querySelectorAll('.tl'),sc=mc.querySelector('.sc'),sm0=mc.querySelector('small');if(tl.length>=2){var cat=sm0?n(sm0.textContent).split('|')[0].trim():'';var wo=/انسحاب/.test(mc.textContent);var rt=AR?(sc?('نتيجة: '+n(tl[0].textContent)+' '+n(sc.textContent)+' '+n(tl[1].textContent)+(wo?' (انسحاب)':'')):('انتهت: '+n(tl[0].textContent)+' × '+n(tl[1].textContent))):(sc?('Result: '+n(tl[0].textContent)+' '+n(sc.textContent)+' '+n(tl[1].textContent)):('Finished: '+n(tl[0].textContent)+' vs '+n(tl[1].textContent)));rt+=(cat?'\n'+cat:'')+'\nEgy Basketball\n'+u;var w=link(T.wa,wa(rt),'rwa',true);box.insertBefore(w,box.firstChild);shareLinks(u,n(tl[0].textContent)+' × '+n(tl[1].textContent)).forEach(function(x){box.insertBefore(x,box.children[1]||null)})}}
-  var a=link(T.cp,u,'cp',false);a.onclick=function(ev){ev.preventDefault();copyTxt(u,function(){a.textContent=T.ok;setTimeout(function(){a.textContent=T.cp},1800)})};box.appendChild(a)})}
+  if(!box.querySelector('a.cp')){var a=link(T.cp,u,'cp',false);a.onclick=function(ev){ev.preventDefault();copyTxt(u,function(){a.textContent=T.ok;setTimeout(function(){a.textContent=T.cp},1800)})};box.appendChild(a)}})}
 function all(){run();copyBtns()}
 window.__mxCopy=copyBtns;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
