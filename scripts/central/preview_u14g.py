@@ -55,10 +55,22 @@ body.append('<div class="pv-k"><span>المتصدر</span><b>%s</b></div>' % E(l
 body.append('<div class="pv-k"><span>آخر تحديث</span><b>%s</b></div>' % adate(today))
 body.append('</div>')
 
+PATH = [('الدور الأول','st13','47 فريقًا · 115 مباراة'),
+        ('مسار السوبر: تمهيدي السوبر','st16','12 فريقًا · 30 مباراة'),
+        ('قبل نهائي السوبر','st18','8 فرق · 28 مباراة'),
+        ('تحديد المراكز ١–٨','st219','8 فرق · 24 مباراة'),
+        ('مرحلة البطولة: مجموعة ١–٤','','4 فرق · لم تبدأ'),
+        ('مرحلة البطولة: مجموعة ٥–٨','','4 فرق · لم تبدأ'),
+        ('مسار النخبة: تمهيدي النخبة','st17','35 فريقًا · 60 مباراة'),
+        ('ملحق التمهيدي','st15','8 فرق · 4 مباريات'),
+        ('ربع نهائي النخبة','st14','8 فرق · 4 مباريات')]
+byst = {s[0]: s for s in stages}
 body.append('<div class="pv-path">')
-for s in stages:
-    lbl, col = status(s)
-    body.append('<a class="pv-step" href="#st%d" style="border-color:%s"><b>%s</b><small>%d فريق · %d مباراة</small><i style="color:%s">%s</i></a>' % (s[0], col, E(s[1]), s[6], s[3], col, lbl))
+for lbl, sid, sub in PATH:
+    s = byst.get(int(sid[2:])) if sid else None
+    col = status(s)[1] if s else '#6b7280'
+    state = status(s)[0] if s else 'قادمة'
+    body.append('<a class="pv-step"%s style="border-color:%s"><b>%s</b><small>%s</small><i style="color:%s">%s</i></a>' % (' href="#%s"' % sid if sid else '', col, E(lbl), E(sub), col, state))
 body.append('</div>')
 
 for s in stages:
