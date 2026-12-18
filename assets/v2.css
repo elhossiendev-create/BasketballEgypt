@@ -21,7 +21,7 @@ body{line-height:1.75; color:var(--ink)}
 .v2-sec{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
 .v2-sec:before{content:"";width:6px;height:22px;border-radius:4px;background:var(--orange);flex:0 0 auto}
 .v2-sec h2{margin:0;font-size:20px;line-height:1.4}
-.v2-sec a{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--orange);text-decoration:none}
+.v2-sec a{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--orange);text-decoration:none;white-space:nowrap;padding-inline-end:6px;flex:0 0 auto}
 
 /* ---------- news cards ---------- */
 .v2-news{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 6px}
