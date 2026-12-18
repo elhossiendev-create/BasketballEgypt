@@ -45,7 +45,7 @@ def cards_for(db, day):
         elif r['status'] == 'finished':
             vs = '%s <span class="vsm">×</span> %s' % (M.tlink(db, r['team_a_id'], r['a'], slug),
                                                        M.tlink(db, r['team_b_id'], r['b'], slug))
-            tail.append('<span class="fin">انتهت — النتيجة مش متاحة</span>')
+            tail.append('')
         else:
             vs = '%s <span class="vsm">×</span> %s' % (M.tlink(db, r['team_a_id'], r['a'], slug),
                                                        M.tlink(db, r['team_b_id'], r['b'], slug))

@@ -101,7 +101,7 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
     tourn=tn if (rn in tn or 'الدوريات الوطنية' in rn) else tn+' '+rn
     if tid in _MC.MULTI and stid in _MC.STG: tourn=tourn+' — '+_MC.STG[stid]
     ctx=dict(a=na,b=nb,date=shortdate(d),longdate=longdate(d),tour=tourn,season=sea,venue=vn or '',time=timetxt(tm),winner=win or '',sa=sa,sb=sb)
-    if miss: title=('مباراة %s × %s %s | %s %s — انتهت والنتيجة مش متاحة'%(na,nb,shortdate(d),tourn,sea));desc=T['match','desc_finished_noscore']
+    if miss: title=('مباراة %s × %s %s | %s %s '%(na,nb,shortdate(d),tourn,sea));desc=T['match','desc_finished_noscore']
     elif fin and not nos and win: title=T['match','title_finished_winner'];desc=T['match','desc_finished']
     elif fin and not nos and not wo: title=T['match','title_finished'];desc=T['match','desc_finished'].replace(' بطل المباراة: {winner}.','')
     elif fin: title=T['match','title_finished'] if (not nos) else T['match','title_scheduled'];desc=T['match','desc_finished_noscore']
@@ -151,7 +151,7 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
     lines=[] if fin else ['<p>%s</p>'%E('موعد ومكان مباراة %s و%s في %s %s: %s%s.'%(na,nb,tourn,sea,longdate(d),('، '+timetxt(tm)) if tm else ''))]
     if fin and not nos and not wo: lines.append('<p>نتيجة المباراة: %s %s - %s %s.</p>'%(E(na),sa,sb,E(nb)))
     elif fin: lines.append('<p>انتهت المباراة%s.</p>'%(' بانسحاب أحد الفريقين' if (wo and not nos) else ''))
-    elif miss: lines.append('<p><b>انتهت المباراة — النتيجة مش متاحة.</b></p>')
+    elif miss: pass
     if nos: lines.append('<p><b>ملحوظة: مباريات تأسيس، لا تُحسب نتيجة في هذه المباراة.</b></p>')
     _nw=NWS.get(mid)
     if _nw:

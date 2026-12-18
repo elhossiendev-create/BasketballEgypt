@@ -193,7 +193,7 @@ def build_block(c, page, sid):
             if done:
                 stat = '<span class="fin">انتهت</span>'
             elif missing:
-                stat = '<span class="fin">انتهت \u2014 النتيجة مش متاحة</span>'
+                stat = ''
             elif stt == 'postponed':
                 stat = '<span class="pst">مؤجلة</span>'
             else:

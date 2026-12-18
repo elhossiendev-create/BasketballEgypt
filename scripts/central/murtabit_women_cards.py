@@ -82,7 +82,7 @@ for r in rows:
         meta = ['<span class="fin">قادمة</span>']
     else:
         meta = ['<span class="fin">انتهت</span>' if r['score_a'] is not None
-                else '<span class="fin">انتهت — النتيجة مش متاحة</span>']
+                else '']
     if r['match_time']:
         meta.append(atime(r['match_time']))
     if r['venue']:

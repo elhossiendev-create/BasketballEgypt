@@ -87,7 +87,7 @@ def build(tid):
                 fin='انتهت' + (' (انسحاب)' if m['is_walkover'] else '')
             elif mode=='nosult':
                 s+='<div class="vs">%s <span class="sc">\u2014</span> %s</div>'%(a,b)
-                fin='انتهت \u2014 النتيجة مش متاحة'
+                fin=''
             else:
                 s+='<div class="vs">%s × %s</div>'%(a,b); fin=None
             tail=[]
