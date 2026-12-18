@@ -91,15 +91,17 @@
 
 
 
+  function isSym(cp){
+    return cp===0x00d7||cp===0x2713||cp===0x2714||cp===0x2022||cp===0x2013||cp===0x2014||
+           cp===0xfe0f||cp===0x2315||cp===0x2630||cp===0x2192||
+           (cp>=0x2190&&cp<=0x21ff)||(cp>=0x1f300&&cp<=0x1faff)||(cp>=0x2600&&cp<=0x27bf);
+  }
   function symbols(){
-    var map={'0':'\u0660','1':'\u0661','2':'\u0662','3':'\u0663','4':'\u0664','5':'\u0665','6':'\u0666','7':'\u0667','8':'\u0668','9':'\u0669'};
-    var isAr=!/^\/en\/|\/en\/|^\/fr\//.test(location.pathname);
-    var re=/[\u00d7\u2713\u2714\u2190-\u21ff\u2022\u2013\u2014\ud83c\udf00-\ud83e\udfff\ufe0f\u2315\u2630\u2192]/g;
     var skip={SCRIPT:1,STYLE:1,CODE:1,PRE:1,NOSCRIPT:1,TEXTAREA:1};
     var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
       if(!n.nodeValue) return NodeFilter.FILTER_REJECT;
-      if(!re.test(n.nodeValue)){re.lastIndex=0;return NodeFilter.FILTER_REJECT;}
-      re.lastIndex=0;
+      var ok=false; for(var ch of n.nodeValue){ if(isSym(ch.codePointAt(0))){ok=true;break;} }
+      if(!ok) return NodeFilter.FILTER_REJECT;
       var p=n.parentNode;
       if(!p||skip[p.nodeName]) return NodeFilter.FILTER_REJECT;
       if(p.closest&&p.closest('script,style,code,pre,noscript,textarea,.sym')) return NodeFilter.FILTER_REJECT;
@@ -107,14 +109,14 @@
     }});
     var nodes=[],n; while(n=w.nextNode()) nodes.push(n);
     nodes.forEach(function(t){
-      var txt=t.nodeValue, frag=document.createDocumentFragment(), last=0, m;
-      re.lastIndex=0;
-      while((m=re.exec(txt))){
-        if(m.index>last) frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
-        var sp=document.createElement('span'); sp.className='sym';
-        sp.textContent=m[0]; frag.appendChild(sp); last=m.index+m[0].length;
+      var frag=document.createDocumentFragment(), buf='', flush=function(){
+        if(buf){ var sp=document.createElement('span'); sp.className='sym'; sp.textContent=buf; frag.appendChild(sp); buf=''; }
+      };
+      for(var ch of t.nodeValue){
+        if(isSym(ch.codePointAt(0))){ flush(); buf=ch; }
+        else { if(buf){ flush(); } frag.appendChild(document.createTextNode(ch)); }
       }
-      if(last<txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      flush();
       t.parentNode.replaceChild(frag,t);
     });
   }
