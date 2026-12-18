@@ -74,6 +74,7 @@ def rank(nm):
     if 'الثالث' in nm: return 30
     if 'الرابع' in nm: return 40
     if 'قبل النهائي' in nm: return 60
+    if 'المجمعة' in nm: return 65
     if 'النهائي' in nm: return 70
     if 'تحديد المراكز' in nm or 'المراكز' in nm: return 90
     if 'الأول' in nm or 'الاول' in nm: return 10

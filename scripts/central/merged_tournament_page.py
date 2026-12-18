@@ -88,7 +88,18 @@ for tid in TIDS:
                            from stages s where s.tournament_id=? order by s.ordinal""", (tid,)).fetchall()
     stages = [s for s in stages if s[4] > 0]
     _first = {r[0]: r[1] for r in db.execute("select stage_id, min(match_date) from matches where tournament_id=? group by stage_id", (tid,))}
-    stages = sorted(stages, key=lambda x: (_first.get(x[0]) or '9999', x[2]))
+    def _rank(nm):
+        if 'التمهيدي' in nm: return 5
+        if 'الثاني' in nm and 'قبل' not in nm: return 20
+        if 'الثالث' in nm: return 30
+        if 'الرابع' in nm: return 40
+        if 'قبل النهائي' in nm: return 60
+        if 'المجمعة' in nm: return 65
+        if 'النهائي' in nm: return 70
+        if 'تحديد المراكز' in nm or 'المراكز' in nm: return 90
+        if 'الأول' in nm: return 10
+        return 50
+    stages = sorted(stages, key=lambda x: (_rank(x[1]), _first.get(x[0]) or '9999', x[2]))
     ms = db.execute("""select m.id,m.stage_id,m.match_date,m.match_time,m.score_a,m.score_b,m.status,
                               m.is_walkover,m.team_a_id,m.team_b_id,m.venue_id,m.group_id
                        from matches m where m.tournament_id=?
@@ -105,7 +116,7 @@ for tid in TIDS:
     dates = sorted({m[2] for m in ms if m[2]})
     d0, d1 = (dates[0], dates[-1]) if dates else ('', '')
     body = ['<div dir="rtl" style="text-align:right">']
-    body.append('<p style="font-size:15px;line-height:1.9"><b>%s 2026/2027:</b> %d %s في %d %s، من %s إلى %s، بمشاركة %d فريقًا.%s</p>'
+    body.append('<p style="font-size:15px;line-height:1.9" dir="rtl"><b>%s</b> — %d %s في %d %s، من %s إلى %s، بمشاركة %d فريقًا (موسم 2026/2027).%s</p>'
                 % (E(name), len(ms), plural(len(ms), 'مباراة', 'مباريات', 'مباراة'), len(stages), plural(len(stages), 'مرحلة', 'مراحل', 'مرحلة'), adate(d0), adate(d1), len(tn),
                    ' الصفحة دي فيها نظام البطولة وكل النتائج وروابط الفرق.' if ms else ''))
     chips = []
