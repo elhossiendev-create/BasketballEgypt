@@ -24,3 +24,104 @@ html,body{max-width:100%;overflow-x:hidden}
   .wb-t td,.wb-t th{white-space:normal!important;word-break:break-word;overflow-wrap:anywhere}
   .wb-t{min-width:0!important}
 }
+
+/* ===== Egy Basketball — design v2 ===== */
+/* Egy Basketball — design v2 (preview layer) */
+@import url('/assets/fonts.css');
+
+:root{
+  --navy:#1B2A41; --orange:#E8590C; --cream:#FFF4E8; --ink:#1B2A41; --muted:#667085;
+  --line:#E7DCCF; --r:14px;
+}
+html{-webkit-text-size-adjust:100%}
+body, body *{font-family:'Cairo','Noto Kufi Arabic',system-ui,sans-serif !important}
+h1,h2,h3,.post-title,.h1x,.brand,.v2-h{
+  font-family:'Cairo','Noto Kufi Arabic',sans-serif !important;
+  letter-spacing:0; font-weight:800;
+}
+/* Latin headings / numbers */
+.en, [lang="en"] h1, [lang="en"] h2, [lang="en"] h3, .num{
+  font-family:'Manrope','Cairo',sans-serif !important;
+}
+body{line-height:1.75; color:var(--ink)}
+
+/* ---------- unified section header ---------- */
+.v2-sec{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.v2-sec:before{content:"";width:6px;height:22px;border-radius:4px;background:var(--orange);flex:0 0 auto}
+.v2-sec h2{margin:0;font-size:20px;line-height:1.4}
+.v2-sec a{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--orange);text-decoration:none}
+
+/* ---------- news cards ---------- */
+.v2-news{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 6px}
+.v2-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  padding:14px 16px;text-decoration:none;color:var(--ink);transition:box-shadow .18s, transform .18s}
+.v2-card:hover{box-shadow:0 8px 22px rgba(27,42,65,.10);transform:translateY(-2px)}
+.v2-card .k{font-size:12px;font-weight:800;color:var(--orange);margin-bottom:6px}
+.v2-card h3{margin:0 0 6px;font-size:16px;line-height:1.6}
+.v2-card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.v2-card .d{margin-top:10px;font-size:12px;color:#98a2b3}
+
+/* ---------- match card + tabs ---------- */
+.v2-tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.v2-tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 16px;
+  font-size:14px;font-weight:800;cursor:pointer;font-family:inherit}
+.v2-tab[aria-selected="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.v2-match{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:0 0 10px}
+.v2-match .lg{font-size:12px;font-weight:800;color:var(--orange);margin-bottom:8px}
+.v2-match .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.v2-match .tm{font-weight:800;font-size:15px;line-height:1.5}
+.v2-match .sc{display:flex;align-items:center;gap:8px;font-family:'Manrope',sans-serif;font-weight:800;font-size:20px}
+.v2-match .meta{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.v2-match .win{color:var(--orange)}
+.v2-pane[hidden]{display:none}
+
+/* ---------- mobile header ---------- */
+.v2-mh,.v2-drawer,.v2-search{display:none}
+@media (max-width:760px){
+  /* kill the cropped legacy nav strip + stray logo + promo strip on phones */
+  .navbox,.nav,.u1,body>header,.hdr,img[data-logo]{display:none !important}
+  .wb,#wbwb{display:none !important}
+  /* home blocks (site's own .hm grid) -> one column on phones */
+  .hm .news,.hm .cols,.hm .cols2,.hm .r1,.hm .tiles{grid-template-columns:1fr !important}
+  .hm .news .nw,.hm .r1 .nw{width:100% !important}
+  /* news + any 2-up block: one column on phones */
+  #st-home [style*="grid-template-columns"],#st-home .grid,#st-home .g2,#st-home .cols{
+    grid-template-columns:1fr !important;display:block !important}
+  #st-home .nw{width:100% !important;float:none !important;margin-inline:0 !important}
+  /* any floating widget: keep it clear of the cards */
+  .v2-fab,.chat-fab,.wa-float{position:fixed !important;left:14px !important;right:auto !important;bottom:84px !important;width:48px !important;height:48px !important;z-index:90 !important}
+  .v2-mh{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:80;
+    background:var(--navy);color:var(--cream);padding:10px 12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .v2-mh .burger,.v2-mh .search{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,244,232,.25);
+    background:transparent;color:var(--cream);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .v2-mh .ttl{font-weight:800;font-size:15px;line-height:1.2}
+  .v2-mh .ttl small{display:block;font-weight:400;font-size:11px;opacity:.8}
+  .v2-drawer{position:fixed;inset:0;z-index:120;display:none;background:rgba(10,16,26,.55)}
+  .v2-drawer.on{display:block}
+  .v2-drawer .panel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:82%;max-width:340px;background:#fff;
+    overflow:auto;padding:14px 14px 30px;box-shadow:8px 0 30px rgba(0,0,0,.25)}
+  .v2-drawer .panel h3{margin:6px 0 10px;font-size:16px}
+  .v2-drawer .panel a{display:block;padding:10px 8px;border-bottom:1px solid var(--line);color:var(--ink);
+    text-decoration:none;font-weight:700;font-size:14px}
+  .v2-search{position:fixed;inset:0;z-index:130;display:none;background:rgba(10,16,26,.55)}
+  .v2-search.on{display:block}
+  .v2-search .box{background:#fff;margin:60px 14px 0;border-radius:16px;padding:14px}
+  .v2-search input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;font-family:inherit}
+
+  /* mobile order: matches & tables first, news below in one column */
+  .v2-news{grid-template-columns:1fr}
+  .v2-match{padding:12px}
+  .v2-match .tm{font-size:13.5px;flex:1 1 0;min-width:0}
+  .v2-match .sc{font-size:16px;gap:5px;flex:0 0 auto}
+  .v2-match .meta{font-size:12px}
+  /* tables never clip */
+  table{width:100% !important;table-layout:auto;font-size:12.5px}
+  th,td{padding:7px 6px !important;white-space:nowrap}
+  .tw,.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  img,iframe,video{max-width:100% !important;height:auto}
+}
+@media (min-width:761px){
+  .v2-news{grid-template-columns:repeat(3,1fr)}
+  .v2-matches .v2-pane{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-items:start}
+  .v2-match{margin:0}
+}
