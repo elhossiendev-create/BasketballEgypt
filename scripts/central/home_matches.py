@@ -85,7 +85,57 @@ def pane(today, offset):
                 break
         pool.sort(key=lambda x: x[0][0])
         return ''.join(card(it, lbl) for it, lbl in pool[:CAP])
+    if not items:
+        return '<p class="v2-empty" style="margin:8px 0;color:#6b7280">مفيش ماتشات</p>'
     return ''.join(card(it, label) for it in items)
+
+
+def _block_bounds(s):
+    """Return (start, end) of the <div class="v2-matches"> element using a depth walk."""
+    from html.parser import HTMLParser
+    i = s.find('<div class="v2-matches">')
+    if i < 0:
+        return None
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.depth = 0
+            self.end = None
+            self.seen = False
+
+        def handle_starttag(self, tag, attrs):
+            if tag != 'div':
+                return
+            d = dict(attrs)
+            if not self.seen:
+                if d.get('class') == 'v2-matches':
+                    self.seen = True
+                    self.depth = 1
+                return
+            self.depth += 1
+
+        def handle_endtag(self, tag):
+            if tag != 'div' or not self.seen or self.end is not None:
+                return
+            self.depth -= 1
+            if self.depth == 0:
+                self.end = self.getpos()
+
+    # feed from the block start; convert (line, col) back to an absolute index
+    prefix = s[:i]
+    line0 = prefix.count('\n')
+    col0 = i - (prefix.rfind('\n') + 1)
+    parser = P()
+    parser.feed(s[i:])
+    if not parser.end:
+        return None
+    ln, col = parser.end
+    # absolute index of the end tag's '<'
+    lines = s.split('\n')
+    abs_idx = sum(len(x) + 1 for x in lines[:ln]) + col
+    end = s.find('>', abs_idx)
+    return i, end + 1 if end > 0 else None
 
 
 def rebuild(path):
@@ -93,21 +143,9 @@ def rebuild(path):
     i = s.find('<div class="v2-matches">')
     if i < 0:
         return False
-    depth = 0
-    pos = i
-    while True:
-        o = s.find('<div', pos)
-        c = s.find('</div>', pos)
-        if c < 0:
-            return False
-        if 0 <= o < c:
-            depth += 1
-            pos = o + 4
-        else:
-            depth -= 1
-            pos = c + 6
-            if depth == 0:
-                break
+    end = s.find('<!--/STB-->', i)
+    if end < 0:
+        return False
     block = ['<div class="v2-matches">',
              '<div class="v2-sec"><h2>مباريات اليوم</h2><a href="p/matches.html">كل المباريات</a></div>',
              '<div class="v2-tabs" role="tablist">'
@@ -118,7 +156,7 @@ def rebuild(path):
         hidden = '' if offset == 0 else ' hidden'
         block.append('<div class="v2-pane" data-pane="%s"%s>%s</div>' % (name, hidden, pane(TODAY, offset)))
     block.append('</div>')
-    s = s[:i] + ''.join(block) + s[pos:]
+    s = s[:i] + ''.join(block) + s[end:]
     open(path, 'w', encoding='utf-8').write(s)
     return True
 

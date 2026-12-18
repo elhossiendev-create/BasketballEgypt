@@ -111,3 +111,15 @@
 
   document.addEventListener('DOMContentLoaded',function(){build();tables();reorder();dedupeHome();share();navDup();arabicDigits();copyLink();});
 })();
+
+(function(){
+  if(window.__v2tabs) return; window.__v2tabs=1;
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.v2-tabs .v2-tab[data-tab]'); if(!b) return;
+    var box=b.closest('.v2-matches')||document;
+    var name=b.getAttribute('data-tab');
+    box.querySelectorAll('.v2-tabs .v2-tab').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');x.classList.toggle('on',x===b);});
+    box.querySelectorAll('.v2-pane').forEach(function(p){ if(p.getAttribute('data-pane')===name){p.removeAttribute('hidden');} else {p.setAttribute('hidden','');} });
+  });
+})();
+/* v2-tab-switch */
