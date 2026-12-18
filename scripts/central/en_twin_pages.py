@@ -134,7 +134,7 @@ def build_team(tid):
     ar_url = SITE + '/p/t-%s.html' % slug
     name = t['name_ar']
     comps = [r[0] for r in db.execute("""select distinct tr.name_ar from matches m join tournaments tr on tr.id=m.tournament_id
-                                         where m.team_a_id=? or m.team_b_id=?""", (tid, tid))]
+                                         where (m.team_a_id=? or m.team_b_id=?) and m.match_date>='2026-08-01'""", (tid, tid))]
     title = '%s — results, fixtures and coach | Egy Basketball' % name
     desc = '%s (%s): all matches, results and coach on Egy Basketball.' % (name, t['club'])
     crumb = '<span>%s</span>' % E(name)
@@ -152,7 +152,7 @@ def build_team(tid):
                                 ta.id ta, ta.name_ar tan, tb.id tb, tb.name_ar tbn
                          from matches m join tournaments tr on tr.id=m.tournament_id
                          join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id
-                         where (m.team_a_id=? or m.team_b_id=?) order by m.match_date desc, m.id""", (tid, tid)).fetchall()
+                         where (m.team_a_id=? or m.team_b_id=?) and m.match_date>='2026-08-01' order by m.match_date desc, m.id""", (tid, tid)).fetchall()
     o.append('<h2>Matches (%d)</h2>' % len(rows))
     o.append('<div class="tw"><table dir="ltr" style="width:100%;border-collapse:collapse;font-size:13px">'
              '<thead><tr><th style="border:1px solid #bbb;padding:4px;background:#FFF3EA">Date</th>'

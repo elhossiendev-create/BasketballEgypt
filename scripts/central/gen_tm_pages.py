@@ -49,7 +49,7 @@ def build(tid):
     matches=db.execute("""select m.*,ta.name_ar an,tb.name_ar bn,v.name_ar vn,tr.name_ar trn,tr.region_id
       from matches m join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id
       left join venues v on v.id=m.venue_id join tournaments tr on tr.id=m.tournament_id
-      where (m.team_a_id=? or m.team_b_id=?) and m.status<>'cancelled' order by m.match_date""",(tid,tid)).fetchall()
+      where (m.team_a_id=? or m.team_b_id=?) and m.status<>'cancelled' and m.match_date>='2026-08-01' order by m.match_date""",(tid,tid)).fetchall()
     bytr={}
     for m in matches: bytr.setdefault((m['tournament_id'],m['trn']),[]).append(m)
     parts=['<div dir="rtl" style="text-align:right"><h1 class="pt">%s</h1>'%name]
