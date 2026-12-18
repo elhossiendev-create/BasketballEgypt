@@ -6,7 +6,7 @@
     if(document.querySelector('.v2-mh')) return;
     var h=document.createElement('div'); h.className='v2-mh';
     h.innerHTML='<button class="burger" type="button" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'+
-      '<div class="ttl">Egy Basketball<small>كرة السلة في مصر</small></div>'+
+      '<div class="ttl">Egy Basketball<small>'+(/^\/en\//.test(location.pathname)?'Basketball in Egypt':'كرة السلة في مصر')+'</small></div>'+
       '<button class="search" type="button" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>';
     document.body.insertBefore(h, document.body.firstChild);
     var d=document.createElement('div'); d.className='v2-drawer';
