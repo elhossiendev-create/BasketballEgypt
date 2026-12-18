@@ -20,13 +20,15 @@ stages = q("""select s.id,s.name_ar,s.ordinal,(select count(*) from matches m wh
                      (select min(match_date) from matches m where m.stage_id=s.id),
                      (select max(match_date) from matches m where m.stage_id=s.id),
                      (select count(distinct team_id) from (select team_a_id team_id from matches where stage_id=s.id union select team_b_id from matches where stage_id=s.id))
-              from stages s where s.tournament_id=? order by 5""", (TID,)).fetchall()
+              from stages s where s.tournament_id=? order by ((select min(match_date) from matches m2 where m2.stage_id=s.id) is null), 5""", (TID,)).fetchall()
 stages = [s for s in stages if s[3]]
 teams = {r[0]: r[1] for r in q("select id,name_ar from teams")}
 today = datetime.now().strftime('%Y-%m-%d')
 
 def status(s):
     a,b = s[4], s[5]
+    fin = q("select count(*) c, sum(case when status='finished' then 1 else 0 end) f from matches where stage_id=?", (s[0],)).fetchone()
+    if fin['c'] and fin['f'] == fin['c']: return ('انتهت', '#2e7d32')
     if a and b and b < today: return ('انتهت', '#2e7d32')
     if a and a <= today <= (b or a): return ('جارية', '#E8590C')
     return ('قادمة', '#6b7280')
@@ -42,7 +44,7 @@ def tlink(tid):
 # leader: best record in the latest stage that has standings
 leader = None
 row = q("""select t.name_ar, st.wins, st.losses from standings st join teams t on t.id=st.team_id
-           where st.group_id in (select id from groups where stage_id=(select id from stages where tournament_id=? order by id desc limit 1))
+           where st.group_id in (select g.id from groups g where g.stage_id=(select stage_id from matches where tournament_id=? and match_date is not null order by match_date desc limit 1))
            order by st.pts desc, st.diff desc limit 1""", (TID,)).fetchone()
 if row: leader = '%s (%d–%d)' % (row[0], row[1], row[2])
 
