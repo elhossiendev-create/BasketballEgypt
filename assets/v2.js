@@ -12,11 +12,14 @@
     var d=document.createElement('div'); d.className='v2-drawer';
     d.innerHTML='<div class="panel"><h3>القائمة</h3>'+
       '<a href="/index.html">الرئيسية</a><a href="/p/news.html">الأخبار</a>'+
+      '<a href="/p/tournaments.html">البطولات</a>'+
+      '<a href="/p/matches.html">المباريات</a>'+
+      '<a href="/p/results.html">النتائج</a><a href="/p/standings.html">الترتيب</a>'+
+      '<details class="v2-more"><summary>المزيد</summary>'+
       '<a href="/p/egyptian-basketball-superleague-men-2026-2027.html">دوري السوبر رجال</a>'+
-      '<a href="/p/matches.html">المباريات</a><a href="/p/standings.html">الترتيب</a>'+
-      '<a href="/p/regions.html">المناطق</a><a href="/p/tournaments.html">البطولات</a>'+
-      '<a href="/p/clubs.html">الأندية</a><a href="/p/wbla-2026.html">بطولة إفريقيا للأندية سيدات</a>'+
-      '<a href="/p/contact.html">تواصل معنا</a>'+
+      '<a href="/p/regions.html">المناطق</a><a href="/p/clubs.html">الأندية</a>'+
+      '<a href="/p/wbla-2026.html">بطولة إفريقيا للأندية سيدات</a>'+
+      '<a href="/p/contact.html">تواصل معنا</a></details>'+
       '<button class="v2-tab v2-close" type="button" style="margin-top:12px">إغلاق</button></div>';
     var s=document.createElement('div'); s.className='v2-search';
     s.innerHTML='<div class="box"><input type="search" placeholder="ابحث عن فريق أو بطولة أو لاعب…">'+
