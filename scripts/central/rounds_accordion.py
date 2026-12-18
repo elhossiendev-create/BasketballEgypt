@@ -119,6 +119,10 @@ card = ('<div class="pv-card"><div class="pv-k"><span>\u0627\u0644\u062c\u0648\u
         '<div class="pv-k"><span>\u0627\u0644\u0645\u0628\u0627\u0631\u064a\u0627\u062a</span><b>%d</b></div></div>') % (len(rounds), sum(r['total'] for r in rounds))
 blk = '<!--pvc-->' + CSS + JS + card + '\n'.join(bar) + '<!--/pvc-->'
 first = h.find('<details class="pv-stg" id="' + rounds[0]['id'] + '"')
+# keep the standings table directly under the bar when the page has one
+mst = re.search(r'<h2[^>]*id="standings"', h)
+if mst and mst.start() < first:
+    first = mst.start()
 h = h[:first] + blk + h[first:]
 open(path, 'w', encoding='utf8').write(h)
 print('%s: %d rounds, open %s' % (PAGE, len(rounds), cur))

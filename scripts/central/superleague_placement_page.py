@@ -146,6 +146,7 @@ def build(cfg):
     else:
         h.append('<p class="upd">المرحلة لسه ما بدأتش فكل الفرق صفر؛ الجدول بيتحدث تلقائيًا مع أول نتيجة تتسجل '
                  '(فوز %d نقطة وخسارة %d).</p>' % (WIN, LOSS))
+    h.append('<style>.stt a{color:#1B2A41!important;text-decoration:none!important;font-weight:700}</style>')
     h.append('<div style="overflow-x:auto"><table class="stt"><thead><tr><th>#</th><th>الفريق</th><th>لعب</th>'
              '<th>فاز</th><th>خسر</th><th>له</th><th>عليه</th><th>الفارق</th><th>النقاط</th></tr></thead><tbody>')
     order = sorted(rec.items(), key=lambda kv: (-kv[1]['pts'], -kv[1]['diff'], -kv[1]['pf'], kv[1]['name']))
