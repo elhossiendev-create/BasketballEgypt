@@ -120,7 +120,7 @@ def build(cfg):
     h.append('<p class="upd">الصفحة الرئيسية للبطولة (الترتيب والنتائج والماتشات القادمة للمجموعتين): '
              '<a href="egyptian-basketball-superleague-men-2026-2027.html"><b>دوري السوبر المصري لكرة السلة رجال '
              '2026–2027</b></a>.</p>')
-    h.append('<p class="upd">تغطية الخبر: <a href="news-super-league-2026-27-start.html"><b>'
+    h.append('<p class="upd">تغطية الخبر: <a href="news-super-league-launch-2026-12-18.html"><b>'
              'دوري السوبر المصري لكرة السلة ينطلق الجمعة.. 112 مباراة تشعل صراع الكبار</b></a> — '
              'نظام البطولة والمواعيد المعلنة وأهم المواجهات.</p>')
     h.append('<p class="upd">المجموعة التانية في نفس البطولة: <a href="%s.html"><b>%s</b></a> — نفس البنية '
