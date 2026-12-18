@@ -63,7 +63,7 @@ body{line-height:1.75; color:var(--ink)}
 .v2-mh,.v2-drawer,.v2-search{display:none}
 @media (max-width:760px){
   /* kill the cropped legacy nav strip + stray logo + promo strip on phones */
-  .navbox,.nav,.u1,body>header,.hdr,img[data-logo]{display:none !important}
+  body>header,.hdr,img[data-logo]{display:none !important}
   .wb,#wbwb{display:none !important}
   /* home blocks (site's own .hm grid) -> one column on phones */
   .hm .news,.hm .cols,.hm .cols2,.hm .r1,.hm .tiles{grid-template-columns:1fr !important}
