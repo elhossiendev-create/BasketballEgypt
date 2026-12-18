@@ -67,6 +67,9 @@ body{line-height:1.75; color:var(--ink)}
 .hm .news .nw img, .nw.sec img{max-height:120px;object-fit:cover}
 .nw[data-dup="1"]{display:none !important}
 
+/* the site's own "matches today" strip is replaced by the new match block on the home page */
+#ms-top,.ms-top{display:none !important}
+
 /* ---------- match card + tabs ---------- */
 .v2-tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
 .v2-tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 16px;
