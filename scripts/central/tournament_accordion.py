@@ -66,7 +66,21 @@ for st in db.execute("SELECT id,name_ar,ordinal FROM stages WHERE tournament_id=
     else:
         state, col = '', '#6b7280'
     stages.append(dict(id=st['id'], name=st['name_ar'], total=total, fin=fin,
-                       teams=len(teams), state=state, col=col))
+                       teams=len(teams), state=state, col=col, ord=st['ordinal'] or 0))
+def rank(nm):
+    t = nm.replace('ال', '', 1) if nm.startswith('ال') else nm
+    if 'التمهيدي' in nm: return 5
+    if 'الثاني' in nm and 'قبل' not in nm: return 20
+    if 'الثالث' in nm: return 30
+    if 'الرابع' in nm: return 40
+    if 'قبل النهائي' in nm: return 60
+    if 'النهائي' in nm: return 70
+    if 'تحديد المراكز' in nm or 'المراكز' in nm: return 90
+    if 'الأول' in nm or 'الاول' in nm: return 10
+    return 50
+
+stages.sort(key=lambda s: (rank(s['name']), s.get('ord', 0)))
+
 if not stages:
     sys.exit('no stages with matches for tournament %s' % TID)
 
@@ -131,6 +145,9 @@ for sid, name, body in blocks:
         out.append((None, name, body)); continue
     used.add(s['id'])
     out.append((s, name or s['name'], body))
+
+# order the sections by the stage order (name-based), not by match dates
+out.sort(key=lambda x: (rank(x[0]['name']) if x[0] else 999))
 
 # ---------- build the new HTML ----------
 def state_txt(s):
