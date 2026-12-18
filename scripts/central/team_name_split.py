@@ -16,6 +16,8 @@ CSS = ('<!--TNS--><style>.tnl,.tna{display:block;line-height:1.45}'
        '.vs>.tb{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:10px;width:100%;max-width:none;text-align:start}'
        '.vs>.tb>.tl,.vs>.tb>span:not(.sv){flex:1 1 auto;min-width:0}'
        '.vs>.vsm{display:none}.vs>.tb>b.sv,.vs>.tb>b{flex:0 0 auto;order:3}}'
+       '.mc a.tl,.mc .tl{text-decoration:none!important;border-bottom:0!important}'
+       '.mc small .fin{font-weight:700}'
        '</style><!--/TNS-->')
 MIXED = re.compile(r'^(?P<lat>[^()<>]{2,}?)\s*\((?P<ar>[\u0600-\u06FF][^()<>]*)\)\s*$')
 
