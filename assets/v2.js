@@ -113,7 +113,10 @@
         if(buf){ var sp=document.createElement('span'); sp.className='sym'; sp.textContent=buf; frag.appendChild(sp); buf=''; }
       };
       for(var ch of t.nodeValue){
-        if(isSym(ch.codePointAt(0))){ flush(); buf=ch; }
+        var cp=ch.codePointAt(0);
+        if(cp===0x00d7){ flush(); frag.appendChild(document.createTextNode('\u2013')); continue; }   // × -> en dash (font-safe)
+        if((cp>=0x1f000&&cp<=0x1faff)||(cp>=0x2600&&cp<=0x27bf&&cp!==0x2713&&cp!==0x2714)){ flush(); continue; } // drop decorative emoji
+        if(isSym(cp)){ flush(); buf=ch; }
         else { if(buf){ flush(); } frag.appendChild(document.createTextNode(ch)); }
       }
       flush();
