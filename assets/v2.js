@@ -61,17 +61,6 @@
     });
     if(hidden) document.documentElement.setAttribute('data-dups', hidden);
   }
-  function share(){
-    document.querySelectorAll('.nsh').forEach(function(bar){
-      var wa=bar.querySelector('a[href*="wa.me"],a[href*="whatsapp"]');
-      var cp=bar.querySelector('button.cp');
-      Array.prototype.forEach.call(bar.children,function(el){
-        if(el===wa||el===cp) return;
-        el.style.display='none';
-      });
-      if(wa) wa.textContent='\uD83D\uDCF2 \u0645\u0634\u0627\u0631\u0643\u0629';
-    });
-  }
   function navDup(){
     var links=Array.prototype.slice.call(document.querySelectorAll('.nav a, .sub a'));
     var byHref={};
@@ -91,42 +80,13 @@
 
 
 
-  var st=document.createElement('style'); st.textContent=".sym{font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2','Noto Sans Symbols','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif !important;font-weight:400 !important}"; document.head.appendChild(st);
-  function isSym(cp){
-    return cp===0x00d7||cp===0x2713||cp===0x2714||cp===0x2022||cp===0x2013||cp===0x2014||
-           cp===0xfe0f||cp===0x2315||cp===0x2630||cp===0x2192||
-           (cp>=0x2190&&cp<=0x21ff)||(cp>=0x1f300&&cp<=0x1faff)||(cp>=0x2600&&cp<=0x27bf);
-  }
-  function symbols(){
-    var skip={SCRIPT:1,STYLE:1,CODE:1,PRE:1,NOSCRIPT:1,TEXTAREA:1};
-    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-      if(!n.nodeValue) return NodeFilter.FILTER_REJECT;
-      var ok=false; for(var ch of n.nodeValue){ if(isSym(ch.codePointAt(0))){ok=true;break;} }
-      if(!ok) return NodeFilter.FILTER_REJECT;
-      var p=n.parentNode;
-      if(!p||skip[p.nodeName]) return NodeFilter.FILTER_REJECT;
-      if(p.closest&&p.closest('script,style,code,pre,noscript,textarea,.sym')) return NodeFilter.FILTER_REJECT;
-      return NodeFilter.FILTER_ACCEPT;
-    }});
-    var nodes=[],n; while(n=w.nextNode()) nodes.push(n);
-    nodes.forEach(function(t){
-      var frag=document.createDocumentFragment(), buf='', flush=function(){
-        if(buf){ var sp=document.createElement('span'); sp.className='sym'; sp.textContent=buf; frag.appendChild(sp); buf=''; }
-      };
-      for(var ch of t.nodeValue){
-        var cp=ch.codePointAt(0);
-        if(cp===0x00d7){
-          flush();
-          var inHead=t.parentNode&&t.parentNode.closest&&t.parentNode.closest('h1,h2,h3,.post-title');
-          frag.appendChild(document.createTextNode(inHead?' \u0636\u062f ':'\u2013'));   // × in a heading -> «ضد», elsewhere -> en dash
-          continue;
-        }
-        if((cp>=0x1f000&&cp<=0x1faff)||(cp>=0x2600&&cp<=0x27bf&&cp!==0x2713&&cp!==0x2714)){ flush(); continue; } // drop decorative emoji
-        if(isSym(cp)){ flush(); buf=ch; }
-        else { if(buf){ flush(); } frag.appendChild(document.createTextNode(ch)); }
-      }
-      flush();
-      t.parentNode.replaceChild(frag,t);
+  function copyLink(){
+    document.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('.nsh1 .cp'); if(!b) return;
+      var u=b.getAttribute('data-u')||location.href;
+      var done=function(){ b.classList.add('done'); var o=b.textContent; b.textContent='تم النسخ ✓'; setTimeout(function(){ b.textContent=o; b.classList.remove('done'); },1800); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(done,function(){ fallback(u,done); }); } else { fallback(u,done); }
+      function fallback(t,cb){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(err){} document.body.removeChild(ta); cb(); }
     });
   }
 
@@ -146,5 +106,5 @@
     nodes.forEach(function(t){ t.nodeValue=t.nodeValue.replace(/[0-9]/g,function(d){return map[d];}); });
   }
 
-  document.addEventListener('DOMContentLoaded',function(){build();tables();reorder();dedupeHome();share();navDup();symbols();arabicDigits();});
+  document.addEventListener('DOMContentLoaded',function(){build();tables();reorder();dedupeHome();share();navDup();arabicDigits();copyLink();});
 })();
