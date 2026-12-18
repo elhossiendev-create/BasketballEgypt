@@ -71,9 +71,7 @@ def card(item, show_date=None):
 def pane(today, offset):
     day = today + datetime.timedelta(days=offset)
     items = day_matches(day)[:CAP]
-    label = None
-    if offset != 0:
-        label = '%s %d %s' % (WD[day.weekday()], day.day, MO[day.month])
+    label = '%s %d %s' % (WD[day.weekday()], day.day, MO[day.month])
     if not items and offset == 0:
         # nothing today: fill from the next days, most important first
         pool = []
