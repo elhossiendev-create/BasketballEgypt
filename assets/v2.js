@@ -91,6 +91,7 @@
 
 
 
+  var st=document.createElement('style'); st.textContent=".sym{font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols 2','Noto Sans Symbols','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif !important;font-weight:400 !important}"; document.head.appendChild(st);
   function isSym(cp){
     return cp===0x00d7||cp===0x2713||cp===0x2714||cp===0x2022||cp===0x2013||cp===0x2014||
            cp===0xfe0f||cp===0x2315||cp===0x2630||cp===0x2192||
