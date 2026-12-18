@@ -84,6 +84,19 @@ def build(cfg):
     upcoming = sorted([r for r in ms if r['status'] == 'scheduled'],
                       key=lambda r: (r['match_date'], r['match_time'] or '99:99'))[:6]
 
+    def row_teams(r):
+        a, b = tlink(r['ta']), tlink(r['tb'])
+        if r['status'] == 'finished' and r['score_a'] is not None and r['score_b'] is not None:
+            return ('%s <b style="color:#1B2A41;font-size:15px">%d</b> '
+                    '<span style="color:#98A2B3">×</span> '
+                    '<b style="color:#1B2A41;font-size:15px">%d</b> %s') % (a, r['score_a'], r['score_b'], b)
+        return '%s <span style="color:#98A2B3">×</span> %s' % (a, b)
+
+    def row_badge(r):
+        if r['status'] == 'finished' and r['score_a'] is not None:
+            return 'انتهت'
+        return ftime(r['match_time'])
+
     def tlink(tid):
         slug = teams[tid][1]
         return ('<a href="t-%s.html" style="color:#1B2A41;font-weight:700;text-decoration:none;'
@@ -95,7 +108,7 @@ def build(cfg):
              '<span style="flex:0 0 auto;background:#1B2A41;color:#fff;border-radius:8px;font-size:12px;font-weight:700;'
              'padding:3px 8px;white-space:nowrap">{time}</span>'
              '<span style="flex:1 1 auto;line-height:1.75">{teams}<br><span style="color:#667085;font-size:13px">'
-             '📍 {venue} · {date} · <a href="m-{mid}.html">صفحة الماتش</a></span></span></div>')
+             '{venue} · {date} · <a href="m-{mid}.html">صفحة الماتش</a></span></span></div>')
     H2 = '<h2 style="margin:%s;color:#1B2A41;font-size:20px">%s</h2>'
 
     h = ['<div class="wrap"><nav class="crumbs" aria-label="مسار التنقل">'
@@ -154,9 +167,9 @@ def build(cfg):
         ordn = ORD.get(rnd, str(rnd))
         body = ['<h2 style="font-size:17px;margin:0 0 8px;color:#1B2A41" id="r%d">الجولة %s – مواعيد ونتائج</h2>' % (rnd, ordn)]
         for r in rounds[rnd]:
-            body.append(MATCH.format(time=E(ftime(r['match_time'])),
-                                     teams='%s <span style="color:#98A2B3">×</span> %s' % (tlink(r['ta']), tlink(r['tb'])),
-                                     venue=E(r['venue'] or 'لم تُعلن'), date=E(fdate(r['match_date'])), mid=r['id']))
+            body.append(MATCH.format(time=E(row_badge(r)),
+                                     teams=row_teams(r),
+                                     venue=E(r['venue'] or ''), date=E(fdate(r['match_date'])), mid=r['id']))
         missing = max(0, per_round - len(rounds[rnd]))
         if missing:
             body.append('<div style="padding:9px 0;color:#B54708;font-size:13px">باقي ماتشات الجولة (%d): '
@@ -186,9 +199,9 @@ def build(cfg):
             h.append('<div style="border:1px solid #E6E9EF;border-radius:12px;padding:12px 14px;background:#fff">'
                      '<div style="font-size:13px;color:#E8590C;font-weight:700">%s · %s</div>'
                      '<div style="margin:6px 0;line-height:1.8">%s <span style="color:#98A2B3">×</span> %s</div>'
-                     '<div style="font-size:13px;color:#667085">📍 %s · <a href="m-%d.html">صفحة الماتش</a></div></div>'
+                     '<div style="font-size:13px;color:#667085">%s · <a href="m-%d.html">صفحة الماتش</a></div></div>'
                      % (E(fdate(r['match_date'])), E(ftime(r['match_time'])), tlink(r['ta']), tlink(r['tb']),
-                        E(r['venue'] or 'لم تُعلن'), r['id']))
+                        E(r['venue'] or ''), r['id']))
         h.append('</div>')
     else:
         h.append('<p class="upd">مفيش ماتشات قادمة معلنة حاليًا.</p>')

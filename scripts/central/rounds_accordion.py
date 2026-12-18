@@ -91,10 +91,10 @@ for i, m in enumerate(heads):
 
 cur = None
 for r in rounds:
-    if r['state'] == '\u062c\u0627\u0631\u064a\u0629':
+    if r['state'] != '\u0627\u0646\u062a\u0647\u062a':
         cur = r['id']; break
 if cur is None:
-    cur = rounds[0]['id']
+    cur = rounds[-1]['id']
 
 parts = []
 parts.append(h[:spans[0][0]])
