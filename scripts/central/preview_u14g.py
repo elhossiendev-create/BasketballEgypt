@@ -101,7 +101,7 @@ CSS = """<style>
 .pv-g tr.q{background:#eaf6ea}
 .pv-ms{padding:6px 12px 12px}.pv-m{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #eee;padding:6px 0;font-size:13px}
 .pv-m small{color:#6b7280;font-size:11px}.pv-more{margin:0 12px 14px;border:1.5px solid #E8590C;background:#fff;color:#E8590C;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
-@media(max-width:760px){.pv-path{flex-wrap:nowrap}.pv-step{min-width:130px}.pv-g table{font-size:12px}}
+@media(max-width:760px){.pv-path{flex-wrap:nowrap}.pv-step{min-width:130px}.pv-g .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.pv-g table{font-size:11.5px;min-width:520px}.pv-g th,.pv-g td{padding:3px 4px}.pv-ms .pv-m{flex-direction:column;gap:2px}}
 </style>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pv-more');if(!b)return;var box=b.parentElement.querySelector('.pv-ms');box.querySelectorAll('.pv-m').forEach(function(m){m.style.display='flex'});b.remove();});</script>"""
 
