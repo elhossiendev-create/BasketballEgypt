@@ -99,6 +99,8 @@ def tables_for(t):
                                 r['pf'] or 0, r['pa'] or 0, r['diff'] or 0, r['pts'] or 0))
         for tb in out:
             tb['games'] = sum(r[1] for r in tb['rows']) // 2
+            if t == 51 and tb['label'] in ('\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629', '\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u0631\u0627\u0628\u0639\u0629'):
+                tb['official'] = True
         return out
     stages = q("""select s.id, s.name_ar, s.ordinal,
                          (select min(m2.match_date) from matches m2 where m2.stage_id=s.id) first_game
@@ -137,9 +139,14 @@ def block(tables, results, lang):
     for tb in tables:
         head = tb['stage'] if tb['label'] == tb['stage'] else '%s — %s' % (tb['stage'], tb['label'])
         o.append('<h3 style="font-size:17px;margin:16px 0 4px">%s</h3>' % E(head))
-        o.append('<p style="font-size:13px;color:#5A6B80;margin:0 0 6px">%s</p>' % (
-            'عدد الماتشات المنتهية في الجدول: %d — الترتيب خاص بالمرحلة دي.' % tb['games'] if ar
-            else 'Finished matches in this table: %d — the table covers this stage only.' % tb['games']))
+        if tb.get('official'):
+            o.append('<p style="font-size:13px;color:#0B7A3B;font-weight:700;margin:0 0 6px">%s</p>' % (
+                'الجدول الرسمي — من جدول المنطقة الرسمي بتاريخ ١٨-١٢-٢٠٢٦.' if ar
+                else 'Official table — from the region\'s official table dated 18-12-2026.'))
+        else:
+            o.append('<p style="font-size:13px;color:#5A6B80;margin:0 0 6px">%s</p>' % (
+                'عدد الماتشات المنتهية في الجدول: %d — الترتيب خاص بالمرحلة دي.' % tb['games'] if ar
+                else 'Finished matches in this table: %d — the table covers this stage only.' % tb['games']))
         o.append('<table style="border-collapse:collapse;width:100%%;margin:6px 0">'
                  '<tr><th>#</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr>'
                  % (('الفريق', 'لعب', 'فوز', 'خسارة', 'له', 'عليه', 'الفارق', 'النقاط') if ar
