@@ -149,8 +149,8 @@ def rebuild(path):
     block = ['<div class="v2-matches">',
              '<div class="v2-sec"><h2>مباريات اليوم</h2><a href="p/matches.html">كل المباريات</a></div>',
              '<div class="v2-tabs" role="tablist">'
-             '<button class="v2-tab" role="tab" aria-selected="true" data-tab="today">اليوم</button>'
              '<button class="v2-tab" role="tab" aria-selected="false" data-tab="yesterday">أمس</button>'
+             '<button class="v2-tab" role="tab" aria-selected="true" data-tab="today">اليوم</button>'
              '<button class="v2-tab" role="tab" aria-selected="false" data-tab="tomorrow">غدًا</button></div>']
     for offset, name in ((0, 'today'), (-1, 'yesterday'), (1, 'tomorrow')):
         hidden = '' if offset == 0 else ' hidden'
