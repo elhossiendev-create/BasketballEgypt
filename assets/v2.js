@@ -45,5 +45,49 @@
     var h=document.querySelector('.v2-mh');
     if(m&&h&&m.dataset.moved!=='1'){document.body.insertBefore(m,h.nextSibling);m.dataset.moved='1';}
   }
-  document.addEventListener('DOMContentLoaded',function(){build();tables();reorder();});
+
+  function dedupeHome(){
+    var seen={}, hidden=0;
+    document.querySelectorAll('#st-home .nw').forEach(function(b){
+      if(b.id==='st-home') return;
+      var a=b.querySelector('a[href]');
+      if(!a) return;
+      var raw=a.getAttribute('href')||'';
+      if(!/news|fun-|story|article|\/p\/n/.test(raw)) return;   // news cards only
+      var h=raw.split('#')[0].replace(/^\.?\//,'').replace(/^p\//,'');
+      if(!h) return;
+      if(seen[h]){ b.style.display='none'; b.setAttribute('data-dup','1'); hidden++; }
+      else seen[h]=1;
+    });
+    if(hidden) document.documentElement.setAttribute('data-dups', hidden);
+  }
+  function share(){
+    document.querySelectorAll('.nsh').forEach(function(bar){
+      var wa=bar.querySelector('a[href*="wa.me"],a[href*="whatsapp"]');
+      var cp=bar.querySelector('button.cp');
+      Array.prototype.forEach.call(bar.children,function(el){
+        if(el===wa||el===cp) return;
+        el.style.display='none';
+      });
+      if(wa) wa.textContent='\uD83D\uDCF2 \u0645\u0634\u0627\u0631\u0643\u0629';
+    });
+  }
+  function navDup(){
+    var links=Array.prototype.slice.call(document.querySelectorAll('.nav a, .sub a'));
+    var byHref={};
+    links.forEach(function(a){
+      var h=(a.getAttribute('href')||'').replace(/^\.?\//,'').split('#')[0];
+      if(!h) return;
+      (byHref[h]=byHref[h]||[]).push(a);
+    });
+    Object.keys(byHref).forEach(function(h){
+      var arr=byHref[h];
+      if(arr.length<2) return;
+      // keep the longest (most descriptive) label, hide the shorter ones
+      arr.sort(function(x,y){return (y.textContent.trim().length)-(x.textContent.trim().length);});
+      for(var i=1;i<arr.length;i++){ arr[i].style.display='none'; arr[i].setAttribute('data-navdup','1'); }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded',function(){build();tables();reorder();dedupeHome();share();navDup();});
 })();
