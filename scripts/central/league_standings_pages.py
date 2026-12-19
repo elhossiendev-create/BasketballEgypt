@@ -101,6 +101,10 @@ def tables_for(t):
             tb['games'] = sum(r[1] for r in tb['rows']) // 2
             if t == 51 and tb['label'] in ('\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629', '\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u0631\u0627\u0628\u0639\u0629'):
                 tb['official'] = True
+            if t == 121 and tb['label'] == 'المجموعة الأولى':
+                # owner's official table (poster from the federation, 18-12-2026): top four promoted
+                tb['official'] = True
+                tb['promotion'] = 4
         return out
     stages = q("""select s.id, s.name_ar, s.ordinal,
                          (select min(m2.match_date) from matches m2 where m2.stage_id=s.id) first_game
@@ -147,15 +151,18 @@ def block(tables, results, lang):
             o.append('<p style="font-size:13px;color:#5A6B80;margin:0 0 6px">%s</p>' % (
                 'عدد الماتشات المنتهية في الجدول: %d — الترتيب خاص بالمرحلة دي.' % tb['games'] if ar
                 else 'Finished matches in this table: %d — the table covers this stage only.' % tb['games']))
+        promo = tb.get('promotion')
         o.append('<table style="border-collapse:collapse;width:100%%;margin:6px 0">'
-                 '<tr><th>#</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr>'
-                 % (('الفريق', 'لعب', 'فوز', 'خسارة', 'له', 'عليه', 'الفارق', 'النقاط') if ar
-                    else ('Team', 'P', 'W', 'L', 'PF', 'PA', 'Diff', 'Pts')))
+                 '<tr><th>#</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th>%s</tr>'
+                 % ((('الفريق', 'لعب', 'فوز', 'خسارة', 'له', 'عليه', 'الفارق', 'النقاط') if ar
+                    else ('Team', 'P', 'W', 'L', 'PF', 'PA', 'Diff', 'Pts'))
+                    + (('<th>%s</th>' % ('الصعود' if ar else 'Promoted')) if promo else '',)))
         for i, (me, p, w, l, pf, pa, diff, pts) in enumerate(tb['rows'], 1):
             name, page = team_link(me, name_en=not ar)
             who = '<a href="%s">%s</a>' % (page, name) if page else name
+            up = ('<td style="color:#0B7A3B;font-weight:700">↑</td>' if promo and i <= promo else '<td>—</td>') if promo else ''
             o.append('<tr><td>%d</td><td style="text-align:right">%s</td><td>%d</td><td>%d</td><td>%d</td>'
-                     '<td>%d</td><td>%d</td><td>%+d</td><td><b>%d</b></td></tr>' % (i, who, p, w, l, pf, pa, diff, pts))
+                     '<td>%d</td><td>%d</td><td>%+d</td><td><b>%d</b></td>%s</tr>' % (i, who, p, w, l, pf, pa, diff, pts, up))
         o.append('</table>')
     if results:
         o.append('<h2 style="font-size:20px;color:#1B2A41;margin:18px 0 6px">%s</h2>' % ('آخر النتايج' if ar else 'Latest results'))
