@@ -163,7 +163,7 @@ def main():
             if not done and tbl and sum(1 for n in names if n in tbl.group(0)) >= 2:
                 s = s[:tbl.start()] + rewrite_rows(tbl.group(0), rows, links) + s[tbl.end():]
                 done = True
-            elif rel.startswith("p/st-") and con.execute(
+            elif (not done) and rel.startswith("p/st-") and con.execute(
                     "select count(*) from groups where stage_id=?", (stage,)).fetchone()[0] == 1:
                 # a stage page that holds a single group: add the table too
                 rel = rel + " (single group)"
