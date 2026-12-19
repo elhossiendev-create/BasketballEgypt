@@ -43,7 +43,7 @@ def main():
     if missing:
         sys.exit("teams not found in stage %d: %s" % (STAGE, ", ".join(missing)))
 
-    added = fixed = filled = kept = 0
+    added = fixed = filled = kept = retimed = 0
     for m in data["matches"]:
         a, b = ids[m["home"]], ids[m["away"]]
         rows = cur.execute(
@@ -64,6 +64,10 @@ def main():
                 )
                 fixed += 1
                 changed.append("orientation")
+            if m.get("time") and r["match_time"] != m["time"]:
+                cur.execute("update matches set match_time=? where id=?", (m["time"], r["id"]))
+                retimed += 1
+                changed.append("time")
             if m["sa"] is not None:
                 if r["score_a"] != m["sa"] or r["score_b"] != m["sb"] or r["status"] != "finished":
                     cur.execute(
@@ -99,8 +103,8 @@ def main():
 
     if not dry:
         con.commit()
-    print("\n%s: added %d, orientation fixed %d, scores filled %d, unchanged %d"
-          % ("DRY" if dry else "APPLIED", added, fixed, filled, kept))
+    print("\n%s: added %d, orientation fixed %d, scores filled %d, times corrected %d, unchanged %d"
+          % ("DRY" if dry else "APPLIED", added, fixed, filled, retimed, kept))
 
 
 if __name__ == "__main__":
