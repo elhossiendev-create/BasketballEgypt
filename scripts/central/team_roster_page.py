@@ -106,8 +106,9 @@ def block(team_id):
         st = (r['status'] or '').strip()
         if st:
             notes.append(st)
-        cells = '<td>%s</td><td class="n">%s</td>' % (
-            ar(r['jersey_number']) if r['jersey_number'] is not None else '', E(r['full_name_ar']))
+        jn = r['jersey_number']
+        jtxt = '' if jn is None else ('٠٠' if jn == 0 else ar(jn))
+        cells = '<td>%s</td><td class="n">%s</td>' % (jtxt, E(r['full_name_ar']))
         if has_pos:
             cells += '<td>%s</td>' % E(pos_ar(r['position']))
         if has_year:
@@ -167,6 +168,12 @@ def resolve_path(t):
     return hits[0] if len(hits) == 1 else (hits[0] if hits else None)
 
 
+def title_of(t):
+    club = (t['club'] or t['name_ar'] or '').strip()
+    squad = (t['squad_label'] or '').strip()
+    return club + (' ' + squad if squad else '')
+
+
 def apply(team_id):
     t = team_rows(team_id)
     if not t:
@@ -186,6 +193,7 @@ def apply(team_id):
     if i < 0:
         return None
     s = s[:i] + b + s[i:]
+    s = re.sub(r"(<h3 class='post-title entry-title'>).*?(</h3>)", lambda m: m.group(1) + E(title_of(t)) + m.group(2), s, count=1)
     open(path, 'w', encoding='utf-8').write(s)
     return path
 
