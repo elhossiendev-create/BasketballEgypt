@@ -17,7 +17,7 @@ slug={}
 for tid,sl in c.execute("select team_id,page_slug from team_page_link where lang='ar' order by rowid"):
     if sl and tid not in slug and os.path.exists(ROOT+'/p/'+sl): slug[tid]=sl
 end=TODAY+datetime.timedelta(days=DAYS-1)
-rows=c.execute("""select m.match_date,m.match_time,t.name_ar,m.team_a_id,ta.name_ar,m.slot_a,m.team_b_id,tb.name_ar,m.slot_b,v.name_ar,m.status,m.venue_id,v.map_url,m.score_a,m.score_b,m.is_walkover,t.age_group_id,t.name_ar,m.id,m.tournament_id,m.stage_id
+rows=c.execute("""select m.match_date,m.match_time,t.name_ar,m.team_a_id,ta.name_ar,m.slot_a,m.team_b_id,tb.name_ar,m.slot_b,v.name_ar,m.status,m.venue_id,v.map_url,m.score_a,m.score_b,m.is_walkover,t.age_group_id,t.name_ar,m.id,m.tournament_id,m.stage_id,m.round_ar
  from matches m join tournaments t on t.id=m.tournament_id left join teams ta on ta.id=m.team_a_id left join teams tb on tb.id=m.team_b_id left join venues v on v.id=m.venue_id
  where m.match_date between ? and ? and (m.status in ('scheduled','postponed') or (m.status='finished' and m.score_a is not null and m.score_b is not null and m.match_date<=?))""",((TODAY-datetime.timedelta(days=PAST)).isoformat(),end.isoformat(),TODAY.isoformat())).fetchall()
 M={}
@@ -25,11 +25,11 @@ PLACE={}
 for vid,mu in c.execute("select va.venue_id,vp.map_url from venue_alias va join venue_places vp on vp.id=va.place_id where va.venue_id is not null and vp.map_url is not null and vp.map_url!=''"):
     PLACE.setdefault(vid,mu)
 VMAP={a:m for a,m in c.execute("select va.alias,vp.map_url from venue_alias va join venue_places vp on vp.id=va.place_id where vp.map_url is not null and vp.map_url!=''")}
-def add(d,tm,lab,a,sa,b,sb,ven,post=False,mu=None,sc=None,mid=None,tids=None):
-    M.setdefault(d,[]).append((tm or '99:99',lab,a,sa,b,sb,ven,post,mu,sc,mid,tids))
-for d,tm,tn,ia,na,sla,ib,nb,slb,vn,st,vid,vmu,sca,scb,wo,agid,tname,mid,trn,sid in rows:
+def add(d,tm,lab,a,sa,b,sb,ven,post=False,mu=None,sc=None,mid=None,tids=None,rnd=None):
+    M.setdefault(d,[]).append((tm or '99:99',lab,a,sa,b,sb,ven,post,mu,sc,mid,tids,rnd))
+for d,tm,tn,ia,na,sla,ib,nb,slb,vn,st,vid,vmu,sca,scb,wo,agid,tname,mid,trn,sid,rnd in rows:
     nos=(agid in (9,10,11,12,13)) or ('تأسيس' in (tname or ''))  # U13 and younger / founding categories: no score, just "انتهت"
-    add(d,tm,label_for(trn,sid),na or sla or 'غير متاح',TL.get(ROOT,trn,ia,slug.get(ia)),nb or slb or 'غير متاح',TL.get(ROOT,trn,ib,slug.get(ib)),vn,st=='postponed',vmu or PLACE.get(vid),((None,None,False) if nos else (sca,scb,wo)) if st=='finished' else None,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,(ia,ib))
+    add(d,tm,label_for(trn,sid),na or sla or 'غير متاح',TL.get(ROOT,trn,ia,slug.get(ia)),nb or slb or 'غير متاح',TL.get(ROOT,trn,ib,slug.get(ib)),vn,st=='postponed',vmu or PLACE.get(vid),((None,None,False) if nos else (sca,scb,wo)) if st=='finished' else None,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,(ia,ib),rnd)
 for d,tm,lab,a,sla,b,slb,vt in c.execute("select match_date,match_time,label,side_a,slug_a,side_b,slug_b,venue_text from extra_fixtures where match_date between ? and ?",(TODAY.isoformat(),end.isoformat())):
     add(d,tm,lab,a,sla if sla and os.path.exists(ROOT+'/p/'+sla) else None,b,slb if slb and os.path.exists(ROOT+'/p/'+slb) else None,vt,mu=VMAP.get(vt))
 def tmtxt(t):
@@ -61,21 +61,21 @@ def comp(pref,allbase,title_tag,cap=None):
             if title_tag=='m':
                 NOWD=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2)))
                 groups={}
-                for tm,l,a,sa,b,sb,v,post,mu,sc,mid,tids in show:
-                    groups.setdefault(l,[]).append((tm,a,b,v,post,sc,mid))
+                for tm,l,a,sa,b,sb,v,post,mu,sc,mid,tids,rd in show:
+                    groups.setdefault(l,[]).append((tm,a,b,v,post,sc,mid,rd))
                 for l,items in groups.items():
                     cards+='<div class="mgrp"><h3 class="mgh">%s (%d)</h3>'%(E(l),len(items))
-                    for tm,a,b,v,post,sc,mid in items:
+                    for tm,a,b,v,post,sc,mid,rd in items:
                         live=False
                         if ds==TODAY.isoformat() and tm!='99:99' and sc is None and not post:
                             try:
                                 st_=datetime.datetime.strptime(ds+' '+tm,'%Y-%m-%d %H:%M').replace(tzinfo=NOWD.tzinfo)
                                 live=datetime.timedelta(0)<=NOWD-st_<=datetime.timedelta(hours=2,minutes=30)
                             except Exception: pass
-                        cards+=row(l,ds,None if tm=='99:99' else tm,a,b,v,post,pref,sc,mid,live)
+                        cards+=row(l,ds,None if tm=='99:99' else tm,a,b,v,post,pref,sc,mid,live,rd=rd)
                     cards+='</div>'
             else:
-                for tm,l,a,sa,b,sb,v,post,mu,sc,mid,tids in show:
+                for tm,l,a,sa,b,sb,v,post,mu,sc,mid,tids,rd in show:
                     la='<a href="%s%s">%s</a>'%(pref,sa,E(a)) if sa else E(a)
                     lb='<a href="%s%s">%s</a>'%(pref,sb,E(b)) if sb else E(b)
                     cards+=card(l,ds,None if tm=='99:99' else tm,a,sa,b,sb,v,mu,post,pref,score=sc,mid=mid,tids=tids)
@@ -150,9 +150,9 @@ for _f,(_tid,_title) in FXPAGES.items():
     _p=ROOT+'/p/'+_f
     if not os.path.exists(_p): continue
     M.clear()
-    for d,tm,tn,ia,na,sla,ib,nb,slb,vn,st,vid,vmu,sca,scb,wo,agid,tname,mid,trn,sid in c.execute("""select m.match_date,m.match_time,t.name_ar,m.team_a_id,ta.name_ar,m.slot_a,m.team_b_id,tb.name_ar,m.slot_b,v.name_ar,m.status,m.venue_id,v.map_url,m.score_a,m.score_b,m.is_walkover,t.age_group_id,t.name_ar,m.id,m.tournament_id,m.stage_id
+    for d,tm,tn,ia,na,sla,ib,nb,slb,vn,st,vid,vmu,sca,scb,wo,agid,tname,mid,trn,sid,rnd in c.execute("""select m.match_date,m.match_time,t.name_ar,m.team_a_id,ta.name_ar,m.slot_a,m.team_b_id,tb.name_ar,m.slot_b,v.name_ar,m.status,m.venue_id,v.map_url,m.score_a,m.score_b,m.is_walkover,t.age_group_id,t.name_ar,m.id,m.tournament_id,m.stage_id,m.round_ar
  from matches m join tournaments t on t.id=m.tournament_id left join teams ta on ta.id=m.team_a_id left join teams tb on tb.id=m.team_b_id left join venues v on v.id=m.venue_id where m.tournament_id=?""",(_tid,)).fetchall():
-        add(d,tm,label_for(trn,sid),na or sla or 'غير متاح',TL.get(ROOT,trn,ia,slug.get(ia)),nb or slb or 'غير متاح',TL.get(ROOT,trn,ib,slug.get(ib)),(vn+(' - '+_ct if False else '')) if vn else vn,st=='postponed',vmu or PLACE.get(vid),None,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,(ia,ib))
+        add(d,tm,label_for(trn,sid),na or sla or 'غير متاح',TL.get(ROOT,trn,ia,slug.get(ia)),nb or slb or 'غير متاح',TL.get(ROOT,trn,ib,slug.get(ib)),(vn+(' - '+_ct if False else '')) if vn else vn,st=='postponed',vmu or PLACE.get(vid),None,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,(ia,ib),rnd)
     if not M: continue
     _days=sorted(M)
     _t0=TODAY

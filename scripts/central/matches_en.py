@@ -57,6 +57,7 @@ for d,tm,tnm,ia,na,sla,ib,nb,slb,vn,st,vid,vmu,sca,scb,wo,agid,tname_,mid,trn,si
 WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];MO=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 strip=[];panes=[]
 NOWD=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2)))
+RD={r[0]:r[1] for r in c.execute("select id,round_en from matches where round_en is not null")}
 for k in range(-PAST,DAYS):
     d=TODAY+datetime.timedelta(days=k);ds=d.isoformat();has=ds in M
     lb='Today' if k==0 else ('Tomorrow' if k==1 else ('Yesterday' if k==-1 else WD[d.weekday()]))
@@ -74,7 +75,7 @@ for k in range(-PAST,DAYS):
                         s_=datetime.datetime.strptime(ds+' '+tm,'%Y-%m-%d %H:%M').replace(tzinfo=NOWD.tzinfo)
                         live=datetime.timedelta(0)<=NOWD-s_<=datetime.timedelta(hours=2,minutes=30)
                     except Exception: pass
-                cards+=MC.row(l,ds,None if tm=='99:99' else tm,a,b,v,post,'../../p/',sc,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,live,at,pa,pb)
+                cards+=MC.row(l,ds,None if tm=='99:99' else tm,a,b,v,post,'../../p/',sc,mid if os.path.exists(ROOT+'/p/m-%d.html'%mid) else None,live,at,pa,pb,rd=RD.get(mid))
             cards+='</div>'
     else: cards='<div class="none">No matches scheduled on this day</div>'
     panes.append('<div class="pn%s" data-d="%s">%s</div>'%(' on' if k==0 else '',ds,cards))

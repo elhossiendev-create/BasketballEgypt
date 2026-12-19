@@ -4,6 +4,10 @@
 set -e
 # Cloudflare Pages allows 20,000 files per deployment. Keep the mirror lean:
 # code/tooling (scripts/), source data (data/) and CI config never need to be public.
+# Publish gate (owner 19 Dec 2026): refuse to deploy a build whose match cards/pages show a recorded
+# result as missing, a flipped score, or Arabic in an English title. Report always written.
+python3 /tmp/gm/scripts/central/preflight_audit.py /tmp/gm --json > /tmp/central/audit_report.json 2>&1 || true
+python3 /tmp/gm/scripts/central/preflight_audit.py /tmp/gm || { echo "AUDIT GATE FAILED — deploy blocked (see /tmp/central/audit_report.json)" >&2; exit 1; }
 rsync -a --delete --exclude='.git/' --exclude='scripts/' --exclude='data/' --exclude='.github/' /tmp/gm/ /tmp/pages-site/
 # Match pages with no result in finished tournaments, and orphan pages, are not published
 # on the mirror (owner rule 19 Dec 2026). The repo and GitHub Pages keep them.

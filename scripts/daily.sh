@@ -281,5 +281,11 @@ $RUN2 && python3 $S/central/en_social_meta.py /tmp/gm --apply --sync >&2 || true
 $RUN2 && python3 $S/central/check_og_titles.py /tmp/gm >&2 || true   # كل og:title/twitter:title لازم يوصف صفحته نفسها (مش صفحة اتنسخت منها)
 $RUN2 && python3 $S/central/fix_weekdays.py /tmp/gm >&2 || true   # يوم الأسبوع يتحسب من التاريخ (تصحيح تلقائي)
 $RUN2 && python3 $S/central/check_dup_home.py /tmp/gm >&2 || true   # ممنوع نفس الخبر/اللينك يظهر مرتين في الرئيسية
+# PUBLISH GATE (owner 19 Dec 2026): a build that shows a recorded result as missing/wrong, or an
+# already-played match as upcoming, or Arabic in an English title, must not be published.
+if $RUN2; then
+  python3 $S/central/preflight_audit.py /tmp/gm --json > /tmp/central/audit_report.json 2>&1 || true
+  python3 $S/central/preflight_audit.py /tmp/gm >&2 || { echo "BUILD FAILED: preflight audit found blocking issues — see /tmp/central/audit_report.json; nothing was published" >&2; exit 1; }
+fi
 $RUN2 && git status --short | wc -l
 $RUN2 && bash $S/subcheck.sh
