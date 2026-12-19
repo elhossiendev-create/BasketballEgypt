@@ -341,13 +341,18 @@ small{color:#6b7280}
   checkStatus(0);
 
   function render(rows){
+    // profiles live on gb-players; this table is registrations + academy requests only
+    rows=(rows||[]).filter(function(r){return !r.kind || r.kind==='reg' || r.kind==='academy';});
     var tb=$('tbl').querySelector('tbody');tb.innerHTML='';
     $('count').textContent='عدد التسجيلات: '+rows.length;
     rows.forEach(function(r){
       var tr=document.createElement('tr');
       function td(t,label){var c=document.createElement('td');c.textContent=t==null?'':t;if(label)c.setAttribute('data-label',label);tr.appendChild(c);return c;}
       var d=new Date(r.ts);td(d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}),'التاريخ');
-      td(r.name,'الاسم');td(r.type,'النوع');td(r.gov,'المحافظة');var c=td(r.contact,'التواصل');c.dir='ltr';td(r.email,'البريد');td(r.bio,'نبذة');
+      var nm=(r.name||'')+(r.display_name?(' — '+r.display_name):'');
+      var ageN=parseInt(r.age,10);
+      if(isFinite(ageN) && ageN<18){ nm+=' ⬤ تحت ١٨'; }
+      td(nm,'الاسم');td(r.type,'النوع');td(r.gov,'المحافظة');var c=td(r.contact,'التواصل');c.dir='ltr';td(r.email,'البريد');td(r.bio,'نبذة');
       var a=td('');var b=document.createElement('button');b.className='s';b.textContent='مسح';
       b.onclick=function(){
         if(!confirm('مسح التسجيل ده؟'))return;
@@ -586,7 +591,7 @@ small{color:#6b7280}
       else { $('pcount').textContent='تعذر تحميل تسجيلات اللعب: '+explain(r); $('playBox').classList.remove('hide'); }
     });
   }
-  function load(){
+  function load(){  // always live from KV: no cached copy of the rows
     msg('بنحمّل…');
     req('/list').then(function(r){
       if(r.j&&r.j.ok){

@@ -24,6 +24,7 @@ export async function onRequestPost({ request, env }) {
   if (clean(d.website, 40)) return j({ ok: true, id: null });
 
   const name = clean(d.name, 80);
+  const displayName = clean(d.display_name, 40);
   const phone = clean(d.phone, 20);
   const email = clean(d.email, 120);
   const age = digitsOnly(clean(d.age, 3));
@@ -73,7 +74,7 @@ export async function onRequestPost({ request, env }) {
   const ts = Date.now();
   const id = String(ts).padStart(15, '0') + '-' + Math.random().toString(36).slice(2, 8);
   const rec = {
-    id, ts, name, phone, email, age, level, group, days, notes,
+    id, ts, name, display_name: displayName, phone, email, age, level, group, days, notes,
     court_location: place, request_type: requestType, lang,
     consent, status: 'new', ip: ip.slice(0, 45)
   };
