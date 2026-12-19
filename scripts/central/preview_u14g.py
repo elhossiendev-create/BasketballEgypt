@@ -25,10 +25,21 @@ stages = [s for s in stages if s[3] and s[0] != 275]  # 275 = standalone 'final'
 teams = {r[0]: r[1] for r in q("select id,name_ar from teams")}
 today = datetime.now().strftime('%Y-%m-%d')
 
+def incomplete(sid):
+    # a round-robin group is only finished when every team has faced each of the others at least once;
+    # a stage whose later fixtures were never entered would otherwise look finished
+    for g in q("select id from groups where stage_id=?", (sid,)):
+        rows = q("select count(*) n from standings where group_id=?", (g[0],)).fetchone()['n']
+        if not rows: continue
+        mn = q("select min(played) m from standings where group_id=?", (g[0],)).fetchone()['m'] or 0
+        if mn < rows - 1: return True
+    return False
+
+
 def status(s):
     a,b = s[4], s[5]
     fin = q("select count(*) c, sum(case when status='finished' then 1 else 0 end) f from matches where stage_id=?", (s[0],)).fetchone()
-    if fin['c'] and fin['f'] == fin['c']: return ('انتهت', '#2e7d32')
+    if fin['c'] and fin['f'] == fin['c'] and not incomplete(s[0]): return ('انتهت', '#2e7d32')
     if a and b and b < today: return ('انتهت', '#2e7d32')
     if a and a <= today <= (b or a): return ('جارية', '#E8590C')
     return ('', '#6b7280')
