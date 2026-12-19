@@ -1,0 +1,117 @@
+# -*- coding: utf-8 -*-
+"""Refresh the «<stage> — <group>» standings tables on Cairo competition pages (p/c-*.html)
+from the DB standings of that group, touching only the numbers and the row order.
+
+The pages carry tables under headings like «الدور النهائي — المراكز 1-4»; they go stale when a
+result is entered later. This keeps every byte of the page's own markup (thead, cell styles,
+team links, whitespace) and only rewrites the <tbody> rows: same row HTML, new numbers, rows
+re-ordered to the DB rank. A page whose numbers are already right comes out byte-identical.
+
+Usage: cairo_rank_group_tables.py [ROOT] [--dry]
+"""
+import glob, html, io, os, re, sqlite3, sys
+
+ROOT = '/tmp/gm'
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+if args and ('/' in args[0] and 'p/' not in args[0] or args[0].endswith('gm')):
+    ROOT = args[0].rstrip('/'); args = args[1:]
+DRY = '--dry' in sys.argv
+DB = '/tmp/central/multi_v3.db'
+
+c = sqlite3.connect(DB); c.row_factory = sqlite3.Row
+
+HEAD = re.compile(r'<h3[^>]*>([^<]+)</h3>\s*<div class="tw">\s*<table[^>]*>.*?</table>\s*</div>', re.S)
+NUM = re.compile(r'^[\s\u200e]*[-+]?\d+[\s\u200e]*$')
+
+
+def cells(row_html):
+    return re.findall(r'<td[^>]*>.*?</td>', row_html, re.S)
+
+
+def text(td):
+    return re.sub(r'<[^>]+>', '', td).replace('\u200e', '').strip()
+
+
+def renumber(row_html, nums, rank):
+    """Put the new numbers into a row, keeping every attribute and tag as it was."""
+    tds = cells(row_html)
+    if len(tds) < len(nums) + 2:
+        return None
+    # cells: rank, team, then the numeric ones in table order
+    out = row_html
+    # rank cell
+    tds[0] = re.sub(r'>[^<]*<', '>%d<' % rank, tds[0], count=1)
+    for i, v in enumerate(nums):
+        idx = 2 + i
+        old = tds[idx]
+        if '<b>' in old:
+            new = re.sub(r'<b>[^<]*</b>', '<b>%d</b>' % v, old, count=1)
+        else:
+            new = re.sub(r'>[^<]*<', '>%d<' % v, old, count=1)
+        tds[idx] = new
+    # rebuild the row with the same tags in the same order
+    it = iter(tds)
+    out = re.sub(r'<td[^>]*>.*?</td>', lambda m: next(it), row_html, flags=re.S)
+    return out
+
+
+changed = 0
+pages = [os.path.join(ROOT, x) if '/' in x else os.path.join(ROOT, 'p', x) for x in args] \
+    if args else sorted(glob.glob(os.path.join(ROOT, 'p', 'c-*.html')))
+for p in pages:
+    page = io.open(p, encoding='utf8').read()
+    tids = []
+    for m in re.finditer(r'data-mu="m-(\d+)\.html"', page):
+        r = c.execute('select tournament_id from matches where id=?', (m.group(1),)).fetchone()
+        if r and r[0] and r[0] not in tids:
+            tids.append(r[0])
+    if not tids:
+        continue
+    out, n = page, 0
+    for m in HEAD.finditer(page):
+        head = html.unescape(m.group(1)).strip()
+        if '—' not in head:
+            continue
+        stage_name, group_name = [x.strip() for x in head.split('—', 1)]
+        g = c.execute("""select g.id from groups g join stages st on st.id=g.stage_id
+            where st.name_ar=? and g.name_ar=? and st.tournament_id in (%s)""" % ','.join('?' * len(tids)),
+            [stage_name, group_name] + tids).fetchone()
+        if not g:
+            continue
+        st = c.execute("""select s.rank,s.played,s.wins,s.losses,s.pts,t.name_ar from standings s
+            join teams t on t.id=s.team_id where s.group_id=? order by s.rank""", (g['id'],)).fetchall()
+        if not st:
+            continue
+        block = m.group(0)
+        tb = re.search(r'<tbody>(.*?)</tbody>', block, re.S)
+        if not tb:
+            continue
+        rows = re.findall(r'<tr>.*?</tr>', tb.group(1), re.S)
+        by_name = {}
+        for r in rows:
+            tds = cells(r)
+            if len(tds) >= 2:
+                by_name[text(tds[1])] = r
+        # only touch a table whose team list is exactly this group's team list, so a heading
+        # that appears in several stages can never pull another group's numbers into it
+        if set(by_name) != set(s['name_ar'] for s in st):
+            continue
+        new_rows = []
+        for s in st:
+            row = by_name[s['name_ar']]
+            nr = renumber(row, [s['played'], s['wins'], s['losses'], s['pts']], s['rank'])
+            if nr:
+                new_rows.append(nr)
+        if len(new_rows) != len(rows):
+            continue
+        sep = '\n' if '\n<tr>' in tb.group(1) else ''
+        new_tb = '<tbody>' + sep + sep.join(new_rows) + ('\n' if sep else '') + '</tbody>'
+        new_block = block[:tb.start()] + new_tb + block[tb.end():]
+        if new_block != block:
+            out = out.replace(block, new_block, 1); n += 1
+    if n:
+        changed += 1
+        if not DRY:
+            io.open(p, 'w', encoding='utf8').write(out)
+        print('%s: %d table(s) refreshed' % (os.path.basename(p), n))
+print('pages changed: %d%s' % (changed, ' (dry)' if DRY else ''))
