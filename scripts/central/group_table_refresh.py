@@ -68,12 +68,12 @@ def rewrite_rows(table, rows, links):
                     out.append(td)
                 else:
                     col = stat_cols[i - 2]
-                    out.append(re.sub(r">[^<]*<", ">%s<" % fmt(col, r), td, count=1))
+                    out.append(td if not col else re.sub(r">[^<]*<", ">%s<" % fmt(col, r), td, count=1))
             new_rows.append(re.sub(r"<td[^>]*>.*?</td>", lambda m, it=iter(out): next(it), tr, flags=re.S))
         else:
             href = links.get(r["team_id"])
             nm = ('<a href="%s">%s</a>' % (href, E(r["name"]))) if href else E(r["name"])
-            cols = stat_cols or ["played", "wins", "losses", "pf", "pa", "diff", "pts"]
+            cols = [c for c in (stat_cols or ["played", "wins", "losses", "pf", "pa", "diff", "pts"]) if c]
             new_rows.append("<tr>" + TD % rank + TD % nm +
                             "".join(TD % fmt(c, r) for c in cols) + "</tr>")
     if body:
@@ -96,6 +96,8 @@ def main():
     root = "/tmp/gm"
     if args and args[0].startswith("/"):
         root = args.pop(0).rstrip("/")
+    extra = [a for a in sys.argv[1:] if a.startswith("--page=")]
+    extra = [x.split("=", 1)[1] for x in extra]
     gids = [int(a) for a in args]
     con = sqlite3.connect(DB)
     con.row_factory = sqlite3.Row
@@ -109,7 +111,7 @@ def main():
             continue
         stage = con.execute("select stage_id from groups where id=?", (gid,)).fetchone()[0]
         names = {r["name"] for r in rows}
-        for rel in ("p/g-%d.html" % gid, "p/st-%d.html" % stage):
+        for rel in tuple("p/g-%d.html" % gid for _ in (0,)) + ("p/st-%d.html" % stage,) + tuple(extra):
             path = os.path.join(root, rel)
             if not os.path.exists(path):
                 continue
@@ -121,8 +123,44 @@ def main():
                 if m:
                     links[tid] = m.group(1)
             tbl = re.search(r"<table.*?</table>", s, re.S)
+            if rel in extra:
+                # a tournament page holds one table per group inside its stage section:
+                # only touch the tables of this group's own stage
+                sec = re.search(r'<details[^>]*id="st%d"' % stage, s)
+                if not sec:
+                    print("g-%d %s: no st%d section" % (gid, rel, stage))
+                    continue
+                nxt = re.search(r'<details[^>]*class="[^"]*stg[^"]*"[^>]*id="st\d+"',
+                                s[sec.end():])
+                stop = sec.end() + nxt.start() if nxt else len(s)
+                block = s[sec.start():stop]
+                cnt = 0
+                for t in reversed(list(re.finditer(r"<table.*?</table>", block, re.S))):
+                    if sum(1 for n in names if n in t.group(0)) >= 2:
+                        block = block[:t.start()] + rewrite_rows(t.group(0), rows, links) + block[t.end():]
+                        cnt += 1
+                s = s[:sec.start()] + block + s[stop:]
+                print("g-%d %s: %d tables" % (gid, rel, cnt))
+                if cnt and not dry:
+                    io.open(path, "w", encoding="utf8").write(s)
+                    changed += 1
+                continue
             done = False
-            if tbl and sum(1 for n in names if n in tbl.group(0)) >= 2:
+            if rel.startswith("p/st-"):
+                # a stage page can carry one table per group: rewrite the table that lists this group's teams
+                cnt = 0
+                for t in reversed(list(re.finditer(r"<table.*?</table>", s, re.S))):
+                    inside = set()
+                    for tr in re.findall(r"<tr[^>]*>.*?</tr>", t.group(0), re.S):
+                        tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+                        if len(tds) >= 2:
+                            inside.add(cell_text(tds[1]))
+                    if inside and inside <= names:
+                        s = s[:t.start()] + rewrite_rows(t.group(0), rows, links) + s[t.end():]
+                        cnt += 1
+                if cnt:
+                    done = True
+            if not done and tbl and sum(1 for n in names if n in tbl.group(0)) >= 2:
                 s = s[:tbl.start()] + rewrite_rows(tbl.group(0), rows, links) + s[tbl.end():]
                 done = True
             elif rel.startswith("p/st-") and con.execute(
