@@ -3,7 +3,7 @@
 <head><link rel="canonical" href="https://egybasketball.com/p/admin-registrations.html">
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="robots" content="nofollow"/>
+<meta name="robots" content="noindex,nofollow"/>
 <title>لوحة التسجيلات | Egy Basketball</title>
 <style>
 *{box-sizing:border-box}
@@ -78,116 +78,7 @@ small{color:#6b7280}
   <div class="arvmsg" id="arvmsg"></div>
   <div id="arvlist"></div>
 </div>
-<script>
-(function(){
-  var API='https://basket-dir.basket-egypt.workers.dev/api/admin';
-  var cur='acad', cache=null;
-  function g(id){return document.getElementById(id);}
-  function esc(v){return (v==null?'':String(v)).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function key(){var k=g('key'); return k? k.value.trim() : '';}
-  function msg(t,c){var m=g('arvmsg'); if(!m) return; m.textContent=t||''; m.style.color=c||'#1B2A41';}
-  function api(path,body){
-    var k=key(); if(!k){ msg('اكتب مفتاح الإدارة في الخانة اللي فوق الأول.','#b91c1c'); return Promise.reject(); }
-    var o={headers:{'Authorization':'Bearer '+k}};
-    if(body){o.method='POST';o.headers['content-type']='application/json';o.body=JSON.stringify(body);}
-    return fetch(API+path,o).then(function(r){return r.json();});
-  }
-  var TYPE={play:'انضمام للعب',private_single:'تدريب فردي',group:'مجموعة',coach:'تدريب',volunteer:'تطوّع'};
-  var LV={beginner:'مبتدئ',intermediate:'متوسط',advanced:'متقدم',return:'عائد للعب'};
-  var GRP={men:'رجال',women:'نساء'};
-  function row(k,v){ if(v===undefined||v===null||v==='') return ''; return '<div class="arvrow"><span class="arvlbl">'+esc(k)+'</span><b>'+esc(v)+'</b></div>'; }
-  function norm(n){ return (n||'').trim().toLowerCase().replace(/\s+/g,' '); }
-
-  function loadAcad(){
-    msg('جارٍ التحميل…');
-    api('/academy-list').then(function(d){
-      var items=(d&&d.items)||[]; var L=g('arvlist'); L.innerHTML='';
-      var counts={}; items.forEach(function(e){ var n=norm(e.name); counts[n]=(counts[n]||0)+1; });
-      msg(items.length? ('إجمالي طلبات الأكاديمية: '+items.length) : 'مفيش طلبات أكاديمية.');
-      if(!items.length){ L.innerHTML='<div class="arvempty">مفيش طلبات أكاديمية دلوقتي. أول ما يوصل طلب هيظهر هنا.</div>'; return; }
-      items.forEach(function(e){
-        var dup = counts[norm(e.name)]>1;
-        var when = e.ts? new Date(e.ts).toLocaleString('ar-EG') : '';
-        var st = e.status==='contacted'?'تم التواصل':(e.status==='duplicate'?'مكرر':'جديد');
-        var d=document.createElement('div');
-        d.className='arvcard'+(dup?' dup':'');
-        d.innerHTML = '<div style="font-weight:900;font-size:16px;margin-bottom:6px">'+esc(e.name||'بدون اسم')+(dup?'<span class="badge">مكرر</span>':'')+'</div>'
-          + row('السن',e.age) + row('المجموعة',GRP[e.group]||e.group) + row('النوع',TYPE[e.request_type]||e.request_type)
-          + row('المستوى',LV[e.level]||e.level) + row('المواعيد',e.days) + row('مكان الملعب',e.court_location)
-          + row('التليفون',e.phone) + row('الإيميل',e.email) + row('اللغة', e.lang==='en'?'إنجليزي':(e.lang?'عربي':'')) + row('تاريخ الطلب',when) + row('الحالة',st)
-          + (e.notes? '<div style="margin-top:10px;background:#FFF4E8;border:2px solid #E8590C;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.7"><b style="display:block;margin-bottom:4px">ملاحظات مقدّم الطلب (زي ما كتبها):</b><span>'+esc(e.notes)+'</span></div>' : '<div style="margin-top:10px;color:#6b7280;font-size:13px">ملاحظات مقدّم الطلب: مفيش</div>')
-          + '<div class="arvbar">'
-          + '<button class="ok" data-a="contacted">موافق</button>'
-          + '<button class="mid" data-a="contacted2">اتواصلت</button>'
-          + '<button class="no" data-a="delete">ارفض</button>'
-          + '</div>';
-        [].forEach.call(d.querySelectorAll('.arvbar button'),function(b){
-          b.onclick=function(){
-            var act=b.getAttribute('data-a');
-            if(act==='delete' && !confirm('رفض الطلب وحذفه نهائيًا؟')) return;
-            b.disabled=true;
-            var payload = act==='delete' ? {id:e.id,action:'delete'} : {id:e.id,action:'contacted'};
-            api('/academy-set',payload).then(function(x){
-              msg(x&&x.ok?'تم التنفيذ.':'فشل التنفيذ. لسه زي ما هو.', x&&x.ok?'#15803d':'#b91c1c');
-              loadAcad();
-            }).catch(function(){ b.disabled=false; });
-          };
-        });
-        L.appendChild(d);
-      });
-    }).catch(function(){});
-  }
-  function loadOpps(){
-    msg('جارٍ التحميل…');
-    api('/opps').then(function(d){
-      var items=(d&&d.items)||[]; var L=g('arvlist'); L.innerHTML='';
-      msg(items.length? ('الفرص: '+items.length) : 'مفيش فرص مستنية مراجعة.');
-      if(!items.length){ L.innerHTML='<div class="arvempty">مفيش فرص أو إعلانات مضافة. إعلانات الأندية اللي بتوصل هتظهر هنا.</div>'; return; }
-      items.forEach(function(e){
-        var d2=document.createElement('div'); d2.className='arvcard';
-        d2.innerHTML='<div style="font-weight:900;margin-bottom:6px">'+esc(e.title||e.kind||'فرصة')+'</div>'
-          + row('النوع',e.kind)+row('المحافظة',e.gov)+row('الحالة',e.status)+row('بلاغات',(e.reports&&e.reports.count)||0)
-          + '<div class="arvbar"><button class="ok" data-a="approve">موافق</button><button class="no" data-a="reject">ارفض</button></div>';
-        [].forEach.call(d2.querySelectorAll('.arvbar button'),function(b){
-          b.onclick=function(){ b.disabled=true; api('/opp-set',{id:e.id,action:b.getAttribute('data-a')}).then(function(){ loadOpps(); }); };
-        });
-        L.appendChild(d2);
-      });
-    }).catch(function(){});
-  }
-  function loadStories(){
-    msg('جارٍ التحميل…');
-    api('/story-list').then(function(d){
-      var items=(d&&d.items)||[]; var L=g('arvlist'); L.innerHTML='';
-      msg(items.length? ('القصص: '+items.length) : 'مفيش قصص مستنية مراجعة.');
-      if(!items.length){ L.innerHTML='<div class="arvempty">مفيش قصص مضافة. القصص المرسلة من المستخدمين هتظهر هنا.</div>'; return; }
-      items.forEach(function(e){
-        var d2=document.createElement('div'); d2.className='arvcard';
-        d2.innerHTML='<div style="font-weight:900;margin-bottom:6px">'+esc(e.title||e.name||'قصة')+'</div>'
-          + row('الاسم',e.name)+row('المحافظة',e.gov)+row('الحالة',e.status)+row('التاريخ',e.ts?new Date(e.ts).toLocaleString('ar-EG'):'')
-          + '<div class="arvbar"><button class="ok" data-a="reviewed">موافق</button><button class="no" data-a="rejected">ارفض</button></div>';
-        [].forEach.call(d2.querySelectorAll('.arvbar button'),function(b){
-          b.onclick=function(){ b.disabled=true; api('/story-set',{id:e.id,action:b.getAttribute('data-a')}).then(function(){ loadStories(); }); };
-        });
-        L.appendChild(d2);
-      });
-    }).catch(function(){});
-  }
-  function show(a){
-    cur=a;
-    [].forEach.call(document.querySelectorAll('#arv .arvtabs button'),function(b){ b.classList.toggle('on', b.getAttribute('data-a')===a); });
-    if(a==='acad') loadAcad(); else if(a==='opps') loadOpps(); else loadStories();
-  }
-  [].forEach.call(document.querySelectorAll('#arv .arvtabs button'),function(b){ b.onclick=function(){ show(b.getAttribute('data-a')); }; });
-  // load as soon as the dashboard is unlocked (the key field gets filled there)
-  var tries=0;
-  var iv=setInterval(function(){
-    tries++;
-    if(key()){ clearInterval(iv); show('acad'); }
-    else if(tries>60){ clearInterval(iv); }
-  },1000);
-})();
-</script>
+<!--old worker admin block removed 2026-12-19: it read a different KV store than /api/register-->
 
 <div class="nav"><a href="/">الرجوع للموقع</a><a class="o" href="/p/register.html">استمارة التسجيل</a></div>
 
@@ -207,6 +98,10 @@ small{color:#6b7280}
     <button class="g" id="playCsvBtn" disabled>CSV تسجيلات اللعب</button>
     <button class="g" id="reloadBtn" disabled>تحديث</button>
     <button class="g" id="changeBtn">تغيير المفتاح</button>
+  </div>
+  <div class="row hide" id="chgRow">
+    <input type="password" id="newKey2" placeholder="المفتاح الجديد (8 حروف على الأقل)" autocomplete="new-password"/>
+    <button id="changeGo">حفظ المفتاح الجديد</button>
   </div>
   <p class="msg" id="msg"></p>
 </div>
@@ -603,14 +498,19 @@ small{color:#6b7280}
   };
 
   $('changeBtn').onclick=function(){
-    var k=prompt('المفتاح الجديد (8 حروف على الأقل):');
-    if(!k)return;
+    var r=$('chgRow'); r.classList.toggle('hide');
+    if(!r.classList.contains('hide')){ try{$('newKey2').focus();}catch(e){} }
+  };
+  $('changeGo').onclick=function(){
+    var k=$('newKey2').value;
     if(k.length<8){msg('المفتاح لازم 8 حروف على الأقل.','#b91c1c');return;}
+    $('changeGo').disabled=true; msg('بنحفظ…');
     req('/setup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:k})})
       .then(function(r){
-        if(r.j&&r.j.ok){key=k;msg('تم تغيير المفتاح.','#15803d');}
+        if(r.j&&r.j.ok){key=k;$('newKey2').value='';$('chgRow').classList.add('hide');msg('تم تغيير المفتاح.','#15803d');}
         else{msg(explain(r),'#b91c1c');}
-      });
+      })
+      .then(function(){$('changeGo').disabled=false;});
   };
 
   $('loginBtn').onclick=function(){
