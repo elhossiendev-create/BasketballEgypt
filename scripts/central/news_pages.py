@@ -65,6 +65,9 @@ def mk(slug,title,desc,body,img=None,iw=1200,ih=630,kw=None,jl=None,pd_=None,ogi
     _en='en/p/en-'+slug
     if not os.path.exists(ROOT+'/'+_en):
         h=re.sub(r'<link rel="alternate" hreflang="en" href="[^"]*"/>','',h)
+    # normalise image names: DB rows may store "../img/x.jpg"; og tags need a bare file name
+    _im=re.sub(r'^(\.\./)+img/','',(ogimg or img or 'og-default-ar.jpg').strip())
+    ogimg=_im; img=_im
     h=h.replace('og-coach-ali-samir.jpg',ogimg or img or 'og-default-ar.jpg')
     h=h.replace("https://egybasketball.com/img/"+(ogimg or img or 'og-default-ar.jpg'),"https://egybasketball.com/img/"+(ogimg or img or 'og-default-ar.jpg'))
     if not ogimg:
