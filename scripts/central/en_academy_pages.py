@@ -58,12 +58,33 @@ def page(kind):
     t=t.replace('"name":"Contact us"','"name":"%s"'%T)
     t=t.replace("<div class=\"h1x\"><a href='../index.html'>Contact us</a></div><p>Get in touch, we will reply</p>",'<div class="h1x"><a href=\'../index.html\'>%s</a></div><p>%s</p>'%(H,SUB))
     t=t.replace("<h1 class='post-title entry-title'>Contact us</h1>","<h1 class='post-title entry-title'>%s</h1>"%T)
+    t=re.sub(r'(<h1[^>]*class=["\'][^"\']*post-title[^"\']*["\'][^>]*>).*?(</h1>)', lambda m: m.group(1)+T+m.group(2), t, count=1, flags=re.S)
+    t=re.sub(r'(<div class="h1x"><a[^>]*>).*?(</a></div>)', lambda m: m.group(1)+H+m.group(2), t, count=1, flags=re.S)
     t=t.replace('\nContact us\n</a>','\n%s\n</a>'%H)
     t=re.sub(r'(<meta data-seo="1" (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*',lambda m:m.group(1)+D,t)
     t=re.sub(r'("headline":"[^"]*","description":")[^"]*',lambda m:m.group(1)+D,t)
-    i=t.index("<div class='post-body"); j=t.index('<!--SHR-->')
-    hdr=t[i:t.index('<div dir="ltr"',i)]
-    t=t[:i]+hdr+'<div dir="ltr" style="text-align:left">'+STYLE+body+'</div></div></div>'+t[j:]
+    i=_find_body(t)
+    j=_find_end(t, i)
+    open_tag=t[i:t.index('>',i)+1]
+    t=t[:i]+open_tag+'<div dir="ltr" style="text-align:left">'+STYLE+body+'</div></div>'+t[j:]
     open(R+'/en/p/'+fn,'w',encoding='utf8').write(t)
     print(fn,'ok')
+
+def _find_body(t):
+    """The post body opens with single or double quotes depending on the template generation."""
+    for pat in ("<div class='post-body", '<div class="post-body'):
+        k = t.find(pat)
+        if k >= 0:
+            return k
+    raise SystemExit('en_academy_pages: no post-body container in the template')
+
+
+def _find_end(t, start):
+    """First end anchor after the body: share row, post-bottom, article close, else </body>."""
+    for pat in ('<!--SHR-->', "<div class='post-bottom'", '<div class="post-bottom', '</article>', '</body>'):
+        k = t.find(pat, start)
+        if k >= 0:
+            return k
+    return len(t)
+
 page('academy'); page('return')

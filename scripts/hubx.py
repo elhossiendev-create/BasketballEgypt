@@ -1,6 +1,16 @@
 # -*- coding: utf-8 -*-
 import re
-exec(open('/tmp/stages.py',encoding='utf-8').read().split('\nfor rk,rar,ren,ha,he in REG:')[0])
+import os as _os, sys as _sys
+_sys.path.insert(0,_os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import stages as _st
+except ImportError as e:
+    print('ALERT hubx: helper scripts/stages.py missing (%s) - hub blocks not rebuilt' % e)
+    raise SystemExit(0)
+from stages import *
+if not REG:
+    print('ALERT hubx: REG is empty in scripts/stages.py - hub blocks not rebuilt')
+    raise SystemExit(0)
 NA='لم تضف بعد'; NE='Not added yet'
 def block(rk,ar,src):
     b='<!--RH--><h2>%s</h2>'%('المراحل والجداول' if ar else 'Stages and tables')

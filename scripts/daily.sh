@@ -1,4 +1,7 @@
-#!/bin/bash
+#!/bi
+# Helpers must live in the repo: a missing one stops the build loudly instead of crashing a generator mid-way.
+python3 "$(dirname "$0")/check_helpers.py" || { echo 'ALERT build: helper module missing from scripts/ - build stopped before writing anything' >&2; exit 1; }
+n/bash
 # Nightly build. All generators live in the repo (scripts/, scripts/central/, scripts/learn2/).
 # /tmp is only a scratch working copy: hydrated from the repo at the start of every run.
 STAGE=${1:-all}

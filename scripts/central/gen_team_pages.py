@@ -15,7 +15,10 @@ def ld(n):
     s.loader.exec_module(m)
     return m
 
-ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
+_args = [a for a in sys.argv[1:] if not a.isdigit()]   # daily.sh passes a region id; ROOT is a path
+ROOT = (_args[0] if _args else '/tmp/gm').rstrip('/')
+if not os.path.isdir(ROOT):
+    ROOT = '/tmp/gm'
 E = html.escape
 MC = ld('match_card')
 CL = ld('comp_link')

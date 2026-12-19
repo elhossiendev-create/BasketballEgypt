@@ -1,7 +1,14 @@
 # -*- coding: utf-8 -*-
 import sys,re,html,datetime as dt,os
-sys.path.insert(0,'/tmp')
-from zdata import *
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+try:
+    from zdata import *
+except ImportError as e:
+    print('ALERT zone: helper scripts/zdata.py missing (%s) - zone pages not rebuilt' % e)
+    raise SystemExit(0)
+if not SHQ and not PS:
+    print('ALERT zone: fixture data (SHQ/PS) is empty in scripts/zdata.py - zone pages not rebuilt')
+    raise SystemExit(0)
 R='/tmp/gm/'
 TODAY=dt.date.fromisoformat(sys.argv[1]) if len(sys.argv)>1 else dt.datetime.now(dt.timezone(dt.timedelta(hours=2))).date()
 E=html.escape
