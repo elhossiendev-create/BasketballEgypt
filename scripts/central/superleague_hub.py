@@ -76,10 +76,11 @@ def block(title, stage, slug, other_label):
     h.append('<p style="margin:0 0 8px;font-size:14.5px;line-height:2">أندية المجموعة: '
              + ' · '.join(tlink(v['slug'], v['name']) for v in sorted(order, key=lambda x: x['name'])) + '</p>')
     h.append('<div style="overflow-x:auto"><table class="stt"><thead><tr><th>#</th><th>الفريق</th><th>لعب</th>'
-             '<th>فاز</th><th>خسر</th><th>النقاط</th></tr></thead><tbody>')
+             '<th>فاز</th><th>خسر</th><th>له</th><th>عليه</th><th>الفارق</th><th>النقاط</th></tr></thead><tbody>')
     for i, v in enumerate(order, 1):
-        h.append('<tr><td>%d</td><td class="t">%s</td><td>%d</td><td>%d</td><td>%d</td><td class="pt">%d</td></tr>'
-                 % (i, tlink(v['slug'], v['name']), v['p'], v['w'], v['l'], v['pts']))
+        h.append('<tr><td>%d</td><td class="t">%s</td><td>%d</td><td>%d</td><td>%d</td>'
+                 '<td>%d</td><td>%d</td><td>\u200e%+d\u200e</td><td class="pt">%d</td></tr>'
+                 % (i, tlink(v['slug'], v['name']), v['p'], v['w'], v['l'], v['pf'], v['pa'], v['diff'], v['pts']))
     h.append('</tbody></table></div>')
     h.append('<h3 style="font-size:16px;color:#E8590C;margin:16px 0 4px">آخر النتائج</h3>')
     if played:
