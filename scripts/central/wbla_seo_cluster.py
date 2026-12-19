@@ -746,14 +746,13 @@ else:
              'ends. The full fixture list is on the <a class="wb-a" href="%s">schedule page</a>.</div>' % EL(SCHED))
 b.append('<h2>Results at a glance</h2>')
 _GRP_EN = [m for m in MATCHES if m.get('group_id')]
-_KO_EN = [m for m in MATCHES if not m.get('group_id') and 'تصفية' not in (m.get('notes') or '')
-          and 'تحديد' not in (m.get('notes') or '')]
+_KO_EN = [m for m in MATCHES if not m.get('group_id')]
 _grp_done_en = len([m for m in _GRP_EN if m['status'] == 'finished' and m['score_a'] is not None])
 _ko_done_en = len([m for m in _KO_EN if m['status'] == 'finished' and m['score_a'] is not None])
-b.append('<p><b>%d</b> of the %d group games have finished. Knockout games finished: <b>%d</b>. '
+b.append('<p><b>%d</b> of the %d group games have finished. Knockout and classification games finished: <b>%d</b> of %d. '
          'Standings after those results: <a class="wb-a" href="%s">the three groups</a>. '
          'Upcoming games: <a class="wb-a" href="%s">schedule</a>.</p>'
-         % (_grp_done_en, len(_GRP_EN), _ko_done_en, EL(STAND), EL(SCHED)))
+         % (_grp_done_en, len(_GRP_EN), _ko_done_en, len(_KO_EN), EL(STAND), EL(SCHED)))
 b.append('</div>')
 EN[RESULTS] = ('WBLA 2026 results: every score | Egy Basketball',
                'Results from the Women\'s Basketball League Africa 2026 in Cairo: every finished game with its '
