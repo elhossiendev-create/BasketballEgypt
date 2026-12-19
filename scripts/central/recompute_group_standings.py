@@ -10,7 +10,12 @@ Only groups given on the command line are touched.
 
 Usage: recompute_group_standings.py GROUP_ID [GROUP_ID ...] [--dry]
 """
-import sqlite3, sys, collections, datetime
+import sqlite3, sys, collections, datetime, re
+
+# Owner rule (19 Dec 2026): in the placement groups (5-8, 9-12, 13-16 ...) a tie on points is
+# broken by the score difference in the matches between the two tied teams, not by the overall
+# difference. Groups 1-4 keep the plain rule.
+PLACE = re.compile(r"الترتيب من|المراكز\s*[٥-٩]|المراكز\s*\d+\s*-\s*\d+|الخامس إلى الثامن")
 
 DB = '/tmp/central/multi_v3.db'
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -33,7 +38,36 @@ for gid in gids:
         calc[los]['losses'] += 1; calc[los]['pts'] += (0 if r['w'] else 1)
     for t in calc:
         calc[t]['diff'] = calc[t]['pf'] - calc[t]['pa']
-    order = sorted(calc, key=lambda t: (-calc[t]['pts'], -calc[t]['diff'], -calc[t]['pf']))
+    gname = (db.execute("select name_ar from groups where id=?", (gid,)).fetchone() or [''])[0] or ''
+    placement = bool(PLACE.search(gname))
+    # head-to-head difference between two teams, over the finished matches of this group
+    h2h = collections.defaultdict(int)
+    for r in db.execute("""select team_a_id a, team_b_id b, score_a x, score_b y
+                           from matches where group_id=? and status='finished'
+                             and score_a is not null and score_b is not null""", (gid,)):
+        h2h[(r['a'], r['b'])] += r['x'] - r['y']
+        h2h[(r['b'], r['a'])] += r['y'] - r['x']
+
+    def pair_key(t1, t2):
+        d = h2h[(t1, t2)]
+        if d > 0: return (t1, t2)
+        if d < 0: return (t2, t1)
+        return None
+
+    base = sorted(calc, key=lambda t: (-calc[t]['pts'], -calc[t]['diff'], -calc[t]['pf']))
+    if placement:
+        by_pts = collections.defaultdict(list)
+        for t in base:
+            by_pts[calc[t]['pts']].append(t)
+        order = []
+        for pts in sorted(by_pts, reverse=True):
+            grp = by_pts[pts]
+            if len(grp) == 2:
+                sw = pair_key(grp[0], grp[1])
+                if sw: grp = list(sw)
+            order.extend(grp)
+    else:
+        order = base
     print('== g-%d' % gid)
     old = {r['team_id']: dict(r) for r in db.execute('select * from standings where group_id=?', (gid,))}
     now = datetime.datetime.now().isoformat(timespec='seconds')
@@ -42,6 +76,8 @@ for gid in gids:
         o = old.get(tid)
         name = db.execute('select name_ar from teams where id=?', (tid,)).fetchone()[0]
         line = '%2d %-22s p %s w %s l %s pts %s diff %s' % (rank, name, c['played'], c['wins'], c['losses'], c['pts'], c['diff'])
+        if placement:
+            line += '  [h2h]'
         if o:
             line += '   (was p %s w %s l %s pts %s diff %s)' % (o['played'], o['wins'], o['losses'], o['pts'], o['diff'])
         print('  ' + line)
