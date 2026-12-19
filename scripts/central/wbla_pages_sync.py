@@ -23,9 +23,10 @@ FR_D = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
 EN_M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 EN_D = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
-FR_ROUND = {'Quarter-finals': 'Quarts de finale', 'Semi-finals': 'Demi-finales',
-            'Classification 5-8': 'Classement 5-8', 'Classification 9-10': 'Classement 9-10',
-            'Final': 'Finale', 'Third place': 'Match pour la 3e place'}
+FR_ROUND = {'Quarter-Finals': 'Quarts de finale', 'Semi-Finals': 'Demi-finales',
+            '5th-8th Classification': 'Classement 5e-8e', 'Classification 9-10': 'Classement 9e-10e',
+            'Final': 'Finale', 'Third Place': 'Match pour la 3e place',
+            '5th-6th Place': 'Match pour la 5e place', '7th-8th Place': 'Match pour la 7e place'}
 
 L = {
  'ar': dict(results='p/wbla-2026-results.html', matches='p/wbla-2026-matches.html', hub='p/wbla-2026.html',
