@@ -73,7 +73,7 @@ SHORT_AR = {
 
 MATCHES = [dict(r) for r in db.execute(
     'select m.id, m.match_date, m.match_time, m.group_id, m.team_a_id a, m.team_b_id b, '
-    "m.score_a, m.score_b, m.status, m.is_walkover wo from matches m where m.tournament_id = ? and m.status in ('scheduled','finished') "
+    "m.score_a, m.score_b, m.status, m.is_walkover wo, coalesce(m.notes, '') notes from matches m where m.tournament_id = ? and m.status in ('scheduled','finished') "
     "and m.team_a_id is not null and m.team_b_id is not null "
     'order by m.match_date, m.match_time, m.id', (TID,))]
 
@@ -197,6 +197,22 @@ def table(gid):
 
 TABLES = [(gid, gn, table(gid)) for gid, gn in GROUPS]
 PLAYED = [m for m in MATCHES if m['status'] == 'finished' and m['score_a'] is not None]
+_KO_LABELS = [('ربع النهائي', 'Quarter-final'), ('نصف النهائي', 'Semi-final'),
+              ('المركز الثالث', 'Third place'), ('تحديد المركزين ٧–٨', '7th-8th place'),
+              ('تحديد المركزين ٥–٦', '5th-6th place'), ('تصفية المراكز ٥–٨', '5th-8th classification'),
+              ('تحديد المركزين ٩–١٠', '9th-10th place'), ('تصفية المركزين ٩–١٠', '9th-10th place')]
+
+
+def _lbl(m, en):
+    """Stage label for a result row: the group letter, else the knockout/classification round."""
+    if m.get('group_id'):
+        return ('Group %s' if en else 'المجموعة %s') % LETTER[m['group_id']]
+    note = m.get('notes') or ''
+    for ar, ens in _KO_LABELS:
+        if ar in note:
+            return ens if en else ar
+    return 'Group —' if en else 'المجموعة —'
+
 AHLY_GAMES = [m for m in MATCHES if AHLY in (m['a'], m['b'])]
 
 CSS = ('<style>'
@@ -473,8 +489,8 @@ b = ['<div class="wbs" dir="rtl">', CSS,
 if PLAYED:
     b.append('<h2>النتائج</h2>')
     for m in PLAYED:
-        b.append('<div class="res"><div class="rh">%s · المجموعة %s · %s</div><div class="rb">'
-                 % (ar_date(m['match_date']), LETTER[m['group_id']], m['match_time']))
+        b.append('<div class="res"><div class="rh">%s · %s · %s</div><div class="rb">'
+                 % (ar_date(m['match_date']), _lbl(m, False), m['match_time']))
         for tid, sc in ((m['a'], m['score_a']), (m['b'], m['score_b'])):
             b.append('<div class="rt"><span>%s</span><em>%s</em><b>%d</b></div>'
                      % (E(team_short(tid)), E(country_ar(tid)), sc))
@@ -487,7 +503,9 @@ else:
              % SCHED)
 b.append('<h2>ملخص النتائج</h2>')
 _GRP = [m for m in MATCHES if m.get('group_id')]
-_KO = [m for m in MATCHES if not m.get('group_id')]
+# knockout rounds only: classification/placement games (تصفية / تحديد المراكز) are not knockout rounds
+_KO = [m for m in MATCHES if not m.get('group_id') and 'تصفية' not in (m.get('notes') or '')
+       and 'تحديد' not in (m.get('notes') or '')]
 _grp_done = len([m for m in _GRP if m['status'] == 'finished' and m['score_a'] is not None])
 _ko_done = len([m for m in _KO if m['status'] == 'finished' and m['score_a'] is not None])
 b.append('<p>عدد مباريات دور المجموعات المنتهية: <b>%d</b> من %d. '
@@ -717,8 +735,8 @@ b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS,
 if PLAYED:
     b.append('<h2>Results</h2>')
     for m in PLAYED:
-        b.append('<div class="res"><div class="rh">%s · Group %s · %s</div><div class="rb">'
-                 % (en_date(m['match_date']), LETTER[m['group_id']], m['match_time']))
+        b.append('<div class="res"><div class="rh">%s · %s · %s</div><div class="rb">'
+                 % (en_date(m['match_date']), _lbl(m, True), m['match_time']))
         for tid, sc in ((m['a'], m['score_a']), (m['b'], m['score_b'])):
             b.append('<div class="rt"><span>%s</span><em>%s</em><b>%d</b></div>'
                      % (E(team_en(tid)), E(country_en(tid)), sc))
@@ -728,9 +746,15 @@ else:
     b.append('<div class="wb-note">The first game is on 11 December 2026; every result is added here when it '
              'ends. The full fixture list is on the <a class="wb-a" href="%s">schedule page</a>.</div>' % EL(SCHED))
 b.append('<h2>Results at a glance</h2>')
-b.append('<p><b>%d</b> of the 18 group games have finished. Standings after those results: '
-         '<a class="wb-a" href="%s">the three groups</a>. Upcoming games: '
-         '<a class="wb-a" href="%s">schedule</a>.</p>' % (len(PLAYED), EL(STAND), EL(SCHED)))
+_GRP_EN = [m for m in MATCHES if m.get('group_id')]
+_KO_EN = [m for m in MATCHES if not m.get('group_id') and 'تصفية' not in (m.get('notes') or '')
+          and 'تحديد' not in (m.get('notes') or '')]
+_grp_done_en = len([m for m in _GRP_EN if m['status'] == 'finished' and m['score_a'] is not None])
+_ko_done_en = len([m for m in _KO_EN if m['status'] == 'finished' and m['score_a'] is not None])
+b.append('<p><b>%d</b> of the %d group games have finished. Knockout games finished: <b>%d</b>. '
+         'Standings after those results: <a class="wb-a" href="%s">the three groups</a>. '
+         'Upcoming games: <a class="wb-a" href="%s">schedule</a>.</p>'
+         % (_grp_done_en, len(_GRP_EN), _ko_done_en, EL(STAND), EL(SCHED)))
 b.append('</div>')
 EN[RESULTS] = ('WBLA 2026 results: every score | Egy Basketball',
                'Results from the Women\'s Basketball League Africa 2026 in Cairo: every finished game with its '
