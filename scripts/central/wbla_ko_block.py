@@ -48,7 +48,8 @@ if not sid:
     print('wbla ko: no knockout stage, nothing to do')
     sys.exit(0)
 rows = list(db.execute("""select m.id, m.match_date, m.match_time, m.match_no, m.slot_a, m.slot_b,
-    ta.team_code ca, tb.team_code cb, ta.name_ar na, tb.name_ar nb, ta.name_en ea, tb.name_en eb
+    ta.team_code ca, tb.team_code cb, ta.name_ar na, tb.name_ar nb, ta.name_en ea, tb.name_en eb,
+    m.score_a sa, m.score_b sb, m.status mstatus
     from matches m left join teams ta on ta.id=m.team_a_id left join teams tb on tb.id=m.team_b_id
     where m.tournament_id=? and m.stage_id=? order by m.match_date, m.match_time""", (TID, sid[0])))
 
@@ -63,26 +64,26 @@ def slot_en(s):
 def block(lang):
     if lang == 'ar':
         h = ['<div class="tw"><table class="wb-t"><thead><tr><th>الدور</th><th>التاريخ</th><th>التوقيت</th>'
-             '<th>المباراة</th><th>الحالة</th></tr></thead><tbody>']
+             '<th>المباراة</th><th>النتيجة</th></tr></thead><tbody>']
     else:
         h = ['<div class="tw"><table class="wb-t"><thead><tr><th>Round</th><th>Date</th><th>Time</th>'
-             '<th>Match</th><th>Status</th></tr></thead><tbody>']
+             '<th>Match</th><th>Score</th></tr></thead><tbody>']
     for r in rows:
         if lang == 'ar':
             a = SHORT.get(r['ca'], r['na']) if r['ca'] else (r['slot_a'] or '')
             b = SHORT.get(r['cb'], r['nb']) if r['cb'] else (r['slot_b'] or '')
             rnd = ROUND_AR.get(r['match_no'], ''); day = DAYS_AR.get(r['match_date'], r['match_date'])
-            st = 'تُحدد لاحقًا' if not r['ca'] else 'قادمة'
+            st = ('%d – %d' % (r['sa'], r['sb'])) if (r['mstatus'] == 'finished' and r['sa'] is not None) else ''
         else:
             a = SHORT_EN.get(r['ca'], r['ea']) if r['ca'] else slot_en(r['slot_a'])
             b = SHORT_EN.get(r['cb'], r['eb']) if r['cb'] else slot_en(r['slot_b'])
             rnd = ROUND_EN.get(r['match_no'], ''); day = DAYS_EN.get(r['match_date'], r['match_date'])
-            st = 'To be decided' if not r['ca'] else 'Upcoming'
+            st = ('%d – %d' % (r['sa'], r['sb'])) if (r['mstatus'] == 'finished' and r['sa'] is not None) else ''
         h.append('<tr><td class="l">%s</td><td>%s</td><td dir="ltr">%s</td>'
                  '<td class="l"><a class="wb-a" href="wbla-match-%d.html">%s × %s</a></td><td>%s</td></tr>'
                  % (E(rnd), E(day), E(r['match_time']), r['id'], E(a), E(b), E(st)))
     h.append('</tbody></table></div>')
-    h.append('<p>المواعيد بتوقيت القاهرة. المباريات اللي أطرافها لسه بتتحدد مكتوب جنبها مين بيلعب فيها.</p>'
+    h.append('<p>المواعيد بتوقيت القاهرة. المباريات اللي أطرافها لسه بتتحدد مكتوب مكان الفريق مين بيلعب فيها.</p>'
              if lang == 'ar' else
              '<p>Times are Cairo time. Where a side is still to be decided, the table says which game decides it.</p>')
     return '<!--WBLA-KO-->' + ''.join(h) + '<!--/WBLA-KO-->'
