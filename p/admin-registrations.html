@@ -178,7 +178,7 @@ small{color:#6b7280}
     msg('جارٍ التحميل…');
     api('/list').then(function(d){
       var items=(d&&(d.items||d.rows))||[];
-      items=items.filter(function(e){return e && (e.kind==='academy' || e.key && (e.key.indexOf('a:')===0 || e.key.indexOf('acad:')===0));});
+      items=items.filter(function(e){return e && (e.kind==='academy' || e.imported_academy || e.type==='أكاديمية' || (e.key && (e.key.indexOf('a:')===0 || e.key.indexOf('acad:')===0)));});
       cache=items;
       render();
     }).catch(function(){
