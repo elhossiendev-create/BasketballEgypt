@@ -33,26 +33,29 @@ def text(td):
 
 
 def renumber(row_html, nums, rank):
-    """Put the new numbers into a row, keeping every attribute and tag as it was."""
-    tds = cells(row_html)
-    if len(tds) < len(nums) + 2:
+    """Rewrite only the cells that are pure numbers (rank + the numeric columns) and leave
+    every other byte of the row alone, so a team link can never be touched."""
+    cells = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r'<td[^>]*>.*?</td>', row_html, re.S)]
+    if len(cells) < len(nums) + 2:
         return None
-    # cells: rank, team, then the numeric ones in table order
-    out = row_html
-    # rank cell
-    tds[0] = re.sub(r'>[^<]*<', '>%d<' % rank, tds[0], count=1)
-    for i, v in enumerate(nums):
-        idx = 2 + i
-        old = tds[idx]
-        if '<b>' in old:
-            new = re.sub(r'<b>[^<]*</b>', '<b>%d</b>' % v, old, count=1)
-        else:
-            new = re.sub(r'>[^<]*<', '>%d<' % v, old, count=1)
-        tds[idx] = new
-    # rebuild the row with the same tags in the same order
-    it = iter(tds)
-    out = re.sub(r'<td[^>]*>.*?</td>', lambda m: next(it), row_html, flags=re.S)
-    return out
+    out, last, k = [], 0, 0
+    for i, (st, en, cell) in enumerate(cells):
+        out.append(row_html[last:st])
+        txt = re.sub(r'<[^>]+>', '', cell).replace('\u200e', '').strip()
+        val = None
+        if i == 0:
+            val = rank
+        elif txt.lstrip('+-').isdigit() and k < len(nums):
+            val = nums[k]; k += 1
+        if val is not None:
+            if '<b>' in cell:
+                cell = re.sub(r'<b>[^<]*</b>', '<b>%d</b>' % val, cell, count=1)
+            else:
+                cell = re.sub(r'>[\s\u200e]*[-+]?\d+[\s\u200e]*<', '>%d<' % val, cell, count=1)
+        out.append(cell)
+        last = en
+    out.append(row_html[last:])
+    return ''.join(out)
 
 
 changed = 0
@@ -95,6 +98,10 @@ for p in pages:
         # only touch a table whose team list is exactly this group's team list, so a heading
         # that appears in several stages can never pull another group's numbers into it
         if set(by_name) != set(s['name_ar'] for s in st):
+            continue
+        # two teams with the same name in one table cannot be told apart: leave it alone
+        names_in_table = [text(cells(r)[1]) for r in rows if len(cells(r)) >= 2]
+        if len(set(names_in_table)) != len(names_in_table):
             continue
         new_rows = []
         for s in st:
