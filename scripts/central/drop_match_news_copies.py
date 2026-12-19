@@ -7,7 +7,7 @@ that match's own page, so it goes, and its URL answers 301 to the match page.
 What this does, in order:
   1. rewrites every internal link that pointed at the news copy so it points at the match page,
   2. drops home-page news cards (<!--CHN--> blocks) that were only about that copy,
-  3. deletes the page files and adds a 301 for each old URL in _redirects,
+  3. turns each old page into an instant redirect to the match page (GitHub Pages ignores _redirects) and still lists the 301 in _redirects for the Cloudflare mirror,
   4. removes the deleted URLs from sitemap.xml.
 
 Usage:
@@ -88,8 +88,29 @@ def main():
         with open(os.path.join(ROOT, '_redirects'), 'a', encoding='utf-8') as fh:
             fh.write('\n# per-match news copies removed 19 Dec 2026 (duplicates of the match page)\n')
             fh.write('\n'.join(red_lines) + '\n')
-        for d, f, _t in prs:
-            os.remove(os.path.join(ROOT, d, f))
+        # GitHub Pages (the live host) ignores _redirects, so each old URL keeps a real page that
+        # sends the visitor on to the match page: canonical + noindex + instant redirect.
+        for d, f, tgt in prs:
+            path = os.path.join(ROOT, d, f)
+            title = 'النتيجة على صفحة الماتش | Egy Basketball'
+            try:
+                src = open(path, encoding='utf-8', errors='ignore').read()
+                m = re.search(r'<title>(.*?)</title>', src, re.S)
+                if m:
+                    title = m.group(1).strip()
+            except OSError:
+                pass
+            rel = os.path.basename(tgt)
+            canon = 'https://egybasketball.com/%s/%s' % (d, tgt)
+            open(path, 'w', encoding='utf-8').write(
+                '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">\n'
+                '<title>%s</title>\n<link rel="canonical" href="%s">\n'
+                '<meta name="robots" content="noindex,follow">\n'
+                '<meta http-equiv="refresh" content="0; url=%s">\n'
+                '<script>location.replace(%r+location.hash);</script>\n'
+                '</head><body style="font-family:system-ui;padding:24px">\n'
+                '<p>النتيجة والتفاصيل على <a href="%s">صفحة الماتش</a>.</p>\n</body></html>\n'
+                % (title, canon, rel, rel, rel))
         sm = os.path.join(ROOT, 'sitemap.xml')
         if os.path.exists(sm):
             s = open(sm, encoding='utf-8').read()
