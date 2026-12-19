@@ -80,11 +80,19 @@ def main():
             stat = ""
         venue = (" | " + E(r["vn"])) if r["vn"] else ""
         small = '<small>%s%s%s %s</small>' % (stat, atime(r["match_time"]), venue, mp_html)
-        new = ('<div class="mc%s" data-mu="m-%d.html">%s%s%s'
-               % (" done" if fin else "", mid, head_html, vs, small))
-        # keep whatever followed the card's closing tag in the original segment
-        tail = seg[seg.rfind("</div>") + 6:]
-        out.append(new + tail)
+        # rebuild in place: card class, the vs block, then the small line right after it
+        seg2 = re.sub(r'^<div class="mc[^"]*"', '<div class="mc%s"' % (" done" if fin else ""), seg, count=1)
+        mvs = re.search(r'<div class="vs">.*?</div>', seg2, re.S)
+        if not mvs:
+            out.append(seg)
+            continue
+        seg2 = seg2[:mvs.start()] + vs + seg2[mvs.end():]
+        msmall = re.search(r'<small>.*?</small>', seg2[mvs.start() + len(vs):], re.S)
+        if msmall:
+            a = mvs.start() + len(vs) + msmall.start()
+            b = mvs.start() + len(vs) + msmall.end()
+            seg2 = seg2[:a] + small + seg2[b:]
+        out.append(seg2)
         changed += 1
     s2 = "".join(out)
     if not dry:
