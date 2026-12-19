@@ -3,6 +3,8 @@ import re,sqlite3,sys,html,os,datetime
 import importlib.util
 _spec=importlib.util.spec_from_file_location('news_links','/tmp/central/news_links.py'); nl=importlib.util.module_from_spec(_spec); _spec.loader.exec_module(nl)
 ROOT=sys.argv[1] if len(sys.argv)>1 else '/tmp/gm'
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import news_signature as _sig
 E=html.escape
 c=sqlite3.connect('/tmp/central/multi_v3.db')
 c.execute("create table if not exists news(slug text primary key,title_ar text,summary_ar text,body_html text,image text,image_w int,image_h int,image_alt text,published_on text,source_note text,status text default 'published')")
@@ -139,7 +141,7 @@ for slug,t,sm,b,im,iw,ih,alt,pd,src,lab,kw,jl in items:
     pg_=pg_.replace("<h1 class='post-title entry-title'>",crumbs+"<h1 class='post-title entry-title'>",1)
     if slug.startswith('match-') or slug.startswith('preview-'):
         pg_=re.sub(r'<meta name="robots"[^>]*>','<meta name="robots" content="noindex,follow">',pg_,count=1)
-    open(ROOT+'/p/'+fn,'w',encoding='utf8').write(pg_)
+    open(ROOT+'/p/'+fn,'w',encoding='utf8').write(_sig.apply(pg_))
     li+='<li><a href="%s">%s</a><br><small>%d %s %d</small><br>%s%s</li>'%(fn,E(t),d.day,mo,d.year,E(sm),nl.share_row(url,stext,'ar'))
 idx='<div class="nw"><ul class="nl">%s</ul></div>'%(li or '<li>لا توجد أخبار بعد</li>')
 pg=mk('news.html','الأخبار','أخبار كرة السلة المصرية على Egy Basketball.',idx)

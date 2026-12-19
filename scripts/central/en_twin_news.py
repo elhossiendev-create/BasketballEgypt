@@ -17,6 +17,8 @@ EN page and never duplicates sitemap entries.
 Usage: en_twin_news.py [ROOT] [slug ...]
 """
 import html, json, os, re, sys, glob
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import news_signature as _sig
 
 ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 SITE = 'https://egybasketball.com'
@@ -121,7 +123,7 @@ def main():
         ar_path = ROOT + '/p/%s.html' % d['slug']
         if not os.path.exists(ar_path):
             raise SystemExit('missing AR page ' + ar_path)
-        open(ROOT + '/en/p/' + os.path.basename(en_url), 'w', encoding='utf8').write(page)
+        open(ROOT + '/en/p/' + os.path.basename(en_url), 'w', encoding='utf8').write(_sig.apply(page, 'en'))
         # AR page: hreflang pair (idempotent)
         a = open(ar_path, encoding='utf8').read()
         a = re.sub(r'<link rel="alternate"[^>]*>', '', a)
