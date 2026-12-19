@@ -256,6 +256,8 @@ fi
 $RUN2 && python3 $S/central/match_page_extras.py /tmp/gm --all >&2 || true
 $RUN2 && python3 $S/central/merged_tournament_batches.py /tmp/gm >&2 || true   # standalone pages for merged tournaments, region batches
 $RUN2 && python3 $S/central/final_placements.py /tmp/gm >&2 || true   # المراكز النهائية blocks (after page builds)
+$RUN1 && python3 $S/central/normalize_names.py /tmp/gm --apply >&2 || true   # owner 19 Dec: one name «أصحاب الجياد» and one final-stage name «الدور النهائي» on every page
+$RUN2 && python3 $S/central/normalize_names.py /tmp/gm --apply >&2 || true
 $RUN2 && python3 $S/central/search_index.py /tmp/gm >&2 || true   # data/search-index.json for the 404 page search
 $RUN2 && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true   # repair any internal link whose target page is missing (rewrite to the real page, else unlink)
 # hreflang alternates: normalise after every page writer (WBLA cluster, match blocks, link guard), then fail the build if any alternate still points at another page
