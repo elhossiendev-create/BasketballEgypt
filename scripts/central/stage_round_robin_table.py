@@ -88,18 +88,31 @@ def main():
                'والتعادل في النقاط بيتحسم بفارق الاسكور في الماتشات المباشرة بين الفريقين.</p>')
     block = MARK_A + "".join(out) + MARK_B
 
-    page = os.path.join(root, "p", "st-%d.html" % stage)
-    if not os.path.exists(page):
-        sys.exit("no page %s" % page)
-    s = io.open(page, encoding="utf8").read()
-    s = re.sub(MARK_A + ".*?" + MARK_B, "", s, flags=re.S)
-    anchor = re.search(r'<h2[^>]*>\s*المباريات\s*</h2>', s)
-    if not anchor:
-        sys.exit("no matches heading in %s" % page)
-    s = s[:anchor.start()] + block + s[anchor.start():]
-    if not dry:
-        io.open(page, "w", encoding="utf8").write(s)
-    print("%s: table of %d teams injected%s" % (os.path.basename(page), len(order), " (dry)" if dry else ""))
+    pages = [os.path.join(root, "p", "st-%d.html" % stage)]
+    for a in sys.argv:
+        if a.startswith("--also="):
+            pages.append(os.path.join(root, a.split("=", 1)[1]))
+
+    for page in pages:
+        if not os.path.exists(page):
+            print("missing %s" % page)
+            continue
+        s = io.open(page, encoding="utf8").read()
+        s = re.sub(MARK_A + ".*?" + MARK_B, "", s, flags=re.S)
+        anchor = re.search(r'<h2[^>]*>\s*المباريات\s*</h2>', s)
+        if anchor:
+            s = s[:anchor.start()] + block + s[anchor.start():]
+        else:
+            ch = s.find("<!--/ELCH-->")
+            if ch > 0:
+                pos = ch + len("<!--/ELCH-->")
+                s = s[:pos] + block + s[pos:]
+            else:
+                print("no anchor in %s" % page)
+                continue
+        if not dry:
+            io.open(page, "w", encoding="utf8").write(s)
+        print("%s: table of %d teams injected%s" % (os.path.basename(page), len(order), " (dry)" if dry else ""))
 
 
 if __name__ == "__main__":
