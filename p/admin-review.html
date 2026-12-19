@@ -73,7 +73,14 @@ small{color:#6b7280}
 
 <script>
 (function(){
-  var API='https://basket-egypt.pages.dev/api/admin';
+  var API='https://basket-egypt.pages.dev/api/admin';  // fallback host that always serves the functions
+  (function(){  // prefer the same origin when this host serves /api/* itself
+    if(location.protocol==='file:') return;
+    fetch('/api/admin/status',{method:'GET',cache:'no-store'}).then(function(r){
+      var ct=(r.headers.get('content-type')||'');
+      if(ct.indexOf('application/json')>=0){ API='/api/admin'; }
+    }).catch(function(){});
+  })();
   var key='', tab='acad';
   function $(id){return document.getElementById(id);}
   function esc(v){return (v==null?'':String(v)).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
