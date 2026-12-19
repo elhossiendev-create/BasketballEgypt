@@ -176,10 +176,16 @@ small{color:#6b7280}
   }
   function loadAcad(){
     msg('جارٍ التحميل…');
-    api('/academy-list').then(function(d){
-      cache=(d&&d.items)||[];
+    api('/list').then(function(d){
+      var items=(d&&(d.items||d.rows))||[];
+      items=items.filter(function(e){return e && (e.kind==='academy' || e.key && (e.key.indexOf('a:')===0 || e.key.indexOf('acad:')===0));});
+      cache=items;
       render();
-    }).catch(function(){msg('مقدرتش أجيب الطلبات. اتأكد من المفتاح والاتصال.','#b91c1c');});
+    }).catch(function(){
+      // older deployments: fall back to the dedicated endpoint
+      api('/academy-list').then(function(d){ cache=(d&&d.items)||[]; render(); })
+        .catch(function(){ msg('مقدرتش أجيب الطلبات. اتأكد من المفتاح والاتصال.','#b91c1c'); });
+    });
   }
   var tab=g('arv'); if(tab){
     [].forEach.call(tab.querySelectorAll('.arvtabs button'),function(b){
