@@ -58,7 +58,7 @@ def main():
             continue
         s = io.open(path, encoding="utf8").read()
         made = 0
-        for g in con.execute("select id, name_ar from groups where stage_id=? order by id", (stage,)):
+        for g in con.execute("select id, name_ar from groups where stage_id=? order by id desc", (stage,)):
             rows = list(con.execute(
                 "select s.team_id, t.name_ar name, s.played, s.wins, s.losses, s.pf, s.pa, s.diff, s.pts "
                 "from standings s join teams t on t.id=s.team_id where s.group_id=? order by s.rank", (g["id"],)))
@@ -72,7 +72,17 @@ def main():
                     links[tid] = m.group(1)
             anchor = re.search(r'<p>ترتيب ونتائج %s[^<]*</p>' % re.escape(E(g["name_ar"])), s)
             if not anchor:
-                print("st-%d g-%d: no anchor paragraph" % (stage, g["id"]))
+                # page has no per-group paragraph: put the table under a heading, after the intro line
+                intro = re.search(r'<div class="nw">.*?</h2>\s*<p>.*?</p>', s, re.S) or re.search(r'<div class="nw"><p>.*?</p>', s, re.S)
+                if not intro:
+                    print("st-%d g-%d: no anchor at all" % (stage, g["id"]))
+                    continue
+                block = "<h2>ترتيب %s</h2>%s" % (E(g["name_ar"]), table_for(rows, links))
+                if block in s:
+                    made += 1
+                    continue
+                s = s[:intro.end()] + block + s[intro.end():]
+                made += 1
                 continue
             after = s[anchor.end():anchor.end() + 40]
             if after.lstrip().startswith("<table"):
