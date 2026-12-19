@@ -139,6 +139,8 @@ ALIAS_LINE = '<p class="also" style="margin:6px 0 10px;font-size:14px;color:#555
 ALT_JSON = '["الدوري الممتاز لكرة السلة", "دوري السوبر لكرة السلة", "دوري اليانز لكرة السلة", "الدوري التمهيدي لكرة السلة", "دوري السوبر المصري"]'
 s = re.sub(r"(<h1[^>]*>)(.*?)(</h1>)",
            lambda m: m.group(1) + '\n' + E(TITLE) + '\n' + m.group(3) + ALIAS_LINE, s, count=1, flags=re.S)
+# keep a single alias paragraph even after many re-runs
+s = re.sub(r'(<p class="also"[^>]*>.*?</p>)(?:\s*<p class="also"[^>]*>.*?</p>)+', r'\1', s, flags=re.S)
 s = re.sub(r'<title>.*?</title>', lambda m: '<title>%s | Egy Basketball</title>' % E(TITLE), s, count=1, flags=re.S)
 s = re.sub(r'<meta[^>]*name="description"[^>]*>', lambda m: '<meta name="description" content="%s">' % E(DESC), s, count=1)
 s = re.sub(r'<link rel="canonical"[^>]*>', lambda m: '<link rel="canonical" href="%s">' % CANON, s, count=1)
