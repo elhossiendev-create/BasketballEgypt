@@ -87,9 +87,18 @@ def build_en(d):
     page = page.replace(SHELL_TITLE, d['en_title'])
     img = (d.get('image') or {}).get('src')
     if img:
-        og = SITE + '/' + img.replace('../', '')
-        page = re.sub(r'(<meta[^>]*property=["\']og:image["\'][^>]*content=["\'])[^"\']*', lambda m: m.group(1) + og, page, count=1)
-        page = re.sub(r'(<meta[^>]*name=["\']twitter:image["\'][^>]*content=["\'])[^"\']*', lambda m: m.group(1) + og, page, count=1)
+        rel = re.sub(r'^(\.\./)+', '', img.strip())
+        cand = ROOT + '/img/' + rel.split('/')[-1].rsplit('.', 1)[0] + '-og.jpg'
+        if os.path.exists(cand):
+            rel = 'img/' + os.path.basename(cand)
+        og = SITE + '/' + rel
+        # rewrite the whole tag: attribute order (content first or last) varies per shell
+        def _og(m):
+            tag = m.group(0)
+            if re.search(r'content=["\'][^"\']*["\']', tag):
+                return re.sub(r'content=["\'][^"\']*["\']', 'content="%s"' % og, tag, count=1)
+            return tag
+        page = re.sub(r'<meta[^>]*(?:property=["\']og:image["\']|name=["\']twitter:image["\'])[^>]*>', _og, page)
 
     # shell leftovers must not survive anywhere on the page
     for bad in (SHELL_TITLE, 'news-ahly-cairo-u14g-champion', '82-69'):
