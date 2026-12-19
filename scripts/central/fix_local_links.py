@@ -23,7 +23,10 @@ import sys
 
 ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 APPLY = '--apply' in sys.argv
+UNLINK = '--unlink' in sys.argv   # turn links with no possible target into plain text
 
+ANCHOR = re.compile(r'<a\b[^>]*?href="(?P<val>(?!https?:|//|mailto:|tel:|#|/|javascript:|data:)[^"]*?\.html)(?P<tail>[?#][^"]*)?"[^>]*>(?P<text>.*?)</a>', re.I | re.S)
+HEADLINK = re.compile(r'<link\b[^>]*?href="(?P<val>(?!https?:|//)[^"]*?\.html)(?P<tail>[?#][^"]*)?"[^>]*>', re.I)
 LINK = re.compile(r'(?P<attr>\b(?:href|src))="(?P<val>(?!https?:|//|mailto:|tel:|#|/|javascript:|data:)[^"]*?\.html)(?P<tail>[?#][^"]*)?"', re.I)
 
 
@@ -90,8 +93,47 @@ def main():
             if changed and APPLY:
                 open(path, 'w', encoding='utf-8').write(new_html)
 
-    print('fix_local_links: %d local links checked, %d %s, %d unresolved'
-          % (checked, fixed, 'rewritten' if APPLY else 'would be rewritten', len(unresolved)))
+    unlinked = 0
+    if UNLINK:
+        for base, dirs, files in os.walk(ROOT):
+            dirs[:] = [x for x in dirs if x not in ('.git', 'scripts', 'data', '.github')]
+            for f in files:
+                if not f.endswith('.html'):
+                    continue
+                path = os.path.join(base, f)
+                rel = os.path.relpath(path, ROOT)
+                try:
+                    html = open(path, encoding='utf-8').read()
+                except UnicodeDecodeError:
+                    continue
+
+                def dead(val):
+                    if os.path.exists(os.path.normpath(os.path.join(base, val))):
+                        return False
+                    return not [c for c in candidates(rel, val)
+                                if not c.startswith('..') and os.path.exists(os.path.join(ROOT, c))]
+
+                # an alternate-language <link> with no page: drop the tag
+                new = HEADLINK.sub(lambda m: '' if dead(m.group('val')) else m.group(0), html)
+                # a paragraph that only offers the Arabic version of a page that does not exist: drop it
+                new = re.sub(r'<p[^>]*>\s*Arabic page:.*?</p>', lambda m: m.group(0), new, flags=re.S)
+                for m in list(re.finditer(r'<p[^>]*>\s*Arabic page:\s*<a\b[^>]*href="([^"]*?\.html)"[^>]*>.*?</a>\s*</p>', new, re.S)):
+                    if dead(m.group(1)):
+                        new = new.replace(m.group(0), '')
+                        unlinked += 1
+                def unwrap(m):
+                    nonlocal unlinked
+                    if dead(m.group('val')):
+                        unlinked += 1
+                        return m.group('text')
+                    return m.group(0)
+                new = ANCHOR.sub(unwrap, new)
+                if new != html and APPLY:
+                    open(path, 'w', encoding='utf-8').write(new)
+
+    print('fix_local_links: %d local links checked, %d %s, %d unresolved, %d %s'
+          % (checked, fixed, 'rewritten' if APPLY else 'would be rewritten', len(unresolved),
+             unlinked, 'unlinked' if APPLY else 'would be unlinked'))
     for rel, val, hits in unresolved[:60]:
         print('  UNRESOLVED %s -> %s %s' % (rel, val, hits if hits else ''))
     return 0
