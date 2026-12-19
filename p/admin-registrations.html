@@ -60,6 +60,9 @@ small{color:#6b7280}
 #arv .arvcard{background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;margin:0 0 12px}
 #arv .arvcard.dup{border:2px solid #b45309;background:#FFFBEB}
 #arv .arvrow{display:flex;gap:6px;font-size:14px;margin:2px 0}
+#arv .arvcard{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px 18px;align-items:start}
+#arv .arvcard>.arvhead,#arv .arvcard>.arvbar,#arv .arvcard>.arvnotes{grid-column:1/-1}
+#arv .arvrow{margin:0}
 #arv .arvrow b{font-weight:800}
 #arv .arvlbl{color:#6b7280;min-width:96px;display:inline-block}
 #arv .arvbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -160,12 +163,12 @@ small{color:#6b7280}
       var st=e.status==='contacted'?'تم التواصل':'جديد';
       var d=document.createElement('div');
       d.className='arvcard'+(dup?' dup':'');
-      d.innerHTML='<div style="font-weight:900;font-size:16px;margin-bottom:6px">'+esc(e.name||'بدون اسم')+(dup?'<span class="badge">اسم متكرر</span>':'')+'</div>'
+      d.innerHTML='<div class="arvhead" style="font-weight:900;font-size:16px;margin-bottom:6px">'+esc(e.name||'بدون اسم')+(dup?'<span class="badge">اسم متكرر</span>':'')+'</div>'
         + row('السن',e.age)+row('المجموعة',GRP[e.group]||e.group)+row('النوع',e.request_type)
         + row('المستوى',LV[e.level]||e.level)+row('المواعيد',e.days)+row('المنطقة',e.court_location)
         + row('التليفون',e.phone)+row('الإيميل',e.email)+row('اللغة',e.lang==='en'?'إنجليزي':'عربي')
         + row('تاريخ الطلب',when)+row('الحالة',st)
-        + (e.notes? '<div style="margin-top:10px;background:#FFF4E8;border:2px solid #E8590C;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.7"><b style="display:block;margin-bottom:4px">ملاحظات مقدّم الطلب:</b><span>'+esc(e.notes)+'</span></div>':'')
+        + (e.notes? '<div class="arvnotes" style="margin-top:10px;background:#FFF4E8;border:2px solid #E8590C;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.7"><b style="display:block;margin-bottom:4px">ملاحظات مقدّم الطلب:</b><span>'+esc(e.notes)+'</span></div>':'')
         + '<div class="arvbar"><button class="mid" data-a="contacted">اتواصلت</button><button class="no" data-a="delete">ارفض</button></div>';
       [].forEach.call(d.querySelectorAll('.arvbar button'),function(b){
         b.onclick=function(){
