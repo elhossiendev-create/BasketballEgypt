@@ -91,7 +91,31 @@ NWS={}
 for _s,_t in c.execute("select slug,title_ar from news where status='published'"):
     _mn=re.match(r'^(preview|match)-(\d+)$',_s or '')
     if _mn and os.path.exists(ROOT+'/p/news-%s.html'%_s): NWS.setdefault(int(_mn.group(2)),[]).append((_mn.group(1),_s,_t or ''))
+
+# --- matches that must not get a page (no result and not an upcoming live fixture) ---
+import datetime as _dt
+_TODAY = _dt.date.today().isoformat()
+SKIP_MIDS = set()
+try:
+    _rows = c.execute('''select m.id, m.match_date, m.score_a, t.status tstat from matches m
+                         left join tournaments t on t.id=m.tournament_id''').fetchall()
+    for _r in _rows:
+        _id, _d, _sa, _ts = _r[0], _r[1], _r[2], _r[3]
+        if _sa is not None:
+            continue
+        upcoming = bool(_d) and _d >= _TODAY and (_ts == 'active')
+        if not upcoming:
+            SKIP_MIDS.add(_id)
+except Exception:
+    SKIP_MIDS = set()
+
 for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn,rn,tid,slot_a,slot_b) in rows:
+    # Owner rule (19 Dec 2026): a match page is generated only for
+    #   (a) a match that has a recorded result, or
+    #   (b) an upcoming match (date today or later) in an active tournament.
+    # Postponed / cancelled / old matches without a result get no new page.
+    if SKIP_MIDS and mid in SKIP_MIDS:
+        continue
     na=na or slot_a or 'غير متاح'; nb=nb or slot_b or 'غير متاح'
     nos=(not ra) or ('تأسيس' in (tn or ''))
     fin=(stt=='finished' and sa is not None and sb is not None)
