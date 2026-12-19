@@ -156,8 +156,9 @@ for tid in (91,92,93,94,95,96,97,98,99):
     db.execute("update matches set group_id=? where tournament_id=? and status<>'cancelled' and stage_id in (%s)"%(','.join(map(str,st))),(gid,tid))
     T={r[0]:[0,0,0,0,0,0] for r in db.execute('select team_id from group_teams where group_id=?',(gid,))}
     for a,b,x,y,wo in db.execute("select team_a_id,team_b_id,score_a,score_b,is_walkover from matches where group_id=? and status='finished' and team_a_id is not null and team_b_id is not null",(gid,)):
+        if x is None or y is None: continue   # a finished row with no score never counts
         for t,f,ag in ((a,x,y),(b,y,x)):
-            r=T.setdefault(t,[0,0,0,0,0,0]); r[0]+=1; r[3]+=f; r[4]+=ag
+            r=T.setdefault(t,[0,0,0,0,0,0]); r[0]+=1; r[3]+=(f or 0); r[4]+=(ag or 0)
             if f>ag: r[1]+=1
             else:
                 r[2]+=1

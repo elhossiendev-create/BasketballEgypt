@@ -8,13 +8,16 @@ rid=db.execute("select id from regions where name_ar='الدقهلية ودمي�
 def club(n):
     r=db.execute("select id from clubs where region_id=? and name_ar=?",(rid,n)).fetchone()
     if r: return r[0]
-    db.execute("insert into clubs(name_ar,slug,region_id,governorate) values(?,?,?,?)",(n,'r%d:%s'%(rid,n),rid,None)); return db.execute("select id from clubs where slug=?",('r%d:%s'%(rid,n),)).fetchone()[0]
+    db.execute("insert or ignore into clubs(name_ar,slug,region_id,governorate) values(?,?,?,?)",(n,'r%d:%s'%(rid,n),rid,None)); return db.execute("select id from clubs where slug=?",('r%d:%s'%(rid,n),)).fetchone()[0]
 def team(cn,label=None):
     c=club(cn); nm=cn if not label else '%s %s'%(cn,label)
     r=db.execute("select id from teams where club_id=? and name_ar=?",(c,nm)).fetchone()
     if r: return r[0]
     n=db.execute("select max(id) from teams").fetchone()[0]+1
-    db.execute("insert into teams(id,club_id,squad_label,name_ar,team_code,slug) values(?,?,?,?,?,?)",(n,c,label,nm,'TM-%05d'%n,'tm-%05d'%n)); return n
+    db.execute("insert or ignore into teams(id,club_id,squad_label,name_ar,team_code,slug) values(?,?,?,?,?,?)",(n,c,label,nm,'TM-%05d'%n,'tm-%05d'%n))
+    # the row may already exist for this club+squad (unique pair): always return the real id
+    r=db.execute("select id from teams where club_id=? and squad_label is ?",(c,label)).fetchone()
+    return r[0] if r else n
 def venue(n):
     r=db.execute("select id from venues where region_id=? and name_ar=?",(rid,n)).fetchone()
     if r: return r[0]

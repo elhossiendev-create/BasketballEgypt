@@ -34,8 +34,9 @@ for (t,) in db.execute("select id from tournaments where region_id=3 and age_gro
     for (g,) in db.execute("select g.id from groups g join stages s on s.id=g.stage_id where s.tournament_id=?",(t,)).fetchall():
         S={x:[0,0,0,0,0,0] for (x,) in db.execute("select team_id from group_teams where group_id=?",(g,))}  # p w l pf pa pts
         for a,b,sa,sb,wo in db.execute("select team_a_id,team_b_id,score_a,score_b,is_walkover from matches where group_id=? and status='finished'",(g,)):
+            if sa is None or sb is None: continue   # a finished row with no score never counts
             for x,y,f,ag in ((a,b,sa,sb),(b,a,sb,sa)):
-                r=S[x]; r[0]+=1; r[3]+=f; r[4]+=ag
+                r=S[x]; r[0]+=1; r[3]+=(f or 0); r[4]+=(ag or 0)
                 if f>ag: r[1]+=1; r[5]+=2
                 else:
                     r[2]+=1; r[5]+=0 if wo else 1
