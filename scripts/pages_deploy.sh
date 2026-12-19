@@ -5,6 +5,9 @@ set -e
 # Cloudflare Pages allows 20,000 files per deployment. Keep the mirror lean:
 # code/tooling (scripts/), source data (data/) and CI config never need to be public.
 rsync -a --delete --exclude='.git/' --exclude='scripts/' --exclude='data/' --exclude='.github/' /tmp/gm/ /tmp/pages-site/
+# Match pages with no result in finished tournaments, and orphan pages, are not published
+# on the mirror (owner rule 19 Dec 2026). The repo and GitHub Pages keep them.
+python3 /tmp/gm/scripts/central/pages_prune_matches.py /tmp/pages-site /tmp/central/multi_v3.db || true
 FILES=$(find /tmp/pages-site -type f | wc -l)
 echo "pages files: $FILES / 20000"
 if [ "$FILES" -ge 19900 ]; then
