@@ -21,9 +21,14 @@ for f in glob.glob(ROOT+'/p/m-*.html'):
     s2=re.sub(r'(<div id="mcard">.*?)<small class="co">.*?</small>',r'\1',s2,count=1,flags=re.S)
     def line(tid,nm):
         c=CO.get(tid)
-        v=('<a href="%s">%s</a>'%(c[1],E(c[0])) if c[1] else E(c[0])) if c else '<span style="color:#888">غير مسجل</span>'
+        if not c:
+            return ''  # no coach on record: the line is simply absent, never a placeholder
+        v=('<a href="%s">%s</a>'%(c[1],E(c[0])) if c[1] else E(c[0]))
         return '<div style="padding:4px 0"><b>المدرب</b> (%s): %s</div>'%(E(nm),v)
-    blk='<div class="mco" style="margin:8px 0;padding:8px 12px;border:1px solid #E8590C;border-radius:10px;background:#FFF4E8;font-size:14px">'+line(r[0],r[2])+line(r[1],r[3])+'</div><!--/mco-->'
+    _body=line(r[0],r[2])+line(r[1],r[3])
+    if not _body:
+        continue
+    blk='<div class="mco" style="margin:8px 0;padding:8px 12px;border:1px solid #E8590C;border-radius:10px;background:#FFF4E8;font-size:14px">'+_body+'</div><!--/mco-->'
     j=s2.find('</div></div>',i)
     j=(j+len('</div></div>')) if j>0 else (s2.find('</div>',i)+6)
     s2=s2[:j]+blk+s2[j:]
