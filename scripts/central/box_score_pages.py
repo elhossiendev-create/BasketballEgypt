@@ -158,7 +158,11 @@ def load():
                                        ('b', m['team_b_id'], m['b'], m['score_b'])):
             rows = [dict(r) for r in c.execute(
                 'SELECT * FROM box_scores WHERE match_id=? AND team_id=? ORDER BY sort_order', (mid, tid))]
-            st = dict(c.execute('SELECT * FROM box_team_stats WHERE match_id=? AND team_id=?', (mid, tid)).fetchone())
+            _row = c.execute('SELECT * FROM box_team_stats WHERE match_id=? AND team_id=?', (mid, tid)).fetchone()
+            st = dict(_row) if _row else {}   # a sheet may carry no team-stats block for one side
+            for _k in ('q1','q2','q3','q4','pot','pitp_pts','pitp_m','pitp_a','pitp_pct','scp','fbp','fbpt',
+                       'bench','biggest_lead','biggest_lead_score','biggest_run','biggest_run_score','ppp','time_with_lead'):
+                st.setdefault(_k, None)
             teams.append({'side': side, 'team_id': tid, 'name': name, 'score': score, 'rows': rows, 'st': st})
         out.append({'m': m, 'meta': dict(meta) if meta else {}, 'teams': teams})
     return out
