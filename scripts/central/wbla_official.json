@@ -1677,6 +1677,30 @@
    },
    "source": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/games/137887-CNSS-FBA",
    "read_at": "2026-12-19"
+  },
+  {
+   "match_id": 5174,
+   "date": "2026-12-19",
+   "team_a": 624,
+   "team_b": 623,
+   "score_a": 47,
+   "score_b": 45,
+   "quarters": {
+    "a": [
+     11,
+     16,
+     11,
+     9
+    ],
+    "b": [
+     8,
+     13,
+     10,
+     14
+    ]
+   },
+   "source": "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/games/137888-AGO-APR",
+   "read_at": "2026-12-19"
   }
  ]
 }
