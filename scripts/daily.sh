@@ -253,6 +253,10 @@ if $RUN2; then
 fi
 # match page blocks (owner approved 2026-12-13): WhatsApp buttons, group table, next match,
 # same-day results, and the see-also team line carrying both teams with the card's own links
+# match feeds (matches page + homepage strip + EN centre): rebuilt every build so a recorded result
+# can never be left showing as a bare kick-off time (owner 19 Dec 2026).
+$RUN2 && python3 $S/central/matches_strip_row.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/matches_en.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/match_page_extras.py /tmp/gm --all >&2 || true
 $RUN2 && python3 $S/central/merged_tournament_batches.py /tmp/gm >&2 || true   # standalone pages for merged tournaments, region batches
 $RUN2 && python3 $S/central/final_placements.py /tmp/gm >&2 || true   # المراكز النهائية blocks (after page builds)
