@@ -79,7 +79,7 @@ for r in rows:
     title = ' — '.join(x for x in [r['stage'] or '', adate(r['match_date'])] if x)
     head = ('<a href="%s">%s</a>' % (rel, E(title))) if os.path.exists(os.path.join(ROOT, 'p', rel)) else E(title)
     if r['status'] != 'finished':
-        meta = ['<span class="fin">قادمة</span>']
+        meta = []
     else:
         meta = ['<span class="fin">انتهت</span>' if r['score_a'] is not None
                 else '']
