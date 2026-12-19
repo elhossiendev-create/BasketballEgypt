@@ -11,6 +11,13 @@ ORDER=list(GEN)
 places=c.execute("select * from venue_places order by gov,area is null,area,name_ar").fetchall()
 byid={p['id']:p for p in places}
 VEN_EN=dict(c.execute('select id,name_en from venues'))
+import importlib.util as _iu
+_sp=_iu.spec_from_file_location('translit_ar','/tmp/central/translit_ar.py'); _tr=_iu.module_from_spec(_sp); _sp.loader.exec_module(_tr)
+def _en_name(pid,ar_name):
+    v=VEN_EN.get(pid) or ''
+    if v and not __import__('re').search('[\u0600-\u06FF]',v): return v
+    try: return _tr.translit(ar_name)
+    except Exception: return ar_name
 # club -> club page (only when exactly one club page exists)
 cp={}
 for f in glob.glob('/tmp/central/linkmap_*.json'):
@@ -126,14 +133,7 @@ def build_venue(lang,p):
     else:
         top=f'<div dir="rtl" style="text-align:right"><p><a href="{back}">← كل ملاعب المباريات</a> · <a href="../en/p/en-v-{p["id"]}.html">🌐 الإنجليزية</a></p>'
     body=top+f'<div style="border-radius:16px;background:#FFF4E8;padding:18px"><h2 style="color:#1B2A41;font-size:24px;line-height:1.4">📍 {name}</h2>{dl}<p>{wa}</p></div><h3 style="color:#1B2A41;margin-top:16px">{L("Matches at this venue","المباريات في هذا الملعب")} ({len(ms)})</h3>'+CSS+mt+'</div>'
-    _raw=VEN_EN.get(p['id']) or ''
-    if en:
-        if not _raw or __import__('re').search('[\u0600-\u06FF]',_raw):
-            try:
-                import importlib.util as _iu; _sp=_iu.spec_from_file_location('t','/tmp/central/translit_ar.py'); _m=_iu.module_from_spec(_sp); _sp.loader.exec_module(_m); _raw=_m.translit(p['name_ar'])
-            except Exception: _raw=p['name_ar']
-        _vn=_raw
-    else: _vn=p['name_ar']
+    _vn=_en_name(p['id'],p['name_ar']) if en else p['name_ar']
     T=(f'{_vn}: '+L('match venue','ملعب مباريات'),)*2
     D=L(f'{_vn}: venue details, rental status and matches played there.',f'{p["name_ar"]}: بيانات الملعب وحالة الإيجار والمباريات اللي اتلعبت فيه.')
     s=finish(s,en,body,u,page_url('ar' if en else 'en',p['id']),T,D)
