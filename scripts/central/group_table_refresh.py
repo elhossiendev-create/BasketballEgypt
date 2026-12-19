@@ -125,6 +125,27 @@ def main():
             if tbl and sum(1 for n in names if n in tbl.group(0)) >= 2:
                 s = s[:tbl.start()] + rewrite_rows(tbl.group(0), rows, links) + s[tbl.end():]
                 done = True
+            elif rel.startswith("p/st-") and con.execute(
+                    "select count(*) from groups where stage_id=?", (stage,)).fetchone()[0] == 1:
+                # a stage page that holds a single group: add the table too
+                rel = rel + " (single group)"
+                path = path.replace(" (single group)", "")
+                s = s
+                head = ('<table class="stt" style="width:100%;border-collapse:collapse"><thead><tr>'
+                        + "".join('<th scope="col" style="padding:6px">%s</th>' % h for h in
+                                  ("#", "الفريق", "لعب", "فوز", "خسارة", "له", "عليه", "الفارق", "النقاط"))
+                        + "</tr></thead><tbody>")
+                body = []
+                for k, r in enumerate(rows, 1):
+                    href = links.get(r["team_id"])
+                    nm = ('<a href="%s">%s</a>' % (href, E(r["name"]))) if href else E(r["name"])
+                    body.append("<tr>" + TD % k + TD % nm +
+                                "".join(TD % fmt(c, r) for c in ("played", "wins", "losses", "pf", "pa", "diff", "pts")) + "</tr>")
+                new = head + "".join(body) + "</tbody></table>"
+                m = re.search(r'(<div class="nw"><p>.*?</p>)', s, re.S)
+                if m:
+                    s = s[:m.end()] + new + s[m.end():]
+                    done = True
             elif rel.startswith("p/g-"):
                 head = ('<table class="stt" style="width:100%;border-collapse:collapse"><thead><tr>'
                         + "".join('<th scope="col" style="padding:6px">%s</th>' % h for h in
