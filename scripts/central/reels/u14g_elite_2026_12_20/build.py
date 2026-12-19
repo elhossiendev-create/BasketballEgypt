@@ -34,10 +34,10 @@ def card(inner,foot="Egy Basketball"):
     return ("<!DOCTYPE html><html lang='ar' dir='rtl'><head><meta charset='utf-8'><style>%s</style></head>"
             "<body><div class='topbar'></div>%s<div class='foot'>%s</div></body></html>"%(CSS,inner,foot))
 CARDS=[
- (4.0,"<div class='kicker'>نهائيات منطقة القاهرة — النخبة</div><div class='big'>ناشئات تحت ١٤ سنة</div><div class='date'>الأحد ٢٠ ديسمبر ٢٠٢٦</div>"),
- (4.6,"<div class='kicker'>الماتش الأول — ١٢:٠٠ ظهرًا</div><div class='row'><span class='tn'>ريباوند</span><span class='tc'>×</span><span class='tn'>بتروجيت</span></div><div class='sub'>صالة جامعة عين شمس</div>"),
- (4.6,"<div class='kicker'>الماتش التاني — ٢:٠٠ عصرًا</div><div class='row'><span class='tn'>الغابة</span><span class='tc'>×</span><span class='tn'>بلاتينيوم</span></div><div class='sub'>صالة جامعة عين شمس</div>"),
- (5.0,"<div class='kicker'>نهائيات النخبة — ناشئات تحت ١٤ سنة</div><div class='big'>يوم الحسم<br>في عين شمس</div><div class='cheer'><span class='cheer1'>١٢:٠٠ و ٢:٠٠</span><span class='cheer2'>الأحد ٢٠ ديسمبر ٢٠٢٦ — صالة جامعة عين شمس</span></div><div class='latin' style='margin-top:26px'>egybasketball.com</div>"),
+ (5.5,"<div class='kicker'>نهائيات منطقة القاهرة — النخبة</div><div class='big'>ناشئات تحت ١٤ سنة</div><div class='date'>الأحد ٢٠ ديسمبر ٢٠٢٦</div>"),
+ (8.0,"<div class='kicker'>الماتش الأول — ١٢:٠٠ ظهرًا</div><div class='row'><span class='tn'>ريباوند</span><span class='tc'>×</span><span class='tn'>بتروجيت</span></div><div class='sub'>صالة جامعة عين شمس</div>"),
+ (8.0,"<div class='kicker'>الماتش التاني — ٢:٠٠ عصرًا</div><div class='row'><span class='tn'>الغابة</span><span class='tc'>×</span><span class='tn'>بلاتينيوم</span></div><div class='sub'>صالة جامعة عين شمس</div>"),
+ (9.0,"<div class='kicker'>نهائيات النخبة — ناشئات تحت ١٤ سنة</div><div class='big'>يوم الحسم<br>في عين شمس</div><div class='cheer'><span class='cheer1'>١٢:٠٠ و ٢:٠٠</span><span class='cheer2'>الأحد ٢٠ ديسمبر ٢٠٢٦ — صالة جامعة عين شمس</span></div><div class='latin' style='margin-top:26px'>egybasketball.com</div>"),
 ]
 segs=[]
 for i,(dur,inner) in enumerate(CARDS,1):
