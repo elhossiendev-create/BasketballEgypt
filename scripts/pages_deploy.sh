@@ -2,7 +2,18 @@
 # Nightly Cloudflare Pages backup deploy. GitHub Pages stays primary; this only mirrors /tmp/gm -> basket-egypt.pages.dev.
 # On any failure: exit 1 (the wake prompt tells the agent to report to Main; GitHub is unaffected).
 set -e
-rsync -a --delete --exclude='.git/' /tmp/gm/ /tmp/pages-site/
+# Cloudflare Pages allows 20,000 files per deployment. Keep the mirror lean:
+# code/tooling (scripts/), source data (data/) and CI config never need to be public.
+rsync -a --delete --exclude='.git/' --exclude='scripts/' --exclude='data/' --exclude='.github/' /tmp/gm/ /tmp/pages-site/
+FILES=$(find /tmp/pages-site -type f | wc -l)
+echo "pages files: $FILES / 20000"
+if [ "$FILES" -ge 19900 ]; then
+  echo "FATAL: $FILES files — Cloudflare Pages rejects a deployment at 20,000. Nothing was uploaded." >&2
+  exit 1
+fi
+if [ "$FILES" -ge 19000 ]; then
+  echo "WARNING: $FILES files — close to the 20,000 Cloudflare Pages limit (85%+). Trim before the next deploy." >&2
+fi
 export CLOUDFLARE_API_TOKEN=$(cat ${VAULT:-$HOME/.vault}/cloudflare-api-token-basket-egypt-directory-ac90cc/password)
 export CLOUDFLARE_ACCOUNT_ID=abbaf8b8a64822be51b9d7f961efe48a
 cd /tmp/pages-site
