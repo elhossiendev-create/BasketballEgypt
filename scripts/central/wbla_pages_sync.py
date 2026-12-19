@@ -127,7 +127,13 @@ CSS = ('<style>.wbs2{max-width:1000px;margin:0 auto;direction:%s}.wbs2 h1{font-s
        '.wbs2 th{background:#1B2A41;color:#fff;text-align:start;padding:7px 6px;font-weight:700}'
        '.wbs2 td{border-bottom:1px solid #e6ded4;padding:7px 6px;vertical-align:top}'
        '.wbs2 tr:nth-child(even) td{background:#FFF9F2}.wbs2 .ft{font-size:13px;color:#555;margin:14px 0 0}'
-       '.wbs2 td.d{white-space:nowrap}</style>')
+       '.wbs2 td.d{white-space:nowrap}'
+       '.wbs2 .wbm{display:none}'
+       '.wbs2 .wmc{border:1px solid #E8590C;border-radius:12px;background:#FFF9F2;padding:9px 12px;margin:0 0 8px}'
+       '.wbs2 .wmd{font-size:13px;color:#555;font-weight:700}'
+       '.wbs2 .wmr{font-size:12.5px;color:#E8590C;font-weight:800;margin:2px 0 4px}'
+       '.wbs2 .wmt{font-size:15px;line-height:1.7}'
+       '@media(max-width:700px){.wbs2 table{display:none}.wbs2 .wbm{display:block}}</style>')
 
 
 def table(matches, lang, base, with_time):
@@ -146,7 +152,13 @@ def table(matches, lang, base, with_time):
             cells.append('<td dir="ltr">%s</td>' % ('<b>%s - %s</b>' % (m['score_a'], m['score_b'])
                                                     if m['status'] == 'finished' and m['score_a'] is not None else ''))
         body.append('<tr>%s</tr>' % ''.join(cells))
-    return '<table><thead>%s</thead><tbody>%s</tbody></table>' % (head, ''.join(body))
+    cards = []
+    for m in matches:
+        meta = fdate(m['match_date'], lang) + ((' · ' + ftime(m['match_time'], lang)) if with_time else '')
+        cards.append('<div class="wmc"><div class="wmd">%s</div><div class="wmr">%s</div><div class="wmt">%s</div></div>'
+                     % (E(meta), E(round_label(m, lang)), match_cell(m, lang, base, inline_score=True)))
+    return ('<table><thead>%s</thead><tbody>%s</tbody></table><div class="wbm">%s</div>'
+            % (head, ''.join(body), ''.join(cards)))
 
 
 def body_for(lang, base, kind):
