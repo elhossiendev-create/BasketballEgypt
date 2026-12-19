@@ -23,7 +23,9 @@ LOCAL = re.compile(r'(?:href|src)="((?!https?:|//|mailto:|tel:|#|/)[^"]+\.html)"
 
 
 def pages():
-    for base, _dirs, files in os.walk(ROOT):
+    for base, dirs, files in os.walk(ROOT):
+        # only shipped pages: scripts/ and data/ never reach either host (see pages_deploy.sh)
+        dirs[:] = [d for d in dirs if d not in ('.git', 'scripts', 'data', '.github')]
         if '/.git' in base:
             continue
         for f in files:
