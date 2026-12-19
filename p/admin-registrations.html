@@ -78,7 +78,124 @@ small{color:#6b7280}
   <div class="arvmsg" id="arvmsg"></div>
   <div id="arvlist"></div>
 </div>
-<!--old worker admin block removed 2026-12-19: it read a different KV store than /api/register-->
+<script>
+(function(){
+  // Academy requests. Same KV store as the registration form (/api/academy/submit) and the
+  // same admin key as the rest of this page: one store, one key.
+  var API='https://basket-egypt.pages.dev/api/admin';
+  var cache=null, filt={region:'',level:'',group:'',age:''};
+  function g(id){return document.getElementById(id);}
+  function esc(v){return (v==null?'':String(v)).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function adminKey(){var k=g('key');return k?k.value.trim():'';}
+  function msg(t,c){var m=g('arvmsg');if(!m)return;m.textContent=t||'';m.style.color=c||'#1B2A41';}
+  function api(path,body){
+    var k=adminKey();
+    if(!k){msg('اكتب مفتاح الإدارة في الخانة اللي فوق الأول.','#b91c1c');return Promise.reject();}
+    var o={headers:{'x-admin-key':k}};
+    if(body){o.method='POST';o.headers['content-type']='application/json';o.body=JSON.stringify(body);}
+    return fetch(API+path,o).then(function(r){return r.json();});
+  }
+  var LV={beginner:'مبتدئ',intermediate:'متوسط',advanced:'متقدم',return:'عائد للعب'};
+  var GRP={men:'رجال',women:'نساء'};
+  function row(k,v){if(v===undefined||v===null||v==='')return '';return '<div class="arvrow"><span class="arvlbl">'+esc(k)+'</span><b>'+esc(v)+'</b></div>';}
+  function ageBand(a){var n=parseInt(a,10);if(!isFinite(n))return '';if(n<10)return 'أقل من ١٠';if(n<14)return '١٠–١٣';if(n<18)return '١٤–١٧';if(n<23)return '١٨–٢٢';return '٢٣+';}
+  function passes(e){
+    if(filt.level && (e.level||'')!==filt.level) return false;
+    if(filt.group && (e.group||'')!==filt.group) return false;
+    if(filt.age && ageBand(e.age)!==filt.age) return false;
+    if(filt.region && (e.court_location||'').indexOf(filt.region)<0) return false;
+    return true;
+  }
+  function filtersBar(items){
+    var regions={}; items.forEach(function(e){var r=(e.court_location||'').trim(); if(r) regions[r]=(regions[r]||0)+1;});
+    var ks=Object.keys(regions).sort(function(a,b){return regions[b]-regions[a];});
+    function opt(v,t,sel){return '<option value="'+esc(v)+'"'+(sel===v?' selected':'')+'>'+esc(t)+'</option>';}
+    var h='<div class="arvfilters" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px">'
+      + '<select id="fRegion" style="padding:9px 10px;border:1px solid #c9c2b6;border-radius:10px;font:inherit">'
+      + opt('','كل المناطق ('+items.length+')',filt.region)
+      + ks.map(function(r){return opt(r,r+' ('+regions[r]+')',filt.region);}).join('') + '</select>'
+      + '<select id="fAge" style="padding:9px 10px;border:1px solid #c9c2b6;border-radius:10px;font:inherit">'
+      + opt('','كل الأعمار',filt.age) + ['أقل من ١٠','١٠–١٣','١٤–١٧','١٨–٢٢','٢٣+'].map(function(a){return opt(a,a,filt.age);}).join('') + '</select>'
+      + '<select id="fLevel" style="padding:9px 10px;border:1px solid #c9c2b6;border-radius:10px;font:inherit">'
+      + opt('','كل المستويات',filt.level) + Object.keys(LV).map(function(k){return opt(k,LV[k],filt.level);}).join('') + '</select>'
+      + '<select id="fGroup" style="padding:9px 10px;border:1px solid #c9c2b6;border-radius:10px;font:inherit">'
+      + opt('','رجال وسيدات',filt.group) + Object.keys(GRP).map(function(k){return opt(k,GRP[k],filt.group);}).join('') + '</select>'
+      + '</div>';
+    return h;
+  }
+  function countsLine(items){
+    var c={}; items.forEach(function(e){var r=(e.court_location||'').trim()||'بدون منطقة'; c[r]=(c[r]||0)+1;});
+    var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a];});
+    if(!ks.length) return '';
+    return '<div class="arvcounts" style="font-size:13px;line-height:1.9;margin:0 0 10px;color:#374151">عدد الطلبات لكل منطقة: '
+      + ks.map(function(r){return esc(r)+' <b>'+c[r]+'</b>';}).join(' · ') + '</div>';
+  }
+  function render(){
+    var items=cache||[], L=g('arvlist');
+    msg(items.length? ('إجمالي طلبات الأكاديمية: '+items.length) : 'مفيش طلبات أكاديمية.');
+    if(!items.length){L.innerHTML='<div class="arvempty">مفيش طلبات أكاديمية دلوقتي. أول ما يوصل طلب هيظهر هنا.</div>';return;}
+    var shown=items.filter(passes);
+    L.innerHTML = filtersBar(items) + countsLine(items)
+      + '<div style="font-weight:700;margin:0 0 8px">ظاهر: '+shown.length+' من '+items.length+'</div>'
+      + (shown.length? '' : '<div class="arvempty">مفيش طلبات مطابقة للفلتر ده.</div>');
+    ['fRegion','fAge','fLevel','fGroup'].forEach(function(id){
+      var el=g(id); if(!el) return;
+      el.onchange=function(){
+        filt.region=g('fRegion').value; filt.age=g('fAge').value;
+        filt.level=g('fLevel').value; filt.group=g('fGroup').value;
+        render();
+      };
+    });
+    var names={}; items.forEach(function(e){var n=(e.name||'').trim().toLowerCase();names[n]=(names[n]||0)+1;});
+    shown.forEach(function(e){
+      var dup=names[(e.name||'').trim().toLowerCase()]>1;
+      var when=e.ts? new Date(e.ts).toLocaleString('ar-EG'):'';
+      var st=e.status==='contacted'?'تم التواصل':'جديد';
+      var d=document.createElement('div');
+      d.className='arvcard'+(dup?' dup':'');
+      d.innerHTML='<div style="font-weight:900;font-size:16px;margin-bottom:6px">'+esc(e.name||'بدون اسم')+(dup?'<span class="badge">اسم متكرر</span>':'')+'</div>'
+        + row('السن',e.age)+row('المجموعة',GRP[e.group]||e.group)+row('النوع',e.request_type)
+        + row('المستوى',LV[e.level]||e.level)+row('المواعيد',e.days)+row('المنطقة',e.court_location)
+        + row('التليفون',e.phone)+row('الإيميل',e.email)+row('اللغة',e.lang==='en'?'إنجليزي':'عربي')
+        + row('تاريخ الطلب',when)+row('الحالة',st)
+        + (e.notes? '<div style="margin-top:10px;background:#FFF4E8;border:2px solid #E8590C;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.7"><b style="display:block;margin-bottom:4px">ملاحظات مقدّم الطلب:</b><span>'+esc(e.notes)+'</span></div>':'')
+        + '<div class="arvbar"><button class="mid" data-a="contacted">اتواصلت</button><button class="no" data-a="delete">ارفض</button></div>';
+      [].forEach.call(d.querySelectorAll('.arvbar button'),function(b){
+        b.onclick=function(){
+          var act=b.getAttribute('data-a');
+          if(act==='delete' && !confirm('رفض الطلب وحذفه نهائيًا؟')) return;
+          b.disabled=true;
+          api('/academy-set',{id:e.id,action:act}).then(function(x){
+            msg(x&&x.ok?'تم التنفيذ.':'فشل التنفيذ.',x&&x.ok?'#15803d':'#b91c1c');
+            loadAcad();
+          }).catch(function(){b.disabled=false;});
+        };
+      });
+      L.appendChild(d);
+    });
+  }
+  function loadAcad(){
+    msg('جارٍ التحميل…');
+    api('/academy-list').then(function(d){
+      cache=(d&&d.items)||[];
+      render();
+    }).catch(function(){msg('مقدرتش أجيب الطلبات. اتأكد من المفتاح والاتصال.','#b91c1c');});
+  }
+  var tab=g('arv'); if(tab){
+    [].forEach.call(tab.querySelectorAll('.arvtabs button'),function(b){
+      b.onclick=function(){
+        [].forEach.call(tab.querySelectorAll('.arvtabs button'),function(x){x.classList.remove('on');});
+        b.classList.add('on');
+        if(b.getAttribute('data-a')==='acad') loadAcad();
+        else msg('التبويب ده لسه مش متوصل بالـAPI الجديد.');
+      };
+    });
+  }
+  window.loadAcadAcademy=loadAcad;
+  var loaded=false;
+  setInterval(function(){ if(!loaded && adminKey()){ loaded=true; loadAcad(); } }, 1500);
+})();
+</script>
 
 <div class="nav"><a href="/">الرجوع للموقع</a><a class="o" href="/p/register.html">استمارة التسجيل</a></div>
 
