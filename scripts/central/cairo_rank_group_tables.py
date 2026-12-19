@@ -97,15 +97,28 @@ for p in pages:
                 by_name[text(tds[1])] = r
         # only touch a table whose team list is exactly this group's team list, so a heading
         # that appears in several stages can never pull another group's numbers into it
-        if set(by_name) != set(s['name_ar'] for s in st):
+        # a page may print a club without its branch suffix (official source) while the DB keeps
+        # the fuller name: accept a unique prefix match, never an ambiguous one
+        alias = {}
+        for s_ in st:
+            nm = s_['name_ar']
+            if nm in by_name:
+                continue
+            cands = [p_ for p_ in by_name if p_ and (p_ in nm or nm in p_) and p_ not in alias.values()]
+            if len(cands) == 1:
+                alias[cands[0]] = nm
+        mapped = {alias.get(k, k) for k in by_name}
+        if mapped != set(s['name_ar'] for s in st):
             continue
         # two teams with the same name in one table cannot be told apart: leave it alone
         names_in_table = [text(cells(r)[1]) for r in rows if len(cells(r)) >= 2]
         if len(set(names_in_table)) != len(names_in_table):
             continue
         new_rows = []
+        rev = {v: k for k, v in alias.items()}
         for s in st:
-            row = by_name[s['name_ar']]
+            key = s['name_ar'] if s['name_ar'] in by_name else rev.get(s['name_ar'])
+            row = by_name[key]
             nr = renumber(row, [s['played'], s['wins'], s['losses'], s['pts']], s['rank'])
             if nr:
                 new_rows.append(nr)
