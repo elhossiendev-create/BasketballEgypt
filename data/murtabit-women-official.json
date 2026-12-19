@@ -1066,8 +1066,9 @@
    "time": "18:00",
    "home": "الشمس",
    "away": "الزمالك",
-   "sa": null,
-   "sb": null
+   "sa": 63,
+   "sb": 47,
+   "source": "user via Main"
   },
   {
    "date": "2026-12-19",
