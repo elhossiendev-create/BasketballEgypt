@@ -109,4 +109,7 @@ else:
             print('wbla_placements: %s unchanged' % page)
 
     apply('p/wbla-2026.html', block_ar, '<h2>الفرق</h2>')
+    # the EN tournament page is served at /en/p/wbla-2026 (a _redirects rule sends
+    # en/p/en-wbla-2026.html there), so both files carry the block
+    apply('en/p/wbla-2026.html', block_en, '<h2>Teams</h2>')
     apply('en/p/en-wbla-2026.html', block_en, '<h2>Teams</h2>')
