@@ -40,13 +40,15 @@ for pg in json.load(open(DATA,encoding='utf8')):
         sc=('%s-%s'%(r['sa'],r['sb'])) if r['sa'] is not None else 'غير معلنة'
         extra=(' <small>(%s)</small>'%E(r['note'])) if r.get('note') else ''
         when=r['date']+((' '+r['time']) if r['time'] else '')
-        rows+='<tr><td>%s</td><td>%s</td><td>%s ضد %s</td><td><b>\u200e%s\u200e</b>%s</td><td>%s</td><td><a href="news-%s.html">الخبر</a></td></tr>'%(E(when),E(r['stage']),E(r['a']),E(r['b']),sc,extra,vcell(r['venue']),r['news'])
+        # a result with no news piece behind it gets an empty cell, never a dead news-.html link
+        ncell=('<a href="news-%s.html">الخبر</a>'%r['news']) if r.get('news') else ''
+        rows+='<tr><td>%s</td><td>%s</td><td>%s ضد %s</td><td><b>\u200e%s\u200e</b>%s</td><td>%s</td><td>%s</td></tr>'%(E(when),E(r['stage']),E(r['a']),E(r['b']),sc,extra,vcell(r['venue']),ncell)
     zl={9:'gharbia',5:'beheira'}[pg['zone_id']]
     body=('<div class="nw"><style>.vr{width:100%;border-collapse:collapse;font-size:14px;background:#fff}.vr th{background:#1B2A41;color:#fff;padding:6px}.vr td{border-bottom:1px solid #f2d9bf;padding:6px;text-align:center}.vr b{color:#E8590C}</style><p>'+E(pg['stage_note'])+'</p><div style="overflow-x:auto"><table class="vr"><tr><th>الموعد</th><th>المرحلة</th><th>المباراة</th><th>النتيجة (الفريق الأول - الثاني)</th><th>الملعب</th><th></th></tr>'+rows+'</table></div><p><a href="z-'+zl+'.html">← صفحة المنطقة</a></p></div>')
     live=os.path.join(R,'p',pg['slug'])
     src=open(live,encoding='utf8').read() if os.path.exists(live) else src_news
     # replace only the body block: <div class="nw"> ... up to the share row or post-bottom
-    m=re.search(r'<div class="nw">.*?(?=<div class="nsh">|</div><div class=\'post-bottom\'>)',src,re.S)
+    m=re.search(r'<div class="nw">.*?(?=<div class="nsh1?">|</div><div class=\'post-bottom\'>)',src,re.S)
     if not m: print('SKIP (no body marker)',pg['slug']); continue
     out=src[:m.start()]+body+src[m.end():]
     title='%s | Egy Basketball'%pg['title']
