@@ -26,12 +26,8 @@ MEN_KNOWN = {'Ahly Sporting Club': 333, 'Alexandria Sporting Club': 525, 'Canal 
              'Olympic Sporting Club': 160, 'Petrojet Sporting Club': 25, 'Smouha Sporting Club': 523,
              'Zamalek Sporting Club': 524}
 # the six men's teams the owner approved adding (19 Dec 2026): platform name -> (arabic, english, club)
-MEN_NEW = {'Damanhour Sporting Club': ('دمنهور', 'Damanhour', 'دمنهور'),
-           'Army Sporting Club': ('الجيش', 'Army', 'الجيش'),
-           'WE Sporting Club': ('وي', 'WE', 'وي'),
-           'Heliopolis Sporting Club': ('هليوبوليس', 'Heliopolis', 'هليوبوليس'),
-           'Shooting Sporting Club': ('الصيد', 'El Seid', 'الصيد'),
-           'Zohour Sporting Club': ('الزهور', 'Zohour', 'الزهور')}
+MEN_EXTRA = {'Damanhour Sporting Club': 651, 'Army Sporting Club': 652, 'WE Sporting Club': 653,
+             'Heliopolis Sporting Club': 654, 'Shooting Sporting Club': 655, 'Zohour Sporting Club': 656}
 STAGE_NAME = 'الدوري'
 
 
@@ -85,11 +81,7 @@ def main():
               'inserted': 0, 'updated': 0, 'unchanged': 0, 'skipped': [], 'new_teams': [], 'new_stage': None}
     tmap = dict(WOMEN) if comp == 'women' else dict(MEN_KNOWN)
     if comp == 'men':
-        for pname, (ar, en, club) in MEN_NEW.items():
-            tid_, created = ensure_team(db, ar, en, club)
-            tmap[pname] = tid_
-            if created:
-                report['new_teams'].append({'id': tid_, 'ar': ar, 'en': en})
+        tmap.update(MEN_EXTRA)
     stage_id = None
     if comp == 'men':
         stage_id, created = ensure_stage(db, tid)
