@@ -33,6 +33,7 @@ $RUN1 && python3 $S/home_mix.py | tail -2
 $RUN1 && [ -f p/z-sharqia.html ] && python3 $S/zone.py | tail -1
 $RUN1 && [ -f p/z-beheira.html ] && python3 $S/hubx.py | tail -1
 $RUN1 && python3 $S/central/gen_giza_u16.py >&2 || true
+$RUN1 && python3 $S/central/gen_giza_u14g.py /tmp/gm >&2 || true   # Giza U14 girls: results + standings straight from the DB (owner 20 Dec)
 $RUN1 && for r in 4 2 3 5 6 7; do python3 $S/central/gen_team_pages.py $r >&2 || true; done
 $RUN1 && python3 $S/central/extra_clubs.py >&2 || true
 $RUN1 && python3 $S/central/comp_team_pages.py /tmp/gm >&2 || true
