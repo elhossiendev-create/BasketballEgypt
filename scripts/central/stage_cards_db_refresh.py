@@ -43,10 +43,56 @@ if not ONLY:
 
 MK = '<details class="grp"><summary>المباريات ('
 changed = pages = 0
+
+
+def stale(c, sid, sub):
+    """True only when the block's cards really disagree with the database.
+
+    Blocks built by older generators differ in markup (the ✓ winner marker, the 📍 venue
+    icon, «قادمة» on fixtures). Rewriting them just for the difference churns pages that are
+    already right, so a block is refreshed only when it is missing a match the DB holds, lists
+    one the DB does not, or shows a finished match without its score.
+    """
+    db = {r[0]: (r[1], r[2]) for r in c.execute(
+        'select id, score_a, score_b from matches where stage_id=? and match_date is not null', (sid,))}
+    found = [int(x) for x in re.findall(r'data-mu="m-(\d+)\.html"', sub)]
+    if set(found) != set(db):
+        return True
+    starts = [(m.group(1), m.start()) for m in re.finditer(r'data-mu="m-(\d+)\.html"', sub)]
+    for i, (mid, at) in enumerate(starts):
+        end = starts[i + 1][1] if i + 1 < len(starts) else len(sub)
+        sa, sb = db.get(int(mid), (None, None))
+        if sa is None or sb is None:
+            continue
+        chunk = sub[at:end]
+        sc = re.search(r'class="sc">(\d+)\s*-\s*(\d+)<', chunk)
+        if sc:
+            got = (int(sc.group(1)), int(sc.group(2)))
+        else:
+            sv = re.findall(r'class="sv">(\d+)<', chunk)
+            got = (int(sv[0]), int(sv[1])) if len(sv) == 2 else None
+        if got != (sa, sb):
+            return True
+    return False
+
+# stage ids are page-local on the shared c-*.html pages: c-u16-boys.html carries a block with
+# id="st1" that holds U16 matches, not stage 1 of the U14 boys tournament. Only touch a stage on a
+# page that actually lists matches of that stage's tournament.
+stage_tid = {r[0]: r[1] for r in c.execute('select id, tournament_id from stages')}
+match_tid = {}
 for p in sorted(glob.glob(os.path.join(ROOT, 'p', 'c-*.html'))):
     page = io.open(p, encoding='utf8').read()
     out, did = page, []
+    page_tids = set()
+    for mid in set(re.findall(r'data-mu="m-(\d+)\.html"', page)):
+        if int(mid) not in match_tid:
+            r = c.execute('select tournament_id from matches where id=?', (int(mid),)).fetchone()
+            match_tid[int(mid)] = r[0] if r else None
+        if match_tid[int(mid)]:
+            page_tids.add(match_tid[int(mid)])
     for sid in sorted(ONLY):
+        if stage_tid.get(sid) not in page_tids:
+            continue
         marker = 'id="st%d"' % sid
         if marker not in out:
             continue
@@ -66,6 +112,8 @@ for p in sorted(glob.glob(os.path.join(ROOT, 'p', 'c-*.html'))):
             continue
         oldm = old[k2:L.block_end(old, k2)]
         if oldm == newm:
+            continue
+        if not stale(c, sid, oldm):
             continue
         out = out[:s0] + old[:k2] + newm + old[L.block_end(old, k2):] + out[e0:]
         # the block's own title carries the stage's match count; a stage that grew after the
