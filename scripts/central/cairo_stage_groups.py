@@ -113,12 +113,12 @@ for gid, gname in groups:
             elif stt == 'postponed':
                 stat = '<span class="pst">مؤجلة</span>'
             else:
-                stat = 'قادمة'
+                stat = ''  # owner rule: the word «قادمة» never appears on a match card
             inner += ('<div class="mc done" data-mu="m-%d.html"><small><a href="m-%d.html">%s | %s</a></small>'
                       '<div class="vs"><span class="tl">%s</span> %s <span class="tl">%s</span></div>'
-                      '<small>%s | %s | 📍 %s</small></div>') % (
+                      '<small>%s</small></div>') % (
                 mid, mid, E(tname), E(dlabel(dd)), tlink(na or ''), sc, tlink(nb or ''),
-                stat, time_ar(tm), E(vn or ''))
+                ' | '.join([x for x in (stat, time_ar(tm), ('📍 '+E(vn)) if vn else '') if x]))
         cards += ('<details class="grp dt"><summary>%s (%d)</summary><div class="gin"><div class="mcl">%s</div></div></details>'
                   % (E(dshort(d)), len(days[d]), inner))
     out_groups += ('<details class="grp" open><summary>%s (%d)</summary><div class="gin">%s'

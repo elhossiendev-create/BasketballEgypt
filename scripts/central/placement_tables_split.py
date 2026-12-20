@@ -76,7 +76,8 @@ def main():
             members = set(n.strip() for n in g)
             sub = sorted([kv for kv in order if names.get(kv[0], ('',))[0].strip() in members],
                          key=lambda kv: (-kv[1]['pts'], -(kv[1]['pf'] - kv[1]['pa']), -kv[1]['pf']))
-            parts.append('<h3 style="font-size:17px;color:#1B2A41;margin:16px 0 6px">المراكز %d–%d</h3>' % (start, start + 3))
+            ar = lambda n: str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+            parts.append('<h3 style="font-size:17px;color:#1B2A41;margin:16px 0 6px">المراكز %s–%s</h3>' % (ar(start), ar(start + 3)))
             parts.append(table(sub, start))
         block = '<!--split-placement-start-->' + ''.join(parts) + '<!--split-placement-end-->'
     else:
@@ -89,12 +90,24 @@ def main():
     s = io.open(path, encoding='utf8').read()
     orig = s
     s = re.sub(r'<!--split-placement-start-->.*?<!--split-placement-end-->', '', s, flags=re.S)
-    m = re.search(r'<details class="pv-stg"[^>]*id="st%d">' % sid, s)
+    # the stage block comes in two shapes: the old flat <details class="pv-stg" id="stN"> and the
+    # refreshed accordion <details class="grp stg" id="stN" open>; in both the tables go right
+    # under the stage summary, above its match list.
+    m = None
+    for pat in (r'<details class="[^"]*\bstg\b[^"]*"[^>]*id="st%d"' % sid,
+                r'<details[^>]*id="st%d"[^>]*class="[^"]*\bstg\b[^"]*"' % sid):
+        m = re.search(pat, s)
+        if m:
+            break
     if not m:
         print('placement_tables_split: stage block st%d not found in %s' % (sid, page))
         return
-    close = s.find('</details>', m.end())
-    s = s[:close] + block + s[close:]
+    sm = s.find('</summary>', m.end())
+    if sm != -1:
+        at = sm + len('</summary>')
+    else:
+        at = s.find('</details>', m.end())
+    s = s[:at] + block + s[at:]
     if s != orig and not dry:
         io.open(path, 'w', encoding='utf8').write(s)
     print('placement_tables_split: %s stage %d -> %d teams split 1-4 / 5-8%s'

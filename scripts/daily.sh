@@ -149,6 +149,8 @@ $RUN2 && python3 $S/central/dir_ssr.py /tmp/gm >&2 || true
 # DISABLED 07/12: replaces the logo <img> and drops alt="Egy Basketball".
 # $RUN2 && python3 $S/central/logo_apply.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/hero_rm.py /tmp/gm >&2
+# a match added to the DB must get its own page before the strip links to it (owner rule: no dead card links)
+$RUN2 && python3 $S/central/match_pages_missing.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/matches_strip.py /tmp/gm >&2
 $RUN2 && python3 $S/central/cairo_amend_note.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/cairo_finals_note.py /tmp/gm >&2 || true

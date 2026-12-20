@@ -197,15 +197,15 @@ def build_block(c, page, sid):
             elif stt == 'postponed':
                 stat = '<span class="pst">مؤجلة</span>'
             else:
-                stat = 'قادمة'
+                stat = ''  # owner rule: the word «قادمة» never appears on a match card
             inner += ('<div class="mc done" data-mu="m-%d.html"><small><a href="m-%d.html">%s | %s</a></small>'
                       '<div class="vs"><span class="tl">%s</span> %s <span class="tl">%s</span></div>'
-                      '<small>%s | %s%s</small></div>') % (
+                      '<small>%s</small></div>') % (
                 mid, mid, E(tname), E(dlabel(dd)),
                 ('<a class="tl" href="%s">%s</a>' % (links[na], E(na))) if na in links else E(na or ''),
                 sc,
                 ('<a class="tl" href="%s">%s</a>' % (links[nb], E(nb))) if nb in links else E(nb or ''),
-                stat, time_ar(tm), (' | 📍 '+E(vn)) if vn else '')
+                ' | '.join([x for x in (stat, time_ar(tm), ('📍 '+E(vn)) if vn else '') if x]))
         cards += '<details class="grp dt"><summary>%s (%d)</summary><div class="gin"><div class="mcl">%s</div></div></details>' % (E(dshort(d)), len(days[d]), inner)
     matches_block = '<details class="grp"><summary>المباريات (%d)</summary><div class="gin">%s</div></details>' % (len(ms), cards)
     # keep an existing standings sub-block verbatim; only compute one for a brand-new block
