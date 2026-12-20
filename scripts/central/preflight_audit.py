@@ -46,7 +46,7 @@ for f in FEEDS:
                 issues['stale_card'].append({'match':mid,'page':'/'+f,'db':'%s-%s'%(d['sa'],d['sb'])})
             elif got!=(d['sa'],d['sb']):
                 issues['flipped'].append({'match':mid,'page':'/'+f,'shown':'%s-%s'%got,'db':'%s-%s'%(d['sa'],d['sb'])})
-        elif d['date']<today and d['status']!='finished':
+        elif d['date'] and d['date']<today and d['status']!='finished':
             if re.search(r'>قادمة<|>Upcoming<|>موعد فقط<|>Fixture only<',seg):
                 issues['upcoming_past'].append({'match':mid,'page':'/'+f,'date':d['date'],'status':d['status']})
 # 4) match pages of finished matches must show a score
