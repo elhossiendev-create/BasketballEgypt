@@ -119,6 +119,10 @@ $RUN2 && python3 $S/central/legends_hide.py /tmp/gm >&2 || true
 # $RUN2 && POLL_LIVE=1 python3 $S/central/seo_pages.py /tmp/gm >&2 || true
 # DISABLED 07/12: produces malformed hrefs on root pages (href="p/news.html"' and href="p/results.html"#d-premier).
 # $RUN2 && python3 $S/central/link_fix.py /tmp/gm >&2 || true
+# The homepage «اليوم/أمس/غدًا» block and the day pages follow the Cairo date, so they are rebuilt
+# on every run (owner 20 Dec 2026: the block was still showing yesterday after midnight).
+$RUN2 && python3 $S/central/home_matches.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/day_pages.py /tmp/gm $(TZ=Africa/Cairo date -d '+2 day' +%F) $(TZ=Africa/Cairo date -d '+1 day' +%F) $(TZ=Africa/Cairo date +%F) $(TZ=Africa/Cairo date -d '-1 day' +%F) $(TZ=Africa/Cairo date -d '-2 day' +%F) >&2 || true
 $RUN2 && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/coaches_pages.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/club_coach_line.py /tmp/gm >&2 || true
