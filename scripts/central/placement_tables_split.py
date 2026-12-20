@@ -26,7 +26,15 @@ def main():
     page, sid = args[0], int(args[1])
     con = sqlite3.connect(DB); con.row_factory = sqlite3.Row
     names = {r['id']: (r['name_ar'], r['slug']) for r in con.execute('select id,name_ar,slug from teams')}
-    rows = [dict(r) for r in con.execute("select team_a_id a,team_b_id b,score_a sa,score_b sb,status from matches where stage_id=?", (sid,))]
+    rows = [dict(r) for r in con.execute("select team_a_id a,team_b_id b,score_a sa,score_b sb,status,match_date from matches where stage_id=?", (sid,))]
+    # --from-date YYYY-MM-DD: count only matches from that day on. The owner's posters cover the
+    # الدورة المجمعة from 16 Dec; earlier rows sitting in the same stage are not part of the two groups.
+    from_date = None
+    for a in sys.argv[1:]:
+        if a.startswith('--from-date='):
+            from_date = a.split('=', 1)[1]
+    if from_date:
+        rows = [r for r in rows if (r['match_date'] or '') >= from_date]
     if groups:
         gmap = {}
         for gi, g in enumerate(groups):
