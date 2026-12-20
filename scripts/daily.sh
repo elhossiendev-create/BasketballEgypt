@@ -124,6 +124,8 @@ $RUN2 && python3 $S/central/legends_hide.py /tmp/gm >&2 || true
 # on every run (owner 20 Dec 2026: the block was still showing yesterday after midnight).
 $RUN2 && python3 $S/central/home_matches.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/day_pages.py /tmp/gm $(TZ=Africa/Cairo date -d '+2 day' +%F) $(TZ=Africa/Cairo date -d '+1 day' +%F) $(TZ=Africa/Cairo date +%F) $(TZ=Africa/Cairo date -d '-1 day' +%F) $(TZ=Africa/Cairo date -d '-2 day' +%F) >&2 || true
+# a match added to the DB needs its page before the stage hub and the strip link to it
+$RUN2 && python3 $S/central/match_pages_missing.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/coaches_pages.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/club_coach_line.py /tmp/gm >&2 || true
@@ -150,7 +152,6 @@ $RUN2 && python3 $S/central/dir_ssr.py /tmp/gm >&2 || true
 # $RUN2 && python3 $S/central/logo_apply.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/hero_rm.py /tmp/gm >&2
 # a match added to the DB must get its own page before the strip links to it (owner rule: no dead card links)
-$RUN2 && python3 $S/central/match_pages_missing.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/matches_strip.py /tmp/gm >&2
 $RUN2 && python3 $S/central/cairo_amend_note.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/cairo_finals_note.py /tmp/gm >&2 || true
