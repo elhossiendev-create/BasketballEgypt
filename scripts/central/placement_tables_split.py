@@ -26,7 +26,13 @@ def main():
     page, sid = args[0], int(args[1])
     con = sqlite3.connect(DB); con.row_factory = sqlite3.Row
     names = {r['id']: (r['name_ar'], r['slug']) for r in con.execute('select id,name_ar,slug from teams')}
-    rows = [dict(r) for r in con.execute("select team_a_id a,team_b_id b,score_a sa,score_b sb,status,match_date from matches where stage_id=?", (sid,))]
+    stage_ids = [sid]
+    for a in sys.argv[1:]:
+        if a.startswith('--stages='):
+            stage_ids = [int(x) for x in a.split('=', 1)[1].split(',') if x.strip()]
+    rows = []
+    for _sid in stage_ids:
+        rows += [dict(r) for r in con.execute("select team_a_id a,team_b_id b,score_a sa,score_b sb,status,match_date from matches where stage_id=?", (_sid,))]
     # --from-date YYYY-MM-DD: count only matches from that day on. The owner's posters cover the
     # الدورة المجمعة from 16 Dec; earlier rows sitting in the same stage are not part of the two groups.
     from_date = None
@@ -97,6 +103,10 @@ def main():
         return ''.join(out)
 
     single = '--single' in sys.argv
+    replace_heading = None
+    for a in sys.argv[1:]:
+        if a.startswith('--replace-heading='):
+            replace_heading = a.split('=', 1)[1]
     # --after-heading='نص': put the table right after the first table that follows that heading
     # (for pages that show a standings block with no stage <details> block around it).
     after_heading = None
@@ -112,7 +122,23 @@ def main():
         path = os.path.join(root, page)
         s = io.open(path, encoding='utf8').read()
         orig = s
-        s = re.sub(r'<!--split-placement-start-->.*?<!--split-placement-end-->', '', s, flags=re.S)
+        if not replace_heading:
+            s = re.sub(r'<!--split-placement-start-->.*?<!--split-placement-end-->', '', s, flags=re.S)
+        if replace_heading:
+            h = s.find(replace_heading)
+            if h == -1:
+                print('placement_tables_split: heading %r not found in %s' % (replace_heading, page))
+                return
+            k0 = s.find('<table', h)
+            k1 = s.find('</table>', k0)
+            if k0 == -1 or k1 == -1:
+                print('placement_tables_split: no table after the heading in %s' % page)
+                return
+            s = s[:k0] + table(order, 1) + s[k1 + len('</table>'):]
+            if s != orig and not dry:
+                io.open(path, 'w', encoding='utf8').write(s)
+            print('placement_tables_split: %s stages %s -> replaced the table under %r with %d teams%s' % (page, stage_ids, replace_heading, len(order), ' (dry)' if dry else ''))
+            return
         if after_heading:
             h = s.find(after_heading)
             if h == -1:
