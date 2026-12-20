@@ -101,7 +101,11 @@ for rel in pages:
         import datetime
         wd = days[datetime.date(y, mo, d).weekday()]
         months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
-        s = re.sub(r'(<span>آخر تحديث</span><b>)[^<]*(</b>)',
+        # the stage block's own «البطل» line names the champion instead of standing empty
+    s = re.sub(r'(<p class="pv-rule">)البطل(</p>)',
+               lambda m: m.group(1) + 'البطل: ' + E(top['name_ar']) + ' (' + E(rec.split('(')[1].rstrip(')')) + ')' + m.group(2),
+               s, count=1)
+    s = re.sub(r'(<span>آخر تحديث</span><b>)[^<]*(</b>)',
                    lambda m: m.group(1) + '%s %d %s %d' % (wd, d, months[mo - 1], y) + m.group(2), s, count=1)
     io.open(p, 'w', encoding='utf8').write(s)
     print('%s: champion banner = %s' % (rel, top['name_ar']))
