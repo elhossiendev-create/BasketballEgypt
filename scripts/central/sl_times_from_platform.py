@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Fill Super League (tournament 132) kick-off times from the federation platform.
 
-Source: /tmp/sl.json — the platform's own schedule list for competition 50668, captured read-only.
+Source: /tmp/sl2.json — the platform's own schedule list for competition 50668, captured read-only.
 A time is written only when the platform shows a real clock time (12:00 AM means "not announced"
 and is skipped) and the platform row matches exactly one DB match on the same date and the same two
 teams. Anything ambiguous is reported and left untouched.
@@ -30,7 +30,13 @@ def pdt(s):
 
 def main():
     apply = '--apply' in sys.argv
-    rows = json.loads(json.load(open('/tmp/sl.json', encoding='utf8'))['content'])['rows']
+    src = next((f for f in ('/tmp/sl.json', '/tmp/sl2.json') if __import__('os').path.exists(f)), None)
+    if not src:
+        raise SystemExit('sl_times: no captured platform file (/tmp/sl.json)')
+    raw = json.load(open(src, encoding='utf8'))
+    if 'content' in raw:                      # tool --json envelope
+        raw = json.loads(raw['content'])
+    rows = raw['rows']
     db = sqlite3.connect(DB)
     db.row_factory = sqlite3.Row
     matches = [dict(r) for r in db.execute(
