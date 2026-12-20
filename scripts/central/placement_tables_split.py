@@ -56,7 +56,7 @@ def main():
         else:
             S[b]['w'] += 1; S[a]['l'] += 1; S[b]['pts'] += 2; S[a]['pts'] += 1
     order = sorted(S.items(), key=lambda kv: (-kv[1]['pts'], -(kv[1]['pf'] - kv[1]['pa']), -kv[1]['pf']))
-    if len(order) < 6:
+    if len(order) < 6 and '--single' not in sys.argv:
         print('placement_tables_split: only %d teams in stage %d, nothing to split' % (len(order), sid))
         return
 
@@ -96,6 +96,28 @@ def main():
         out.append('</tbody></table>')
         return ''.join(out)
 
+    single = '--single' in sys.argv
+    if single and len(order) >= 2:
+        title = ''
+        for a in sys.argv[1:]:
+            if a.startswith('--title='):
+                title = a.split('=', 1)[1]
+        block = '<!--split-placement-start-->' + ('<h3 style="font-size:17px;color:#1B2A41;margin:16px 0 6px">%s</h3>' % title if title else '') + table(order, 1) + '<!--split-placement-end-->'
+        path = os.path.join(root, page)
+        s = io.open(path, encoding='utf8').read()
+        orig = s
+        s = re.sub(r'<!--split-placement-start-->.*?<!--split-placement-end-->', '', s, flags=re.S)
+        m = re.search(r'<details class="[^"]*\bstg\b[^"]*"[^>]*id="st%d"' % sid, s) or re.search(r'<details[^>]*id="st%d"[^>]*class="[^"]*\bstg\b[^"]*"' % sid, s)
+        if not m:
+            print('placement_tables_split: stage block st%d not found in %s' % (sid, page))
+            return
+        sm = s.find('</summary>', m.end())
+        at = sm + len('</summary>') if sm != -1 else s.find('</details>', m.end())
+        s = s[:at] + block + s[at:]
+        if s != orig and not dry:
+            io.open(path, 'w', encoding='utf8').write(s)
+        print('placement_tables_split: %s stage %d -> single table of %d teams%s' % (page, sid, len(order), ' (dry)' if dry else ''))
+        return
     if groups:
         parts = []
         for gi, (g, start) in enumerate(zip(groups, (1, 5))):
