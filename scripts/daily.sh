@@ -156,7 +156,8 @@ $RUN2 && python3 $S/central/cat_standings_link.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/alex_legacy_pages.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/stage_final.py /tmp/gm c-u14-boys.html 1 >&2 || true
 $RUN2 && python3 $S/central/stage_final.py /tmp/gm c-u14-girls.html 3 >&2 || true
-$RUN2 && python3 $S/central/stage_state_fix.py /tmp/gm p/c-u14-girls.html >&2 || true   # stage state word from the DB: «انتهت» only when every match is finished (owner 20 Dec)
+$RUN2 && python3 $S/central/stage_state_fix.py /tmp/gm p/c-u14-girls.html >&2 || true
+$RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/c-cairo-u20-girls.html 90 >&2 || true   # owner 20 Dec: 8-team placement phase shown as المراكز ١–٤ and ٥–٨   # stage state word from the DB: «انتهت» only when every match is finished (owner 20 Dec)
 $RUN2 && python3 $S/central/stage_standings.py /tmp/gm 1 >&2 || true
 # final preliminary table for Gharbia U18 girls, kept verbatim from the federation poster (owner via Main 16 Dec 2026)
 $RUN2 && python3 $S/central/gharbia_u18g_table.py /tmp/gm >&2 || true
