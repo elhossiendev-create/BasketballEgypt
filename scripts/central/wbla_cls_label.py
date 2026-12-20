@@ -124,3 +124,44 @@ for mid, ar_new, en_new in DAY_19:
             io.open(path, 'w', encoding='utf-8').write(t.replace(old, new))
             changed += 1
 print('19 Dec rows relabelled: %d' % changed)
+
+# Group-stage rows (11-16 Dec 2026) were showing the knockout stage name because the hub renderer
+# falls back to the stage when it cannot place the group. Label them from the DB instead.
+try:
+    import sqlite3
+    _db = sqlite3.connect('/tmp/central/multi_v3.db')
+    _rows = _db.execute("""select m.id, g.ordinal from matches m join groups g on g.id=m.group_id
+                           where m.tournament_id=115 and m.group_id is not null""").fetchall()
+    AR_G = {1: 'المجموعة أ', 2: 'المجموعة ب', 3: 'المجموعة ج'}
+    EN_G = {1: 'Group A', 2: 'Group B', 3: 'Group C'}
+    for mid, ordinal in _rows:
+        if ordinal not in AR_G:
+            continue
+        for rel, new in (('p/wbla-2026.html', AR_G[ordinal]), ('en/p/wbla-2026.html', EN_G[ordinal])):
+            path = os.path.join(ROOT, rel)
+            if not os.path.exists(path):
+                continue
+            t = io.open(path, encoding='utf-8').read()
+            pat = re.compile(r'(wbla-match-%d\.html">[^<]*</a></td><td>)(?:الأدوار الإقصائية|Knockout)(</td>)' % mid)
+            t2, n = pat.subn(lambda m: m.group(1) + new + m.group(2), t)
+            if n:
+                io.open(path, 'w', encoding='utf-8').write(t2)
+                changed += n
+    print('group-stage rows labelled: %d' % changed)
+except Exception as e:
+    print('group labels skipped:', e)
+
+# Same labels on the hub match cards (the <span class="wb-mg"> form) for 19-20 Dec.
+for mid, ar_new, en_new in list(FINAL_DAY) + list(DAY_19):
+    for rel, old, new in (('p/wbla-2026.html', 'الأدوار الإقصائية', ar_new),
+                          ('en/p/wbla-2026.html', 'Knockout', en_new)):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        t = io.open(path, encoding='utf-8').read()
+        pat = re.compile(r'(wbla-match-%d\.html"><span class="wb-mt">[^<]*</span><span class="wb-mg">)%s(</span>)' % (mid, re.escape(old)))
+        t2, n = pat.subn(lambda m: m.group(1) + new + m.group(2), t)
+        if n:
+            io.open(path, 'w', encoding='utf-8').write(t2)
+            changed += n
+print('hub cards relabelled: %d' % changed)
