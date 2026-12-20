@@ -53,6 +53,10 @@ def main():
             word, col = st
             rest = m.group(5)
             tail = rest[len(rest.split(' · ')[0]):] if ' · ' in rest else ''
+            # the trailing «N مباراة» is the stage's match total: keep it equal to the DB count
+            tot = con.execute('select count(*) c from matches where stage_id=?', (sid,)).fetchone()['c']
+            wordn = 'مباراة واحدة' if tot == 1 else ('مباراتان' if tot == 2 else ('%d مباريات' % tot if tot <= 10 else '%d مباراة' % tot))
+            tail = re.sub(r'\d+\s+(?:مباراة|مباريات|مباراتان)(\s*)$', wordn + r'\1', tail)
             new = word + tail
             if m.group(5) == new and m.group(3).lower() == col:
                 return m.group(0)
