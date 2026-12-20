@@ -10,6 +10,8 @@ Usage:
     default        only ADD stages that have matches but no block on the page (safe)
     --refresh      also rebuild existing stage blocks (standings kept verbatim)
     --dry          show what would change, write nothing
+    --stage=ID[,ID] limit the run to these stage ids (used to refresh one stage's
+                   match rows after a result lands, without rebuilding every page)
 """
 import sys, os, re, glob
 sys.path.insert(0, '/tmp/central')
@@ -21,6 +23,10 @@ if args:
     ROOT = args[0]
 DRY = '--dry' in sys.argv
 REFRESH = '--refresh' in sys.argv
+ONLY = set()
+for a in sys.argv[1:]:
+    if a.startswith('--stage='):
+        ONLY = set(int(x) for x in a.split('=', 1)[1].split(',') if x.strip().isdigit())
 
 c = L.conn()
 pages = sorted(glob.glob(os.path.join(ROOT, 'p', 'c-*.html')))
@@ -44,6 +50,8 @@ for p in pages:
             from stages s where s.tournament_id=? order by s.id""", (tid,)).fetchall()
         for sid, sname, nm in stages:
             if not nm:
+                continue
+            if ONLY and sid not in ONLY:
                 continue
             has = ('id="st%d"' % sid) in out
             if has and not REFRESH:
