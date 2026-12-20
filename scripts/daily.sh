@@ -126,6 +126,7 @@ $RUN2 && python3 $S/central/home_matches.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/day_pages.py /tmp/gm $(TZ=Africa/Cairo date -d '+2 day' +%F) $(TZ=Africa/Cairo date -d '+1 day' +%F) $(TZ=Africa/Cairo date +%F) $(TZ=Africa/Cairo date -d '-1 day' +%F) $(TZ=Africa/Cairo date -d '-2 day' +%F) >&2 || true
 # a match added to the DB needs its page before the stage hub and the strip link to it
 $RUN2 && python3 $S/central/match_pages_missing.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/fix_group_standings.py /tmp/gm --apply >&2 || true   # standings recomputed from each group's finished matches and its table rebuilt, so the group/stage pages never lag a late result
 $RUN2 && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/coaches_pages.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/club_coach_line.py /tmp/gm >&2 || true
@@ -161,6 +162,7 @@ $RUN2 && python3 $S/central/stage_final.py /tmp/gm c-u14-boys.html 1 >&2 || true
 $RUN2 && python3 $S/central/stage_final.py /tmp/gm c-u14-girls.html 3 >&2 || true
 $RUN2 && python3 $S/central/stage_state_fix.py /tmp/gm p/c-u14-girls.html >&2 || true
 $RUN2 && python3 $S/central/stage_block_fixtures.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/c-u14-girls.html 274 --single --in-block=274 >&2 || true   # Cairo U14 girls النخبة: the one table sits inside the stage block, under the matches
 $RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/c-giza-u14-girls.html 271 --single --title='ترتيب الدور النهائي' >&2 || true   # Giza U14 girls final stage: one 4-team table under the matches   # today's fixtures listed inside each tournament-page stage block, not only the finished ones
 $RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/c-cairo-u20-girls.html 90 --groups='الاهلي,الجزيرة,هليوبوليس,مدينة نصر;مصر للبترول,القاهرة,وادي دجلة المعادي,الشمس' --from-date=2026-12-16 >&2
 $RUN2 && python3 $S/central/accordion_bar_fix.py /tmp/gm p/c-cairo-u20-girls.html 15 >&2 || true
