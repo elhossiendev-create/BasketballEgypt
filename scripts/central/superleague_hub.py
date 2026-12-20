@@ -36,7 +36,7 @@ def fd(d):
     dt = datetime.date.fromisoformat(d)
     return '%s %d %s %d' % (AR_D[dt.weekday()], dt.day, MO[dt.month], dt.year)
 def ft(t):
-    if not t: return 'لم يُعلن'
+    if not t: return ''
     h, mm = t.split(':')[:2]; h = int(h)
     return '%d:%s %s' % (h - 12 if h > 12 else (12 if h == 0 else h), mm, 'م' if h >= 12 else 'ص')
 
@@ -86,16 +86,18 @@ def block(title, stage, slug, other_label):
     if played:
         h.append('<ul class="fx">')
         for r in sorted(played, key=lambda r: (r['match_date'], r['match_time'] or ''), reverse=True)[:5]:
-            h.append('<li><span class="tm">%s</span> <a href="m-%d.html">%s \u200e%d – %d\u200e %s</a></li>'
-                     % (E(ft(r['match_time'])), r['id'], E(r['a']), r['score_a'], r['score_b'], E(r['b'])))
+            ts = '<span class="tm">%s</span> ' % E(ft(r['match_time'])) if r['match_time'] else ''
+            h.append('<li>%s<a href="m-%d.html">%s \u200e%d – %d\u200e %s</a></li>'
+                     % (ts, r['id'], E(r['a']), r['score_a'], r['score_b'], E(r['b'])))
         h.append('</ul>')
     else:
         h.append('<p style="margin:0 0 8px;font-size:14.5px;color:#B54708">لسه مفيش نتائج مسجلة في المجموعة — '
                  'أول ماتش %s.</p>' % E(fd(ms[0]['match_date']) if ms else ''))
     h.append('<h3 style="font-size:16px;color:#E8590C;margin:16px 0 4px">المباريات القادمة</h3><ul class="fx">')
     for r in nxt:
-        h.append('<li><span class="tm">%s</span> <a href="m-%d.html">%s × %s</a> <span class="br">%s</span></li>'
-                 % (E(ft(r['match_time'])), r['id'], E(r['a']), E(r['b']), E(fd(r['match_date']))))
+        ts = '<span class="tm">%s</span> ' % E(ft(r['match_time'])) if r['match_time'] else ''
+        h.append('<li>%s<a href="m-%d.html">%s × %s</a> <span class="br">%s</span></li>'
+                 % (ts, r['id'], E(r['a']), E(r['b']), E(fd(r['match_date']))))
     h.append('</ul>')
     return ''.join(h), ms, played
 
