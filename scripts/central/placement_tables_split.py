@@ -14,6 +14,12 @@ TH = 'padding:7px 6px;border-bottom:1px solid #e6ded4;text-align:center;font-wei
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry = '--dry' in sys.argv
+    # --groups "أ,ب,ج,د;هـ,و,ز,ح": two fixed groups from the official poster; only matches between
+    # two teams of the same group count in that group's table (owner rule via Main, 20 Dec 2026).
+    groups = None
+    for a in sys.argv[1:]:
+        if a.startswith('--groups='):
+            groups = [g.split(',') for g in a.split('=', 1)[1].split(';')]
     root = args[0].rstrip('/') if args and args[0].startswith('/') else '/tmp/gm'
     if args and args[0].startswith('/'):
         args = args[1:]
@@ -21,6 +27,14 @@ def main():
     con = sqlite3.connect(DB); con.row_factory = sqlite3.Row
     names = {r['id']: (r['name_ar'], r['slug']) for r in con.execute('select id,name_ar,slug from teams')}
     rows = [dict(r) for r in con.execute("select team_a_id a,team_b_id b,score_a sa,score_b sb,status from matches where stage_id=?", (sid,))]
+    if groups:
+        gmap = {}
+        for gi, g in enumerate(groups):
+            for nm in g:
+                gmap[nm.strip()] = gi
+        rows = [r for r in rows
+                if names.get(r['a'], ('',))[0].strip() in gmap and names.get(r['b'], ('',))[0].strip() in gmap
+                and gmap[names[r['a']][0].strip()] == gmap[names[r['b']][0].strip()]]
     S = defaultdict(lambda: dict(p=0, w=0, l=0, pf=0, pa=0, pts=0))
     for r in rows:
         if r['status'] != 'finished' or r['sa'] is None:
@@ -56,10 +70,20 @@ def main():
         out.append('</tbody></table>')
         return ''.join(out)
 
-    block = ('<!--split-placement-start-->'
-             '<h3 style="font-size:17px;color:#1B2A41;margin:16px 0 6px">المراكز ١–٤</h3>' + table(order[:4], 1) +
-             '<h3 style="font-size:17px;color:#1B2A41;margin:16px 0 6px">المراكز ٥–٨</h3>' + table(order[4:8], 5) +
-             '<!--split-placement-end-->')
+    if groups:
+        parts = []
+        for gi, (g, start) in enumerate(zip(groups, (1, 5))):
+            members = set(n.strip() for n in g)
+            sub = sorted([kv for kv in order if names.get(kv[0], ('',))[0].strip() in members],
+                         key=lambda kv: (-kv[1]['pts'], -(kv[1]['pf'] - kv[1]['pa']), -kv[1]['pf']))
+            parts.append('<h3 style="font-size:17px;color:#1B2A41;margin:16px 0 6px">المراكز %d–%d</h3>' % (start, start + 3))
+            parts.append(table(sub, start))
+        block = '<!--split-placement-start-->' + ''.join(parts) + '<!--split-placement-end-->'
+    else:
+        block = ('<!--split-placement-start-->'
+                 '<h3 style="font-size:17px;color:#1B2A41;margin:16px 0 6px">المراكز ١–٤</h3>' + table(order[:4], 1) +
+                 '<h3 style="font-size:17px;color:#1B2A41;margin:16px 0 6px">المراكز ٥–٨</h3>' + table(order[4:8], 5) +
+                 '<!--split-placement-end-->')
 
     path = os.path.join(root, page)
     s = io.open(path, encoding='utf8').read()
