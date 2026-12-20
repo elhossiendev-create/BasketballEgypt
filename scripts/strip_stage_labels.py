@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-# Removes a stage name from the label line of a match card (owner rule, 20 Dec 2026):
-# the card shows the two teams, the date, the time and the venue only.
-# Applies to every generated page under p/ that renders match cards.
-import glob, html, re, sqlite3, sys
+"""Owner rule (20 Dec 2026): a stage name never sits inside a match card label, inside a
+team page's fixture-table date cell, or as an '(appeared in ...)' note in a standings table.
+The card shows the two teams, the date, the time and the venue only.
+Run: python3 scripts/strip_stage_labels.py [/tmp/gm]
+"""
+import glob, html, os, re, sqlite3, sys
 
 DB = '/tmp/central/multi_v3.db'
 BLOCK = {'الدوري', 'الإياب', 'بعد اللقطة', 'المباريات القادمة'}
-SKIP_SMALL = ('ظهر في', 'تقديرية', 'المراكز ١')
+SKIP_SMALL = ('تقديرية', 'المراكز ١')
 STAGE_SEG = re.compile(r'^(?:ملحق )?(?:الأدوار|الدور|دور|ربع|قبل|النهائي|النهائيات|تحديد المراكز|الدورة المجمعة|الفاصلة|المرحلة الترتيبية|النخبة)\b|^(?:التمهيدي|الثمانية|النهائي)$')
 SEP = re.compile(r'\s*[—–\-·|]\s*')
+MARKERS = ('الدور', 'قبل النهائي', 'ربع النهائي', 'تحديد المراكز', 'الدورة المجمعة', 'الفاصلة', 'ملحق', 'ظهر في')
+
 
 def stage_names():
     names = set()
@@ -21,53 +25,59 @@ def stage_names():
         print('stage list unavailable:', e)
     return sorted(names, key=len, reverse=True)
 
-def drop_stage_segments(label, names):
-    parts = SEP.split(label)
-    if len(parts) < 2:
-        return label
-    keep = [x for x in parts if not (STAGE_SEG.match(x.strip()) or x.strip() in names)]
-    if not keep or keep == parts:
-        return label
-    return ' | '.join(x.strip() for x in keep if x.strip())
 
-def strip(label, names):
-    out = label
-    for n in names:
-        for v in {n, html.escape(n)}:
-            out = re.sub(r'\s*[—–\-·|]\s*' + re.escape(v) + r'(?=\s*[—–\-·|]|\s*$)', '', out)
-            out = re.sub(r'^' + re.escape(v) + r'\s*[—–\-·|]\s*', '', out)
+def build(names):
+    alt = '|'.join(re.escape(n) for n in names)
+    esc = '|'.join(re.escape(html.escape(n)) for n in names)
+    both = '(?:%s|%s)' % (alt, esc)
+    card = re.compile(r'\s*[—–\-·|]\s*' + both + r'(?=\s*[—–\-·|]|\s*$)')
+    lead = re.compile(r'^' + both + r'\s*[—–\-·|]\s*')
+    cell = re.compile(r'(<td[^>]*>\s*[^<>]{1,40}?)\s*(?:<br>\s*)?<small>' + both + r'</small>')
+    annot = re.compile(r'\s*<small>\(ظهر في[^<]{0,40}\)</small>')
+    return card, lead, cell, annot
+
+
+def clean_label(inner, names, card, lead):
+    out = lead.sub('', card.sub('', inner))
     out = re.sub(r'\s*[—–\-·|]\s*(?=[—–\-·|])', '', out)
     out = re.sub(r'\s{2,}', ' ', out).strip(' —–-·|')
     return out
+
 
 def main(paths=None):
     names = stage_names()
     if not names:
         print('no stage names; nothing to do'); return 0
+    card, lead, cell, annot = build(names)
     files = paths or glob.glob('p/*.html')
-    changed = removed = 0
+    changed = labels = 0
     def fix(m):
-        nonlocal removed
+        nonlocal labels
         inner = m.group(1)
-        if any(s in inner for s in SKIP_SMALL):
+        if any(s in inner for s in SKIP_SMALL) or not any(k in inner for k in MARKERS):
             return m.group(0)
-        new = strip(drop_stage_segments(inner, names), names)
+        new = clean_label(inner, names, card, lead)
         if new != inner:
-            removed += 1
+            labels += 1
             return '<small>' + new + '</small>'
         return m.group(0)
     for f in files:
         s = open(f, encoding='utf8').read()
+        if '<small>' not in s or not any(k in s for k in MARKERS):
+            continue
         new = re.sub(r'<small>(.*?)</small>', fix, s, flags=re.S)
+        if '<td' in new:
+            new, k = cell.subn(r'\1', new); labels += k
+        new, k = annot.subn('', new); labels += k
         if new != s:
             open(f, 'w', encoding='utf8').write(new)
             changed += 1
-    print('strip_stage_labels: files changed %d, labels cleaned %d' % (changed, removed))
+    print('strip_stage_labels: files changed %d, labels cleaned %d' % (changed, labels))
     return 0
+
 
 if __name__ == '__main__':
     args = sys.argv[1:]
     if args and args[0].rstrip('/').endswith('gm'):
-        import os
         os.chdir(args[0]); args = args[1:]
     sys.exit(main(args))
