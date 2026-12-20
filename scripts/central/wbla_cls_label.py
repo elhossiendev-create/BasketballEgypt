@@ -95,3 +95,32 @@ for mid, ar_old, ar_new, en_old, en_new in LABELS:
             io.open(path, 'w', encoding='utf-8').write(t2)
             changed += n
 print('table rows relabelled: %d' % changed)
+
+# 19 Dec 2026 (owner decision via Main, 20 Dec 2026): the two 5th-8th placement games read
+# «تحديد المراكز» and the two semi-finals read «قبل النهائي» (English stays Semi-finals).
+DAY_19 = [(5173, 'تحديد المراكز', 'Classification'),
+          (5174, 'تحديد المراكز', 'Classification'),
+          (5175, 'قبل النهائي', 'Semi-finals'),
+          (5176, 'قبل النهائي', 'Semi-finals')]
+for mid, ar_new, en_new in DAY_19:
+    for rel, old, new in (('p/wbla-2026.html', 'الأدوار الإقصائية', ar_new),
+                          ('en/p/wbla-2026.html', 'Knockout', en_new)):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        t = io.open(path, encoding='utf-8').read()
+        pat = re.compile(r'(wbla-match-%d\.html">[^<]*</a></td><td>)%s(</td>)' % (mid, re.escape(old)))
+        t2, n = pat.subn(lambda m: m.group(1) + new + m.group(2), t)
+        if n:
+            io.open(path, 'w', encoding='utf-8').write(t2)
+            changed += n
+    for rel, old, new in (('p/wbla-match-%d.html' % mid, 'الأدوار الإقصائية', ar_new),
+                          ('en/p/wbla-match-%d.html' % mid, 'Knockout', en_new)):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        t = io.open(path, encoding='utf-8').read()
+        if old in t:
+            io.open(path, 'w', encoding='utf-8').write(t.replace(old, new))
+            changed += 1
+print('19 Dec rows relabelled: %d' % changed)
