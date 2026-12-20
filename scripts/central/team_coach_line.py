@@ -45,7 +45,9 @@ for team_id, people in coaches.items():
         if MARK in s:
             s2 = re.sub(r'<p class="tco">.*?</p>' + re.escape(MARK), lambda _m: line, s, count=1, flags=re.S)
         else:
-            m = re.search(r'(<h1 class="pt">.*?</h1>\s*<p><small>.*?</small></p>)', s, re.S)
+            # team pages come in two shapes: title + «منطقة … · فئة …» line, and title + «النادي: …»
+            m = (re.search(r'(<h1 class="pt">.*?</h1>\s*<p><small>.*?</small></p>)', s, re.S)
+                 or re.search(r'(<h1 class="pt">.*?</h1>\s*<p class="tclub".*?</p>)', s, re.S))
             if not m:
                 continue
             s2 = s[:m.end()] + line + s[m.end():]
