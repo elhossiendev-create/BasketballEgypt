@@ -119,6 +119,21 @@ def main():
     # the stage block comes in two shapes: the old flat <details class="pv-stg" id="stN"> and the
     # refreshed accordion <details class="grp stg" id="stN" open>; in both the tables go right
     # under the stage summary, above its match list.
+    if '--stage-page' in sys.argv:
+        # a standalone stage page (p/st-<id>.html): the tables go right under the match list,
+        # which is the first <div class="nw"> block on the page (owner rule via Main 20 Dec).
+        at = -1
+        first = s.find('<div class="nw">')
+        if first != -1:
+            at = s.find('<div class="nw">', first + 1)
+        if at == -1:
+            at = s.rfind('</body>')
+        s = s[:at] + block + s[at:]
+        if s != orig and not dry:
+            io.open(path, 'w', encoding='utf8').write(s)
+        print('placement_tables_split: %s stage %d -> %d teams split 1-4 / 5-8 (stage page)%s'
+              % (page, sid, len(order), ' (dry)' if dry else ''))
+        return
     m = None
     for pat in (r'<details class="[^"]*\bstg\b[^"]*"[^>]*id="st%d"' % sid,
                 r'<details[^>]*id="st%d"[^>]*class="[^"]*\bstg\b[^"]*"' % sid):
