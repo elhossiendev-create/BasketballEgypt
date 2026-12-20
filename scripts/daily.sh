@@ -160,6 +160,7 @@ $RUN2 && python3 $S/central/alex_legacy_pages.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/stage_final.py /tmp/gm c-u14-boys.html 1 >&2 || true
 $RUN2 && python3 $S/central/stage_final.py /tmp/gm c-u14-girls.html 3 >&2 || true
 $RUN2 && python3 $S/central/stage_state_fix.py /tmp/gm p/c-u14-girls.html >&2 || true
+$RUN2 && python3 $S/central/stage_block_fixtures.py /tmp/gm >&2 || true   # today's fixtures listed inside each tournament-page stage block, not only the finished ones
 $RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/c-cairo-u20-girls.html 90 --groups='الاهلي,الجزيرة,هليوبوليس,مدينة نصر;مصر للبترول,القاهرة,وادي دجلة المعادي,الشمس' --from-date=2026-12-16 >&2
 $RUN2 && python3 $S/central/accordion_bar_fix.py /tmp/gm p/c-cairo-u20-girls.html 15 >&2 || true
 $RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/st-90.html 90 --groups='الاهلي,الجزيرة,هليوبوليس,مدينة نصر;مصر للبترول,القاهرة,وادي دجلة المعادي,الشمس' --from-date=2026-12-16 --stage-page >&2 || true   # same two tables on the stage page, under its matches   # stage bar + intro line from the DB, so they never lag the matches || true   # owner 20 Dec: 8-team placement phase shown as المراكز ١–٤ and ٥–٨   # stage state word from the DB: «انتهت» only when every match is finished (owner 20 Dec)
