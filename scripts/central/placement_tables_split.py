@@ -60,8 +60,26 @@ def main():
         print('placement_tables_split: only %d teams in stage %d, nothing to split' % (len(order), sid))
         return
 
+    # link to the team's page inside this competition when one exists (team_link resolves the
+    # per-tournament slug), else the generic team page from the slug column.
+    sys.path.insert(0, '/tmp/central')
+    try:
+        import team_link as TL
+    except Exception:
+        TL = None
+    tid = con.execute('select tournament_id from stages where id=?', (sid,)).fetchone()
+    tid = tid[0] if tid else None
+
     def link(t):
         nm, slug = names.get(t, ('—', None))
+        pg = None
+        if TL and tid:
+            try:
+                pg = TL.get(root, tid, t)
+            except Exception:
+                pg = None
+        if pg:
+            return '<a class="tl" href="%s">%s</a>' % (pg, nm)
         return '<a class="tl" href="t-%s.html">%s</a>' % (slug, nm) if slug else nm
 
     def table(chunk, start):
