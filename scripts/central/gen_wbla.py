@@ -9,8 +9,10 @@ TID=115
 GROUPS=[(g['id'],g['name_ar']) for g in db.execute("select g.id,g.name_ar from groups g join stages s on s.id=g.stage_id where s.tournament_id=? order by g.id",(TID,))]
 LETTER={GROUPS[0][0]:'A',GROUPS[1][0]:'B',GROUPS[2][0]:'C'}
 # FIBA's own round names for knockout matches it has labelled (per match, not per stage)
-CLS_AR={5168:'تحديد المركزين ٩–١٠',5169:'ربع النهائي',5170:'ربع النهائي',5171:'ربع النهائي',5172:'ربع النهائي'}
-CLS_EN={5168:'Classification 9-10',5169:'Quarter-finals',5170:'Quarter-finals',5171:'Quarter-finals',5172:'Quarter-finals'}
+CLS_AR={5168:'تحديد المركزين ٩–١٠',5169:'ربع النهائي',5170:'ربع النهائي',5171:'ربع النهائي',5172:'ربع النهائي',
+        5177:'تحديد المراكز',5178:'تحديد المراكز',5179:'تحديد المراكز',5180:'النهائي'}
+CLS_EN={5168:'Classification 9-10',5169:'Quarter-finals',5170:'Quarter-finals',5171:'Quarter-finals',5172:'Quarter-finals',
+        5177:'Classification',5178:'Classification',5179:'Classification',5180:'Final'}
 def glab_ar(m):
     gid=m.get('group_id') if isinstance(m,dict) else m
     mid=m.get('id') if isinstance(m,dict) else None

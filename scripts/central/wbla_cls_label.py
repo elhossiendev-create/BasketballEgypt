@@ -48,3 +48,50 @@ for mid, ar_old, ar_new, en_old, en_new in LABELS:
             io.open(wp, 'w', encoding='utf-8').write(s)
             changed += 1
 print('cls labels applied:', changed)
+
+# 20 Dec 2026: the four final-day matches carry a real placement label instead of the generic
+# «الأدوار الإقصائية» (owner decision via Main, 20 Dec 2026): the three placement games read
+# «تحديد المراكز» and the final reads «النهائي».
+FINAL_DAY = [(5177, 'تحديد المراكز', 'Classification'),
+             (5178, 'تحديد المراكز', 'Classification'),
+             (5179, 'تحديد المراكز', 'Classification'),
+             (5180, 'النهائي', 'Final')]
+for mid, ar_new, en_new in FINAL_DAY:
+    for rel, old, new in (('p/wbla-2026.html', 'الأدوار الإقصائية', ar_new),
+                          ('en/p/wbla-2026.html', 'Knockout', en_new)):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        t = io.open(path, encoding='utf-8').read()
+        pat = re.compile(r'(wbla-match-%d\.html">[^<]*</a></td><td>)%s(</td>)' % (mid, re.escape(old)))
+        t2, n = pat.subn(lambda m: m.group(1) + new + m.group(2), t)
+        if n:
+            io.open(path, 'w', encoding='utf-8').write(t2)
+            changed += n
+    for rel, old, new in (('p/wbla-match-%d.html' % mid, 'الأدوار الإقصائية', ar_new),
+                          ('en/p/wbla-match-%d.html' % mid, 'Knockout', en_new),
+                          ('fr/p/wbla-match-%d.html' % mid, 'Phase finale', 'Classement'),
+                          ('fr/p/wbla-2026.html', 'Phase finale', 'Classement')):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        t = io.open(path, encoding='utf-8').read()
+        if old in t:
+            io.open(path, 'w', encoding='utf-8').write(t.replace(old, new))
+            changed += 1
+print('wbla_cls_label: %d edits' % changed)
+
+# Same labels in the schedule table rows (the card pattern above only matches the hub cards).
+for mid, ar_old, ar_new, en_old, en_new in LABELS:
+    for rel, old, new in (('p/wbla-2026.html', ar_old, ar_new),
+                          ('en/p/wbla-2026.html', en_old, en_new)):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        t = io.open(path, encoding='utf-8').read()
+        pat = re.compile(r'(wbla-match-%d\.html">[^<]*</a></td><td>)%s(</td>)' % (mid, re.escape(old)))
+        t2, n = pat.subn(lambda m: m.group(1) + new + m.group(2), t)
+        if n:
+            io.open(path, 'w', encoding='utf-8').write(t2)
+            changed += n
+print('table rows relabelled: %d' % changed)
