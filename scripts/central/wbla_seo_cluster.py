@@ -951,7 +951,10 @@ b = ['<div class="wbs" dir="rtl">', CSS, LEA_CSS,
      nav('leaders'),
      '<p>%s الأرقام هنا محسوبة من جداول اللاعبات اللي بتتنقل من الشيت الرسمي لكل مباراة، '
      'وبتتحدث بعد كل مباراة. القائمة الرئيسية بتشمل اللاعبات اللي لعبت %d مباريات على الأقل، '
-     'عشان مباراة واحدة ما تتصدرش الجدول.</p>' % (NAMES_AR, MIN_GAMES)]
+     'عشان مباراة واحدة ما تتصدرش الجدول.</p>'
+     '<p style="background:#FFF4E8;border:1px solid #E8590C;border-radius:10px;padding:9px 12px;font-size:14px">'
+     'ملاحظة: الترتيب محسوب من المباريات اللي عندنا بوكس سكور لاعبات ليها بس، فمش مقارنة كاملة لكل البطولة '
+     'لحد ما باقي مباريات الفرق التانية تتسجل.</p>' % (NAMES_AR, MIN_GAMES)]
 b.append('<h2>أفضل لاعبة حتى الآن</h2>')
 if QUAL:
     b.append(ltable_rate(QUAL))
@@ -996,7 +999,10 @@ b = ['<div class="wbs" dir="ltr" style="text-align:left">', CSS, LEA_CSS,
      '<p>The Women\'s Basketball League Africa 2026 (WBLA 2026) is the tournament behind this table. '
      'Every line below comes from the player table of an official scoresheet, and the page moves '
      'after each game. The main tables only include players with at least %d games, so one big game '
-     'cannot top the list.</p>' % MIN_GAMES]
+     'cannot top the list.</p>'
+     '<p style="background:#FFF4E8;border:1px solid #E8590C;border-radius:10px;padding:9px 12px;font-size:14px">'
+     'Note: this ranking is computed only from the matches we hold player box scores for, so it is not a '
+     'full-tournament comparison until the rest of the teams\' games are recorded.</p>' % MIN_GAMES]
 b.append('<h2>Best player so far</h2>')
 if QUAL:
     b.append(ltable_rate(QUAL, en=True))
