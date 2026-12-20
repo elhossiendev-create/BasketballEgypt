@@ -11,6 +11,24 @@ DB = '/tmp/central/multi_v3.db'
 TD = 'padding:7px 6px;border-bottom:1px solid #eee;text-align:center'
 TH = 'padding:7px 6px;border-bottom:1px solid #e6ded4;text-align:center;font-weight:700;background:#FFF4E8'
 
+def block_end(s, start):
+    """index just past the matching </details> for the <details at start"""
+    i, depth = start, 0
+    while True:
+        o = s.find('<details', i)
+        cl = s.find('</details>', i)
+        if cl < 0:
+            return -1
+        if 0 <= o < cl:
+            depth += 1
+            i = o + 8
+        else:
+            depth -= 1
+            i = cl + 10
+            if depth == 0:
+                return i
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry = '--dry' in sys.argv
@@ -237,6 +255,18 @@ def main():
         at = sm + len('</summary>')
     else:
         at = s.find('</details>', m.end())
+    # the split tables replace the block's own combined «الترتيب» table: leaving it in place
+    # would show the same stage twice, once stale (a stage that grew after that table was built).
+    bend = block_end(s, m.start())
+    blk = s[m.start():bend if bend > 0 else len(s)]
+    k = blk.find('<summary>الترتيب</summary>')
+    if k >= 0:
+        ds = blk.rfind('<details', 0, k)
+        de = block_end(blk, ds)
+        if ds >= 0 and de > 0:
+            s = s[:m.start()] + blk[:ds] + blk[de:] + s[m.start() + len(blk):]
+            sm = s.find('</summary>', m.start())
+            at = sm + len('</summary>') if sm != -1 else s.find('</details>', m.start())
     s = s[:at] + block + s[at:]
     if s != orig and not dry:
         io.open(path, 'w', encoding='utf8').write(s)
