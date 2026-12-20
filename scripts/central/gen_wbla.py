@@ -409,11 +409,11 @@ b.append('</tbody></table></div>')
 b.append('<h2>جدول المباريات والنتائج</h2>')
 if VEN: b.append('<p style="font-size:14px;color:#1B2A41">الملعب: %s · التوقيت: القاهرة</p>'%E(VEN))
 b.append('<h3 style="color:#E8590C">المباريات القادمة</h3>')
-b.append('<div class="tw"><table class="wb-t"><thead><tr><th>التاريخ</th><th>الوقت</th><th>المجموعة</th><th>المباراة</th><th>الحالة</th></tr></thead><tbody>')
+b.append('<div class="tw"><table class="wb-t"><thead><tr><th>التاريخ</th><th>الوقت</th><th>المجموعة</th><th>المباراة</th></tr></thead><tbody>')
 for m in UP:
-    b.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> × <a class="wb-a" href="%s">%s</a></td><td><b style="color:#E8590C">%s</b></td></tr>'%(ar_date(m['match_date']),m['id'],m['match_time'],glab_ar(m),team_slug(tid_of[m['a']]),E(m['a']),team_slug(tid_of[m['b']]),E(m['b']),st_ar(m)))
+    b.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> × <a class="wb-a" href="%s">%s</a></td></tr>'%(ar_date(m['match_date']),m['id'],m['match_time'],glab_ar(m),team_slug(tid_of[m['a']]),E(m['a']),team_slug(tid_of[m['b']]),E(m['b'])))
 if not UP:
-    b.append('<tr><td colspan="5">مفيش مباريات قادمة معلنة.</td></tr>')
+    b.append('<tr><td colspan="4">مفيش مباريات معلنة.</td></tr>')
 b.append('</tbody></table></div>')
 b.append('<h3>نتائج دور المجموعات (من الأحدث للأقدم)</h3>')
 b.append('<div class="tw"><table class="wb-t"><thead><tr><th>التاريخ</th><th>الوقت</th><th>المجموعة</th><th>المباراة</th><th>النتيجة</th><th>الحالة</th></tr></thead><tbody>')
@@ -505,9 +505,9 @@ if VEN: e.append('<p style="font-size:14px;color:#1B2A41">Venue: %s · Times are
 e.append('<h3 style="color:#E8590C">Upcoming matches</h3>')
 e.append('<div class="tw"><table class="wb-t"><thead><tr><th>Date</th><th>Time</th><th>Group</th><th>Game</th><th>Status</th></tr></thead><tbody>')
 for m in UP:
-    e.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> vs <a class="wb-a" href="%s">%s</a></td><td><b style="color:#E8590C">%s</b></td></tr>'%(en_date(m['match_date']),m['id'],m['match_time'],glab_en(m),team_slug(tid_of[m['a']]),E(EN_NAME.get(m['a'],m['a'])),team_slug(tid_of[m['b']]),E(EN_NAME.get(m['b'],m['b'])),st_en(m)))
+    e.append('<tr><td>%s</td><td><a class="wb-a" href="wbla-match-%d.html">%s</a></td><td>%s</td><td><a class="wb-a" href="%s">%s</a> vs <a class="wb-a" href="%s">%s</a></td></tr>'%(en_date(m['match_date']),m['id'],m['match_time'],glab_en(m),team_slug(tid_of[m['a']]),E(EN_NAME.get(m['a'],m['a'])),team_slug(tid_of[m['b']]),E(EN_NAME.get(m['b'],m['b']))))
 if not UP:
-    e.append('<tr><td colspan="5">No upcoming matches announced.</td></tr>')
+    e.append('<tr><td colspan="4">No matches announced.</td></tr>')
 e.append('</tbody></table></div>')
 e.append('<h3>Group phase results (newest first)</h3>')
 e.append('<div class="tw"><table class="wb-t"><thead><tr><th>Date</th><th>Time</th><th>Group</th><th>Game</th><th>Score</th><th>Status</th></tr></thead><tbody>')
