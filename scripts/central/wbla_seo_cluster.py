@@ -876,7 +876,8 @@ for _r in db.execute(
                 + (_r['blk'] or 0) - ((_r['fga'] or 0) - (_r['fgm'] or 0))
                 - ((_r['fta'] or 0) - (_r['ftm'] or 0)) - (_r['tov'] or 0))
     # a line without the shooting terms cannot be rated honestly - it is left out, not guessed
-    a['eff'] = (a.get('eff', 0) + _eff) if _eff is not None else None
+    # a player whose earlier match carried no EFF keeps accumulating instead of crashing the page build
+    a['eff'] = ((a.get('eff') or 0) + _eff) if _eff is not None else a.get('eff')
     if _eff is None:
         a['partial'] = True
 LROWS = []
