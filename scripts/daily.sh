@@ -249,7 +249,8 @@ $RUN2 && python3 $S/central/team_name_split.py /tmp/gm >&2 || true   # mixed Lat
 $RUN2 && python3 $S/central/wbla_seo_cluster.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/fr_wbla_match_pages.py /tmp/gm >&2 || true   # French match pages for every WBLA match with a result
 $RUN2 && python3 $S/central/fr_wbla_pages.py /tmp/gm >&2 || true   # French tournament / results / team pages rebuilt from the database
-$RUN2 && python3 $S/central/wbla_placements.py /tmp/gm >&2 || true   # «تصفية المراكز» on the tournament page (AR+EN) from the DB, so placement results stay in one place
+$RUN2 && python3 $S/central/wbla_placements.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/wbla_champion.py /tmp/gm >&2 || true   # champion line on the hub, the standings page and the results page once the final has a score   # «تصفية المراكز» on the tournament page (AR+EN) from the DB, so placement results stay in one place
 # university basketball hub page (documented results only)
 # DISABLED 07/12: builds the university basketball hub page; not approved yet.
 # $RUN2 && python3 $S/central/uni_basketball.py /tmp/gm >&2 || true
