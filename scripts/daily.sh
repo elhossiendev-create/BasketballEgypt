@@ -286,7 +286,8 @@ $RUN2 && python3 $S/central/superleague_hub.py /tmp/gm >&2 || true   # competiti
 $RUN2 && python3 $S/central/news_pin.py /tmp/gm >&2 || true   # pinned news (data/news-pinned.json) stays first in the news list and the homepage block
 $RUN2 && python3 $S/player_guard.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/title_guard.py /tmp/gm check >&2 || true
-$RUN2 && python3 $S/central/strip_unknown_labels.py /tmp/gm >&2 || true   # owner 17 Dec: a missing time/hall stays empty, the words «لم يُعلن» never appear
+$RUN2 && python3 $S/central/strip_unknown_labels.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/strip_stage_labels.py /tmp/gm >&2 || true   # owner 20 Dec: no stage name inside a match card label   # owner 17 Dec: a missing time/hall stays empty, the words «لم يُعلن» never appear
 $RUN2 && python3 $S/central/data_freshness.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/en_social_meta.py /tmp/gm --apply --sync >&2 || true   # og/twitter title+description على كل الصفحات الإنجليزية من عنوان الصفحة ووصفها
 $RUN2 && python3 $S/central/check_og_titles.py /tmp/gm >&2 || true   # كل og:title/twitter:title لازم يوصف صفحته نفسها (مش صفحة اتنسخت منها)
