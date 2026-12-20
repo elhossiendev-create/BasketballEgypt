@@ -34,9 +34,38 @@ if not rows or any(r['status'] != 'finished' or r['score_a'] is None or r['score
     print('stage_champion_banner: stage %d not finished (%d left) — banner held' % (STAGE, left))
     sys.exit(0)
 
-table = db.execute("""select s.pts, s.team_id, t.name_ar
-                      from standings s join groups g on g.id = s.group_id join teams t on t.id = s.team_id
-                      where g.stage_id = ? order by s.rank""", (STAGE,)).fetchall()
+GROUP_NAMES = []
+for _a in sys.argv[3:]:
+    if _a.startswith('--group-teams='):
+        GROUP_NAMES = [x.strip() for x in _a.split('=', 1)[1].split(',') if x.strip()]
+table = []
+if GROUP_NAMES:
+    # a placement stage has no groups of its own: the title group is named on the command line, and the
+    # table is computed from that group's own matches only (win 2 / loss 1, the site's rule)
+    qs = ','.join('?' * len(GROUP_NAMES))
+    rows2 = db.execute("""select m.team_a_id ia, m.team_b_id ib, m.score_a sa, m.score_b sb
+                           from matches m join teams ta on ta.id = m.team_a_id join teams tb on tb.id = m.team_b_id
+                           where m.stage_id = ? and m.status = 'finished' and m.score_a is not null
+                             and ta.name_ar in (%s) and tb.name_ar in (%s)""" % (qs, qs),
+                       [STAGE] + GROUP_NAMES + GROUP_NAMES).fetchall()
+    acc = {}
+    for r in rows2:
+        for tid, mine, theirs in ((r['ia'], r['sa'], r['sb']), (r['ib'], r['sb'], r['sa'])):
+            a = acc.setdefault(tid, {'pts': 0, 'pf': 0, 'pa': 0, 'w': 0, 'l': 0, 'p': 0})
+            a['p'] += 1; a['pf'] += mine; a['pa'] += theirs
+            if mine > theirs:
+                a['w'] += 1; a['pts'] += 2
+            else:
+                a['l'] += 1; a['pts'] += 1
+    for tid, a in acc.items():
+        nm = db.execute('select name_ar from teams where id=?', (tid,)).fetchone()['name_ar']
+        table.append({'team_id': tid, 'name_ar': nm, 'pts': a['pts'], 'wins': a['w'], 'losses': a['l'],
+                      'played': a['p'], 'diff': a['pf'] - a['pa']})
+    table.sort(key=lambda x: (-x['pts'], -x['diff'], -x['wins']))
+else:
+    table = db.execute("""select s.pts, s.team_id, t.name_ar, s.wins, s.losses, s.played, s.diff
+                          from standings s join groups g on g.id = s.group_id join teams t on t.id = s.team_id
+                          where g.stage_id = ? order by s.rank""", (STAGE,)).fetchall()
 if not table:
     print('stage_champion_banner: no standings for stage %d' % STAGE); sys.exit(0)
 top = table[0]
@@ -64,15 +93,14 @@ if coach:
                   '<a href="%s" style="color:#fff;text-decoration:underline">%s</a></span>'
                   % (E(coach['profile_slug']), E(nm)))
 
-wl_top = db.execute("select played, wins, losses, pts from standings s join groups g on g.id = s.group_id "
-                        "where g.stage_id=? and s.team_id=?", (STAGE, top['team_id'])).fetchone()
+wl_top = top
 banner = (START + '<p style="background:#E8590C;color:#fff;border-radius:10px;padding:10px 14px;'
           'font-weight:800;font-size:17px;text-align:center;margin:0 0 10px">🏆 البطل — %s: '
-          'بطولة النخبة تحت ١٤ بنات، %s %s · %s مباريات، %s نقاط%s</p>'
-          % (name, E(st['rn']), E(st['sea']), ar(wl_top['played'] if wl_top else 0),
+          '%s، %s %s · %s مباريات، %s نقاط%s</p>'
+          % (name, E(st['tn']), E(st['rn']), E(st['sea']), ar(wl_top['played'] if wl_top else 0),
              ar(top['pts']), coach_line) + END)
 
-pages = sys.argv[3:] or ['p/c-u14-girls.html', 'p/st-274.html']
+pages = [a for a in sys.argv[3:] if not a.startswith('--')] or ['p/c-u14-girls.html', 'p/st-274.html']
 for rel in pages:
     p = os.path.join(ROOT, rel)
     if not os.path.exists(p):
@@ -90,9 +118,7 @@ for rel in pages:
     s = s[:j + 1] + banner + s[j + 1:]
     # a page that carries the older summary card keeps it in step: the champion it names and the
     # date it calls «آخر تحديث» must match the table, not an earlier build
-    wl = db.execute("select wins, losses from standings s join groups g on g.id = s.group_id "
-                    "where g.stage_id=? and s.team_id=?", (STAGE, top['team_id'])).fetchone()
-    rec = '%s (%d–%d)' % (top['name_ar'], wl['wins'] if wl else 0, wl['losses'] if wl else 0)
+    rec = '%s (%d–%d)' % (top['name_ar'], top['wins'], top['losses'])
     s = re.sub(r'(<span>البطل</span><b>)[^<]*(</b>)', lambda m: m.group(1) + E(rec) + m.group(2), s, count=1)
     last = db.execute("select max(match_date) from matches where stage_id=? and status='finished'", (STAGE,)).fetchone()[0]
     if last:
