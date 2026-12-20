@@ -97,6 +97,12 @@ def main():
         return ''.join(out)
 
     single = '--single' in sys.argv
+    # --after-heading='نص': put the table right after the first table that follows that heading
+    # (for pages that show a standings block with no stage <details> block around it).
+    after_heading = None
+    for a in sys.argv[1:]:
+        if a.startswith('--after-heading='):
+            after_heading = a.split('=', 1)[1]
     if single and len(order) >= 2:
         title = ''
         for a in sys.argv[1:]:
@@ -107,6 +113,21 @@ def main():
         s = io.open(path, encoding='utf8').read()
         orig = s
         s = re.sub(r'<!--split-placement-start-->.*?<!--split-placement-end-->', '', s, flags=re.S)
+        if after_heading:
+            h = s.find(after_heading)
+            if h == -1:
+                print('placement_tables_split: heading %r not found in %s' % (after_heading, page))
+                return
+            k = s.find('</table>', h)
+            if k == -1:
+                print('placement_tables_split: no table after the heading in %s' % page)
+                return
+            at = k + len('</table>')
+            s = s[:at] + block + s[at:]
+            if s != orig and not dry:
+                io.open(path, 'w', encoding='utf8').write(s)
+            print('placement_tables_split: %s stage %d -> single table of %d teams after %r%s' % (page, sid, len(order), after_heading, ' (dry)' if dry else ''))
+            return
         m = re.search(r'<details class="[^"]*\bstg\b[^"]*"[^>]*id="st%d"' % sid, s) or re.search(r'<details[^>]*id="st%d"[^>]*class="[^"]*\bstg\b[^"]*"' % sid, s)
         if not m:
             print('placement_tables_split: stage block st%d not found in %s' % (sid, page))

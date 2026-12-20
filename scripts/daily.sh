@@ -275,7 +275,8 @@ fi
 $RUN2 && python3 $S/central/matches_strip_row.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/matches_en.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/match_page_extras.py /tmp/gm --all >&2 || true
-$RUN2 && python3 $S/central/merged_tournament_batches.py /tmp/gm >&2 || true   # standalone pages for merged tournaments, region batches
+$RUN2 && python3 $S/central/merged_tournament_batches.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/z-dk-u18-girls.html 198 --single --title='الدور الثاني' --after-heading='الدور الأول — المجموعة 1' >&2 || true   # Dakahlia U18 girls: الدور الثاني table beside the الدور الأول one   # standalone pages for merged tournaments, region batches
 $RUN2 && python3 $S/central/final_placements.py /tmp/gm >&2 || true   # المراكز النهائية blocks (after page builds)
 $RUN1 && python3 $S/central/normalize_names.py /tmp/gm --apply >&2 || true   # owner 19 Dec: one name «أصحاب الجياد» and one final-stage name «الدور النهائي» on every page
 $RUN2 && python3 $S/central/normalize_names.py /tmp/gm --apply >&2 || true
