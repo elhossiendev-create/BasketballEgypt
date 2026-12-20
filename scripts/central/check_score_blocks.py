@@ -15,7 +15,8 @@ ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 DB = os.environ.get('DB', '/tmp/central/multi_v3.db')
 db = sqlite3.connect(DB); db.row_factory = sqlite3.Row
 
-BLOCK = re.compile(r'<span class="tb">(.*?)<b class="sv"[^>]*>(\d+)</b></span>', re.S)
+# the winning block also carries class "win" and a check marker between </b> and </span>
+BLOCK = re.compile(r'<span class="tb[^"]*">(.*?)<b class="sv"[^>]*>(\d+)</b>(?:<i class="wchk"[^>]*>[^<]*</i>)?</span>', re.S)
 BARE = re.compile(r'<span class="sc"[^>]*>\s*\d+\s*[-–]\s*\d+\s*</span>')
 CARD = re.compile(r'<div class="vs[^"]*">(.*?)</div>', re.S)
 
