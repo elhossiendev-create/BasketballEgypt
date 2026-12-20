@@ -224,7 +224,8 @@ $RUN2 && python3 $S/central/alex_first_women_link.py /tmp/gm >&2 || true   # cro
    # latest results + next matches on the الدرجة الأولى سيدات hub (official standings tables are left alone)
    # latest results, next matches, 12 club profiles and official sources on the WBLA hub (gen_wbla.py rebuilds the hub, this re-adds the block)
 $RUN2 && python3 $S/central/wbla_team_videos.py /tmp/gm >&2 || true   # gen_wbla.py does not build the team video block; re-insert it so a rebuild cannot drop it
-$RUN2 && python3 $S/central/gen_wbla_matches.py /tmp/gm >&2 || true   # WBLA matches page reads the same finished results as the hub, so it cannot lag behind
+$RUN2 && python3 $S/central/gen_wbla_matches.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/wbla_quarters.py /tmp/gm >&2 || true   # WBLA: quarter scores from box_team_stats on the match page and the results page   # WBLA matches page reads the same finished results as the hub, so it cannot lag behind
 $RUN2 && python3 $S/central/wbla_results_links.py /tmp/gm >&2 || true   # re-add the results/standings links the match-page rebuild drops
 $RUN2 && python3 $S/central/wbla_current_schedule.py /tmp/gm >&2 || true   # keep unlisted WBLA fixtures out of schedules and sitemaps
 $RUN2 && python3 $S/wbla_home_results.py /tmp/gm >&2 || true   # homepage WBLA block: finished matches show as results, built from the DB
