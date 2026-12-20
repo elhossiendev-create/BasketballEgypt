@@ -30,7 +30,9 @@ def sec(cid):
     for club_id,ct,team_id,trn,role,sd,ed,cur,season,cn,tn,agc in a:
         name=cn or ct or 'غير متاح'
         lab=html.escape(tn or name)
-        tl=TL.get(ROOT,trn,team_id) if team_id else None
+        # the tournament's slugmap does not always carry the team (a stage-only tournament, a new
+        # team): fall back to the team's own page from team_page_link so the name is never bare
+        tl=(TL.get(ROOT,trn,team_id) or TL.get(ROOT,None,team_id)) if team_id else None
         if tl: lab='<a class="tl" href="%s">%s</a>'%(tl,lab)
         elif team_id and agc and os.path.exists(ROOT+'/p/c-%s.html'%agc): lab='<a class="tl" href="c-%s.html">%s</a>'%(agc,lab)
         elif cn and cn in links: lab='<a class="tl" href="%s">%s</a>'%(links[cn],lab)
