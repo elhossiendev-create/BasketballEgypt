@@ -124,6 +124,26 @@ def main():
         orig = s
         if not replace_heading:
             s = re.sub(r'<!--split-placement-start-->.*?<!--split-placement-end-->', '', s, flags=re.S)
+        in_block = None
+        for a in sys.argv[1:]:
+            if a.startswith('--in-block='):
+                in_block = int(a.split('=', 1)[1])
+        if in_block is not None:
+            m = re.search(r'<details class="[^"]*\bstg\b[^"]*"[^>]*id="st%d".*?</details>' % in_block, s, re.S)
+            if not m:
+                print('placement_tables_split: block st%d not found in %s' % (in_block, page))
+                return
+            blk = m.group(0)
+            k0 = blk.find('<table'); k1 = blk.find('</table>', k0)
+            if k0 == -1 or k1 == -1:
+                print('placement_tables_split: no table inside block st%d in %s' % (in_block, page))
+                return
+            newblk = blk[:k0] + table(order, 1) + blk[k1 + len('</table>'):]
+            s = s[:m.start()] + newblk + s[m.end():]
+            if s != orig and not dry:
+                io.open(path, 'w', encoding='utf8').write(s)
+            print('placement_tables_split: %s stage %d -> table inside block st%d recomputed (%d teams)%s' % (page, sid, in_block, len(order), ' (dry)' if dry else ''))
+            return
         if replace_heading:
             h = s.find(replace_heading)
             if h == -1:
