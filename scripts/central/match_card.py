@@ -89,11 +89,25 @@ import datetime as _dt
 def _today_iso():
     return _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))).date().isoformat()
 
+
+def _no_stage(label):
+    """Owner 20 Dec 2026: a match card carries the two teams, the date, the time and the venue —
+    never the stage name (it belongs to the section heading above the group)."""
+    if not label:
+        return label
+    out = label
+    for lab in sorted({v for v in STG.values() if v}, key=len, reverse=True):
+        for sep in (' | ', ' — ', ' - ', ' · '):
+            out = out.replace(sep + lab, '').replace(lab + sep, '')
+        if out.strip() == lab:
+            out = ''
+    return out
+
 def card(label,ds,tm,a,pa,b,pb,venue=None,map_url=None,postponed=False,pref='p/',href=None,score=None,mid=None,comp_href=None,tids=None):
     if score is None and mid and mid in _rm(): score=(None,None,False)
     if not href and mid: href='%sm-%d.html'%(pref if pref=='p/' else '',mid)
     du=(' data-mu="m-%d.html"'%mid) if mid else ''
-    lab=E(label)
+    lab=E(_no_stage(label))
     if comp_href: lab='<a href="%s">%s</a>'%(comp_href,lab)
     if ds:
         dl=longdate(ds)
