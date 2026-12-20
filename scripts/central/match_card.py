@@ -68,6 +68,7 @@ def load_venue_maps(db_path='/tmp/central/multi_v3.db'):
         VENMAP.setdefault((name or '').strip(),url)
     return VENMAP
 def longdate(ds):
+    if not ds: return ''
     d=datetime.date.fromisoformat(ds)
     if EN: return d.strftime('%A %-d %B %Y')
     return '%s %d %s %d'%(WD[d.weekday()],d.day,MO[d.month],d.year)

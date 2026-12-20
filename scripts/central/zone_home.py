@@ -123,7 +123,7 @@ for rid in only:
         return out
     up=mrows("m.status in ('scheduled','postponed') and m.match_date>'%s'"%(datetime.date.today()+datetime.timedelta(days=2)).isoformat(),'m.match_date,m.match_time',10,False)
     rs=mrows("m.status='finished' and m.score_a is not null and m.match_date>='%s'"%since,'m.match_date desc,m.id desc',12,True)
-    pp=mrows("m.status='postponed'",'m.match_date',6,False)
+    pp=mrows("m.status='postponed' and m.match_date is not null",'m.match_date',6,False)   # a dateless postponed row has nothing to show on a card
     body+=MC.CSS if hasattr(MC,'CSS') else ''
     body+=sect('matches','المباريات',('<h3 class="zh-sub">قادمة لاحقاً</h3>'+up if up else '')+'<h3 class="zh-sub">آخر النتائج</h3>'+(rs or '<div class="zh-no">لا توجد نتائج حديثة.</div>')+('<h3 class="zh-sub">المؤجلة</h3>'+pp if pp else ''),'matches.html')
     _MS={2:'cairo',4:'giza',14:'dakahlia'}
