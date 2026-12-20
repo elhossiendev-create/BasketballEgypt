@@ -64,10 +64,13 @@ if coach:
                   '<a href="%s" style="color:#fff;text-decoration:underline">%s</a></span>'
                   % (E(coach['profile_slug']), E(nm)))
 
+wl_top = db.execute("select played, wins, losses, pts from standings s join groups g on g.id = s.group_id "
+                        "where g.stage_id=? and s.team_id=?", (STAGE, top['team_id'])).fetchone()
 banner = (START + '<p style="background:#E8590C;color:#fff;border-radius:10px;padding:10px 14px;'
           'font-weight:800;font-size:17px;text-align:center;margin:0 0 10px">🏆 البطل — %s: '
-          'بطولة النخبة تحت ١٤ بنات، %s %s · %d مباريات، %s نقطة%s</p>'
-          % (name, E(st['rn']), E(st['sea']), len(rows), ar(top['pts']), coach_line) + END)
+          'بطولة النخبة تحت ١٤ بنات، %s %s · %s مباريات، %s نقاط%s</p>'
+          % (name, E(st['rn']), E(st['sea']), ar(wl_top['played'] if wl_top else 0),
+             ar(top['pts']), coach_line) + END)
 
 pages = sys.argv[3:] or ['p/c-u14-girls.html', 'p/st-274.html']
 for rel in pages:
