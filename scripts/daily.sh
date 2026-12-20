@@ -225,7 +225,8 @@ $RUN2 && python3 $S/central/murtabit_women_cards.py /tmp/gm >&2 || true   # كر
 $RUN2 && python3 $S/central/alex_first_women_link.py /tmp/gm >&2 || true   # cross-link the Alexandria first-division women page to the national الدرجة الأولى سيدات hub
    # latest results + next matches on the الدرجة الأولى سيدات hub (official standings tables are left alone)
    # latest results, next matches, 12 club profiles and official sources on the WBLA hub (gen_wbla.py rebuilds the hub, this re-adds the block)
-$RUN2 && python3 $S/central/wbla_team_videos.py /tmp/gm >&2 || true   # gen_wbla.py does not build the team video block; re-insert it so a rebuild cannot drop it
+# gen_wbla.py does not build the team video block; re-insert it so a rebuild cannot drop it
+$RUN2 && python3 $S/central/wbla_team_videos.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/gen_wbla_matches.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_quarters.py /tmp/gm >&2 || true   # WBLA: quarter scores from box_team_stats on the match page and the results page   # WBLA matches page reads the same finished results as the hub, so it cannot lag behind
 $RUN2 && python3 $S/central/wbla_results_links.py /tmp/gm >&2 || true   # re-add the results/standings links the match-page rebuild drops
@@ -245,6 +246,7 @@ $RUN2 && python3 $S/central/team_name_split.py /tmp/gm >&2 || true   # mixed Lat
 $RUN2 && python3 $S/central/wbla_seo_cluster.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/fr_wbla_match_pages.py /tmp/gm >&2 || true   # French match pages for every WBLA match with a result
 $RUN2 && python3 $S/central/fr_wbla_pages.py /tmp/gm >&2 || true   # French tournament / results / team pages rebuilt from the database
+$RUN2 && python3 $S/central/wbla_placements.py /tmp/gm >&2 || true   # «تصفية المراكز» on the tournament page (AR+EN) from the DB, so placement results stay in one place
 # university basketball hub page (documented results only)
 # DISABLED 07/12: builds the university basketball hub page; not approved yet.
 # $RUN2 && python3 $S/central/uni_basketball.py /tmp/gm >&2 || true
