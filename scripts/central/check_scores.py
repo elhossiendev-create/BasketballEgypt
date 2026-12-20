@@ -24,6 +24,7 @@ def norm(x):
     x = re.sub(r'[\(\)\[\]\{\}<>«»"\'\-–—\.]', ' ', x)
     # the site's own abbreviation for a youth centre (same map the zone sheets use)
     x = re.sub(r'\b\u0645\s+\u0634\b', '\u0645\u0631\u0643\u0632 \u0634\u0628\u0627\u0628', x)
+    x = re.sub(r'[^\w\u0600-\u06FF]+', ' ', x)  # any accent or odd apostrophe (KPA Women\u00b4s vs Women's)
     return re.sub(r'\s+', ' ', x).strip()
 
 
