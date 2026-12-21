@@ -35,8 +35,15 @@ def main():
         if not os.path.exists(p):
             continue
         s = open(p, encoding='utf-8').read()
+        # a finished match must not still carry the fixture line («موعد ومكان مباراة …»)
+        s2 = re.sub(r'<p>موعد ومكان مباراة [^<]*</p>', '', s)
         if 'نتيجة المباراة' in s:
+            if s2 != s:
+                fixed += 1
+                if apply_:
+                    open(p, 'w', encoding='utf-8').write(s2)
             continue
+        s = s2
         line = '<p>نتيجة المباراة: %s %d - %d %s.</p>' % (html.escape(teams.get(a, '')), sa, sb, html.escape(teams.get(b, '')))
         m = re.search(r'<div class="vs">.*?</div>', s, re.S)
         if not m:
