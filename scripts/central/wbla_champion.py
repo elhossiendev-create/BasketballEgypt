@@ -23,7 +23,7 @@ fin = db.execute("""select m.id, m.match_date, m.score_a, m.score_b, m.team_a_id
                     left join teams ta on ta.id = m.team_a_id left join teams tb on tb.id = m.team_b_id
                     left join venues v on v.id = m.venue_id
                     where s.tournament_id = ? and m.status = 'finished' and m.score_a is not null
-                      and m.notes like '%النهائي —%'
+                      and m.notes like 'النهائي —%'
                     order by m.match_date desc, m.match_time desc limit 1""", (TID,)).fetchone()
 if not fin:
     print('wbla_champion: no finished final yet — nothing written')
@@ -55,7 +55,30 @@ line = ('<p style="background:#E8590C;color:#fff;border-radius:10px;padding:10px
         'الوصيف: %s%s</p>'
         % (E(short(champ)), fin['id'], E(short(champ)), ar(cs), ar(rs), E(short(runner)), E(short(runner)), E(quarters)))
 
-for rel in ('p/wbla-2026.html', 'p/wbla-2026-standings.html', 'p/wbla-2026-results.html'):
+# English and French versions of the same line (owner via Main, 21 Dec 2026): the standings and
+# the tournament hub must name the champion in every language the site publishes.
+lat = lambda n: re.sub(r'\s*\([^)]*\)\s*$', '', n or '').strip()
+q_en = ''
+if len(qs) == 2:
+    cq, rq = qs.get(champ_id), qs.get(fin['ia'] if champ_id == fin['ib'] else fin['ib'])
+    if cq and rq:
+        q_en = ' · Quarters: ' + ', '.join('%d–%d' % (x, y) for x, y in zip(cq, rq))
+line_en = ('<p style="background:#E8590C;color:#fff;border-radius:10px;padding:10px 14px;font-weight:800;'
+           'font-size:16px;text-align:center;margin:0 0 12px">🏆 Champion: %s — WBLA 2026 final: '
+           '<a href="wbla-match-%d.html" style="color:#fff;text-decoration:underline">%s %d – %d %s</a> · '
+           'Runner-up: %s%s</p>'
+           % (E(lat(champ)), fin['id'], E(lat(champ)), cs, rs, E(lat(runner)), E(lat(runner)), q_en))
+line_fr = ('<p style="background:#E8590C;color:#fff;border-radius:10px;padding:10px 14px;font-weight:800;'
+           'font-size:16px;text-align:center;margin:0 0 12px">🏆 Champion : %s — finale WBLA 2026 : '
+           '<a href="wbla-match-%d.html" style="color:#fff;text-decoration:underline">%s %d – %d %s</a> · '
+           'Vice-champion : %s%s</p>'
+           % (E(lat(champ)), fin['id'], E(lat(champ)), cs, rs, E(lat(runner)), E(lat(runner)),
+              q_en.replace(' · Quarters: ', ' · Quart-temps : ')))
+
+for rel in ('p/wbla-2026.html', 'p/wbla-2026-standings.html', 'p/wbla-2026-results.html',
+            'en/p/en-wbla-2026.html', 'en/p/en-wbla-2026-standings.html', 'en/p/en-wbla-2026-results.html',
+            'fr/p/wbla-2026.html', 'fr/p/wbla-2026-classement.html', 'fr/p/wbla-2026-resultats.html'):
+    line = line_fr if rel.startswith('fr/') else (line_en if rel.startswith('en/') else globals()['line'])
     p = os.path.join(ROOT, rel)
     if not os.path.exists(p):
         print('%s: missing' % rel); continue

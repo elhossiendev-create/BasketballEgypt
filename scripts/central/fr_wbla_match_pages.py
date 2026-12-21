@@ -34,7 +34,8 @@ def langs_for(m):
 FR_MONTH = {12: 'décembre', 1: 'janvier', 2: 'février', 11: 'novembre'}
 FR_DAY = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
 GROUP_FR = {275: 'Groupe A', 276: 'Groupe B', 277: 'Groupe C'}
-FR_VENUE = {'صالة الأمير عبد الله الفيصل – الجزيرة': 'Salle Prince Abdallah Al Faisal'}
+FR_VENUE = {'صالة الأمير عبد الله الفيصل – الجزيرة': 'Salle Prince Abdallah Al Faisal',
+            'صالة الأمير عبد الله الفيصل': 'Salle Prince Abdallah Al Faisal'}
 
 
 def htime(t):
@@ -120,6 +121,13 @@ def head_from(src, lang_urls, title, desc, canonical, extra_schema=''):
         i = s.find('<h1')
         i = s.rfind('<', 0, i)
     shell = s[:i]
+    # the shell is copied from /en/p/, so every relative link in it must be resolved against that
+    # page before it lands under /fr/p/ (otherwise the nav points at files that do not exist there)
+    from urllib.parse import urljoin
+    _base = 'https://egybasketball.com/en/p/en-wbla-2026.html'
+    shell = re.sub(r'''(href|src)=(['"])(?!/|https?:|#|mailto:|tel:|data:)([^'"]+)\2''',
+                   lambda mm: '%s=%s%s%s' % (mm.group(1), mm.group(2),
+                                             urljoin(_base, mm.group(3)), mm.group(2)), shell)
     shell = shell.replace("dir='ltr' lang='en'", "dir='ltr' lang='fr'").replace('dir="ltr" lang="en"', 'dir="ltr" lang="fr"')
     shell = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title.replace('&', '&amp;'), shell, flags=re.S)
     shell = re.sub(r'<meta[^>]*name="description"[^>]*>', '<meta name="description" content="%s">' % desc.replace('"', '&quot;'), shell, count=1)
@@ -174,8 +182,18 @@ def match_page(m):
     body.append('<p style="font-size:20px;margin:10px 0"><a href="%s">%s</a> <b>%d</b> – <b>%d</b> <a href="%s">%s</a>%s</p>'
                 % (slug(a) or '#', a_html, sa, sb, slug(b) or '#', b_html, ' <i>(forfait)</i>' if m['is_walkover'] else ''))
     off = OFF.get(mid)
+    qa = qb = None
     if off and off.get('quarters'):
         qa, qb = off['quarters']['a'], off['quarters']['b']
+    else:
+        # the FIBA json does not carry every game: fall back to the quarters recorded in the DB
+        bq = {r['team_id']: r for r in db.execute(
+            "select team_id,q1,q2,q3,q4 from box_team_stats where match_id=?", (mid,))}
+        ra, rb = bq.get(m['ia']), bq.get(m['ib'])
+        if ra and rb and None not in (ra['q1'], ra['q2'], ra['q3'], ra['q4'],
+                                      rb['q1'], rb['q2'], rb['q3'], rb['q4']):
+            qa, qb = (ra['q1'], ra['q2'], ra['q3'], ra['q4']), (rb['q1'], rb['q2'], rb['q3'], rb['q4'])
+    if qa and qb:
         body.append('<h2>Quarts-temps</h2><table class="wb-t"><thead><tr><th>Quart</th><th>%s</th><th>%s</th></tr></thead><tbody>'
                     % (name(a), name(b)))
         for i in range(4):
@@ -207,8 +225,12 @@ skipped = []
 for m in MATCHES:
     if m['score_a'] is None:
         continue
-    if 'fr' not in langs_for(m):
-        # owner rule: no French page when neither team comes from a French-speaking country
+    _is_final = bool(db.execute("select 1 from matches where id=? and notes like 'النهائي —%'",
+                                (m['id'],)).fetchone())
+    if 'fr' not in langs_for(m) and not _is_final:
+        # owner rule: no French page when neither team comes from a French-speaking country.
+        # The final is the exception (owner via Main, 21 Dec 2026): the deciding match of the
+        # competition gets a French page whatever the two countries are.
         stale = os.path.join(ROOT, 'fr/p/wbla-match-%d.html' % m['id'])
         if os.path.exists(stale) and not DRY:
             os.remove(stale)
