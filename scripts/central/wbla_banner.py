@@ -5,6 +5,7 @@ import os, sys, re
 
 ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 DRY = '--dry' in sys.argv
+REMOVE = '--remove' in sys.argv   # take the bar off every page and leave its place empty
 SKIP_DIRS = ('/.git', '/_gen/', '/node_modules/', '/video/', '/img/', '/assets/')
 SKIP_FILES = ('404.html', 'wbla-2026.html')
 
@@ -50,6 +51,15 @@ for dp, dns, fns in os.walk(ROOT):
         try:
             s = open(p, encoding='utf-8', errors='surrogateescape').read()
         except Exception:
+            continue
+        if REMOVE:
+            s2 = re.sub(r'<!--WBLA-->.*?<!--/WBLA-->', '', s, flags=re.S)
+            if s2 != s:
+                changed += 1
+                if not DRY:
+                    open(p, 'w', encoding='utf-8', errors='surrogateescape').write(s2)
+            else:
+                skipped += 1
             continue
         if '<!--WBLA-->' in s:
             skipped += 1
