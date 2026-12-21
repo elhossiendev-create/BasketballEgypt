@@ -105,6 +105,10 @@ for dp, dn, fn in os.walk(ROOT):
         if want:
             if '</head>' in s2:
                 s2 = s2.replace('</head>', want + '</head>', 1)
+            elif '<body' in s2:
+                # some pages carry <head> without a closing tag; the alternates still belong in the head
+                k = s2.find('<body')
+                s2 = s2[:k] + want + s2[k:]
             else:
                 continue
         open(p, 'w', encoding='utf-8').write(s2)
