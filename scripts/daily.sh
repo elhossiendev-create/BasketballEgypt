@@ -277,6 +277,7 @@ $RUN2 && python3 $S/central/super_home_poll.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/super_card_score.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/ga_add.py >&2 || true
 # social meta must carry each page's own title and description: normalise, then fail the build if anything is left
+$RUN2 && python3 $S/central/news_dedupe_wbla.py /tmp/gm >&2 || true   # نسخة أصلية واحدة لكل خبر ماتش WBLA والباقي canonical عليها + تصحيح تواريخ النشر
 $RUN2 && python3 $S/central/alias_promote.py /tmp/gm >&2 || true   # الصفحات اللي المستخدم قرر ترفيعها (خبرين فرنسي + match center + ١٢ قسم WBLA + أخبار فرنسي) canonical على نفسها
 $RUN2 && python3 $S/central/og_own_page_all.py /tmp/gm >&2 || true   # كل صفحة: og/twitter من الصفحة نفسها (عنوان/وصف/url) وصورة مشاركة مناسبة — ممنوع صورة فريق على صفحة مش بتاعته (بيتخطى صفحات التحويل)
 if $RUN2; then
