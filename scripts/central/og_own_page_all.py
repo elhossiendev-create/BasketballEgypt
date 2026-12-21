@@ -95,8 +95,13 @@ for rel in pages:
         continue
     hend = s.find('</head>')
     if hend < 0:
-        continue
-    head, tail = s[:hend], s[hend:]
+        # a few pages carry a Blogger-style head that never closes: use <body> as the boundary
+        bstart = s.find('<body')
+        if bstart < 0:
+            continue
+        head, tail = s[:bstart], s[bstart:]
+    else:
+        head, tail = s[:hend], s[hend:]
 
     tm = re.search(r'<title>(.*?)</title>', head, re.S)
     title = norm(tm.group(1)) if tm else ''
