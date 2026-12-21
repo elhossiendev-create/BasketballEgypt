@@ -43,6 +43,7 @@ $RUN1 && python3 $S/central/nest_comp.py /tmp/gm --agesel --status >&2 || true
 $RUN1 && python3 $S/central/standings_auto.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/alex_standings.py >&2 || true
 $RUN1 && python3 $S/central/alex_u20g_champion.py /tmp/gm >&2 || true   # Alexandria U20 girls: champion line from the finals group
+$RUN1 && python3 $S/central/alex_u18g_champion_en.py /tmp/gm >&2 || true   # إسكندرية ١٨ ناشئات: بانر بطل سموحة + الصفحة الإنجليزية (t12)
 $RUN1 && python3 $S/central/og_own_page.py /tmp/gm >&2 || true   # صفحات بطولة إسكندرية ٢٠ بنات: og/twitter من الصفحة نفسها + كارت البطولة (مش صورة فريق من صفحة تانية)
 $RUN1 && python3 $S/central/venues_batch2.py >&2 || true
 $RUN1 && python3 $S/central/venues_build.py /tmp/gm >&2 || true
