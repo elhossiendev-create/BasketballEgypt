@@ -130,6 +130,7 @@ $RUN2 && python3 $S/central/day_pages.py /tmp/gm $(TZ=Africa/Cairo date -d '+2 d
 $RUN2 && python3 $S/central/match_pages_missing.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/declared_wins.py >&2 || true   # declared wins (finished match, winner known, score never recorded): seeds the table the standings readers use
 $RUN2 && python3 $S/central/fix_group_standings.py /tmp/gm --apply >&2 || true   # standings recomputed from each group's finished matches and its table rebuilt, so the group/stage pages never lag a late result
+$RUN1 && python3 $S/central/cairo_u18g_round2.py --apply >&2 || true   # مواعيد وصالات مباريات الترتيب (الدورة المجمعة التانية) لمنطقة القاهرة ١٨ بنات من بوستر الاتحاد — idempotent
 $RUN2 && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/coaches_pages.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/club_coach_line.py /tmp/gm >&2 || true
