@@ -111,3 +111,8 @@ if 'hreflang="en"' not in h:
                   '<link rel="alternate" hreflang="x-default"' % SITE, 1)
     io.open(ar, 'w', encoding='utf8').write(h)
     print('Arabic page: en hreflang added')
+
+# the shell is cloned from the Premier B women page, so its social tags described that page;
+# og_own_page.py rewrites them from this page's own title/description and the tournament card
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import og_own_page  # noqa: E402,F401  (runs on import, reads ROOT from argv)
