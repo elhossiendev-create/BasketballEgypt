@@ -37,7 +37,12 @@ if len(finals) < 4:
 
 P = ('background:#E8590C;color:#fff;border-radius:10px;padding:10px 14px;font-weight:800;'
      'font-size:16px;text-align:center;margin:0 0 12px')
-line = ('<p style="%s">🏆 البطل: %s · الوصيف: %s · الثالث: %s</p>'
+# The finals round stored here is the second round-robin only (3 games each). The owner says the
+# season closed with a deciding game on 20 Dec that is not in the database or in the federation
+# sheet, so the page states the round's order and does not crown a champion until that is confirmed.
+line = ('<p style="%s">متصدر النهائيات: %s · الثاني: %s · الثالث: %s</p>'
+        '<p style="font-size:13px;color:#5A6A80;margin:0 0 12px">الترتيب من مباريات النهائيات '
+        'المسجلة عندنا (٣ مباريات لكل فريق).</p>'
         % (P, E(finals[0]['name_ar']), E(finals[1]['name_ar']), E(finals[2]['name_ar'])))
 line2 = ('<p style="background:#FFF4E8;color:#1B2A41;border:1px solid #E8590C;border-radius:10px;'
          'padding:8px 12px;font-weight:700;font-size:14px;margin:0 0 12px">بطل الدورة المجمعة الأولى: %s</p>'
