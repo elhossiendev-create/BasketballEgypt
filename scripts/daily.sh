@@ -172,6 +172,9 @@ $RUN2 && python3 $S/central/stage_state_fix.py /tmp/gm p/c-u14-girls.html >&2 ||
 $RUN2 && python3 $S/central/stage_block_fixtures.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/nav_slim.py /tmp/gm p/st-258.html >&2 || true   # owner 21 Dec: menu tidy (NBA/EuroLeague under التاريخ, no duplicate النتائج/الترتيب, youth entry in the «ترتيب إيه؟» sheet) — must run AFTER the page generator or the nightly build reverts it
 $RUN2 && python3 $S/central/stage_table_rebuild.py /tmp/gm p/c-u18-girls.html 72 >&2 || true   # owner 21 Dec: stage table from ALL finished matches of the stage — never drop the last round
+$RUN2 && python3 $S/central/stage_cards_from_db.py /tmp/gm p/c-u18-girls.html 258 >&2 || true   # a restored or newly added match appears in the stage list
+$RUN2 && python3 $S/central/stage_cards_from_db.py /tmp/gm p/st-258.html 258 >&2 || true
+$RUN2 && python3 $S/central/placement_first_round_note.py /tmp/gm p/c-u18-girls.html p/c-u18-boys.html p/c-u14-boys.html p/c-cairo-u14-boys.html p/g-280.html p/g-281.html p/g-287.html p/g-288.html >&2 || true   # owner 21 Dec: placement tables = «الدورة المجمعة الأولى», no «بطل»/«تأهل» before the second round
 $RUN2 && python3 $S/central/placement_from_standings.py /tmp/gm p/c-u18-girls.html 258 >&2 || true   # owner 21 Dec: placement block = two tables from DB `standings`, split by group membership (never by overall rank, never a merged table)
 $RUN2 && python3 $S/central/placement_from_standings.py /tmp/gm p/c-u18-boys.html 252 >&2 || true
 $RUN2 && python3 $S/central/placement_from_standings.py /tmp/gm p/c-u14-boys.html 268 >&2 || true
