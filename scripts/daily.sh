@@ -263,6 +263,8 @@ $RUN2 && python3 $S/central/refresh_finished_match_pages.py /tmp/gm --apply >&2 
 # a finished match whose card is still «×» (older generators wrote no score slot) gets its result from the DB
 $RUN2 && python3 $S/central/finished_vs_cards.py /tmp/gm --apply >&2 || true   # a finished WBLA match whose Arabic page still shows no score is rebuilt from the database
 
+$RUN2 && python3 $S/central/box_score_pages.py /tmp/gm >&2 || true   # any match with a box score in the DB gets its p/box-<id>.html page
+$RUN2 && python3 $S/central/box_link_inject.py /tmp/gm >&2 || true   # and the «إحصائيات المباراة كاملة» button on its match page
 $RUN2 && python3 $S/central/wbla_boxscores.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/wbla_match_redirects.py /tmp/gm >&2 || true   # one page per match: p/wbla-match-<id>.html redirects to p/m-<id>.html, links and sitemap follow
 $RUN2 && python3 $S/central/winner_marks.py /tmp/gm >&2 || true   # winner in bold green with a check wherever a score is shown; group leaders marked on standings
