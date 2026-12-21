@@ -363,3 +363,8 @@ $RUN2 && git status --short | wc -l
 $RUN2 && bash $S/subcheck.sh
 $RUN2 && python3 $S/central/minor_names_guard.py /tmp/gm >&2 || true   # owner 21 Dec: under-14 player names stay private (no public roster/export/JSON/metadata/page); duplicate source rows are never merged
 $RUN2 && python3 $S/central/match_result_inject.py /tmp/gm --apply >&2 || true   # a finished match's page shows its result, never the old fixture line
+
+# Cloudflare Pages backup mirror (basket-egypt.pages.dev): mirror the build that was just written, so the
+# backup is never a day behind the live site (owner 21 Dec 2026: «فين النتايج» على نسخة pages.dev).
+# GitHub Pages stays primary: a mirror failure is loud but never fails the build.
+$RUN2 && { bash $S/pages_deploy.sh 2>&1 | tail -4 >&2 || echo "MIRROR FAILED: basket-egypt.pages.dev لم يتحدث (GitHub Pages غير متأثر)" >&2; }
