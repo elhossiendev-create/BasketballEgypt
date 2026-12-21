@@ -81,12 +81,16 @@ champ_w = fin[0][1][0]
 champ_l = fin[0][1][1]
 complete = len([r for r in fin_rows if r['sa'] is not None]) == 6
 
+def ar_num(n):
+    return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+
+
 AR_BANNER = (
     '<p style="background:#E8590C;color:#fff;border-radius:10px;padding:10px 14px;font-weight:800;'
-    'font-size:16px;text-align:center;margin:12px 0">🏆 البطل: %s — %d فوز من %d مباريات في الدور النهائي</p>'
+    'font-size:16px;text-align:center;margin:12px 0">🏆 البطل: %s — %s فوز من %s مباريات في الدور النهائي</p>'
     '<p style="font-size:13px;color:#5A6A80;margin:0 0 12px">الدور النهائي (أربعة فرق، ٥–٧ ديسمبر ٢٠٢٦) '
-    'اكتمل بنتيجة %d مباريات من ٦، والبطل محسوم من غير تعادل.</p>'
-    % (E(champ), champ_w, champ_w + champ_l, len([r for r in fin_rows if r['sa'] is not None]))
+    'اكتمل بنتيجة %s مباريات من ٦، والبطل محسوم من غير تعادل.</p>'
+    % (E(champ), ar_num(champ_w), ar_num(champ_w + champ_l), ar_num(len([r for r in fin_rows if r['sa'] is not None])))
 ) if complete else ''
 
 ar_page = os.path.join(ROOT, 'p', 'c-alex-u18-girls.html')
