@@ -170,6 +170,7 @@ $RUN2 && python3 $S/central/stage_final.py /tmp/gm c-u14-boys.html 1 >&2 || true
 $RUN2 && python3 $S/central/stage_final.py /tmp/gm c-u14-girls.html 3 >&2 || true
 $RUN2 && python3 $S/central/stage_state_fix.py /tmp/gm p/c-u14-girls.html >&2 || true
 $RUN2 && python3 $S/central/stage_block_fixtures.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/nav_slim.py /tmp/gm p/st-258.html >&2 || true   # owner 21 Dec: menu tidy (NBA/EuroLeague under التاريخ, no duplicate النتائج/الترتيب, youth entry in the «ترتيب إيه؟» sheet) — must run AFTER the page generator or the nightly build reverts it
 $RUN2 && python3 $S/central/stage_table_rebuild.py /tmp/gm p/c-u18-girls.html 72 >&2 || true   # owner 21 Dec: stage table from ALL finished matches of the stage — never drop the last round
 $RUN2 && python3 $S/central/placement_from_standings.py /tmp/gm p/c-u18-girls.html 258 >&2 || true   # owner 21 Dec: placement block = two tables from DB `standings`, split by group membership (never by overall rank, never a merged table)
 $RUN2 && python3 $S/central/placement_from_standings.py /tmp/gm p/c-u18-boys.html 252 >&2 || true
