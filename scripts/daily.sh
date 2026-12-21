@@ -275,6 +275,7 @@ $RUN2 && python3 $S/central/super_home_poll.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/super_card_score.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/ga_add.py >&2 || true
 # social meta must carry each page's own title and description: normalise, then fail the build if anything is left
+$RUN2 && python3 $S/central/og_own_page_all.py /tmp/gm >&2 || true   # كل صفحة: og/twitter من الصفحة نفسها (عنوان/وصف/url) وصورة مشاركة مناسبة — ممنوع صورة فريق على صفحة مش بتاعته (بيتخطى صفحات التحويل)
 if $RUN2; then
   python3 $S/central/normalize_seo_og.py /tmp/gm >&2
   python3 $S/central/check_seo_og.py /tmp/gm >&2 || { echo "BUILD FAILED: SEO meta mismatch (og/twitter != page title/description)" >&2; exit 1; }
