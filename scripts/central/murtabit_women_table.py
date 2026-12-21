@@ -64,6 +64,10 @@ def main():
     dry = '--dry' in sys.argv
     con = sqlite3.connect(DB)
     cur = con.cursor()
+    try:
+        DECL = dict(cur.execute("select match_id, winner_team_id from match_declared_win").fetchall())
+    except sqlite3.OperationalError:
+        DECL = {}
     names = dict(cur.execute("select id, name_ar from teams").fetchall())
 
     def team_link(name, tid):
@@ -73,13 +77,20 @@ def main():
 
     def stats(where, args):
         st = {}
-        for a, b, sa, sb, status in cur.execute(
-                "select team_a_id, team_b_id, score_a, score_b, status from matches where stage_id=? and " + where,
+        for mid, a, b, sa, sb, status in cur.execute(
+                "select id, team_a_id, team_b_id, score_a, score_b, status from matches where stage_id=? and " + where,
                 (STAGE,) + args):
             for t in (a, b):
                 if t:
                     st.setdefault(t, dict(p=0, w=0, l=0, pf=0, pa=0))
-            if status != 'finished' or sa is None or sb is None or not a or not b:
+            if status != 'finished' or not a or not b:
+                continue
+            if sa is None or sb is None:
+                w = DECL.get(mid)
+                if w:
+                    st[a]['p'] += 1; st[b]['p'] += 1
+                    if w == a: st[a]['w'] += 1; st[b]['l'] += 1
+                    else: st[b]['w'] += 1; st[a]['l'] += 1
                 continue
             st[a]['p'] += 1; st[b]['p'] += 1
             st[a]['pf'] += sa; st[a]['pa'] += sb
@@ -99,6 +110,25 @@ def main():
              '<p style="font-size:14px;color:#5A6A80;margin:0 0 10px">أربع مجموعات: '
              'الأولى والثانية على المراكز ١–٨، والثالثة والرابعة على المراكز ٩–١٦. '
              'كل جدول محسوب من نتايج مجموعته بس.</p>']
+    try:
+        DW = cur.execute("""select m.id, m.group_id, m.match_date, ta.name_ar, tb.name_ar, tw.name_ar
+                              from matches m join match_declared_win w on w.match_id=m.id
+                              join teams tw on tw.id=w.winner_team_id
+                              left join teams ta on ta.id=m.team_a_id
+                              left join teams tb on tb.id=m.team_b_id
+                              where m.stage_id=?""", (STAGE,)).fetchall()
+    except sqlite3.OperationalError:
+        DW = []
+    DWNOTE = '<!--DW_NOTE-->'
+    def dw_note(gid):
+        out = []
+        for mid, g, d, a, b, w in DW:
+            if g != gid:
+                continue
+            out.append('<p style="font-size:13px;color:#1B2A41;background:#FFE3CC;border-radius:8px;'
+                       'padding:6px 10px;margin:6px 0 0">مباراة %s × %s (%s) فوز لـ<b>%s</b> — '
+                       'بدون نتيجة مسجلة.</p>' % (a, b, ar_date(d), w))
+        return out
     for gid, gname, gord in groups:
         rows = stats("group_id=?", (gid,))
         title = gname.replace('(', '— (').strip()
@@ -106,6 +136,7 @@ def main():
         parts.append('<p style="margin:0 0 4px"><a href="g-%d.html">صفحة المجموعة ونتايجها</a>'
                      ' · %d فرق</p>' % (gid, len(rows)))
         parts.append(table_html(rows, team_link))
+        parts.extend(dw_note(gid))
     parts.append('<p style="font-size:13px;color:#5A6A80;margin:10px 0 0">%s</p>' % NOTE)
     parts.append('<!--/MW_TABLE-->')
     block = "\n".join(parts)
@@ -149,6 +180,23 @@ def main():
             open(p, "w", encoding="utf8").write(s)
         print("%s: %s (%d groups, %d first-round matches)"
               % (path, 'dry' if dry else 'written', len(groups), len(first)))
+
+    # the same note under the group's own page table
+    for gid, gname, gord in groups:
+        notes = dw_note(gid)
+        if not notes:
+            continue
+        gp = os.path.join(root, "p", "g-%d.html" % gid)
+        if not os.path.exists(gp):
+            continue
+        gs = open(gp, encoding="utf8").read()
+        gs = re.sub(DWNOTE + ".*?<!--/DW_NOTE-->", "", gs, flags=re.S)
+        if "</table>" in gs:
+            j = gs.find("</table>") + len("</table>")
+            gs = gs[:j] + "\n" + DWNOTE + "\n".join(notes) + "<!--/DW_NOTE-->" + gs[j:]
+            if not dry:
+                open(gp, "w", encoding="utf8").write(gs)
+            print("p/g-%d.html: %s (declared-win note)" % (gid, 'dry' if dry else 'written'))
 
     inject("p/standings-murtabit-women.html", r"<div class='post-body[^>]*>", [block])
     inject("p/c-premier-women.html", r'<h2[^>]*>\s*مباريات دوري المرتبط سيدات', [block, block_r1])

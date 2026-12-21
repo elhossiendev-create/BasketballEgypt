@@ -97,11 +97,17 @@ import datetime as _dt
 _TODAY = _dt.date.today().isoformat()
 SKIP_MIDS = set()
 try:
+    _DWIDS = set(r[0] for r in c.execute('select match_id from match_declared_win'))
+except Exception:
+    _DWIDS = set()
+try:
     _rows = c.execute('''select m.id, m.match_date, m.score_a, t.status tstat from matches m
                          left join tournaments t on t.id=m.tournament_id''').fetchall()
     for _r in _rows:
         _id, _d, _sa, _ts = _r[0], _r[1], _r[2], _r[3]
         if _sa is not None:
+            continue
+        if _id in _DWIDS:  # a declared win still gets its page (winner known, score never recorded)
             continue
         upcoming = bool(_d) and _d >= _TODAY and (_ts == 'active')
         if not upcoming:
@@ -172,10 +178,12 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
     sc=((None,None,False) if nos else (sa,sb,bool(wo))) if fin else ((None,None,False) if miss else None)
     cd=card(tourn,d,tm,na,TL.get(ROOT,tid,ia,slug.get(ia)),nb,TL.get(ROOT,tid,ib,slug.get(ib)),vn,vmu or PLACE.get(vid),stt=='postponed',pref='',score=sc,mid=mid,tids=(ia,ib))
     # owner via Main 2026-12-14: a finished match page carries the result, not the fixture line
-    lines=[] if fin else ['<p>%s</p>'%E('موعد ومكان مباراة %s و%s في %s %s: %s%s.'%(na,nb,tourn,sea,longdate(d),('، '+timetxt(tm)) if tm else ''))]
+    _dwname=_MC._dw().get(mid) if mid else None
+    lines=[] if (fin or _dwname) else ['<p>%s</p>'%E('موعد ومكان مباراة %s و%s في %s %s: %s%s.'%(na,nb,tourn,sea,longdate(d),('، '+timetxt(tm)) if tm else ''))]
     if fin and not nos and not wo: lines.append('<p>نتيجة المباراة: %s %s - %s %s.</p>'%(E(na),sa,sb,E(nb)))
     elif fin: lines.append('<p>انتهت المباراة%s.</p>'%(' بانسحاب أحد الفريقين' if (wo and not nos) else ''))
-    elif miss: pass
+    elif miss:
+        if _dwname: lines.append('<p>انتهت المباراة بفوز <b>%s</b>. الأرقام: غير متاح.</p>'%E(_dwname))
     if nos: lines.append('<p><b>ملحوظة: مباريات تأسيس، لا تُحسب نتيجة في هذه المباراة.</b></p>')
     _nw=NWS.get(mid)
     if _nw:

@@ -87,6 +87,20 @@ def _rm():
         _c=_s.connect('/tmp/central/multi_v3.db'); _RM={r[0] for r in _c.execute("select id from matches where result_missing=1 and status='scheduled' and score_a is null")}; _c.close()
     return _RM
 import datetime as _dt
+_DW = None
+def _dw():
+    """Declared wins: a finished match with no recorded score whose winner is known (owner-supplied).
+    Returns {match_id: winner team name}."""
+    global _DW
+    if _DW is None:
+        import sqlite3 as _s
+        _c = _s.connect('/tmp/central/multi_v3.db')
+        try:
+            _DW = dict(_c.execute("select w.match_id, t.name_ar from match_declared_win w join teams t on t.id=w.winner_team_id"))
+        except _s.OperationalError:
+            _DW = {}
+        _c.close()
+    return _DW
 def _today_iso():
     return _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))).date().isoformat()
 
@@ -106,6 +120,7 @@ def _no_stage(label):
 
 def card(label,ds,tm,a,pa,b,pb,venue=None,map_url=None,postponed=False,pref='p/',href=None,score=None,mid=None,comp_href=None,tids=None):
     if score is None and mid and mid in _rm(): score=(None,None,False)
+    dwin=_dw().get(mid) if mid else None
     if not href and mid: href='%sm-%d.html'%(pref if pref=='p/' else '',mid)
     du=(' data-mu="m-%d.html"'%mid) if mid else ''
     lab=E(_no_stage(label))
@@ -128,6 +143,10 @@ def card(label,ds,tm,a,pa,b,pb,venue=None,map_url=None,postponed=False,pref='p/'
         if parts: co='<small class="co">'+' | '.join(parts)+'</small>'
     if score is not None:
         sa,sb,wo=score
+        if sa is None and dwin:
+            vs='%s × %s'%(team(a,pa,pref),team(b,pb,pref))
+            t='<span class="fin">انتهت</span> | <span class="pst">فوز %s بدون نتيجة مسجلة</span>'%E(dwin)
+            return '<div class="mc done"%s><small>%s</small><div class="vs">%s</div>%s<small>%s</small></div>'%(du,lab,vs,co,t+((' | 📍 '+v) if v else ''))
         vs=('%s × %s'%(team(a,pa,pref),team(b,pb,pref))) if sa is None else '<span class="tb">%s<b class="sv">%s</b></span><span class="vsm">–</span><span class="tb">%s<b class="sv">%s</b></span>'%(team(a,pa,pref),sa,team(b,pb,pref),sb)
         t='<span class="fin">انتهت</span>'+(' <span class="pst">(انسحاب)</span>' if wo else '')+' | '+timetxt(tm if tm else None).replace('','')
         t=t.rstrip(' |')
@@ -156,6 +175,7 @@ def row(label,ds,tm,a,b,venue=None,postponed=False,pref='p/',score=None,mid=None
             TA,TB=MS.mark(TA,sa>sb),MS.mark(TB,sb>sa)
         if sa is None:
             midc='<span class="mrs fin">%s</span>'%tr('انتهت')
+            if dwin: midc+='<span class="mrs">%s</span>'%tr('فوز %s بدون نتيجة مسجلة'%dwin)
         else:
             midc='<span class="sc">%s - %s</span><span class="mrs fin">%s%s</span>'%(sa,sb,tr('انتهت'),tr(' (انسحاب)') if wo else '')
         return '<div class="mc mcr done"%s%s%s>%s%s<div class="vs mvr">%s<span class="mrm">%s</span>%s</div><small>%s</small></div>'%(du,dc,at,rl,sm0,TA,midc,TB,((tt+' | ') if tm else '')+(('📍 '+v) if v else ''))

@@ -31,6 +31,24 @@ for r in db.execute("""select group_id, team_a_id a, team_b_id b, score_a x, sco
     if x > y: calc[g][a]['w'] += 1; calc[g][b]['l'] += 1
     elif y > x: calc[g][b]['w'] += 1; calc[g][a]['l'] += 1
 
+# Declared wins (owner-supplied): a finished match whose score was never recorded but whose
+# winner is known. Counts as played + win/loss and its points; pf/pa stay untouched because the
+# numbers do not exist. Never a made-up score.
+try:
+    DECL = dict(db.execute("select match_id, winner_team_id from match_declared_win"))
+except sqlite3.OperationalError:
+    DECL = {}
+for r in db.execute("""select id, group_id, team_a_id a, team_b_id b from matches
+                       where group_id is not null and status='finished'
+                         and (score_a is null or score_b is null)"""):
+    w = DECL.get(r['id'])
+    if not w or not r['a'] or not r['b']:
+        continue
+    g, a, b = r['group_id'], r['a'], r['b']
+    calc[g][a]['p'] += 1; calc[g][b]['p'] += 1
+    if w == a: calc[g][a]['w'] += 1; calc[g][b]['l'] += 1
+    else: calc[g][b]['w'] += 1; calc[g][a]['l'] += 1
+
 teams = {r['id']: r for r in db.execute("select id, name_ar, slug from teams")}
 report = []
 for gid, tmap in sorted(calc.items()):
