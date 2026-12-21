@@ -10,7 +10,8 @@ import html, io, os, re, sqlite3, sys
 
 ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 TEAM = int(sys.argv[2])
-PAGES = sys.argv[3:]
+PAGES = [a for a in sys.argv[3:] if not a.startswith('--')]
+SHOW = next((a.split('=', 1)[1] for a in sys.argv[3:] if a.startswith('--name=')), None)
 E = lambda s: html.escape(str(s), quote=True)
 MARK = '<!--CLINE-->'
 
@@ -22,7 +23,7 @@ r = db.execute("""select c.name, c.honorific, c.profile_slug, a.role
                   order by case when a.role = 'المدير الفني' then 0 else 1 end, a.id""", (TEAM,)).fetchone()
 if not r:
     raise SystemExit('no current coach with a page for team %d' % TEAM)
-name = r['name'] if str(r['name']).startswith(r['honorific'] or 'كابتن') else '%s %s' % (r['honorific'] or 'كابتن', r['name'])
+name = SHOW or (r['name'] if str(r['name']).startswith(r['honorific'] or 'كابتن') else '%s %s' % (r['honorific'] or 'كابتن', r['name']))
 line = ('%s<p class="cline" style="font-size:14px;margin:2px 0 12px">المدرب: '
         '<a class="tl" href="%s">%s</a></p>' % (MARK, E(r['profile_slug']), E(name)))
 
