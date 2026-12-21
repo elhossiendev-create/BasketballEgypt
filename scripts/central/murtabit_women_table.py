@@ -39,6 +39,32 @@ def ar_date(d):
     return '%s %d %s' % (WD[dt.weekday()], dt.day, MON[dt.month - 1])
 
 
+OFF_SRC = ("جدول الاتحاد المصري لكرة السلة المطبوع (صورة EBF بتاريخ ٣٠ نوفمبر ٢٠٢٦) — تراكمي بعد "
+           "الدور الأول والدور الثاني. نتايج الدور الأول لسه بتتجمع عندنا، فالجدول ده هو جدول الاتحاد "
+           "مش محسوب من نتايجنا.")
+
+
+def official_html(off_rows, team_link, heading=True):
+    """The federation's printed table (rank + points only — that is all the source gives)."""
+    if not off_rows:
+        return []
+    th = 'style="background:#1B2A41;color:#fff;padding:8px 6px;font-size:13px"'
+    td = 'style="padding:7px 6px;border-bottom:1px solid #E5E9F0;font-size:14px"'
+    out = []
+    if heading:
+        out.append('<h4 style="font-size:15px;color:#1B2A41;margin:14px 0 2px">الترتيب الرسمي</h4>')
+    out.append('<p style="font-size:13px;color:#5A6A80;margin:0 0 6px">%s</p>' % OFF_SRC)
+    out.append('<div style="overflow-x:auto;margin:6px 0 10px">'
+               '<table style="width:100%%;border-collapse:collapse;text-align:center">'
+               '<thead><tr><th %s>#</th><th %s style="text-align:right">الفريق</th><th %s>النقاط</th>'
+               '</tr></thead><tbody>' % (th, th, th))
+    for rank, tid, pts in off_rows:
+        out.append('<tr><td %s>%d</td><td %s style="text-align:right">%s</td><td %s><b>%d</b></td></tr>'
+                   % (td, rank, td, team_link(NAMES.get(tid, '?'), tid), td, pts))
+    out.append('</tbody></table></div>')
+    return out
+
+
 def table_html(rows, team_link):
     th = 'style="background:#1B2A41;color:#fff;padding:8px 6px;font-size:13px"'
     td = 'style="padding:7px 6px;border-bottom:1px solid #E5E9F0;font-size:14px"'
@@ -69,6 +95,16 @@ def main():
     except sqlite3.OperationalError:
         DECL = {}
     names = dict(cur.execute("select id, name_ar from teams").fetchall())
+    global NAMES
+    NAMES = names
+    try:
+        OFF = {}
+        for gid, tid, rank, pts in cur.execute("select group_id,team_id,rank,total_pts from group_points"):
+            OFF.setdefault(gid, []).append((rank, tid, pts))
+        for g in OFF:
+            OFF[g].sort()
+    except sqlite3.OperationalError:
+        OFF = {}
 
     def team_link(name, tid):
         if os.path.exists(os.path.join(root, "p", "tm-%d.html" % tid)):
@@ -135,20 +171,31 @@ def main():
         parts.append('<h3 style="font-size:17px;color:#1B2A41;margin:18px 0 4px">%s</h3>' % title)
         parts.append('<p style="margin:0 0 4px"><a href="g-%d.html">صفحة المجموعة ونتايجها</a>'
                      ' · %d فرق</p>' % (gid, len(rows)))
+        parts.extend(official_html(OFF.get(gid, []), team_link))
+        parts.append('<details class="grp"><summary>تفاصيل من النتائج المسجلة عندنا (الدور الثاني)</summary>'
+                     '<div class="gin">')
         parts.append(table_html(rows, team_link))
         parts.extend(dw_note(gid))
+        parts.append('</div></details>')
     parts.append('<p style="font-size:13px;color:#5A6A80;margin:10px 0 0">%s</p>' % NOTE)
     parts.append('<!--/MW_TABLE-->')
     block = "\n".join(parts)
 
     # الدور الأول: the stage's matches that belong to no group
-    first = cur.execute("""select m.match_date, ta.name_ar, m.score_a, m.score_b, tb.name_ar,
+    # a knockout match imported a second time without its stage must not show up as round one
+    dupes = {r[0] for r in cur.execute("""select m.id from matches m join matches k
+                 on k.tournament_id=m.tournament_id and k.stage_id in (170,172,276,280)
+                and k.team_a_id=m.team_a_id and k.team_b_id=m.team_b_id
+                and k.score_a is m.score_a and k.score_b is m.score_b
+              where m.stage_id=? and m.group_id is null""", (STAGE,))}
+    first = [r for r in cur.execute("""select m.match_date, ta.name_ar, m.score_a, m.score_b, tb.name_ar,
                                   coalesce(v.name_ar,''), m.id
                            from matches m left join teams ta on ta.id=m.team_a_id
                            left join teams tb on tb.id=m.team_b_id
                            left join venues v on v.id=m.venue_id
                            where m.stage_id=? and m.group_id is null and m.match_date is not null
-                           order by m.match_date, m.id""", (STAGE,)).fetchall()
+                           order by m.match_date, m.id""", (STAGE,)).fetchall() if r[6] not in dupes]
+    print("round-1 duplicates dropped:", len(dupes))
     r1 = [MARK_R1, '<h2>الدور الأول</h2>',
           '<p style="font-size:14px;color:#5A6A80;margin:0 0 10px">%d مباراة لُعبت قبل تقسيم المجموعات، '
           'وهي مش جزء من جداول المجموعات فوق.</p>' % len(first),
@@ -180,6 +227,23 @@ def main():
             open(p, "w", encoding="utf8").write(s)
         print("%s: %s (%d groups, %d first-round matches)"
               % (path, 'dry' if dry else 'written', len(groups), len(first)))
+
+    # the official printed table above each group page's own table
+    OFFM, OFFE = '<!--OFF_TBL-->', '<!--/OFF_TBL-->'
+    for gid, gname, gord in groups:
+        blk = official_html(OFF.get(gid, []), team_link)
+        gp = os.path.join(root, "p", "g-%d.html" % gid)
+        if not blk or not os.path.exists(gp):
+            continue
+        gs = open(gp, encoding="utf8").read()
+        gs = re.sub(OFFM + ".*?" + OFFE, "", gs, flags=re.S)
+        j = gs.find("<table")
+        if j < 0:
+            continue
+        gs = gs[:j] + OFFM + "\n".join(blk) + OFFE + gs[j:]
+        if not dry:
+            open(gp, "w", encoding="utf8").write(gs)
+        print("p/g-%d.html: %s (official table)" % (gid, 'dry' if dry else 'written'))
 
     # the same note under the group's own page table
     for gid, gname, gord in groups:
