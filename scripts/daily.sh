@@ -360,3 +360,4 @@ if $RUN2; then
 fi
 $RUN2 && git status --short | wc -l
 $RUN2 && bash $S/subcheck.sh
+$RUN2 && python3 $S/central/minor_names_guard.py /tmp/gm >&2 || true   # owner 21 Dec: under-14 player names stay private (no public roster/export/JSON/metadata/page); duplicate source rows are never merged
