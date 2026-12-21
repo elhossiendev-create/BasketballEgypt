@@ -236,7 +236,50 @@ def apply_block(page, sid, block):
         e0 = block_end(page, s0)
         return page[:s0] + block + page[e0:], 'replaced'
     lasts = [m.start() for m in re.finditer(r'<details class="grp stg"', page)]
-    if not lasts:
-        return page, 'no stage container'
-    e0 = block_end(page, lasts[-1])
-    return page[:e0] + block + page[e0:], 'appended'
+    if lasts:
+        e0 = block_end(page, lasts[-1])
+        return page[:e0] + block + page[e0:], 'appended'
+    # Accordion pages (tournament_accordion.py): sections are <details class="pv-stg"> holding flat match
+    # cards, so a new stage is appended in that shape — a nested <details> would break the accordion's own
+    # block parser. Owner rule 22 Dec 2026: a stage with matches always has a section on its page.
+    pv = [m.start() for m in re.finditer(r'<details class="pv-stg"', page)]
+    if pv:
+        sec = accordion_section(block)
+        if sec:
+            e0 = block_end(page, pv[-1])
+            return page[:e0] + sec + page[e0:], 'appended-accordion'
+    return page, 'no stage container'
+
+
+def accordion_section(block):
+    """Turn a built <details class="grp stg"> block into a flat <details class="pv-stg"> section."""
+    m = re.search(r'id="st(\d+)"', block)
+    nm = re.search(r'<a class="shl" href="#st\d+">(.*?)\((\d+)\)</a>', block, re.S)
+    if not m or not nm:
+        return None
+    sid, name, n = m.group(1), nm.group(1).strip(), nm.group(2)
+    cards = []
+    i = 0
+    while True:
+        k = block.find('<div class="mc ', i)
+        if k < 0:
+            break
+        depth, j = 0, k
+        while j < len(block):
+            if block.startswith('<div', j):
+                depth += 1
+                j = block.find('>', j) + 1
+                continue
+            if block.startswith('</div>', j):
+                depth -= 1
+                j += 6
+                if depth == 0:
+                    break
+                continue
+            j += 1
+        cards.append(block[k:j])
+        i = j
+    if not cards:
+        return None
+    return ('<details class="pv-stg" id="st%s"><summary><span>%s</span><small>%s مباراة</small></summary>'
+            '<div class="pv-ms">%s</div></details>') % (sid, name, n, ''.join(cards))

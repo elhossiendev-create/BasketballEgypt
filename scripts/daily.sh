@@ -187,7 +187,9 @@ $RUN2 && python3 $S/central/stage_champion_banner.py /tmp/gm 274 >&2 || true   #
 $RUN2 && python3 $S/central/team_coach_line.py /tmp/gm >&2 || true   # «المدرب: …» under the title of every team page whose team has a current coach
 $RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/c-giza-u14-girls.html 271 --single --title='ترتيب الدور النهائي' >&2 || true   # Giza U14 girls final stage: one 4-team table under the matches   # today's fixtures listed inside each tournament-page stage block, not only the finished ones
 $RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/c-cairo-u20-girls.html 90 --groups='الاهلي,الجزيرة,هليوبوليس,مدينة نصر;مصر للبترول,القاهرة,وادي دجلة المعادي,الشمس' --from-date=2026-12-16 >&2
+$RUN2 && python3 $S/central/tournament_accordion.py /tmp/gm p/c-cairo-u20-girls.html 15 >&2 || true   # stage sections + bar, after every page writer
 $RUN2 && python3 $S/central/accordion_bar_fix.py /tmp/gm p/c-cairo-u20-girls.html 15 >&2 || true
+$RUN2 && python3 $S/central/accordion_dead_steps.py /tmp/gm --apply >&2 || true   # no step in a stage bar may point at a section the page does not show
 # owner rule 21/12: a result that lands must show on its stage block's cards the same night. The
 # full-block rebuild (cairo_comp_gen --refresh) also throws away tables inserted into the block,
 # so this refreshes ONLY the «المباريات (N)» cards, for every stage that got a result in the last

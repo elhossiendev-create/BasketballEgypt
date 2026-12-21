@@ -160,8 +160,14 @@ def state_txt(s):
     return ' · '.join(bits)
 
 
+# Owner rule (22 Dec 2026): the bar may only link stages that this page actually shows — a step with no
+# section under it is a dead anchor. Pages built by cairo_comp_gen may carry only some of a tournament's
+# stages (the rest live on the competition page), so the bar follows the sections, not the DB alone.
+shown = [x[0] for x in out if x[0] is not None]
+if not shown:
+    shown = stages
 bar = ['<div class="pv-path">']
-for s in stages:
+for s in shown:
     bar.append('<a class="pv-step" href="#st%d" style="border-color:%s"><b>%s</b><small>%d %s · %d %s</small><i style="color:%s">%s</i></a>' % (
         s['id'], s['col'], E(s['name']),
         s['teams'], plural(s['teams'], 'فريق', 'فرق', 'فريقًا'),
@@ -174,7 +180,7 @@ card = ('<div class="pv-card"><div class="pv-k"><span>البطولة</span><b>%s
         '<div class="pv-k"><span>المراحل</span><b>%d</b></div>'
         '<div class="pv-k"><span>المباريات</span><b>%d</b></div></div>') % (
     E(db.execute("SELECT name_ar FROM tournaments WHERE id=?", (TID,)).fetchone()[0]),
-    len(stages), sum(s['total'] for s in stages))
+    len(shown), sum(s['total'] for s in shown))
 
 newseg = []
 for s, name, body in out:
@@ -197,4 +203,4 @@ h = re.sub(r'<!--pvc-->.*?<!--/pvc-->', '', h, flags=re.S)
 h = h.replace(anchor, anchor + blk, 1)
 
 open(path, 'w', encoding='utf8').write(h)
-print('%s: %d stages, open st%d, %d matches' % (PAGE, len(stages), cur, sum(s['total'] for s in stages)))
+print('%s: %d stages on page (of %d in the tournament), open st%d, %d matches' % (PAGE, len(shown), len(stages), cur, sum(s['total'] for s in shown)))
