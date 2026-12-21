@@ -321,6 +321,9 @@ $RUN2 && python3 $S/central/en_social_meta.py /tmp/gm --apply --sync >&2 || true
 $RUN2 && python3 $S/central/check_og_titles.py /tmp/gm >&2 || true   # كل og:title/twitter:title لازم يوصف صفحته نفسها (مش صفحة اتنسخت منها)
 $RUN2 && python3 $S/central/fix_weekdays.py /tmp/gm >&2 || true   # يوم الأسبوع يتحسب من التاريخ (تصحيح تلقائي)
 $RUN2 && python3 $S/central/check_dup_home.py /tmp/gm >&2 || true   # ممنوع نفس الخبر/اللينك يظهر مرتين في الرئيسية
+# «صناعة الأبطال» (Making Champions): the series pages + the menu entry on every page, after all page
+# writers, so a nightly rebuild never drops the section or its menu link.
+$RUN2 && python3 $S/central/champions_series.py /tmp/gm >&2 || true
 # link guard, second pass, last: generators after the first pass (hub, news pin, hreflang) can add a
 # link to a page that is not there, so the repair is repeated once everything else has written.
 $RUN2 && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true
