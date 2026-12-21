@@ -79,6 +79,21 @@ def main():
     if not html:
         print('no standings rows for stage %d groups — page left alone' % sid)
         return
+    # a group that has a declared win without a recorded score: say the difference is partial
+    try:
+        dec = con.execute("""select count(*) from match_declared_win d join matches m on m.id=d.match_id
+                               where m.stage_id=?""", (sid,)).fetchone()[0]
+    except Exception:
+        dec = 0
+    try:
+        prov = con.execute("select count(*) from matches where stage_id=? and notes like '%مبدئية%'", (sid,)).fetchone()[0]
+    except Exception:
+        prov = 0
+    if prov:
+        html.append('<p style="font-size:13px;color:#8a3b00;margin:2px 0 12px">النتيجة مبدئية في انتظار التأكيد.</p>')
+    if dec:
+        html.append('<p style="font-size:13px;color:#1B2A41;margin:2px 0 14px">'
+                    'الفارق محسوب من المباريات المسجلة بس — فيه مباراة واحدة فوزها محسوب من غير نتيجة.</p>')
     block = '<!--split-placement-start-->' + ''.join(html) + '<!--split-placement-end-->'
     path = os.path.join(root, page)
     s = open(path, encoding='utf-8').read()

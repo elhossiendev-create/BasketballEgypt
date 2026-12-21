@@ -82,6 +82,8 @@ def main():
         else:
             vs = '%s × %s' % (a, b)
         tail = ' | '.join(x for x in (clock(r['match_time']), E(venues.get(r['venue_id'], ''))) if x)
+        if 'مبدئية' in (r.get('notes') or ''):
+            tail = 'انتهت | ' + tail + ' · النتيجة مبدئية'
         has_page = os.path.exists(os.path.join(root, 'p', 'm-%d.html' % r['id']))
         head = ('<a href="m-%d.html">%s | %s</a>' % (r['id'], E(tname), day_ar)) if has_page \
             else ('%s | %s' % (E(tname), day_ar))

@@ -36,6 +36,15 @@ for gid in gids:
         win, los = (a, b) if x > y else (b, a)
         calc[win]['wins'] += 1; calc[win]['pts'] += 2
         calc[los]['losses'] += 1; calc[los]['pts'] += (0 if r['w'] else 1)
+    # Owner rule (21 Dec 2026): a match whose winner is declared but whose score is not recorded
+    # counts as a win for the winner and a loss for the other side, with no points for/against.
+    for r in db.execute("""select m.team_a_id a, m.team_b_id b, d.winner_team_id w from match_declared_win d
+                           join matches m on m.id=d.match_id where m.group_id=?""", (gid,)):
+        for t in (r['a'], r['b']):
+            calc[t]['played'] += 1
+        win = r['w']; los = r['b'] if win == r['a'] else r['a']
+        calc[win]['wins'] += 1; calc[win]['pts'] += 2
+        calc[los]['losses'] += 1; calc[los]['pts'] += 1
     for t in calc:
         calc[t]['diff'] = calc[t]['pf'] - calc[t]['pa']
     # Owner rule (19 Dec 2026, final): a tie on points is broken by the matches between the tied
