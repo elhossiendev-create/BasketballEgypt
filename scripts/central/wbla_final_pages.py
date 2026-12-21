@@ -13,6 +13,7 @@ markers. Usage: wbla_final_pages.py [ROOT]
 """
 import html
 import io
+import glob
 import os
 import re
 import sqlite3
@@ -222,3 +223,25 @@ for rel, (title, desc) in HUB.items():
                lambda mm: mm.group(1) + E(desc) + mm.group(2), s, count=1)
     io.open(p, 'w', encoding='utf8').write(s)
     print(rel, ': hub title/desc')
+
+OLD_AR = 'الأهلي على بُعد خطوة من عرش إفريقيا.. مواجهة نارية أمام فيروفياريو مابوتو في نهائي سيدات السلة 2026'
+OLD_EN = 'Al Ahly one step from the African throne: WBLA 2026 final against Ferroviario Maputo'
+NEW_AR = 'الأهلي بطل إفريقيا للمرة الثانية على التوالي بفوزه على فيروفياريو مابوتو ١١١–٨٢'
+NEW_EN = 'Al Ahly retain the African title with a 111-82 win over Ferroviario Maputo'
+
+
+def retitle_links(root):
+    """the pre-final headline still fed the related-news lists and the AR share card;
+    the final report replaces it everywhere, so no 'one step from' teaser survives."""
+    n = 0
+    for rel in glob.glob('p/*.html') + glob.glob('en/p/*.html'):
+        s = io.open(os.path.join(root, rel), encoding='utf-8').read()
+        o = s
+        s = s.replace(OLD_EN, NEW_EN).replace(OLD_AR, NEW_AR)
+        if s != o:
+            io.open(os.path.join(root, rel), 'w', encoding='utf-8').write(s)
+            n += 1
+    print('retitled pages:', n)
+
+
+retitle_links(ROOT)
