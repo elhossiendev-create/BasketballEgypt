@@ -92,6 +92,18 @@ for rel, spec in PAGES.items():
         return m.group(0)
     head = re.sub(r'<link[^>]*rel=["\']canonical["\'][^>]*>\s*', _canon, head)
 
+
+    # one hreflang per language (a re-run of the page builder had duplicated the pair)
+    seen_hl = []
+    def _hl(m):
+        l = re.search(r'hreflang=["\']([^"\']+)["\']', m.group(0))
+        if l and l.group(1) in seen_hl:
+            return ''
+        if l:
+            seen_hl.append(l.group(1))
+        return m.group(0)
+    head = re.sub(r'<link[^>]*rel=["\']alternate["\'][^>]*>\s*', _hl, head)
+
     block = (
         '<meta property="og:title" content="%s">\n'
         '<meta property="og:description" content="%s">\n'
