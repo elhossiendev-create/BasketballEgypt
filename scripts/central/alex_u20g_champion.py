@@ -35,15 +35,33 @@ first = table(199)
 if len(finals) < 4:
     sys.exit('finals group incomplete (%d rows) — nothing written' % len(finals))
 
+# The title was settled by the play-off the owner confirmed for 20 Dec (سموحة 81 – 65 سبورتنج).
+# It sits on its own stage with no group, so the round-robin tables are untouched.
+po = db.execute("""select m.id, ta.name_ar a, m.score_a sa, tb.name_ar b, m.score_b sb
+                   from matches m join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id
+                   join stages s on s.id=m.stage_id
+                   where s.tournament_id=16 and s.name_ar like 'مباراة فاصلة%'
+                     and m.status='finished' and m.score_a is not null
+                   order by m.match_date desc limit 1""").fetchone()
+
 P = ('background:#E8590C;color:#fff;border-radius:10px;padding:10px 14px;font-weight:800;'
      'font-size:16px;text-align:center;margin:0 0 12px')
-# The finals round stored here is the second round-robin only (3 games each). The owner says the
-# season closed with a deciding game on 20 Dec that is not in the database or in the federation
-# sheet, so the page states the round's order and does not crown a champion until that is confirmed.
-line = ('<p style="%s">متصدر النهائيات: %s · الثاني: %s · الثالث: %s</p>'
-        '<p style="font-size:13px;color:#5A6A80;margin:0 0 12px">الترتيب من مباريات النهائيات '
-        'المسجلة عندنا (٣ مباريات لكل فريق).</p>'
-        % (P, E(finals[0]['name_ar']), E(finals[1]['name_ar']), E(finals[2]['name_ar'])))
+if po:
+    champ, runner = (po['a'], po['b']) if po['sa'] > po['sb'] else (po['b'], po['a'])
+    third = [r['name_ar'] for r in finals if r['name_ar'] not in (champ, runner)]
+    third = third[0] if third else finals[2]['name_ar']
+    line = ('<p style="%s">🏆 البطل: %s · الوصيف: %s · الثالث: %s</p>'
+            % (P, E(champ), E(runner), E(third)))
+    note = ('<p style="font-size:13px;color:#5A6A80;margin:0 0 12px">الترتيب النهائي محسوم بمباراة فاصلة '
+            'يوم ٢٠ ديسمبر ٢٠٢٦ (%s %s – %s %s). نتيجة الفاصلة مصدرها المستخدم، ومش موجودة في شيت الاتحاد.</p>'
+            % (E(champ), po['sa'] if po['sa'] > po['sb'] else po['sb'],
+               po['sb'] if po['sa'] > po['sb'] else po['sa'], E(runner)))
+else:
+    line = ('<p style="%s">متصدر النهائيات: %s · الثاني: %s · الثالث: %s</p>'
+            '<p style="font-size:13px;color:#5A6A80;margin:0 0 12px">الترتيب من مباريات النهائيات '
+            'المسجلة عندنا (٣ مباريات لكل فريق).</p>'
+            % (P, E(finals[0]['name_ar']), E(finals[1]['name_ar']), E(finals[2]['name_ar'])))
+    note = ''
 line2 = ('<p style="background:#FFF4E8;color:#1B2A41;border:1px solid #E8590C;border-radius:10px;'
          'padding:8px 12px;font-weight:700;font-size:14px;margin:0 0 12px">بطل الدورة المجمعة الأولى: %s</p>'
          % E(first[0]['name_ar']))
@@ -63,6 +81,6 @@ if not m1:
     m1 = re.search(r'<h3[^>]*>\s*الدور النهائي\s*-', s)
 if not m1:
     sys.exit('finals heading not found')
-s = s[:m1.start()] + '<!--ALX20CH-->' + line + '<!--/ALX20CH-->' + s[m1.start():]
+s = s[:m1.start()] + '<!--ALX20CH-->' + line + note + '<!--/ALX20CH-->' + s[m1.start():]
 io.open(page, 'w', encoding='utf8').write(s)
-print('champion line: %s · %s · %s' % (finals[0]['name_ar'], finals[1]['name_ar'], finals[2]['name_ar']))
+print('champion line written')
