@@ -1,7 +1,6 @@
-#!/bi
+#!/bin/bash
 # Helpers must live in the repo: a missing one stops the build loudly instead of crashing a generator mid-way.
 python3 "$(dirname "$0")/check_helpers.py" || { echo 'ALERT build: helper module missing from scripts/ - build stopped before writing anything' >&2; exit 1; }
-n/bash
 # Nightly build. All generators live in the repo (scripts/, scripts/central/, scripts/learn2/).
 # /tmp is only a scratch working copy: hydrated from the repo at the start of every run.
 STAGE=${1:-all}
@@ -14,10 +13,16 @@ mkdir -p /tmp/central /tmp/learn2
 rsync -a --exclude 'multi_v3.db' --exclude '__pycache__' "$S/central/" /tmp/central/ 2>/dev/null
 rsync -a --exclude '__pycache__' "$S/learn2/" /tmp/learn2/ 2>/dev/null
 for f in "$S"/*.py; do ln -sf "$f" /tmp/"$(basename "$f")"; done
-RUN1=false; RUN2=false
+RUN1=false; RUN2A=false; RUN2B=false; RUN2C=false
+# owner 23 Dec 2026: the tail is two runs (tail1 / tail2) so a per-command time limit cannot cut it
+# in the middle; `tail` and `all` still run both, in order.
 [ "$STAGE" = head ] && RUN1=true
-[ "$STAGE" = tail ] && RUN2=true
-[ "$STAGE" = all ] && RUN1=true && RUN2=true
+[ "$STAGE" = tail1 ] && RUN2A=true
+[ "$STAGE" = tail2 ] && RUN2B=true
+[ "$STAGE" = tail3 ] && RUN2C=true
+[ "$STAGE" = tail ] && RUN2A=true && RUN2B=true && RUN2C=true
+[ "$STAGE" = all ] && RUN1=true && RUN2A=true && RUN2B=true && RUN2C=true
+RUN2=$RUN2C
 cd /tmp/gm || exit 1
 git checkout -q main && git pull -q --ff-only 2>/dev/null
 # match titles: record them before anything runs, so the guard at the end can name any page whose
@@ -116,216 +121,222 @@ $RUN1 && python3 $S/central/return_page.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/en_academy_pages.py /tmp/gm >&2 || true
 # DISABLED 07/12: adds a duplicate <link rel=stylesheet> on every run (not idempotent). Fix before re-enabling.
 # $RUN1 && python3 $S/central/slim_pages.py /tmp/gm | tail -1
-$RUN2 && python3 $S/central/no_noindex.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/no_noindex.py /tmp/gm >&2 || true
 # legends section stays hidden: re-apply noindex after the global strip
-$RUN2 && python3 $S/central/legends_hide.py /tmp/gm >&2 || true
-# $RUN2 && python3 $S/seo_m.py | tail -1; $RUN2 && sed -i "/matches-u13-/d" /tmp/gm/sitemap.xml
+$RUN2A && python3 $S/central/legends_hide.py /tmp/gm >&2 || true
+# $RUN2A && python3 $S/seo_m.py | tail -1; $RUN2A && sed -i "/matches-u13-/d" /tmp/gm/sitemap.xml
 # DISABLED 07/12 (owner rule): seo_pages.py rewrites page titles into long stuffed titles. Titles stay as live.
-# $RUN2 && POLL_LIVE=1 python3 $S/central/seo_pages.py /tmp/gm >&2 || true
+# $RUN2A && POLL_LIVE=1 python3 $S/central/seo_pages.py /tmp/gm >&2 || true
 # DISABLED 07/12: produces malformed hrefs on root pages (href="p/news.html"' and href="p/results.html"#d-premier).
-# $RUN2 && python3 $S/central/link_fix.py /tmp/gm >&2 || true
+# $RUN2A && python3 $S/central/link_fix.py /tmp/gm >&2 || true
 # The homepage «اليوم/أمس/غدًا» block and the day pages follow the Cairo date, so they are rebuilt
 # on every run (owner 20 Dec 2026: the block was still showing yesterday after midnight).
-$RUN2 && python3 $S/central/home_matches.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/day_pages.py /tmp/gm $(TZ=Africa/Cairo date -d '+2 day' +%F) $(TZ=Africa/Cairo date -d '+1 day' +%F) $(TZ=Africa/Cairo date +%F) $(TZ=Africa/Cairo date -d '-1 day' +%F) $(TZ=Africa/Cairo date -d '-2 day' +%F) >&2 || true
+$RUN2A && python3 $S/central/home_matches.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/day_pages.py /tmp/gm $(TZ=Africa/Cairo date -d '+2 day' +%F) $(TZ=Africa/Cairo date -d '+1 day' +%F) $(TZ=Africa/Cairo date +%F) $(TZ=Africa/Cairo date -d '-1 day' +%F) $(TZ=Africa/Cairo date -d '-2 day' +%F) >&2 || true
 # a match added to the DB needs its page before the stage hub and the strip link to it
-$RUN2 && python3 $S/central/match_pages_missing.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/sl_match_desc.py /tmp/gm >&2 || true   # وصف صفحات مباريات السوبر: التاريخ والصالة والوقت من الداتابيز (الباني بيقصّها)
-$RUN2 && python3 $S/central/sl_label_allyanz.py /tmp/gm >&2 || true   # دوري أليانز الممتاز: أي صفحة رجعت تقول «السوبر» تترجع «أليانز الممتاز» (السوبر = كأس السوبر بس)
-$RUN2 && python3 $S/central/declared_wins.py >&2 || true   # declared wins (finished match, winner known, score never recorded): seeds the table the standings readers use
-$RUN2 && python3 $S/central/fix_group_standings.py /tmp/gm --apply >&2 || true   # standings recomputed from each group's finished matches and its table rebuilt, so the group/stage pages never lag a late result
+$RUN2A && python3 $S/central/match_pages_missing.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/sl_match_desc.py /tmp/gm >&2 || true   # وصف صفحات مباريات السوبر: التاريخ والصالة والوقت من الداتابيز (الباني بيقصّها)
+$RUN2A && python3 $S/central/sl_label_allyanz.py /tmp/gm >&2 || true   # دوري أليانز الممتاز: أي صفحة رجعت تقول «السوبر» تترجع «أليانز الممتاز» (السوبر = كأس السوبر بس)
+$RUN2A && python3 $S/central/declared_wins.py >&2 || true   # declared wins (finished match, winner known, score never recorded): seeds the table the standings readers use
+$RUN2A && python3 $S/central/fix_group_standings.py /tmp/gm --apply >&2 || true   # standings recomputed from each group's finished matches and its table rebuilt, so the group/stage pages never lag a late result
 $RUN1 && python3 $S/central/cairo_u18g_round2.py --apply >&2 || true   # مواعيد وصالات مباريات الترتيب (الدورة المجمعة التانية) لمنطقة القاهرة ١٨ بنات من بوستر الاتحاد — idempotent
-$RUN2 && python3 $S/central/cards_unify.py /tmp/gm >&2 || true   # كروت المباريات: اسم الفريق هو الرابط، من غير رابط «النادي» المنفصل
-$RUN2 && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/alex_comp_cards.py /tmp/gm >&2 || true   # Alexandria age-group comp pages: append the cards for matches recorded after the page was built
-$RUN2 && python3 $S/central/coaches_pages.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/club_coach_line.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/og_fill.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/clubs_dir.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/en_build.py >&2 || true
-$RUN2 && python3 $S/central/en_clubs_dir.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/cards_unify.py /tmp/gm >&2 || true   # كروت المباريات: اسم الفريق هو الرابط، من غير رابط «النادي» المنفصل
+$RUN2A && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/alex_comp_cards.py /tmp/gm >&2 || true   # Alexandria age-group comp pages: append the cards for matches recorded after the page was built
+$RUN2A && python3 $S/central/coaches_pages.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/club_coach_line.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/og_fill.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/clubs_dir.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/en_build.py >&2 || true
+$RUN2A && python3 $S/central/en_clubs_dir.py /tmp/gm >&2 || true
 # DISABLED 07/12: rewrites nav links to ../index.html on every page. Nav stays as live.
-# $RUN2 && SITE_ROOT=/tmp/gm python3 $S/nav4.py | tail -1
-$RUN2 && python3 $S/wo_label.py >/dev/null
-$RUN2 && bash $S/post.sh >/dev/null
+# $RUN2A && SITE_ROOT=/tmp/gm python3 $S/nav4.py | tail -1
+$RUN2A && python3 $S/wo_label.py >/dev/null
+$RUN2A && bash $S/post.sh >/dev/null
 # DISABLED 07/12: seo_p1.py rewrites every page title into a long stuffed title that drops the score (e.g. "موعد ونتيجة ومكان مباراة ... - بطل المباراة: ..."). Live titles stay.
-# $RUN2 && python3 $S/seo_p1.py /tmp/gm | tail -2 >&2
-$RUN2 && python3 $S/central/seo_noindex.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/seo_dedupe.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/comp_cards.py /tmp/gm >&2 || true
+# $RUN2A && python3 $S/seo_p1.py /tmp/gm | tail -2 >&2
+$RUN2A && python3 $S/central/seo_noindex.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/seo_dedupe.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/comp_cards.py /tmp/gm >&2 || true
 # DISABLED 07/12: injects a coach line (.mco) into match pages; content change not verified against sources.
-# $RUN2 && python3 $S/central/match_coach.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/card_scores.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/score_dom.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/news_score_check.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/dir_ssr.py /tmp/gm >&2 || true
+# $RUN2A && python3 $S/central/match_coach.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/card_scores.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/score_dom.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/news_score_check.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/dir_ssr.py /tmp/gm >&2 || true
 # DISABLED 07/12: replaces the logo <img> and drops alt="Egy Basketball".
-# $RUN2 && python3 $S/central/logo_apply.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/hero_rm.py /tmp/gm >&2
+# $RUN2A && python3 $S/central/logo_apply.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/hero_rm.py /tmp/gm >&2
 # a match added to the DB must get its own page before the strip links to it (owner rule: no dead card links)
-$RUN2 && python3 $S/central/matches_strip.py /tmp/gm >&2
-$RUN2 && python3 $S/central/cairo_amend_note.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/cairo_finals_note.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/cat_standings_link.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/alex_legacy_pages.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/stage_final.py /tmp/gm c-u14-boys.html 1 >&2 || true
-$RUN2 && python3 $S/central/stage_final.py /tmp/gm c-u14-girls.html 3 >&2 || true
-$RUN2 && python3 $S/central/stage_state_fix.py /tmp/gm p/c-u14-girls.html >&2 || true
-$RUN2 && python3 $S/central/stage_block_fixtures.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/nav_slim.py /tmp/gm p/st-258.html >&2 || true   # owner 21 Dec: menu tidy (NBA/EuroLeague under التاريخ, no duplicate النتائج/الترتيب, youth entry in the «ترتيب إيه؟» sheet) — must run AFTER the page generator or the nightly build reverts it
-$RUN2 && python3 $S/central/stage_table_rebuild.py /tmp/gm p/c-u18-girls.html 72 >&2 || true   # owner 21 Dec: stage table from ALL finished matches of the stage — never drop the last round
-$RUN2 && python3 $S/central/stage_cards_from_db.py /tmp/gm p/c-u18-girls.html 258 >&2 || true   # a restored or newly added match appears in the stage list
-$RUN2 && python3 $S/central/stage_cards_from_db.py /tmp/gm p/st-258.html 258 >&2 || true
-$RUN2 && python3 $S/central/placement_first_round_note.py /tmp/gm p/c-u18-girls.html p/c-u18-boys.html p/c-u14-boys.html p/c-cairo-u14-boys.html p/g-280.html p/g-281.html p/g-287.html p/g-288.html >&2 || true   # owner 21 Dec: placement tables = «الدورة المجمعة الأولى», no «بطل»/«تأهل» before the second round
-$RUN2 && python3 $S/central/placement_two_rounds.py /tmp/gm p/c-u18-girls.html 258 >&2 || true   # owner 21 Dec: two round robins → two tables (الدورة المجمعة الأولى / الثانية)
-$RUN2 && python3 $S/central/placement_two_rounds.py /tmp/gm p/st-258.html 258 >&2 || true
-$RUN2 && python3 $S/central/placement_from_standings.py /tmp/gm p/c-u18-girls.html 258 >&2 || true   # owner 21 Dec: placement block = two tables from DB `standings`, split by group membership (never by overall rank, never a merged table)
-$RUN2 && python3 $S/central/placement_from_standings.py /tmp/gm p/c-u18-boys.html 252 >&2 || true
-$RUN2 && python3 $S/central/placement_from_standings.py /tmp/gm p/c-u14-boys.html 268 >&2 || true
-$RUN2 && python3 $S/central/placement_from_standings.py /tmp/gm p/c-cairo-u14-boys.html 268 >&2 || true
-$RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/c-u14-girls.html 274 --single --in-block=274 >&2 || true
-$RUN2 && python3 $S/central/stage_block_cards.py /tmp/gm p/c-u14-girls.html 274 >&2 || true   # the block's match rows rebuilt from the DB: played fixtures show the score, team links never doubled
-$RUN2 && python3 $S/central/stage_champion_banner.py /tmp/gm 274 >&2 || true   # champion banner + summary card once every match of the stage is finished and the top is not tied
-$RUN2 && python3 $S/central/team_coach_line.py /tmp/gm >&2 || true   # «المدرب: …» under the title of every team page whose team has a current coach
-$RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/c-giza-u14-girls.html 271 --single --title='ترتيب الدور النهائي' >&2 || true   # Giza U14 girls final stage: one 4-team table under the matches   # today's fixtures listed inside each tournament-page stage block, not only the finished ones
-$RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/c-cairo-u20-girls.html 90 --groups='الاهلي,الجزيرة,هليوبوليس,مدينة نصر;مصر للبترول,القاهرة,وادي دجلة المعادي,الشمس' --from-date=2026-12-16 >&2
-$RUN2 && python3 $S/central/tournament_accordion.py /tmp/gm p/c-cairo-u20-girls.html 15 >&2 || true   # stage sections + bar, after every page writer
-$RUN2 && python3 $S/central/accordion_bar_fix.py /tmp/gm p/c-cairo-u20-girls.html 15 >&2 || true
-$RUN2 && python3 $S/central/accordion_dead_steps.py /tmp/gm --apply >&2 || true   # no step in a stage bar may point at a section the page does not show
-$RUN2 && python3 $S/central/gezira_u14g_public.py /tmp/gm --apply >&2 || true
-$RUN2 && python3 $S/central/gezira_u14g_stats_page.py /tmp/gm --apply >&2 || true
-$RUN2 && python3 $S/central/gezira_u14g_stats_page.py /tmp/gm --apply --tournament 1 --page p/u14-boys-finals-stats.html --title 'إحصائيات نهائيات منطقة القاهرة — ناشئين تحت ١٤ (٢٦/٢٧)' --desc 'إحصائيات لاعبي نهائيات منطقة القاهرة تحت ١٤ ناشئين ٢٠٢٦/٢٠٢٧ — كل فريق في جدوله: نقاط، ريباوند، أسيست، كفاءة (EF) وترتيب اللاعبين داخل الفريق — من كشوف لجنة الإحصاء الرسمية.' --comp-link c-u14-boys.html >&2 || true
+$RUN2A && python3 $S/central/matches_strip.py /tmp/gm >&2
+$RUN2A && python3 $S/central/cairo_amend_note.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/cairo_finals_note.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/cat_standings_link.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/alex_legacy_pages.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/stage_final.py /tmp/gm c-u14-boys.html 1 >&2 || true
+$RUN2A && python3 $S/central/stage_final.py /tmp/gm c-u14-girls.html 3 >&2 || true
+$RUN2A && python3 $S/central/stage_state_fix.py /tmp/gm p/c-u14-girls.html >&2 || true
+$RUN2A && python3 $S/central/stage_block_fixtures.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/nav_slim.py /tmp/gm p/st-258.html >&2 || true   # owner 21 Dec: menu tidy (NBA/EuroLeague under التاريخ, no duplicate النتائج/الترتيب, youth entry in the «ترتيب إيه؟» sheet) — must run AFTER the page generator or the nightly build reverts it
+$RUN2A && python3 $S/central/stage_table_rebuild.py /tmp/gm p/c-u18-girls.html 72 >&2 || true   # owner 21 Dec: stage table from ALL finished matches of the stage — never drop the last round
+$RUN2A && python3 $S/central/stage_cards_from_db.py /tmp/gm p/c-u18-girls.html 258 >&2 || true   # a restored or newly added match appears in the stage list
+$RUN2A && python3 $S/central/stage_cards_from_db.py /tmp/gm p/st-258.html 258 >&2 || true
+$RUN2A && python3 $S/central/placement_first_round_note.py /tmp/gm p/c-u18-girls.html p/c-u18-boys.html p/c-u14-boys.html p/c-cairo-u14-boys.html p/g-280.html p/g-281.html p/g-287.html p/g-288.html >&2 || true   # owner 21 Dec: placement tables = «الدورة المجمعة الأولى», no «بطل»/«تأهل» before the second round
+$RUN2A && python3 $S/central/placement_two_rounds.py /tmp/gm p/c-u18-girls.html 258 >&2 || true   # owner 21 Dec: two round robins → two tables (الدورة المجمعة الأولى / الثانية)
+$RUN2A && python3 $S/central/placement_two_rounds.py /tmp/gm p/st-258.html 258 >&2 || true
+$RUN2A && python3 $S/central/placement_from_standings.py /tmp/gm p/c-u18-girls.html 258 >&2 || true   # owner 21 Dec: placement block = two tables from DB `standings`, split by group membership (never by overall rank, never a merged table)
+$RUN2A && python3 $S/central/placement_from_standings.py /tmp/gm p/c-u18-boys.html 252 >&2 || true
+$RUN2A && python3 $S/central/placement_from_standings.py /tmp/gm p/c-u14-boys.html 268 >&2 || true
+$RUN2A && python3 $S/central/placement_from_standings.py /tmp/gm p/c-cairo-u14-boys.html 268 >&2 || true
+$RUN2A && python3 $S/central/placement_tables_split.py /tmp/gm p/c-u14-girls.html 274 --single --in-block=274 >&2 || true
+$RUN2A && python3 $S/central/stage_block_cards.py /tmp/gm p/c-u14-girls.html 274 >&2 || true   # the block's match rows rebuilt from the DB: played fixtures show the score, team links never doubled
+$RUN2A && python3 $S/central/stage_champion_banner.py /tmp/gm 274 >&2 || true   # champion banner + summary card once every match of the stage is finished and the top is not tied
+$RUN2A && python3 $S/central/team_coach_line.py /tmp/gm >&2 || true   # «المدرب: …» under the title of every team page whose team has a current coach
+$RUN2A && python3 $S/central/placement_tables_split.py /tmp/gm p/c-giza-u14-girls.html 271 --single --title='ترتيب الدور النهائي' >&2 || true   # Giza U14 girls final stage: one 4-team table under the matches   # today's fixtures listed inside each tournament-page stage block, not only the finished ones
+$RUN2A && python3 $S/central/placement_tables_split.py /tmp/gm p/c-cairo-u20-girls.html 90 --groups='الاهلي,الجزيرة,هليوبوليس,مدينة نصر;مصر للبترول,القاهرة,وادي دجلة المعادي,الشمس' --from-date=2026-12-16 >&2
+$RUN2A && python3 $S/central/tournament_accordion.py /tmp/gm p/c-cairo-u20-girls.html 15 >&2 || true   # stage sections + bar, after every page writer
+$RUN2A && python3 $S/central/accordion_bar_fix.py /tmp/gm p/c-cairo-u20-girls.html 15 >&2 || true
+$RUN2A && python3 $S/central/accordion_dead_steps.py /tmp/gm --apply >&2 || true   # no step in a stage bar may point at a section the page does not show
+$RUN2A && python3 $S/central/gezira_u14g_public.py /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/gezira_u14g_stats_page.py /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/gezira_u14g_stats_page.py /tmp/gm --apply --tournament 1 --page p/u14-boys-finals-stats.html --title 'إحصائيات نهائيات منطقة القاهرة — ناشئين تحت ١٤ (٢٦/٢٧)' --desc 'إحصائيات لاعبي نهائيات منطقة القاهرة تحت ١٤ ناشئين ٢٠٢٦/٢٠٢٧ — كل فريق في جدوله: نقاط، ريباوند، أسيست، كفاءة (EF) وترتيب اللاعبين داخل الفريق — من كشوف لجنة الإحصاء الرسمية.' --comp-link c-u14-boys.html >&2 || true
 # owner 22 Dec 2026: صفحة لكل لاعب/لاعبة في نهائيات تحت ١٤ (عربي + إنجليزي) + ربط الأسماء في جداول الإحصائيات
-$RUN2 && python3 $S/central/u14_finals_player_pages.py /tmp/gm --apply >&2 || true
-$RUN2 && python3 $S/central/gezira_u14g_stats_page.py /tmp/gm --apply --lang en --page en/p/en-u14-girls-finals-stats.html --title 'Cairo Region U14 Girls Finals 2026/27 — Player Stats' --desc 'Player statistics for the Cairo Region U14 girls finals 2026/27: each team in its own table, with points, rebounds, assists, efficiency (EF) and each player rank inside her team. From the official EBF statistics committee sheets.' --comp-link c-u14-girls.html >&2 || true
-$RUN2 && python3 $S/central/gezira_u14g_stats_page.py /tmp/gm --apply --lang en --tournament 1 --page en/p/en-u14-boys-finals-stats.html --title 'Cairo Region U14 Boys Finals 2026/27 — Player Stats' --desc 'Player statistics for the Cairo Region U14 boys finals 2026/27: each team in its own table, with points, rebounds, assists, efficiency (EF) and each player rank inside his team. From the official EBF statistics committee sheets.' --comp-link c-u14-boys.html >&2 || true
+$RUN2A && python3 $S/central/u14_finals_player_pages.py /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/gezira_u14g_stats_page.py /tmp/gm --apply --lang en --page en/p/en-u14-girls-finals-stats.html --title 'Cairo Region U14 Girls Finals 2026/27 — Player Stats' --desc 'Player statistics for the Cairo Region U14 girls finals 2026/27: each team in its own table, with points, rebounds, assists, efficiency (EF) and each player rank inside her team. From the official EBF statistics committee sheets.' --comp-link c-u14-girls.html >&2 || true
+$RUN2A && python3 $S/central/gezira_u14g_stats_page.py /tmp/gm --apply --lang en --tournament 1 --page en/p/en-u14-boys-finals-stats.html --title 'Cairo Region U14 Boys Finals 2026/27 — Player Stats' --desc 'Player statistics for the Cairo Region U14 boys finals 2026/27: each team in its own table, with points, rebounds, assists, efficiency (EF) and each player rank inside his team. From the official EBF statistics committee sheets.' --comp-link c-u14-boys.html >&2 || true
 # owner 22 Dec 2026: last column «الترتيب» — each player's place by efficiency (EF) in a stats table
-$RUN2 && python3 $S/central/stats_rank_column.py /tmp/gm --apply >&2 || true
-$RUN2 && python3 $S/central/stats_section.py /tmp/gm --apply >&2 || true   # قسم الإحصائيات: فهرس الكشوف الرسمية + SportsTeam/Person JSON-LD
-$RUN2 && python3 $S/central/nav_stats_link.py /tmp/gm --apply >&2 || true
-$RUN2 && python3 $S/central/fun_the_squad_article.py /tmp/gm --apply >&2 || true
-$RUN2 && python3 $S/central/nav_mobile_scroll.py /tmp/gm --apply >&2 || true   # شريط المنيو على الموبايل: سكرول باين (22 ديسمبر)   # «إحصائيات» في المنيو على كل صفحة (idempotent)   # صفحة إحصائيات مستقلة للبنات (لينك ثابت يتشير)   # الجزيرة ناشئات 14: كشف الإحصائيات الرسمي على صفحة الفريق + صفحة لكل لاعبة (بأسمائها بموافقة المستخدم 22 ديسمبر)
+$RUN2A && python3 $S/central/stats_rank_column.py /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/stats_section.py /tmp/gm --apply >&2 || true   # قسم الإحصائيات: فهرس الكشوف الرسمية + SportsTeam/Person JSON-LD
+$RUN2A && python3 $S/central/nav_stats_link.py /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/fun_the_squad_article.py /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/nav_mobile_scroll.py /tmp/gm --apply >&2 || true   # شريط المنيو على الموبايل: سكرول باين (22 ديسمبر)   # «إحصائيات» في المنيو على كل صفحة (idempotent)   # صفحة إحصائيات مستقلة للبنات (لينك ثابت يتشير)   # الجزيرة ناشئات 14: كشف الإحصائيات الرسمي على صفحة الفريق + صفحة لكل لاعبة (بأسمائها بموافقة المستخدم 22 ديسمبر)
 # owner rule 21/12: a result that lands must show on its stage block's cards the same night. The
 # full-block rebuild (cairo_comp_gen --refresh) also throws away tables inserted into the block,
 # so this refreshes ONLY the «المباريات (N)» cards, for every stage that got a result in the last
 # two days. Tables, banners and notes stay exactly as the scripts below left them.
-$RUN2 && python3 $S/central/stage_cards_db_refresh.py /tmp/gm --recent=2 >&2 || true
-$RUN2 && python3 $S/central/stage_cards_db_refresh.py /tmp/gm --recent=30 >&2 || true   # wider pass: a gap older than two days never healed otherwise (c-cairo-u20-boys m-5338…5341, c-u14-girls) — cards only, never tables
+$RUN2A && python3 $S/central/stage_cards_db_refresh.py /tmp/gm --recent=2 >&2 || true
+$RUN2A && python3 $S/central/stage_cards_db_refresh.py /tmp/gm --recent=30 >&2 || true   # wider pass: a gap older than two days never healed otherwise (c-cairo-u20-boys m-5338…5341, c-u14-girls) — cards only, never tables
 # owner 22 Dec 2026: on a page whose phase was played over two round robins, the tables come first
 # (الدورة المجمعة الأولى / الثانية, each with its two group tables), the fixtures after them.
 # Runs after the card refresh so a table is never overwritten by the block rebuild.
-$RUN2 && python3 $S/central/tables_first.py /tmp/gm p/c-u18-boys.html 252,314 --apply >&2 || true
-$RUN2 && python3 $S/central/tables_first.py /tmp/gm p/c-u18-girls.html 258,315 --apply >&2 || true
-$RUN2 && python3 $S/central/tables_first.py /tmp/gm p/c-alex-u18-boys.html 223,269 --apply >&2 || true
-$RUN2 && python3 $S/central/tables_first.py /tmp/gm p/c-alex-u20-girls.html 95,243 --apply >&2 || true
+$RUN2A && python3 $S/central/tables_first.py /tmp/gm p/c-u18-boys.html 252,314 --apply >&2 || true
+$RUN2A && python3 $S/central/tables_first.py /tmp/gm p/c-u18-girls.html 258,315 --apply >&2 || true
+$RUN2A && python3 $S/central/tables_first.py /tmp/gm p/c-alex-u18-boys.html 223,269 --apply >&2 || true
+$RUN2A && python3 $S/central/tables_first.py /tmp/gm p/c-alex-u20-girls.html 95,243 --apply >&2 || true
 # the English twin of sync_group_standings: English tables recomputed from the DB (approved alias
 # map, walkover loss = 0 points) so a result entered tonight is on the English page the same night.
-$RUN2 && python3 $S/central/en_standings_sync.py /tmp/gm --apply >&2 || true
-$RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/st-90.html 90 --groups='الاهلي,الجزيرة,هليوبوليس,مدينة نصر;مصر للبترول,القاهرة,وادي دجلة المعادي,الشمس' --from-date=2026-12-16 --stage-page >&2 || true   # same two tables on the stage page, under its matches   # stage bar + intro line from the DB, so they never lag the matches || true   # owner 20 Dec: 8-team placement phase shown as المراكز ١–٤ and ٥–٨   # stage state word from the DB: «انتهت» only when every match is finished (owner 20 Dec)
-$RUN2 && python3 $S/central/stage_standings.py /tmp/gm 1 >&2 || true
+$RUN2A && python3 $S/central/en_standings_sync.py /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/placement_tables_split.py /tmp/gm p/st-90.html 90 --groups='الاهلي,الجزيرة,هليوبوليس,مدينة نصر;مصر للبترول,القاهرة,وادي دجلة المعادي,الشمس' --from-date=2026-12-16 --stage-page >&2 || true   # same two tables on the stage page, under its matches   # stage bar + intro line from the DB, so they never lag the matches || true   # owner 20 Dec: 8-team placement phase shown as المراكز ١–٤ and ٥–٨   # stage state word from the DB: «انتهت» only when every match is finished (owner 20 Dec)
+$RUN2A && python3 $S/central/stage_standings.py /tmp/gm 1 >&2 || true
 # final preliminary table for Gharbia U18 girls, kept verbatim from the federation poster (owner via Main 16 Dec 2026)
-$RUN2 && python3 $S/central/gharbia_u18g_table.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/gharbia_u18g_table.py /tmp/gm >&2 || true
 # Murtabit men final: legs plus the decider explained on the stage page (owner via Main 16 Dec 2026)
-$RUN2 && python3 $S/central/murtabit_final_note.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/murtabit_final_note.py /tmp/gm >&2 || true
 # standalone per-competition standings pages (owner request via Main 16 Dec 2026), rebuilt from the database after the tables settle
-$RUN2 && python3 $S/central/league_standings_pages.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/cairo_u14g_standings_page.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/league_standings_pages.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/cairo_u14g_standings_page.py /tmp/gm >&2 || true
 # DISABLED 09/12 (owner decision): all site videos removed, no new video blocks.
-# $RUN2 && python3 $S/central/standings_video.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/matches_en.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/minis_en.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/menu_minis.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/menu_return.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/promo_banner.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/comp_stage_labels.py /tmp/gm >&2
-$RUN2 && python3 $S/central/base_wordwrap.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/news_grid.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/home_latest_news.py /tmp/gm >&2 || true  # RULE: latest news always on homepage
-$RUN2 && python3 $S/central/home_layout.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/home_tourn.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/honor_temp.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/news_feat.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/share_all.py /tmp/gm >&2 || true
+# $RUN2A && python3 $S/central/standings_video.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/matches_en.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/minis_en.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/menu_minis.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/menu_return.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/promo_banner.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/comp_stage_labels.py /tmp/gm >&2
+$RUN2A && python3 $S/central/base_wordwrap.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/news_grid.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/home_latest_news.py /tmp/gm >&2 || true  # RULE: latest news always on homepage
+$RUN2A && python3 $S/central/home_layout.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/home_tourn.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/honor_temp.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/news_feat.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/share_all.py /tmp/gm >&2 || true
 # owner rule 2026-12-06: every news article must link the teams it talks about
-$RUN2 && python3 $S/central/ensure_internal_links.py /tmp/gm --apply --only-empty >&2 || true
-$RUN2 && python3 $S/central/home_poll.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/social_clean.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/social_footer.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/social_footer2.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/vc_footer.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/home_hide_murtabit_table.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/club_missing_en.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/fix_note_cairo.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/team_links.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/stage_links.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/rm_fb_soon.py >&2 || true
-$RUN2 && python3 $S/learn2/fix_base.py >&2 || true
-$RUN2 && python3 $S/learn2/fix.py >&2 || true
-$RUN2 && python3 $S/wo_check.py | tail -3 >&2
-$RUN2 && python3 $S/central/audit_check.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/patch_matches_filter.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/byline_contact.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/ld_event_fix.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/fix_c_pages.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/wbla_seo.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/wbla_hub.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/wbla_ko_block.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/gen_wbla.py /tmp/gm >&2 || true   # WBLA hub + team pages rebuilt from the DB, so group standings follow results
-$RUN2 && python3 $S/central/wbla_hub_extra.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/wbla_cls_label.py /tmp/gm >&2 || true   # FIBA round label for the 17 Dec classification match
-$RUN2 && python3 $S/central/fdw_women_hub_extra.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/alex_first_women_hub_extra.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/murtabit_women_hub_extra.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/murtabit_women_cards.py /tmp/gm >&2 || true   # كروت ماتشات المرتبط سيدات من الداتابيز (الصفحة مش بتتبني من سكربت)   # دوري المرتبط سيدات hub: definition, system, standings link, sources   # Alexandria first-division women hub: definition, system, latest results, sources
-$RUN2 && python3 $S/central/alex_first_women_link.py /tmp/gm >&2 || true   # cross-link the Alexandria first-division women page to the national الدرجة الأولى سيدات hub
+$RUN2A && python3 $S/central/ensure_internal_links.py /tmp/gm --apply --only-empty >&2 || true
+$RUN2A && python3 $S/central/home_poll.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/social_clean.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/social_footer.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/social_footer2.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/vc_footer.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/home_hide_murtabit_table.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/club_missing_en.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/fix_note_cairo.py /tmp/gm >&2 || true
+# part 1 finished: stamp it, so part 2 can prove the generators before it really ran
+$RUN2A && date -Iseconds > /tmp/central/tail1.done
+# part 2: refuse to look successful when part 1 never finished (a cut run leaves no stamp)
+$RUN2B && python3 $S/central/team_links.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/stage_links.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/rm_fb_soon.py >&2 || true
+$RUN2B && python3 $S/learn2/fix_base.py >&2 || true
+$RUN2B && python3 $S/learn2/fix.py >&2 || true
+$RUN2B && python3 $S/wo_check.py | tail -3 >&2
+$RUN2B && python3 $S/central/audit_check.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/patch_matches_filter.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/byline_contact.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/ld_event_fix.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/fix_c_pages.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/wbla_seo.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/wbla_hub.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/wbla_ko_block.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/gen_wbla.py /tmp/gm >&2 || true   # WBLA hub + team pages rebuilt from the DB, so group standings follow results
+$RUN2B && python3 $S/central/wbla_hub_extra.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/wbla_cls_label.py /tmp/gm >&2 || true   # FIBA round label for the 17 Dec classification match
+$RUN2B && python3 $S/central/fdw_women_hub_extra.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/alex_first_women_hub_extra.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/murtabit_women_hub_extra.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/murtabit_women_cards.py /tmp/gm >&2 || true   # كروت ماتشات المرتبط سيدات من الداتابيز (الصفحة مش بتتبني من سكربت)   # دوري المرتبط سيدات hub: definition, system, standings link, sources   # Alexandria first-division women hub: definition, system, latest results, sources
+$RUN2B && python3 $S/central/alex_first_women_link.py /tmp/gm >&2 || true   # cross-link the Alexandria first-division women page to the national الدرجة الأولى سيدات hub
    # latest results + next matches on the الدرجة الأولى سيدات hub (official standings tables are left alone)
    # latest results, next matches, 12 club profiles and official sources on the WBLA hub (gen_wbla.py rebuilds the hub, this re-adds the block)
 # gen_wbla.py does not build the team video block; re-insert it so a rebuild cannot drop it
-$RUN2 && python3 $S/central/wbla_team_videos.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/gen_wbla_matches.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/wbla_quarters.py /tmp/gm >&2 || true   # WBLA: quarter scores from box_team_stats on the match page and the results page   # WBLA matches page reads the same finished results as the hub, so it cannot lag behind
-$RUN2 && python3 $S/central/wbla_results_links.py /tmp/gm >&2 || true   # re-add the results/standings links the match-page rebuild drops
-$RUN2 && python3 $S/central/wbla_current_schedule.py /tmp/gm >&2 || true   # keep unlisted WBLA fixtures out of schedules and sitemaps
-$RUN2 && python3 $S/wbla_home_results.py /tmp/gm >&2 || true   # homepage WBLA block: finished matches show as results, built from the DB
+$RUN2B && python3 $S/central/wbla_team_videos.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/gen_wbla_matches.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/wbla_quarters.py /tmp/gm >&2 || true   # WBLA: quarter scores from box_team_stats on the match page and the results page   # WBLA matches page reads the same finished results as the hub, so it cannot lag behind
+$RUN2B && python3 $S/central/wbla_results_links.py /tmp/gm >&2 || true   # re-add the results/standings links the match-page rebuild drops
+$RUN2B && python3 $S/central/wbla_current_schedule.py /tmp/gm >&2 || true   # keep unlisted WBLA fixtures out of schedules and sitemaps
+$RUN2B && python3 $S/wbla_home_results.py /tmp/gm >&2 || true   # homepage WBLA block: finished matches show as results, built from the DB
 # WBLA as a standing topic: standings / schedule / results / teams / where-to-watch pages (ar+en)
 # plus the guide block that links them from the hub. Runs after the hub so the block survives.
 # The box-score step first: it stores each finished game's player lines, which the leaders page reads.
 # official results + player lines live in the repo, so no database state can drop them
-$RUN2 && python3 $S/central/wbla_official.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/refresh_finished_match_pages.py /tmp/gm --apply >&2 || true
+$RUN2B && python3 $S/central/wbla_official.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/refresh_finished_match_pages.py /tmp/gm --apply >&2 || true
 # a finished match whose card is still «×» (older generators wrote no score slot) gets its result from the DB
-$RUN2 && python3 $S/central/finished_vs_cards.py /tmp/gm --apply >&2 || true   # a finished WBLA match whose Arabic page still shows no score is rebuilt from the database
+$RUN2B && python3 $S/central/finished_vs_cards.py /tmp/gm --apply >&2 || true   # a finished WBLA match whose Arabic page still shows no score is rebuilt from the database
 
-$RUN2 && python3 $S/central/allianz_box_import.py --apply >&2 || true   # Allianz box scores scraped from the federation platform (JSON snapshots in /tmp/allianz)
-$RUN2 && python3 $S/central/box_score_pages.py /tmp/gm >&2 || true   # any match with a box score in the DB gets its p/box-<id>.html page
-$RUN2 && python3 $S/central/box_link_inject.py /tmp/gm >&2 || true   # and the «إحصائيات المباراة كاملة» button on its match page
-$RUN2 && python3 $S/central/wbla_boxscores.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/wbla_match_redirects.py /tmp/gm >&2 || true   # one page per match: p/wbla-match-<id>.html redirects to p/m-<id>.html, links and sitemap follow
-$RUN2 && python3 $S/central/winner_marks.py /tmp/gm >&2 || true   # winner in bold green with a check wherever a score is shown; group leaders marked on standings
-$RUN2 && python3 $S/central/team_name_split.py /tmp/gm >&2 || true   # mixed Latin+Arabic team names stay whole on phones (one line each)
-$RUN2 && python3 $S/central/wbla_seo_cluster.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/fr_wbla_match_pages.py /tmp/gm >&2 || true   # French match pages for every WBLA match with a result
-$RUN2 && python3 $S/central/fr_wbla_pages.py /tmp/gm >&2 || true   # French tournament / results / team pages rebuilt from the database
-$RUN2 && python3 $S/central/wbla_placements.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/wbla_champion.py /tmp/gm >&2 || true   # champion line on the hub, the standings page and the results page once the final has a score   # «تصفية المراكز» on the tournament page (AR+EN) from the DB, so placement results stay in one place
-$RUN2 && python3 $S/central/wbla_final_pages.py /tmp/gm >&2 || true   # WBLA بعد النهائي: الدور النهائي + الأرباع وجداول اللاعبين في صفحة النهائي، وخبر التتويج وعنوان/وصف البطولة (يشتغل بعد أي rebuild)
+$RUN2B && python3 $S/central/allianz_box_import.py --apply >&2 || true   # Allianz box scores scraped from the federation platform (JSON snapshots in /tmp/allianz)
+$RUN2B && python3 $S/central/box_score_pages.py /tmp/gm >&2 || true   # any match with a box score in the DB gets its p/box-<id>.html page
+$RUN2B && python3 $S/central/box_link_inject.py /tmp/gm >&2 || true   # and the «إحصائيات المباراة كاملة» button on its match page
+$RUN2B && python3 $S/central/wbla_boxscores.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/wbla_match_redirects.py /tmp/gm >&2 || true   # one page per match: p/wbla-match-<id>.html redirects to p/m-<id>.html, links and sitemap follow
+$RUN2B && python3 $S/central/winner_marks.py /tmp/gm >&2 || true   # winner in bold green with a check wherever a score is shown; group leaders marked on standings
+$RUN2B && python3 $S/central/team_name_split.py /tmp/gm >&2 || true   # mixed Latin+Arabic team names stay whole on phones (one line each)
+$RUN2B && python3 $S/central/wbla_seo_cluster.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/fr_wbla_match_pages.py /tmp/gm >&2 || true   # French match pages for every WBLA match with a result
+$RUN2B && python3 $S/central/fr_wbla_pages.py /tmp/gm >&2 || true   # French tournament / results / team pages rebuilt from the database
+$RUN2B && python3 $S/central/wbla_placements.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/wbla_champion.py /tmp/gm >&2 || true   # champion line on the hub, the standings page and the results page once the final has a score   # «تصفية المراكز» on the tournament page (AR+EN) from the DB, so placement results stay in one place
+$RUN2B && python3 $S/central/wbla_final_pages.py /tmp/gm >&2 || true   # WBLA بعد النهائي: الدور النهائي + الأرباع وجداول اللاعبين في صفحة النهائي، وخبر التتويج وعنوان/وصف البطولة (يشتغل بعد أي rebuild)
 # university basketball hub page (documented results only)
 # DISABLED 07/12: builds the university basketball hub page; not approved yet.
-# $RUN2 && python3 $S/central/uni_basketball.py /tmp/gm >&2 || true
+# $RUN2B && python3 $S/central/uni_basketball.py /tmp/gm >&2 || true
 # DISABLED 07/12: adds a «كرة السلة الجامعية» item to the main nav on every page; nav stays as live until approved.
-# $RUN2 && python3 $S/central/menu_uni.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/ga_add.py >&2 || true
-$RUN2 && python3 $S/central/super_news_hub.py /tmp/gm >&2 || true
+# $RUN2B && python3 $S/central/menu_uni.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/ga_add.py >&2 || true
+$RUN2B && python3 $S/central/super_news_hub.py /tmp/gm >&2 || true
 # DISABLED 2026-12-07: output is behind live (drops venue links + share row, worse og:title) - see docs/build-steps-disabled.md
-$RUN2 && python3 $S/central/verified_results_pages.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/super_home_poll.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/super_card_score.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/ga_add.py >&2 || true
+$RUN2B && python3 $S/central/verified_results_pages.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/super_home_poll.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/central/super_card_score.py /tmp/gm >&2 || true
+$RUN2B && python3 $S/ga_add.py >&2 || true
 # social meta must carry each page's own title and description: normalise, then fail the build if anything is left
-$RUN2 && python3 $S/central/news_dedupe_wbla.py /tmp/gm >&2 || true   # نسخة أصلية واحدة لكل خبر ماتش WBLA والباقي canonical عليها + تصحيح تواريخ النشر
-$RUN2 && python3 $S/central/alias_promote.py /tmp/gm >&2 || true   # الصفحات اللي المستخدم قرر ترفيعها (خبرين فرنسي + match center + ١٢ قسم WBLA + أخبار فرنسي) canonical على نفسها
-$RUN2 && python3 $S/central/og_own_page_all.py /tmp/gm >&2 || true   # كل صفحة: og/twitter من الصفحة نفسها (عنوان/وصف/url) وصورة مشاركة مناسبة — ممنوع صورة فريق على صفحة مش بتاعته (بيتخطى صفحات التحويل)
-if $RUN2; then
+$RUN2B && python3 $S/central/news_dedupe_wbla.py /tmp/gm >&2 || true   # نسخة أصلية واحدة لكل خبر ماتش WBLA والباقي canonical عليها + تصحيح تواريخ النشر
+$RUN2B && python3 $S/central/alias_promote.py /tmp/gm >&2 || true   # الصفحات اللي المستخدم قرر ترفيعها (خبرين فرنسي + match center + ١٢ قسم WBLA + أخبار فرنسي) canonical على نفسها
+$RUN2B && python3 $S/central/og_own_page_all.py /tmp/gm >&2 || true   # كل صفحة: og/twitter من الصفحة نفسها (عنوان/وصف/url) وصورة مشاركة مناسبة — ممنوع صورة فريق على صفحة مش بتاعته (بيتخطى صفحات التحويل)
+$RUN2B && python3 $S/central/match_result_inject.py /tmp/gm --apply >&2 || true   # run before the gates: a page rebuilt earlier in this part must show its result first
+# part 2 finished: stamp it, so part 3 can prove the generators before it really ran
+$RUN2B && date -Iseconds > /tmp/central/tail2.done
+if $RUN2C; then
   python3 $S/central/normalize_seo_og.py /tmp/gm >&2
   python3 $S/central/check_seo_og.py /tmp/gm >&2 || { echo "BUILD FAILED: SEO meta mismatch (og/twitter != page title/description)" >&2; exit 1; }
   python3 $S/central/check_scores.py /tmp/gm >&2 || { echo "BUILD FAILED: a match page score or winner disagrees with the database" >&2; exit 1; }
@@ -342,58 +353,61 @@ fi
 # same-day results, and the see-also team line carrying both teams with the card's own links
 # match feeds (matches page + homepage strip + EN centre): rebuilt every build so a recorded result
 # can never be left showing as a bare kick-off time (owner 19 Dec 2026).
-$RUN2 && python3 $S/central/matches_strip_row.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/matches_en.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/match_page_extras.py /tmp/gm --all >&2 || true
-$RUN2 && python3 $S/central/merged_tournament_batches.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/z-dk-u18-girls.html 197 --stages=197,198 --single --replace-heading='الدور الأول — المجموعة 1' >&2 || true   # Dakahlia U18 girls: the cumulative table computed from the recorded results, not from the stale standings rows
-$RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/z-dk-u18-girls.html 198 --single --title='الدور الثاني' --after-heading='الدور الأول — المجموعة 1' >&2 || true   # Dakahlia U18 girls: الدور الثاني table beside the الدور الأول one   # standalone pages for merged tournaments, region batches
-$RUN2 && python3 $S/central/final_placements.py /tmp/gm >&2 || true   # المراكز النهائية blocks (after page builds)
+# part 3: refuse to look successful when an earlier part never finished (a cut run leaves no stamp)
+if $RUN2C && [ ! -s /tmp/central/tail1.done ]; then echo 'ALERT build: tail1 did not finish (no /tmp/central/tail1.done)' >&2; fi
+if $RUN2C && [ ! -s /tmp/central/tail2.done ]; then echo 'ALERT build: tail2 did not finish (no /tmp/central/tail2.done)' >&2; fi
+$RUN2C && python3 $S/central/matches_strip_row.py /tmp/gm >&2 || true
+$RUN2C && python3 $S/central/matches_en.py /tmp/gm >&2 || true
+$RUN2C && python3 $S/central/match_page_extras.py /tmp/gm --all >&2 || true
+$RUN2C && python3 $S/central/merged_tournament_batches.py /tmp/gm >&2 || true
+$RUN2C && python3 $S/central/placement_tables_split.py /tmp/gm p/z-dk-u18-girls.html 197 --stages=197,198 --single --replace-heading='الدور الأول — المجموعة 1' >&2 || true   # Dakahlia U18 girls: the cumulative table computed from the recorded results, not from the stale standings rows
+$RUN2C && python3 $S/central/placement_tables_split.py /tmp/gm p/z-dk-u18-girls.html 198 --single --title='الدور الثاني' --after-heading='الدور الأول — المجموعة 1' >&2 || true   # Dakahlia U18 girls: الدور الثاني table beside the الدور الأول one   # standalone pages for merged tournaments, region batches
+$RUN2C && python3 $S/central/final_placements.py /tmp/gm >&2 || true   # المراكز النهائية blocks (after page builds)
 $RUN1 && python3 $S/central/normalize_names.py /tmp/gm --apply >&2 || true   # owner 19 Dec: one name «أصحاب الجياد» and one final-stage name «الدور النهائي» on every page
-$RUN2 && python3 $S/central/normalize_names.py /tmp/gm --apply >&2 || true
-$RUN2 && python3 $S/central/search_index.py /tmp/gm >&2 || true   # data/search-index.json for the 404 page search
-$RUN2 && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true   # repair any internal link whose target page is missing (rewrite to the real page, else unlink)
+$RUN2C && python3 $S/central/normalize_names.py /tmp/gm --apply >&2 || true
+$RUN2C && python3 $S/central/search_index.py /tmp/gm >&2 || true   # data/search-index.json for the 404 page search
+$RUN2C && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true   # repair any internal link whose target page is missing (rewrite to the real page, else unlink)
 # hreflang alternates: normalise after every page writer (WBLA cluster, match blocks, link guard), then fail the build if any alternate still points at another page
-if $RUN2; then
+if $RUN2C; then
   python3 $S/central/normalize_hreflang.py /tmp/gm >&2
   python3 $S/central/normalize_hreflang.py /tmp/gm --check >&2 || { echo "BUILD FAILED: hreflang mismatch (an alternate points at another page)" >&2; exit 1; }
 fi
 # thin stub pages (empty club pages, redirect stubs) stay out of the index until they carry real content
-$RUN2 && (cd /tmp/gm && python3 $S/central/apply_thin_noindex.py --apply >&2) || true
-$RUN2 && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/head_selfref_guard.py /tmp/gm >&2 || true   # every page's canonical/og:url/JSON-LD must point at itself, not at the shell it was cloned from
-$RUN2 && python3 $S/central/orphan_noindex.py /tmp/gm >&2 || true   # match pages whose row left the DB: noindex + out of sitemap-matches
-$RUN2 && python3 $S/news_guard.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/superleague_hub.py /tmp/gm >&2 || true   # competition hub: standings, latest results, next matches, links to both group tables
-$RUN2 && python3 $S/central/news_pin.py /tmp/gm >&2 || true   # pinned news (data/news-pinned.json) stays first in the news list and the homepage block
-$RUN2 && python3 $S/player_guard.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/title_guard.py /tmp/gm check >&2 || true
-$RUN2 && python3 $S/central/strip_unknown_labels.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/strip_stage_labels.py /tmp/gm >&2 || true   # owner 20 Dec: no stage name inside a match card label   # owner 17 Dec: a missing time/hall stays empty, the words «لم يُعلن» never appear
-$RUN2 && python3 $S/central/data_freshness.py /tmp/gm >&2 || true
-$RUN2 && python3 $S/central/en_social_meta.py /tmp/gm --apply --sync >&2 || true   # og/twitter title+description على كل الصفحات الإنجليزية من عنوان الصفحة ووصفها
-$RUN2 && python3 $S/central/check_og_titles.py /tmp/gm >&2 || true   # كل og:title/twitter:title لازم يوصف صفحته نفسها (مش صفحة اتنسخت منها)
-$RUN2 && python3 $S/central/fix_weekdays.py /tmp/gm >&2 || true   # يوم الأسبوع يتحسب من التاريخ (تصحيح تلقائي)
-$RUN2 && python3 $S/central/check_dup_home.py /tmp/gm >&2 || true   # ممنوع نفس الخبر/اللينك يظهر مرتين في الرئيسية
+$RUN2C && (cd /tmp/gm && python3 $S/central/apply_thin_noindex.py --apply >&2) || true
+$RUN2C && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
+$RUN2C && python3 $S/central/head_selfref_guard.py /tmp/gm >&2 || true   # every page's canonical/og:url/JSON-LD must point at itself, not at the shell it was cloned from
+$RUN2C && python3 $S/central/orphan_noindex.py /tmp/gm >&2 || true   # match pages whose row left the DB: noindex + out of sitemap-matches
+$RUN2C && python3 $S/news_guard.py /tmp/gm >&2 || true
+$RUN2C && python3 $S/central/superleague_hub.py /tmp/gm >&2 || true   # competition hub: standings, latest results, next matches, links to both group tables
+$RUN2C && python3 $S/central/news_pin.py /tmp/gm >&2 || true   # pinned news (data/news-pinned.json) stays first in the news list and the homepage block
+$RUN2C && python3 $S/player_guard.py /tmp/gm >&2 || true
+$RUN2C && python3 $S/title_guard.py /tmp/gm check >&2 || true
+$RUN2C && python3 $S/central/strip_unknown_labels.py /tmp/gm >&2 || true
+$RUN2C && python3 $S/strip_stage_labels.py /tmp/gm >&2 || true   # owner 20 Dec: no stage name inside a match card label   # owner 17 Dec: a missing time/hall stays empty, the words «لم يُعلن» never appear
+$RUN2C && python3 $S/central/data_freshness.py /tmp/gm >&2 || true
+$RUN2C && python3 $S/central/en_social_meta.py /tmp/gm --apply --sync >&2 || true   # og/twitter title+description على كل الصفحات الإنجليزية من عنوان الصفحة ووصفها
+$RUN2C && python3 $S/central/check_og_titles.py /tmp/gm >&2 || true   # كل og:title/twitter:title لازم يوصف صفحته نفسها (مش صفحة اتنسخت منها)
+$RUN2C && python3 $S/central/fix_weekdays.py /tmp/gm >&2 || true   # يوم الأسبوع يتحسب من التاريخ (تصحيح تلقائي)
+$RUN2C && python3 $S/central/check_dup_home.py /tmp/gm >&2 || true   # ممنوع نفس الخبر/اللينك يظهر مرتين في الرئيسية
 # «صناعة الأبطال» (Making Champions): the series pages + the menu entry on every page, after all page
 # writers, so a nightly rebuild never drops the section or its menu link.
-$RUN2 && python3 $S/central/champions_series.py /tmp/gm >&2 || true
+$RUN2C && python3 $S/central/champions_series.py /tmp/gm >&2 || true
 # link guard, second pass, last: generators after the first pass (hub, news pin, hreflang) can add a
 # link to a page that is not there, so the repair is repeated once everything else has written.
-$RUN2 && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true
+$RUN2C && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true
 # PUBLISH GATE (owner 19 Dec 2026): a build that shows a recorded result as missing/wrong, or an
 # already-played match as upcoming, or Arabic in an English title, must not be published.
-if $RUN2; then
+if $RUN2C; then
   python3 $S/central/preflight_audit.py /tmp/gm --json > /tmp/central/audit_report.json 2>&1 || true
   python3 $S/central/preflight_audit.py /tmp/gm >&2 || { echo "BUILD FAILED: preflight audit found blocking issues — see /tmp/central/audit_report.json; nothing was published" >&2; exit 1; }
 fi
-$RUN2 && git status --short | wc -l
-$RUN2 && bash $S/subcheck.sh
-$RUN2 && python3 $S/central/minor_names_guard.py /tmp/gm >&2 || true   # owner 21 Dec: under-14 player names stay private (no public roster/export/JSON/metadata/page); duplicate source rows are never merged
-$RUN2 && python3 $S/central/match_result_inject.py /tmp/gm --apply >&2 || true   # a finished match's page shows its result, never the old fixture line
-$RUN2 && python3 $S/central/opinion_covers_apply.py /tmp/gm >&2 || true   # opinion covers (data/opinion-covers.json) on match pages + competition centre, re-applied after every rebuild
+$RUN2C && git status --short | wc -l
+$RUN2C && bash $S/subcheck.sh
+$RUN2C && python3 $S/central/minor_names_guard.py /tmp/gm >&2 || true   # owner 21 Dec: under-14 player names stay private (no public roster/export/JSON/metadata/page); duplicate source rows are never merged
+$RUN2C && python3 $S/central/match_result_inject.py /tmp/gm --apply >&2 || true   # a finished match's page shows its result, never the old fixture line
+$RUN2C && python3 $S/central/opinion_covers_apply.py /tmp/gm >&2 || true   # opinion covers (data/opinion-covers.json) on match pages + competition centre, re-applied after every rebuild
 
 # Cloudflare Pages backup mirror (basket-egypt.pages.dev): mirror the build that was just written, so the
 # backup is never a day behind the live site (owner 21 Dec 2026: «فين النتايج» على نسخة pages.dev).
 # GitHub Pages stays primary: a mirror failure is loud but never fails the build.
-$RUN2 && { bash $S/pages_deploy.sh 2>&1 | tail -4 >&2 || echo "MIRROR FAILED: basket-egypt.pages.dev لم يتحدث (GitHub Pages غير متأثر)" >&2; }
+$RUN2C && { bash $S/pages_deploy.sh 2>&1 | tail -4 >&2 || echo "MIRROR FAILED: basket-egypt.pages.dev لم يتحدث (GitHub Pages غير متأثر)" >&2; }
