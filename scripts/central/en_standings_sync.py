@@ -97,7 +97,9 @@ def resolve_in_group(name, known, n_rows):
     for ts, gids in groups.items():
         if len(ts) < n_rows or not known <= ts:
             continue
-        free = [t for t in ts if t not in known]
+        # group_teams can still point at a team row that no longer exists (613, 657 on 22 Dec);
+        # such a member can never be resolved, so it is ignored instead of raising KeyError.
+        free = [t for t in ts if t not in known and t in id2row]
         hit = [t for t in free if norm(id2row[t]['name_ar']) == norm(want)]
         if len(hit) == 1:
             hits.add(hit[0])
@@ -135,6 +137,11 @@ def fix_table(tbl):
     hdr = [cell_text(x) for x in HEAD.findall(tbl)]
     if 'Team' not in hdr or 'Pts' not in hdr or 'P' not in hdr:
         return tbl, 'not a standings table'
+    # A table with no PF/PA columns has fewer cells than the values below; writing them anyway
+    # would put points-for in the Diff cell and points-against in the Pts cell (seen 22 Dec on
+    # en/p/c-alex-u18-girls.html). Such a table is left alone.
+    if 'PF' not in hdr or 'PA' not in hdr:
+        return tbl, 'no PF/PA columns'
     rows = TROW.findall(tbl)
     body_rows = [r for r in rows if '<td' in r]
     parsed = []
@@ -177,6 +184,7 @@ def main():
     pages = PAGES or sorted(glob.glob(ROOT + '/en/p/*.html')) + sorted(glob.glob(ROOT + '/alex-en/p/*.html'))
     changed_pages = skipped = changed_tables = 0
     notes = []
+    touched = []
     for rel in pages:
         p = rel if rel.startswith('/') else os.path.join(ROOT, rel)
         s = io.open(p, encoding='utf8', errors='ignore').read()
@@ -193,10 +201,13 @@ def main():
                 notes.append('%s: %s' % (os.path.relpath(p, ROOT), why))
         if s != orig:
             changed_pages += 1
+            touched.append(os.path.relpath(p, ROOT))
             if APPLY:
                 io.open(p, 'w', encoding='utf8').write(s)
     print('en_standings_sync: %d pages changed, %d tables changed, %d skipped %s'
           % (changed_pages, changed_tables, skipped, '' if APPLY else '(dry)'))
+    for t in touched:
+        print('  page', t)
     for n in notes[:20]:
         print('  skip', n)
 

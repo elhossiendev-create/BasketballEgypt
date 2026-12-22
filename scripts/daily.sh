@@ -201,6 +201,16 @@ $RUN2 && python3 $S/central/nav_mobile_scroll.py /tmp/gm --apply >&2 || true   #
 # so this refreshes ONLY the «المباريات (N)» cards, for every stage that got a result in the last
 # two days. Tables, banners and notes stay exactly as the scripts below left them.
 $RUN2 && python3 $S/central/stage_cards_db_refresh.py /tmp/gm --recent=2 >&2 || true
+# owner 22 Dec 2026: on a page whose phase was played over two round robins, the tables come first
+# (الدورة المجمعة الأولى / الثانية, each with its two group tables), the fixtures after them.
+# Runs after the card refresh so a table is never overwritten by the block rebuild.
+$RUN2 && python3 $S/central/tables_first.py /tmp/gm p/c-u18-boys.html 252,314 --apply >&2 || true
+$RUN2 && python3 $S/central/tables_first.py /tmp/gm p/c-u18-girls.html 258,315 --apply >&2 || true
+$RUN2 && python3 $S/central/tables_first.py /tmp/gm p/c-alex-u18-boys.html 223,269 --apply >&2 || true
+$RUN2 && python3 $S/central/tables_first.py /tmp/gm p/c-alex-u20-girls.html 95,243 --apply >&2 || true
+# the English twin of sync_group_standings: English tables recomputed from the DB (approved alias
+# map, walkover loss = 0 points) so a result entered tonight is on the English page the same night.
+$RUN2 && python3 $S/central/en_standings_sync.py /tmp/gm --apply >&2 || true
 $RUN2 && python3 $S/central/placement_tables_split.py /tmp/gm p/st-90.html 90 --groups='الاهلي,الجزيرة,هليوبوليس,مدينة نصر;مصر للبترول,القاهرة,وادي دجلة المعادي,الشمس' --from-date=2026-12-16 --stage-page >&2 || true   # same two tables on the stage page, under its matches   # stage bar + intro line from the DB, so they never lag the matches || true   # owner 20 Dec: 8-team placement phase shown as المراكز ١–٤ and ٥–٨   # stage state word from the DB: «انتهت» only when every match is finished (owner 20 Dec)
 $RUN2 && python3 $S/central/stage_standings.py /tmp/gm 1 >&2 || true
 # final preliminary table for Gharbia U18 girls, kept verbatim from the federation poster (owner via Main 16 Dec 2026)
