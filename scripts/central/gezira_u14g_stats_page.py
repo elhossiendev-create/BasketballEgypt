@@ -27,6 +27,19 @@ DESC = opt('--desc', ('إحصائيات لاعبات نهائيات منطقة �
                       'نقاط، ريباوند، أسيست، كفاءة (EF) وترتيب اللاعبات داخل الفريق — من كشوف لجنة الإحصاء الرسمية.'))
 SOURCE_NOTE = opt('--source', 'كشف لجنة الإحصاء بالاتحاد المصري لكرة السلة — نهائيات منطقة القاهرة تحت ١٤ ٢٦/٢٧. الأرقام كما وردت في الكشف الرسمي.')
 COMP_LINK = opt('--comp-link', 'c-u14-girls.html')
+LANG = opt('--lang', 'ar')
+S = {
+ 'ar': dict(dir='rtl', h=('<th>#</th><th>اللاعبة</th><th>قميص</th><th>لعب</th><th>دقايق</th><th>نقاط</th>'
+                          '<th>ريباوند</th><th>أسيست</th><th>ستيل</th><th>بلوك</th><th>تسجيل</th>'
+                          '<th>تصويب ٪</th><th>EF</th><th>الترتيب</th>'),
+            players='لاعبة', teams='فريق', each='كل فريق في جدوله · ', byteam=' داخل فريقها',
+            src='المصدر: ', comp='صفحة البطولة', upd='آخر تحديث: ٢٢ ديسمبر ٢٠٢٦'),
+ 'en': dict(dir='ltr', h=('<th>#</th><th>Player</th><th>Shirt</th><th>GP</th><th>Min</th><th>Pts</th>'
+                          '<th>Reb</th><th>Ast</th><th>Stl</th><th>Blk</th><th>FG</th>'
+                          '<th>FG%</th><th>EF</th><th>Rank</th>'),
+            players='players', teams='teams', each='each team in its own table · ', byteam=' inside the team',
+            src='Source: ', comp='competition page', upd='Last updated: 22 December 2026'),
+}[LANG]
 E = html.escape
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -88,9 +101,9 @@ def teams():
     consented = set(r[0] for r in c.execute(
         "select player_id from player_name_consent where tournament_id=?", (TOURNAMENT_ID,)))
     out = []
-    for tid, tname, tslug in c.execute("""select t.id, t.name_ar, t.slug from teams t
+    for tid, tname, tslug in c.execute("""select t.id, CASE WHEN ?='en' THEN coalesce(nullif(t.name_en,''), t.name_ar) ELSE t.name_ar END, t.slug from teams t
                                           where t.id in (select distinct team_id from player_season_stats
-                                                         where tournament_id=?)""", (TOURNAMENT_ID,)).fetchall():
+                                                         where tournament_id=?)""", (LANG, TOURNAMENT_ID)).fetchall():
         rs = team_rows(c, tid)
         if not rs:
             continue
@@ -114,9 +127,7 @@ def table(rs):
                        i, E(name), E(str(jraw or '')), E(str(g(gp))), E(mins or ''),
                        g(pts), g(trb), g(ast), g(st), g(blk), g(fgm), g(fga),
                        pct(g(fgm), g(fga)), g(ef), i))   # last column: rank by EF inside the team
-    head = ('<th>#</th><th>اللاعبة</th><th>قميص</th><th>لعب</th><th>دقايق</th><th>نقاط</th>'
-            '<th>ريباوند</th><th>أسيست</th><th>ستيل</th><th>بلوك</th><th>تسجيل</th>'
-            '<th>تصويب ٪</th><th>EF</th><th>الترتيب</th>')
+    head = S['h']
     return ('<div class="wrap"><div class="scroll"><table><thead><tr>' + head +
             '</tr></thead><tbody>' + ''.join(out) + '</tbody></table></div></div>')
 
@@ -128,10 +139,10 @@ def build(ts):
         page = 't-%s.html' % (tslug or '')
         link = ('<a href="%s">%s</a>' % (E(page), E(tname))
                 if tslug and os.path.exists(os.path.join(ROOT, 'p', page)) else E(tname))
-        sections.append('<h2 class="tm">%s <span>%d لاعبة</span></h2>' % (link, len(rs)))
+        sections.append('<h2 class="tm">%s <span>%d %s</span></h2>' % (link, len(rs), S['players']))
         sections.append(table(rs))
     return ''.join([
-        '<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">',
+        '<!DOCTYPE html><html dir="', S['dir'], '" lang="', LANG, '"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         '<title>', E(TITLE), ' | Egy Basketball</title>',
         '<meta name="description" content="', E(DESC), '">',
@@ -146,13 +157,13 @@ def build(ts):
         '<meta name="twitter:description" content="', E(DESC), '">',
         '<style>', CSS, '</style></head><body><main>',
         '<div class="hero"><h1>', E(TITLE), '</h1>',
-        '<p>', (E(str(len(ts))) + ' فريق · ') if len(ts) > 1 else '',
-        E(str(nplayers)), ' لاعبة · ',
-        ('كل فريق في جدوله · ' if len(ts) > 1 else ''),
-        'مرتّبة بالكفاءة (EF)', ' داخل فريقها</p></div>',
+        '<p>', (E(str(len(ts))) + ' ' + S['teams'] + ' · ') if len(ts) > 1 else '',
+        E(str(nplayers)), ' ', S['players'], ' · ',
+        (S['each'] if len(ts) > 1 else ''),
+        'ranked by efficiency (EF)' if LANG == 'en' else 'مرتّبة بالكفاءة (EF)', S['byteam'], '</p></div>',
         ''.join(sections),
-        '<p class="src">المصدر: ', E(SOURCE_NOTE),
-        '<br>آخر تحديث: ٢٢ ديسمبر ٢٠٢٦ · <a href="', E(COMP_LINK), '">صفحة البطولة</a></p>',
+        '<p class="src">', S['src'], E(SOURCE_NOTE),
+        '<br>', S['upd'], ' · <a href="', E(COMP_LINK), '">', S['comp'], '</a></p>',
         '</main></body></html>'])
 
 
