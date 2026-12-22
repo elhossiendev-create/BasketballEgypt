@@ -23,6 +23,31 @@ PAGES = args[1:] if args and args[0].startswith('/') else args
 c = sqlite3.connect(DB)
 c.row_factory = sqlite3.Row
 
+# English spellings used on the competition pages -> the team's Arabic name in the database.
+# Reviewed and approved by Main 22 Dec 2026 (each name was checked against the teams of that same
+# competition, not by string similarity). Only names that appear on the pages are listed.
+ALIAS = {
+    'Al-Maadi': 'المعادي', 'Al-Maadi (A)': 'المعادي (أ)', 'Al-Maadi (B)': 'المعادي (ب)',
+    'El Qahera': 'القاهرة', 'El Qahera El Gedida': 'القاهرة الجديدة',
+    'El Qahera El Gedida (A)': 'القاهرة الجديدة (أ)', 'El Qahera El Gedida (B)': 'القاهرة الجديدة (ب)',
+    'El Daher': 'الظاهر', 'El Nile': 'النيل',
+    'Gezira Club': 'الجزيرة', 'Gezira Club (B)': 'الجزيرة (ب)',
+    'Madinet Nasr': 'مدينة نصر', 'Madinet Nasr (B)': 'مدينة نصر (ب)',
+    'Markaz Shabab El Gezira': 'مركز شباب الجزيرة',
+    'Markaz Shabab El Tagamoa El Awal': 'مركز شباب التجمع الاول',
+    'Markaz Shabab El Tagamoa El Awal (A)': 'مركز شباب التجمع الاول (أ)',
+    'Markaz Shabab El Tagamoa El Awal (B)': 'مركز شباب التجمع الاول (ب)',
+    'Markaz Shabab Manshiet El Tahrir': 'مركز شباب منشية التحرير',
+    'Markaz Shabab Saqr Quraish': 'مركز شباب صقر قريش',
+    'M.Sh. Anfoushi': 'مركز شباب الأنفوشي', 'M.Sh. El Haramein': 'مركز شباب الحرمين',
+    'Wadi Degla (El Nakheel)': 'وادي دجلة النخيل', 'Degla Maadi': 'وادي دجلة المعادي',
+    'Heliopolis El Shorouk': 'هليوبوليس الشروق', 'Katameya Sayd': 'صيد القطامية',
+    'Olympi A': 'الأوليمبي أ', 'Olympi B': 'الأوليمبي ب',
+    'Tram': 'الترام السكندري', 'Tram B': 'الترام ب',
+    'Ittihad A': 'الاتحاد السكندري أ', 'Ittihad B': 'الاتحاد السكندري ب',
+}
+
+
 
 def norm(x):
     x = html.unescape(x or '').strip().lower()
@@ -41,6 +66,7 @@ for r in c.execute("""SELECT t.id, t.name_ar, COALESCE(NULLIF(t.name_en,''), ne.
             en2id.setdefault(norm(k), r['id'])
 slug2id = {r['slug']: r['id'] for r in c.execute("SELECT id,slug FROM teams") if r['slug']}
 
+id2row = {r['id']: r for r in c.execute("SELECT id,name_ar FROM teams")}
 groups = {}
 for g in c.execute("SELECT id FROM groups"):
     teams = frozenset(r['team_id'] for r in c.execute("SELECT team_id FROM group_teams WHERE group_id=?", (g['id'],)))
@@ -55,6 +81,27 @@ TABLE = re.compile(r'<table.*?</table>', re.S)
 
 def cell_text(x):
     return html.unescape(re.sub(r'<[^>]+>', '', x)).strip()
+
+
+def resolve_in_group(name, known, n_rows):
+    """Map an English page name to the one member of the table's group it must be.
+
+    The group is the one that holds every team the table's links already resolved and has exactly
+    as many members as the table has rows; the Arabic name comes from ALIAS. Anything that does not
+    land on exactly one free member of that group is left unresolved (and reported).
+    """
+    want = ALIAS.get(name)
+    if not want:
+        return None
+    hits = set()
+    for ts, gids in groups.items():
+        if len(ts) < n_rows or not known <= ts:
+            continue
+        free = [t for t in ts if t not in known]
+        hit = [t for t in free if norm(id2row[t]['name_ar']) == norm(want)]
+        if len(hit) == 1:
+            hits.add(hit[0])
+    return hits.pop() if len(hits) == 1 else None
 
 
 def team_id_of(cell):
@@ -89,11 +136,14 @@ def fix_table(tbl):
     rows = TROW.findall(tbl)
     body_rows = [r for r in rows if '<td' in r]
     parsed = []
+    known = frozenset(t for t in (team_id_of(TCELL.findall(r)[1]) for r in body_rows if len(TCELL.findall(r)) >= len(hdr)) if t)
     for r in body_rows:
         cells = TCELL.findall(r)
         if len(cells) < len(hdr):
             return tbl, 'row shape'
         tid = team_id_of(cells[1])
+        if not tid:
+            tid = resolve_in_group(cell_text(cells[1]), known, len(body_rows))
         if not tid:
             return tbl, 'unknown team %r' % cell_text(cells[1])[:30]
         parsed.append((tid, r, cells))
