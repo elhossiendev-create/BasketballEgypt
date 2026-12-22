@@ -15,9 +15,9 @@ DB = '/tmp/central/multi_v3.db'
 TEAM_ID, TOURNAMENT_ID = 6, 3
 PAGE = 'p/gezira-u14g-finals-stats.html'
 URL = 'https://egybasketball.com/p/gezira-u14g-finals-stats.html'
-TITLE = 'إحصائيات نهائيات منطقة القاهرة — ناشئات الجزيرة تحت ١٤ (٢٦/٢٧)'
-DESC = ('جدول إحصائيات لاعبات الجزيرة ناشئات تحت ١٤ في نهائيات منطقة القاهرة ٢٠٢٦/٢٠٢٧: '
-        'نقاط، ريباوند، أسيست، تقييم — من كشف لجنة الإحصاء الرسمي.')
+TITLE = 'إحصائيات نهائيات منطقة القاهرة — ناشئات تحت ١٤ (٢٦/٢٧)'
+DESC = ('إحصائيات لاعبات نهائيات منطقة القاهرة تحت ١٤ ٢٠٢٦/٢٠٢٧ — كل فريق في جدوله: '
+        'نقاط، ريباوند، أسيست، كفاءة (EF) وترتيب اللاعبات داخل الفريق — من كشوف لجنة الإحصاء الرسمية.')
 E = html.escape
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -116,8 +116,9 @@ def build(ts):
     nplayers = sum(len(t[2]) for t in ts)
     sections = []
     for tname, tslug, rs in ts:
-        link = ('<a href="t-tm-%05d.html">%s</a>' % (TEAM_ID, E(tname))
-                if TEAM_ID == 6 else E(tname))
+        page = 't-%s.html' % (tslug or '')
+        link = ('<a href="%s">%s</a>' % (E(page), E(tname))
+                if tslug and os.path.exists(os.path.join(ROOT, 'p', page)) else E(tname))
         sections.append('<h2 class="tm">%s <span>%d لاعبة</span></h2>' % (link, len(rs)))
         sections.append(table(rs))
     return ''.join([
