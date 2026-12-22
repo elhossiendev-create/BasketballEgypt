@@ -24,14 +24,15 @@ import news_links as NL
 SLUG = 'fun-the-squad-alexandria-2026-12-22'
 PAGE = 'p/%s.html' % SLUG
 SHELL = 'p/fun-zawat-cairo-team-2026-12-18.html'
-TITLE = 'الإسكندرية × القاهرة.. The Squad يستعد لمواجهة Alex Elite الجمعة'
+TITLE = 'الإسكندرية × القاهرة.. ودية الجمعة ٢٥ ديسمبر'
 DATE_AR = '٢٢ ديسمبر ٢٠٢٦'
 URL = 'https://egybasketball.com/p/%s.html' % SLUG
-OG_IMG = 'https://egybasketball.com/img/fun-the-squad-alexandria-2026-12-22.jpg'
+OG_IMG = 'https://egybasketball.com/img/fun-the-squad-alexandria-2026-12-22-v2.jpg'
 PHOTO = 'fun-the-squad-team-2026-12-22.jpg'
-DESC = ('The Squad Cairo يحل ضيفًا على Alexandria Basketball Elite Team في مباراة ودية '
-        'الجمعة 25 ديسمبر 2026 بالصالة المغطاة بمدينة جامعة سموحة بالإسكندرية — القائمة '
-        'وتفاصيل المباراة والبث المباشر.')
+DESC = ('مواجهة ودية بين فريق The\u00a0Squad\u00a0Cairo وفريق Alexandria\u00a0Basketball\u00a0Elite، '
+        'الجمعة ٢٥ ديسمبر ٢٠٢٦، ٩:٠٠ مساءً، بالصالة المغطاة بمدينة جامعة سموحة بالإسكندرية\n'
+        'Friendly game: The Squad Cairo vs Alexandria Basketball Elite, Friday, 25 December 2026 '
+        'at 9:00 PM, Smouha University City Hall, Alexandria.')
 E = html.escape
 
 # ---- the shell page this one is cloned from (its strings are what we replace) ----
@@ -96,7 +97,15 @@ RELATED = [('https://egybasketball.com/p/fun-zawat-cairo-team-2026-12-18.html',
            ('https://egybasketball.com/p/fun-rodelfarag-night-2026-12-04.html',
             'ليلة باسكت بطعم «الثلاثية اللي ما دخلتش» في مركز شباب روض الفرج')]
 
+H1_AR = 'الإسكندرية × القاهرة.. مواجهة ودية الجمعة'
+H1_LAT = ['The Squad Cairo', 'vs', 'Alexandria Basketball Elite']
+
 CSS = """<style data-ts="1">
+.post-title{font-size:22px;line-height:1.5}
+.post-title .h1a{display:block}
+.post-title .h1b{display:block;direction:ltr;unicode-bidi:isolate;font-size:15px;line-height:1.55;color:#E8590C;margin-top:8px;font-weight:800}
+.post-title .h1n{white-space:nowrap}
+@media(min-width:641px){.post-title{font-size:26px}.post-title .h1b{font-size:17px}}
 .tsx{font-size:17px;line-height:1.95;color:#1B2A41}
 .tsx p{margin:0 0 15px}
 .tsx h2{font-size:19px;line-height:1.55;margin:30px 0 12px;padding:0 0 7px;border-bottom:3px solid #E8590C;color:#16233a}
@@ -185,6 +194,30 @@ def body_html():
     return ''.join(h)
 
 
+def dedupe_social(head):
+    """One tag per og:/twitter: key.
+
+    The shell page carries the social block twice (the template's copy and the data-seo="1"
+    copy), so a crawler could read a title with the site suffix, or a stale image. Keep the
+    first tag for each key and drop the rest (owner 22 Dec: WhatsApp/Facebook showed a mixed
+    preview).
+    """
+    seen = set()
+
+    def repl(m):
+        tag = m.group(0)
+        km = re.search(r'(?:property|name)=[\'"]([^\'"]+)[\'"]', tag)
+        key = km.group(1).lower() if km else ''
+        if not (key.startswith('og:') or key.startswith('twitter:')):
+            return tag
+        if key in seen:
+            return ''
+        seen.add(key)
+        return tag
+
+    return re.sub(r'<meta\b[^>]*>', repl, head)
+
+
 def build():
     s = io.open(os.path.join(ROOT, SHELL), encoding='utf8').read()
     i = s.find("<div class='post-body")
@@ -198,15 +231,26 @@ def build():
     # head + breadcrumbs + h1: the shell's own strings, swapped for ours
     head = head.replace(OLD_TITLE, TITLE).replace(OLD_DESC, DESC)
     head = head.replace(OLD_SLUG + '.html', SLUG + '.html')
-    head = head.replace(OLD_IMG, 'fun-the-squad-alexandria-2026-12-22.jpg')
+    head = head.replace(OLD_IMG, 'fun-the-squad-alexandria-2026-12-22-v2.jpg')
+    # H1: Arabic first, the Latin team names together on their own isolated line (owner 22 Dec:
+    # the mixed-direction headline broke mid-word on a phone)
+    h1 = ('<h1 class="post-title entry-title"><span class="h1a">%s</span>'
+          '<span class="h1b" dir="ltr"><span class="h1n">The Squad Cairo</span> '
+          '<span class="h1n">vs</span> <span class="h1n">Alexandria Basketball Elite</span></span></h1>'
+          % E(H1_AR))
+    head = re.sub(r"<h1 class='post-title entry-title'>.*?</h1>", h1, head, count=1, flags=re.S)
     # breadcrumb trail: الطرائف, not الأخبار
     head = head.replace('https://egybasketball.com/p/news.html', 'https://egybasketball.com/p/fun.html')
     head = head.replace('<a href="https://egybasketball.com/p/fun.html">الأخبار</a>',
                         '<a href="https://egybasketball.com/p/fun.html">الطرائف</a>')
     head = re.sub(r'("position":2,"name":")الأخبار(")', r'\1الطرائف\2', head)
+    head = re.sub(r' ← <span>[^<]*</span></nav>', '</nav>', head)
+    head = re.sub(r',\{"@type":"ListItem","position":3,[^]]*\]\}', ']}', head)
     # our own social block + article structured data
     extra = ''.join([
         '<meta property="og:site_name" content="Egy Basketball">',
+        '<meta property="og:locale" content="ar_EG">',
+        '<meta property="og:locale:alternate" content="en_US">',
         '<meta property="og:image" content="', OG_IMG, '">',
         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
         '<meta property="og:image:alt" content="', E(TITLE), '">',
@@ -228,6 +272,7 @@ def build():
                                    "url": "https://egybasketball.com/img/logo-b-64.png"}},
         }, ensure_ascii=False), '</script>'])
     head = head.replace('</head>', extra + '</head>', 1)
+    head = dedupe_social(head)
     out = head + "<div class='post-body entry-content float-container'>" + body_html() + tail
     if OLD_SLUG + '.html' in out.replace('https://egybasketball.com/p/' + OLD_SLUG + '.html', ''):
         raise SystemExit('old slug still present outside the related-story link - fix the template swap')

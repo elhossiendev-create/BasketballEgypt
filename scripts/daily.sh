@@ -194,7 +194,8 @@ $RUN2 && python3 $S/central/gezira_u14g_public.py /tmp/gm --apply >&2 || true
 $RUN2 && python3 $S/central/gezira_u14g_stats_page.py /tmp/gm --apply >&2 || true
 $RUN2 && python3 $S/central/stats_section.py /tmp/gm --apply >&2 || true   # قسم الإحصائيات: فهرس الكشوف الرسمية + SportsTeam/Person JSON-LD
 $RUN2 && python3 $S/central/nav_stats_link.py /tmp/gm --apply >&2 || true
-$RUN2 && python3 $S/central/fun_the_squad_article.py /tmp/gm --apply >&2 || true   # «إحصائيات» في المنيو على كل صفحة (idempotent)   # صفحة إحصائيات مستقلة للبنات (لينك ثابت يتشير)   # الجزيرة ناشئات 14: كشف الإحصائيات الرسمي على صفحة الفريق + صفحة لكل لاعبة (بأسمائها بموافقة المستخدم 22 ديسمبر)
+$RUN2 && python3 $S/central/fun_the_squad_article.py /tmp/gm --apply >&2 || true
+$RUN2 && python3 $S/central/nav_mobile_scroll.py /tmp/gm --apply >&2 || true   # شريط المنيو على الموبايل: سكرول باين (22 ديسمبر)   # «إحصائيات» في المنيو على كل صفحة (idempotent)   # صفحة إحصائيات مستقلة للبنات (لينك ثابت يتشير)   # الجزيرة ناشئات 14: كشف الإحصائيات الرسمي على صفحة الفريق + صفحة لكل لاعبة (بأسمائها بموافقة المستخدم 22 ديسمبر)
 # owner rule 21/12: a result that lands must show on its stage block's cards the same night. The
 # full-block rebuild (cairo_comp_gen --refresh) also throws away tables inserted into the block,
 # so this refreshes ONLY the «المباريات (N)» cards, for every stage that got a result in the last
