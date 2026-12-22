@@ -132,6 +132,7 @@ def main():
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
 
+    a.title = ar(a.title, a.digits)
     a.kicker = ar(a.kicker, a.digits)
     a.sub = ar(a.sub, a.digits)
 
