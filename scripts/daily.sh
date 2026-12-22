@@ -388,6 +388,7 @@ $RUN2 && git status --short | wc -l
 $RUN2 && bash $S/subcheck.sh
 $RUN2 && python3 $S/central/minor_names_guard.py /tmp/gm >&2 || true   # owner 21 Dec: under-14 player names stay private (no public roster/export/JSON/metadata/page); duplicate source rows are never merged
 $RUN2 && python3 $S/central/match_result_inject.py /tmp/gm --apply >&2 || true   # a finished match's page shows its result, never the old fixture line
+$RUN2 && python3 $S/central/opinion_covers_apply.py /tmp/gm >&2 || true   # opinion covers (data/opinion-covers.json) on match pages + competition centre, re-applied after every rebuild
 
 # Cloudflare Pages backup mirror (basket-egypt.pages.dev): mirror the build that was just written, so the
 # backup is never a day behind the live site (owner 21 Dec 2026: «فين النتايج» على نسخة pages.dev).
