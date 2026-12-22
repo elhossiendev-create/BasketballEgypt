@@ -24,17 +24,24 @@ PRIVATE_TOURNAMENTS = ('ناشئات تحت 14', 'ناشئين تحت 14', 'تح
 
 def private_names():
     con = sqlite3.connect(DB)
+    # consent registry (owner's explicit yes): a name is no longer private when EVERY under-14
+    # roster row for it carries a consent record for that tournament.
+    try:
+        consented = set((r[0], r[1]) for r in con.execute(
+            "select player_id, tournament_id from player_name_consent"))
+    except sqlite3.OperationalError:
+        consented = set()
     rows = con.execute("""select distinct p.full_name_ar from players p
                           join rosters r on r.player_id=p.id
                           join tournaments t on t.id=r.tournament_id""").fetchall()
     names = set()
     con2 = sqlite3.connect(DB)
     for (nm,) in rows:
-        hit = con2.execute("""select 1 from rosters r join tournaments t on t.id=r.tournament_id
+        hits = con2.execute("""select r.player_id, r.tournament_id from rosters r join tournaments t on t.id=r.tournament_id
                               join players p on p.id=r.player_id
                               where p.full_name_ar=? and (%s)""" %
-                           ' or '.join("t.name_ar like '%%%s%%'" % p for p in PRIVATE_TOURNAMENTS), (nm,)).fetchone()
-        if hit:
+                           ' or '.join("t.name_ar like '%%%s%%'" % p for p in PRIVATE_TOURNAMENTS), (nm,)).fetchall()
+        if any((pid, tid) not in consented for pid, tid in hits):
             names.add(nm)
     return names
 
