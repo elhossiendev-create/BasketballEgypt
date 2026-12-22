@@ -70,13 +70,13 @@ def build(rs):
         out.append('<tr><td class="rk">%d</td><td class="nm">%s</td><td>%s</td><td>%s</td>'
                    '<td class="mins">%s</td><td class="hi">%d</td><td>%d</td><td>%d</td>'
                    '<td>%d</td><td>%d</td><td class="fg">%d/%d</td><td>%s</td>'
-                   '<td class="ef">%d</td></tr>' % (
+                   '<td class="ef">%d</td><td class="rk">%d</td></tr>' % (
                        i, E(name), E(str(jraw or '')), E(str(g(gp))), E(mins or ''),
                        g(pts), g(trb), g(ast), g(st), g(blk), g(fgm), g(fga),
-                       pct(g(fgm), g(fga)), g(ef)))
+                       pct(g(fgm), g(fga)), g(ef), i))   # last column: rank by EF (owner 22 Dec 2026)
     head = ('<th>#</th><th>اللاعبة</th><th>قميص</th><th>لعب</th><th>دقايق</th><th>نقاط</th>'
             '<th>ريباوند</th><th>أسيست</th><th>ستيل</th><th>بلوك</th><th>تسجيل</th>'
-            '<th>تصويب ٪</th><th>EF</th>')
+            '<th>تصويب ٪</th><th>EF</th><th>الترتيب</th>')
     return ''.join([
         '<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
