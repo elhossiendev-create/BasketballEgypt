@@ -113,7 +113,7 @@ def team_id_of(cell):
 
 def compute(gid):
     S = {}
-    for r in c.execute("""SELECT team_a_id a,team_b_id b,score_a sa,score_b sb FROM matches
+    for r in c.execute("""SELECT team_a_id a,team_b_id b,score_a sa,score_b sb,is_walkover w FROM matches
                           WHERE group_id=? AND status='finished' AND score_a IS NOT NULL""", (gid,)):
         a, b, sa, sb = r['a'], r['b'], r['sa'], r['sb']
         for t in (a, b):
@@ -121,10 +121,12 @@ def compute(gid):
         for t in (a, b):
             S[t]['p'] += 1
         S[a]['pf'] += sa; S[a]['pa'] += sb; S[b]['pf'] += sb; S[b]['pa'] += sa
+        # scoring rule in scoring_rules: a win is 2, a loss 1 — but a walkover loss scores 0
+        loser_pts = 0 if r['w'] else 1
         if sa > sb:
-            S[a]['w'] += 1; S[b]['l'] += 1; S[a]['pts'] += 2; S[b]['pts'] += 1
+            S[a]['w'] += 1; S[b]['l'] += 1; S[a]['pts'] += 2; S[b]['pts'] += loser_pts
         else:
-            S[b]['w'] += 1; S[a]['l'] += 1; S[b]['pts'] += 2; S[a]['pts'] += 1
+            S[b]['w'] += 1; S[a]['l'] += 1; S[b]['pts'] += 2; S[a]['pts'] += loser_pts
     order = sorted(S.items(), key=lambda kv: (-kv[1]['pts'], -(kv[1]['pf'] - kv[1]['pa']), -kv[1]['pf']))
     return order
 
