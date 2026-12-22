@@ -55,6 +55,16 @@ for tid, fn in PAGES.items():
         # insert into the first stage block whose summary names this stage
         blocks = [mm for mm in re.finditer(r'<details class="pv-stg"[^>]*id="st%d"[^>]*>.*?</details>' % sid, s, re.S)]
         if not blocks:
+            # the stage has no block on this page yet: open one, in the page's own markup, right after the last stage block
+            last = list(re.finditer(r'</details>', s))
+            if not last:
+                continue
+            n_m = c.execute('select count(*) from matches where stage_id=?', (sid,)).fetchone()[0]
+            blk_html = ('<details class="pv-stg" id="st%d"><summary><span>%s</span><small style="color:#2e7d32">%d مباراة</small></summary>'
+                        '<div class="pv-ms">%s</div></details>') % (sid, sname, n_m, cd)
+            pos = last[-1].end()
+            s = s[:pos] + blk_html + s[pos:]
+            added += 1
             continue
         blk = blocks[0]
         body = blk.group(0)
