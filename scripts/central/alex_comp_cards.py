@@ -33,11 +33,12 @@ for tid, fn in PAGES.items():
     TNAME = c.execute('select name_ar from tournaments where id=?', (tid,)).fetchone()[0]
     added = 0
     for m in c.execute("""select m.id,m.match_date,m.match_time,m.status,m.score_a,m.score_b,
-        ta.name_ar a,ta.id aid,tb.name_ar b,tb.id bid,m.venue_id,m.is_walkover
+        ta.name_ar a,ta.id aid,tb.name_ar b,tb.id bid,m.venue_id,v.name_ar vname,m.is_walkover
         from matches m join teams ta on ta.id=m.team_a_id join teams tb on tb.id=m.team_b_id
+        left join venues v on v.id=m.venue_id
         where m.tournament_id=? order by m.match_date,m.id""", (tid,)):
-        if ('m-%d.html' % m['id']) in s:
-            continue
+        marker = 'data-mu="m-%d.html"' % m['id']
+        had = marker in s
         sid = c.execute('select stage_id from matches where id=?', (m['id'],)).fetchone()[0]
         sname = c.execute('select name_ar from stages where id=?', (sid,)).fetchone()[0]
         # render the card the same way the page's own cards are rendered
@@ -45,12 +46,28 @@ for tid, fn in PAGES.items():
             pa = TL.get(ROOT, tid, m['aid']) or ''
             pb = TL.get(ROOT, tid, m['bid']) or ''
             cd = MC.card(TNAME, m['match_date'] or '', m['match_time'] or '',
-                         m['a'], pa, m['b'], pb, venue=None, pref='',
-                         score=(m['score_a'], m['score_b'], bool(m['is_walkover'])),
+                         m['a'], pa, m['b'], pb, venue=(m['vname'] or None), pref='',
+                         score=((m['score_a'], m['score_b'], bool(m['is_walkover'])) if m['score_a'] is not None else None),
                          mid=m['id'], tids=(m['aid'], m['bid']))
         except Exception as e:
             print('  card error', m['id'], e); continue
         if not cd:
+            continue
+        if had:
+            # replace the existing card element with the fresh one (time/score may have changed)
+            i0 = s.find(marker)
+            i0 = s.rfind('<div class="mc', 0, i0)
+            depth = 0; i = i0; end = None
+            while i < len(s):
+                if s.startswith('<div', i): depth += 1; i += 4; continue
+                if s.startswith('</div>', i):
+                    depth -= 1; i += 6
+                    if depth == 0: end = i; break
+                    continue
+                i += 1
+            if end:
+                s = s[:i0] + cd + s[end:]
+                added += 1
             continue
         # insert into the first stage block whose summary names this stage
         blocks = [mm for mm in re.finditer(r'<details class="pv-stg"[^>]*id="st%d"[^>]*>.*?</details>' % sid, s, re.S)]
