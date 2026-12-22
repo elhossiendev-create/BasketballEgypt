@@ -210,6 +210,7 @@ $RUN2 && python3 $S/central/nav_mobile_scroll.py /tmp/gm --apply >&2 || true   #
 # so this refreshes ONLY the «المباريات (N)» cards, for every stage that got a result in the last
 # two days. Tables, banners and notes stay exactly as the scripts below left them.
 $RUN2 && python3 $S/central/stage_cards_db_refresh.py /tmp/gm --recent=2 >&2 || true
+$RUN2 && python3 $S/central/stage_cards_db_refresh.py /tmp/gm --recent=30 >&2 || true   # wider pass: a gap older than two days never healed otherwise (c-cairo-u20-boys m-5338…5341, c-u14-girls) — cards only, never tables
 # owner 22 Dec 2026: on a page whose phase was played over two round robins, the tables come first
 # (الدورة المجمعة الأولى / الثانية, each with its two group tables), the fixtures after them.
 # Runs after the card refresh so a table is never overwritten by the block rebuild.
