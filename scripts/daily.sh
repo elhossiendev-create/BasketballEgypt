@@ -192,6 +192,7 @@ $RUN2 && python3 $S/central/accordion_bar_fix.py /tmp/gm p/c-cairo-u20-girls.htm
 $RUN2 && python3 $S/central/accordion_dead_steps.py /tmp/gm --apply >&2 || true   # no step in a stage bar may point at a section the page does not show
 $RUN2 && python3 $S/central/gezira_u14g_public.py /tmp/gm --apply >&2 || true
 $RUN2 && python3 $S/central/gezira_u14g_stats_page.py /tmp/gm --apply >&2 || true
+$RUN2 && python3 $S/central/gezira_u14g_stats_page.py /tmp/gm --apply --tournament 1 --page p/u14-boys-finals-stats.html --title 'إحصائيات نهائيات منطقة القاهرة — ناشئين تحت ١٤ (٢٦/٢٧)' --desc 'إحصائيات لاعبي نهائيات منطقة القاهرة تحت ١٤ ناشئين ٢٠٢٦/٢٠٢٧ — كل فريق في جدوله: نقاط، ريباوند، أسيست، كفاءة (EF) وترتيب اللاعبين داخل الفريق — من كشوف لجنة الإحصاء الرسمية.' --comp-link c-u14-boys.html >&2 || true
 # owner 22 Dec 2026: last column «الترتيب» — each player's place by efficiency (EF) in a stats table
 $RUN2 && python3 $S/central/stats_rank_column.py /tmp/gm --apply >&2 || true
 $RUN2 && python3 $S/central/stats_section.py /tmp/gm --apply >&2 || true   # قسم الإحصائيات: فهرس الكشوف الرسمية + SportsTeam/Person JSON-LD

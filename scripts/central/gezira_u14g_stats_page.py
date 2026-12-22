@@ -12,12 +12,21 @@ Usage: gezira_u14g_stats_page.py [ROOT] [--apply]
 import html, io, os, sqlite3, sys
 
 DB = '/tmp/central/multi_v3.db'
-TEAM_ID, TOURNAMENT_ID = 6, 3
-PAGE = 'p/gezira-u14g-finals-stats.html'
-URL = 'https://egybasketball.com/p/gezira-u14g-finals-stats.html'
-TITLE = 'إحصائيات نهائيات منطقة القاهرة — ناشئات تحت ١٤ (٢٦/٢٧)'
-DESC = ('إحصائيات لاعبات نهائيات منطقة القاهرة تحت ١٤ ٢٠٢٦/٢٠٢٧ — كل فريق في جدوله: '
-        'نقاط، ريباوند، أسيست، كفاءة (EF) وترتيب اللاعبات داخل الفريق — من كشوف لجنة الإحصاء الرسمية.')
+_argv = sys.argv[1:]
+
+
+def opt(name, default=None):
+    return _argv[_argv.index(name) + 1] if name in _argv else default
+
+
+TEAM_ID, TOURNAMENT_ID = 6, int(opt('--tournament', 3))   # default: Gezira U14 girls finals
+PAGE = opt('--page', 'p/gezira-u14g-finals-stats.html')
+URL = 'https://egybasketball.com/' + PAGE
+TITLE = opt('--title', 'إحصائيات نهائيات منطقة القاهرة — ناشئات تحت ١٤ (٢٦/٢٧)')
+DESC = opt('--desc', ('إحصائيات لاعبات نهائيات منطقة القاهرة تحت ١٤ ٢٠٢٦/٢٠٢٧ — كل فريق في جدوله: '
+                      'نقاط، ريباوند، أسيست، كفاءة (EF) وترتيب اللاعبات داخل الفريق — من كشوف لجنة الإحصاء الرسمية.'))
+SOURCE_NOTE = opt('--source', 'كشف لجنة الإحصاء بالاتحاد المصري لكرة السلة — نهائيات منطقة القاهرة تحت ١٤ ٢٦/٢٧. الأرقام كما وردت في الكشف الرسمي.')
+COMP_LINK = opt('--comp-link', 'c-u14-girls.html')
 E = html.escape
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -142,10 +151,8 @@ def build(ts):
         ('كل فريق في جدوله · ' if len(ts) > 1 else ''),
         'مرتّبة بالكفاءة (EF)', ' داخل فريقها</p></div>',
         ''.join(sections),
-        '<p class="src">المصدر: كشف لجنة الإحصاء بالاتحاد المصري لكرة السلة — '
-        'GEZIRA U14 Girls 26/27 Final Stats (نهائيات منطقة القاهرة). الأرقام كما وردت في الكشف الرسمي.',
-        '<br>آخر تحديث: ٢٢ ديسمبر ٢٠٢٦ · <a href="t-tm-00006.html">صفحة الفريق</a> · '
-        '<a href="c-u14-girls.html">بطولة ناشئات تحت ١٤</a></p>',
+        '<p class="src">المصدر: ', E(SOURCE_NOTE),
+        '<br>آخر تحديث: ٢٢ ديسمبر ٢٠٢٦ · <a href="', E(COMP_LINK), '">صفحة البطولة</a></p>',
         '</main></body></html>'])
 
 
