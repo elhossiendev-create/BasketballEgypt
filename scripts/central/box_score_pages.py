@@ -221,28 +221,32 @@ def render_team(g, t):
     h.append('<h3>الريباوند والتمريرات والأخطاء</h3><div class="scroll"><table class="bx"><thead><tr>'
              '<th>اللاعب</th><th class="g" colspan="3">ريباوند</th>'
              '<th class="g" colspan="4">تمريرات وسرقات</th>'
-             '<th class="g" colspan="2">أخطاء</th><th>+/-</th><th>تقييم</th></tr>'
+             '<th class="g" colspan="2">أخطاء</th><th>+/-</th><th>EF</th><th>الترتيب</th></tr>'
              '<tr><th></th><th>هجوم</th><th>دفاع</th><th>مجموع</th>'
              '<th>تمريرات</th><th>مفقودة</th><th>سرقات</th><th>صد</th>'
-             '<th>له</th><th>عليه</th><th></th><th></th></tr></thead><tbody>')
+             '<th>له</th><th>عليه</th><th></th><th></th><th></th></tr></thead><tbody>')
+    # rank by efficiency inside this team's table (1 = highest EF), ties share the place
+    effs = sorted({p['eff'] for p in players if not p['is_dnp'] and p['eff'] is not None}, reverse=True)
+    place = {v: i + 1 for i, v in enumerate(effs)}
     for p in players:
         if p['is_dnp']:
-            h.append('<tr class="dnp"><td class="n">%s%s</td><td colspan="11">لم يشارك</td></tr>'
+            h.append('<tr class="dnp"><td class="n">%s%s</td><td colspan="12">لم يشارك</td></tr>'
                      % ('★ ' if p['is_starter'] else '', E(p['name_ar']) + (' (ك)' if p['is_captain'] else '')))
             continue
         h.append('<tr><td class="n">%s%s</td>'
                  '<td>%s</td><td>%s</td><td>%s</td>'
                  '<td>%s</td><td>%s</td><td>%s</td><td>%s</td>'
-                 '<td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+                 '<td>%s</td><td>%s</td><td>%s</td><td>%s</td><td class="rk">%s</td></tr>'
                  % ('★ ' if p['is_starter'] else '',
                     E(p['name_ar']) + (' (ك)' if p['is_captain'] else ''),
                     num(p['orb']), num(p['drb']), num(p['trb']),
                     num(p['ast']), num(p['tov']), num(p['st']), num(p['blk']),
-                    num(p['pf']), num(p['fd']), pm(p['plus_minus']), num(p['eff'])))
+                    num(p['pf']), num(p['fd']), pm(p['plus_minus']), num(p['eff']),
+                    place.get(p['eff'], '-')))
     if tot:
         h.append('<tr class="tot"><td class="n">المجموع</td>'
                  '<td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td>'
-                 '<td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+                 '<td>%s</td><td>%s</td><td>%s</td><td>%s</td><td></td></tr>'
                  % (num(tot['orb']), num(tot['drb']), num(tot['trb']), num(tot['ast']), num(tot['tov']),
                     num(tot['st']), num(tot['blk']), num(tot['pf']), num(tot['fd']),
                     pm(tot['plus_minus']), num(tot['eff'])))
