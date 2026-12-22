@@ -10,6 +10,17 @@ Ranking is computed from each stage's own finished matches (win 2, loss 1; diffe
 for), grouped by the stage's groups, so nothing is copied from a stale table.
 
 Usage: tables_first.py ROOT PAGE STAGE_ID[,STAGE_ID...] [--apply]
+
+Applied so far (owner 22 Dec 2026): p/c-u18-boys.html (252,314), p/c-u18-girls.html (258,315),
+p/c-alex-u18-boys.html (223,269), p/c-alex-u20-girls.html (95,243).
+
+Deliberately NOT applied — Main's call 22 Dec, leave as they are and do not raise them again:
+  * p/c-alex-u20-boys.html (235,273): neither stage has group-linked results, so there is nothing
+    to compute a table from. Do it only if results with group ids appear later.
+  * p/c-cairo-u14-boys.html and p/c-u14-boys.html (5,268): «قبل نهائي السوبر» (27 matches) +
+    «النهائيات» (12) is not two equal round robins, and the same two stages sit on two pages.
+  * p/c-cairo-u20-boys.html and p/c-u20-boys.html (84,259): 4 of the second stage's pairings are new,
+    so it is not a full second round robin.
 """
 import io, os, re, sqlite3, sys
 from collections import defaultdict
