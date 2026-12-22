@@ -191,7 +191,9 @@ $RUN2 && python3 $S/central/tournament_accordion.py /tmp/gm p/c-cairo-u20-girls.
 $RUN2 && python3 $S/central/accordion_bar_fix.py /tmp/gm p/c-cairo-u20-girls.html 15 >&2 || true
 $RUN2 && python3 $S/central/accordion_dead_steps.py /tmp/gm --apply >&2 || true   # no step in a stage bar may point at a section the page does not show
 $RUN2 && python3 $S/central/gezira_u14g_public.py /tmp/gm --apply >&2 || true
-$RUN2 && python3 $S/central/gezira_u14g_stats_page.py /tmp/gm --apply >&2 || true   # صفحة إحصائيات مستقلة للبنات (لينك ثابت يتشير)   # الجزيرة ناشئات 14: كشف الإحصائيات الرسمي على صفحة الفريق + صفحة لكل لاعبة (بأسمائها بموافقة المستخدم 22 ديسمبر)
+$RUN2 && python3 $S/central/gezira_u14g_stats_page.py /tmp/gm --apply >&2 || true
+$RUN2 && python3 $S/central/stats_section.py /tmp/gm --apply >&2 || true   # قسم الإحصائيات: فهرس الكشوف الرسمية + SportsTeam/Person JSON-LD
+$RUN2 && python3 $S/central/nav_stats_link.py /tmp/gm --apply >&2 || true   # «إحصائيات» في المنيو على كل صفحة (idempotent)   # صفحة إحصائيات مستقلة للبنات (لينك ثابت يتشير)   # الجزيرة ناشئات 14: كشف الإحصائيات الرسمي على صفحة الفريق + صفحة لكل لاعبة (بأسمائها بموافقة المستخدم 22 ديسمبر)
 # owner rule 21/12: a result that lands must show on its stage block's cards the same night. The
 # full-block rebuild (cairo_comp_gen --refresh) also throws away tables inserted into the block,
 # so this refreshes ONLY the «المباريات (N)» cards, for every stage that got a result in the last
