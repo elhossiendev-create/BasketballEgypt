@@ -42,6 +42,8 @@ td.rk{color:#8a7a66;font-size:11px}
 td.hi{font-weight:700;color:#B23A2E}
 td.ef{font-weight:800;color:#1f6b3a}
 td.mins,td.fg{color:#5b6b7f}
+.tm{font-size:16px;margin:18px 0 6px;padding:8px 12px;background:#16233a;color:#FFF4E8;border-radius:10px}
+.tm span{font-size:12px;font-weight:400;opacity:.85}
 .src{margin-top:12px;font-size:12px;color:#6b7280;line-height:1.8}
 .src a{color:#B23A2E}
 @media(max-width:420px){.hero h1{font-size:17px}table{font-size:12px}th,td{padding:7px 5px}}
@@ -52,20 +54,49 @@ def pct(m, a):
     return ('%.1f' % (100.0 * m / a)) if a else '0.0'
 
 
-def rows():
-    c = sqlite3.connect(DB)
-    return c.execute("""select r.jersey_raw, p.full_name_ar, s.gp, s.minutes, s.fgm, s.fga,
+def team_rows(c, tid):
+    return c.execute("""select p.id, r.jersey_raw, p.full_name_ar, s.gp, s.minutes, s.fgm, s.fga,
                                s.trb, s.ast, s.st, s.blk, s.pts, s.ef
                         from rosters r join players p on p.id=r.player_id
                         join player_season_stats s on s.player_id=r.player_id
                              and s.team_id=r.team_id and s.tournament_id=r.tournament_id
                         where r.team_id=? and r.tournament_id=?
-                        order by s.ef desc, s.pts desc""", (TEAM_ID, TOURNAMENT_ID)).fetchall()
+                        order by s.ef desc, s.pts desc""", (tid, TOURNAMENT_ID)).fetchall()
 
 
-def build(rs):
+def teams():
+    """The tournament's teams, each with its own players.
+
+    Owner request via Main (22 Dec 2026): «احصائيات اللاعيبة مكتوبة في فرقها، كل لاعب مكتوب في
+    الفريق بتاعه» — one section per team instead of one mixed table.
+
+    A team is only rendered when EVERY one of its players carries a consent record for this
+    tournament: these are under-14 girls, and minor_names_guard.py fails the build if a name
+    without consent reaches a public file. A team without consent is left out completely (no
+    masked rows, no placeholder text on the page).
+    """
+    c = sqlite3.connect(DB)
+    consented = set(r[0] for r in c.execute(
+        "select player_id from player_name_consent where tournament_id=?", (TOURNAMENT_ID,)))
     out = []
-    for i, (jraw, name, gp, mins, fgm, fga, trb, ast, st, blk, pts, ef) in enumerate(rs, 1):
+    for tid, tname, tslug in c.execute("""select t.id, t.name_ar, t.slug from teams t
+                                          where t.id in (select distinct team_id from player_season_stats
+                                                         where tournament_id=?)""", (TOURNAMENT_ID,)).fetchall():
+        rs = team_rows(c, tid)
+        if not rs:
+            continue
+        if any(r[0] not in consented for r in rs):
+            print('skip team %s: player names not consented for this tournament' % (tname,))
+            continue
+        out.append((tname, tslug, rs))
+    # best team first: the section order follows the best EF in each team
+    out.sort(key=lambda t: -max(int(r[-1] or 0) for r in t[2]))
+    return out
+
+
+def table(rs):
+    out = []
+    for i, (pid, jraw, name, gp, mins, fgm, fga, trb, ast, st, blk, pts, ef) in enumerate(rs, 1):
         g = lambda v: int(v or 0)
         out.append('<tr><td class="rk">%d</td><td class="nm">%s</td><td>%s</td><td>%s</td>'
                    '<td class="mins">%s</td><td class="hi">%d</td><td>%d</td><td>%d</td>'
@@ -73,10 +104,22 @@ def build(rs):
                    '<td class="ef">%d</td><td class="rk">%d</td></tr>' % (
                        i, E(name), E(str(jraw or '')), E(str(g(gp))), E(mins or ''),
                        g(pts), g(trb), g(ast), g(st), g(blk), g(fgm), g(fga),
-                       pct(g(fgm), g(fga)), g(ef), i))   # last column: rank by EF (owner 22 Dec 2026)
+                       pct(g(fgm), g(fga)), g(ef), i))   # last column: rank by EF inside the team
     head = ('<th>#</th><th>اللاعبة</th><th>قميص</th><th>لعب</th><th>دقايق</th><th>نقاط</th>'
             '<th>ريباوند</th><th>أسيست</th><th>ستيل</th><th>بلوك</th><th>تسجيل</th>'
             '<th>تصويب ٪</th><th>EF</th><th>الترتيب</th>')
+    return ('<div class="wrap"><div class="scroll"><table><thead><tr>' + head +
+            '</tr></thead><tbody>' + ''.join(out) + '</tbody></table></div></div>')
+
+
+def build(ts):
+    nplayers = sum(len(t[2]) for t in ts)
+    sections = []
+    for tname, tslug, rs in ts:
+        link = ('<a href="t-tm-%05d.html">%s</a>' % (TEAM_ID, E(tname))
+                if TEAM_ID == 6 else E(tname))
+        sections.append('<h2 class="tm">%s <span>%d لاعبة</span></h2>' % (link, len(rs)))
+        sections.append(table(rs))
     return ''.join([
         '<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -93,9 +136,11 @@ def build(rs):
         '<meta name="twitter:description" content="', E(DESC), '">',
         '<style>', CSS, '</style></head><body><main>',
         '<div class="hero"><h1>', E(TITLE), '</h1>',
-        '<p>١٤ لاعبة · مرتّبة بالكفاءة (EF) من الأعلى للأقل · الجزيرة — ناشئات تحت ١٤ سنة</p></div>',
-        '<div class="wrap"><div class="scroll"><table><thead><tr>', head, '</tr></thead><tbody>',
-        ''.join(out), '</tbody></table></div></div>',
+        '<p>', (E(str(len(ts))) + ' فريق · ') if len(ts) > 1 else '',
+        E(str(nplayers)), ' لاعبة · ',
+        ('كل فريق في جدوله · ' if len(ts) > 1 else ''),
+        'مرتّبة بالكفاءة (EF)', ' داخل فريقها</p></div>',
+        ''.join(sections),
         '<p class="src">المصدر: كشف لجنة الإحصاء بالاتحاد المصري لكرة السلة — '
         'GEZIRA U14 Girls 26/27 Final Stats (نهائيات منطقة القاهرة). الأرقام كما وردت في الكشف الرسمي.',
         '<br>آخر تحديث: ٢٢ ديسمبر ٢٠٢٦ · <a href="t-tm-00006.html">صفحة الفريق</a> · '
@@ -104,14 +149,15 @@ def build(rs):
 
 
 def main():
-    rs = rows()
-    if not rs:
-        print('no rows')
+    ts = teams()
+    if not ts:
+        print('no teams')
         return
-    page = build(rs)
+    page = build(ts)
     if APPLY:
         io.open(os.path.join(ROOT, PAGE), 'w', encoding='utf8').write(page)
-    print('%s: %d players %s' % (PAGE, len(rs), 'written' if APPLY else 'ready (dry)'))
+    print('%s: %d teams, %d players %s' % (PAGE, len(ts), sum(len(t[2]) for t in ts),
+                                           'written' if APPLY else 'ready (dry)'))
 
 
 if __name__ == '__main__':
