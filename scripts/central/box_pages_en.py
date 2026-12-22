@@ -148,6 +148,16 @@ def main():
         h = h.replace('الأرقام من ورقة الإحصاء الرسمية', 'Official box score')
         for ar, en in LABELS.items():
             h = h.replace('>%s<' % html.escape(ar), '>%s<' % en).replace('>%s<' % ar, '>%s<' % en)
+        # nav: LTR order, Home first, Standings not Rank
+        def fix_nav(m):
+            inner = m.group(1)
+            pairs = re.findall(r'<a href="([^"]+)">([^<]+)</a>', inner)
+            labels = {'Home': 'Home', 'News': 'News', 'Matches': 'Matches', 'Results': 'Results',
+                      'Rank': 'Standings', 'Standings': 'Standings', 'Teams': 'Teams',
+                      'Clubs': 'Clubs', 'Competitions': 'Competitions'}
+            out = ''.join('<a href="%s">%s</a>' % (h, labels.get(t.strip(), t.strip())) for h, t in pairs)
+            return '<nav class="nav" dir="ltr"><div>%s</div></nav>' % out
+        h = re.sub(r'<nav class="nav"[^>]*><div>(.*?)</div></nav>', fix_nav, h, flags=re.S)
         # chrome
         h = h.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">')
         h = h.replace('direction:rtl', 'direction:ltr')
