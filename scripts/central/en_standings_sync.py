@@ -14,6 +14,13 @@ the same team set plays in more than one stage (a first and a second round robin
 second qualifier) the round named by the table's own heading decides. A table that cannot be pinned
 down to exactly one group is left alone and reported as REVIEW — never written from a guess.
 
+Tables still on the «محتاج مراجعة» list after the 22 Dec 2026 sweep (left as they are on
+purpose, do not guess them):
+  * en/p/st-288.html — the «Overall after both rounds» table: it is the sum of both rounds, not one
+    group, so it cannot be computed from a single group.
+  * alex-en/p/u14-girls.html — two tables whose teams play in both g57 (first round) and g58
+    (second round) and the page does not say which round the table belongs to.
+
 Usage: en_standings_sync.py ROOT [--apply] [PAGE ...]
 """
 import glob, html, io, os, re, sqlite3, sys, unicodedata
