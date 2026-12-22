@@ -271,11 +271,26 @@ def link_from_getback():
     return 'get-back page not found'
 
 
+def sitemap():
+    """Keep sitemap-pages.xml in step: one entry for this page (idempotent)."""
+    fp = os.path.join(ROOT, 'sitemap-pages.xml')
+    if not os.path.exists(fp):
+        return 'sitemap: not found'
+    s = io.open(fp, encoding='utf8').read()
+    if URL in s:
+        return 'sitemap: already listed'
+    entry = '<url><loc>%s</loc><lastmod>2026-12-22</lastmod></url>\n' % URL
+    if APPLY:
+        io.open(fp, 'w', encoding='utf8').write(s.replace('</urlset>', entry + '</urlset>'))
+    return 'sitemap: entry added'
+
+
 def main():
     n = build()
     print(PAGE, 'written' if APPLY else 'ready (dry)', n, 'bytes')
     print(link_from_hub())
     print(link_from_getback())
+    print(sitemap())
 
 
 if __name__ == '__main__':
