@@ -1,0 +1,118 @@
+# -*- coding: utf-8 -*-
+"""Standalone, shareable stats page for the Gezira U14 girls Cairo finals (2026/27).
+
+Owner request (22 Dec 2026): a dedicated link for the girls' statistics — not the club page —
+one table of all 14 players sorted by EF, exactly as the federation stat sheet, source line and
+date, clean mobile-first layout that forwards well on WhatsApp/Facebook.
+
+Output: p/gezira-u14g-finals-stats.html   (stable URL: /p/gezira-u14g-finals-stats.html)
+
+Usage: gezira_u14g_stats_page.py [ROOT] [--apply]
+"""
+import html, io, os, sqlite3, sys
+
+DB = '/tmp/central/multi_v3.db'
+TEAM_ID, TOURNAMENT_ID = 6, 3
+PAGE = 'p/gezira-u14g-finals-stats.html'
+URL = 'https://egybasketball.com/p/gezira-u14g-finals-stats.html'
+TITLE = 'إحصائيات نهائيات منطقة القاهرة — ناشئات الجزيرة تحت ١٤ (٢٦/٢٧)'
+DESC = ('جدول إحصائيات لاعبات الجزيرة ناشئات تحت ١٤ في نهائيات منطقة القاهرة ٢٠٢٦/٢٠٢٧: '
+        'نقاط، ريباوند، أسيست، تقييم — من كشف لجنة الإحصاء الرسمي.')
+E = html.escape
+
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+ROOT = args[0].rstrip('/') if args and args[0].startswith('/') else '/tmp/gm'
+APPLY = '--apply' in sys.argv
+
+CSS = """
+*{box-sizing:border-box}
+body{margin:0;background:#FFF7EC;color:#1B2A41;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.5}
+main{max-width:840px;margin:0 auto;padding:14px 12px 28px}
+.hero{background:linear-gradient(135deg,#16233a,#2b4266);color:#FFF4E8;border-radius:16px;padding:16px 14px}
+.hero h1{font-size:19px;margin:0 0 6px;line-height:1.45}
+.hero p{margin:0;font-size:13px;opacity:.92}
+.wrap{margin-top:12px;background:#fff;border:1px solid #e5d5c2;border-radius:14px;overflow:hidden}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:700px}
+th,td{padding:8px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid #f0e6d8}
+thead th{background:#16233a;color:#FFF4E8;font-weight:600;font-size:11.5px}
+tbody tr:nth-child(even){background:#FDF8F1}
+td.nm{text-align:right;font-weight:600}
+td.rk{color:#8a7a66;font-size:11px}
+td.hi{font-weight:700;color:#B23A2E}
+td.ef{font-weight:800;color:#1f6b3a}
+td.mins,td.fg{color:#5b6b7f}
+.src{margin-top:12px;font-size:12px;color:#6b7280;line-height:1.8}
+.src a{color:#B23A2E}
+@media(max-width:420px){.hero h1{font-size:17px}table{font-size:12px}th,td{padding:7px 5px}}
+"""
+
+
+def pct(m, a):
+    return ('%.1f' % (100.0 * m / a)) if a else '0.0'
+
+
+def rows():
+    c = sqlite3.connect(DB)
+    return c.execute("""select r.jersey_raw, p.full_name_ar, s.gp, s.minutes, s.fgm, s.fga,
+                               s.trb, s.ast, s.st, s.blk, s.pts, s.ef
+                        from rosters r join players p on p.id=r.player_id
+                        join player_season_stats s on s.player_id=r.player_id
+                             and s.team_id=r.team_id and s.tournament_id=r.tournament_id
+                        where r.team_id=? and r.tournament_id=?
+                        order by s.ef desc, s.pts desc""", (TEAM_ID, TOURNAMENT_ID)).fetchall()
+
+
+def build(rs):
+    out = []
+    for i, (jraw, name, gp, mins, fgm, fga, trb, ast, st, blk, pts, ef) in enumerate(rs, 1):
+        g = lambda v: int(v or 0)
+        out.append('<tr><td class="rk">%d</td><td class="nm">%s</td><td>%s</td><td>%s</td>'
+                   '<td class="mins">%s</td><td class="hi">%d</td><td>%d</td><td>%d</td>'
+                   '<td>%d</td><td>%d</td><td class="fg">%d/%d</td><td>%s</td>'
+                   '<td class="ef">%d</td></tr>' % (
+                       i, E(name), E(str(jraw or '')), E(str(g(gp))), E(mins or ''),
+                       g(pts), g(trb), g(ast), g(st), g(blk), g(fgm), g(fga),
+                       pct(g(fgm), g(fga)), g(ef)))
+    head = ('<th>#</th><th>اللاعبة</th><th>قميص</th><th>لعب</th><th>دقايق</th><th>نقاط</th>'
+            '<th>ريباوند</th><th>أسيست</th><th>ستيل</th><th>بلوك</th><th>تسجيل</th>'
+            '<th>تصويب ٪</th><th>EF</th>')
+    return ''.join([
+        '<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<title>', E(TITLE), ' | Egy Basketball</title>',
+        '<meta name="description" content="', E(DESC), '">',
+        '<link rel="canonical" href="', URL, '">',
+        '<meta property="og:type" content="article">',
+        '<meta property="og:title" content="', E(TITLE), '">',
+        '<meta property="og:description" content="', E(DESC), '">',
+        '<meta property="og:url" content="', URL, '">',
+        '<meta property="og:locale" content="ar_EG">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:title" content="', E(TITLE), '">',
+        '<meta name="twitter:description" content="', E(DESC), '">',
+        '<style>', CSS, '</style></head><body><main>',
+        '<div class="hero"><h1>', E(TITLE), '</h1>',
+        '<p>١٤ لاعبة · مرتّبة بالكفاءة (EF) من الأعلى للأقل · الجزيرة — ناشئات تحت ١٤ سنة</p></div>',
+        '<div class="wrap"><div class="scroll"><table><thead><tr>', head, '</tr></thead><tbody>',
+        ''.join(out), '</tbody></table></div></div>',
+        '<p class="src">المصدر: كشف لجنة الإحصاء بالاتحاد المصري لكرة السلة — '
+        'GEZIRA U14 Girls 26/27 Final Stats (نهائيات منطقة القاهرة). الأرقام كما وردت في الكشف الرسمي.',
+        '<br>آخر تحديث: ٢٢ ديسمبر ٢٠٢٦ · <a href="t-tm-00006.html">صفحة الفريق</a> · '
+        '<a href="c-u14-girls.html">بطولة ناشئات تحت ١٤</a></p>',
+        '</main></body></html>'])
+
+
+def main():
+    rs = rows()
+    if not rs:
+        print('no rows')
+        return
+    page = build(rs)
+    if APPLY:
+        io.open(os.path.join(ROOT, PAGE), 'w', encoding='utf8').write(page)
+    print('%s: %d players %s' % (PAGE, len(rs), 'written' if APPLY else 'ready (dry)'))
+
+
+if __name__ == '__main__':
+    main()
