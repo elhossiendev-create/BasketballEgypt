@@ -121,13 +121,7 @@ def heading_context(s, pos, n=3):
     return ' / '.join(t for t in txt if t)
 
 
-def round_of(ctx):
-    t = norm(ctx).translate(AR_DIGITS)
-    if not t:
-        return None
-    # «المجموعة الأولى» is a group number, not the first round: drop group references first
-    # (but never «الدورة المجمعة», which does name a round).
-    t = re.sub(r'المجموعه\s*(?:\d+|الاولي|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر)', ' ', t)
+def _round_one(t):
     if re.search(r'overall|both rounds|combined|after both|total|المجموع(?!ه)|الاجمالي|الدورين', t):
         return 'combined'
     if re.search(r'second|round two|round 2|2nd|الثاني', t):
@@ -137,10 +131,26 @@ def round_of(ctx):
     return None
 
 
+def round_of(ctx):
+    """Which round the table's own section names. The heading closest to the table wins: a table
+    under «Round one» inside a page that also says «First combined round» higher up is round one."""
+    for part in reversed([p for p in (ctx or '').split(' / ') if p.strip()]):
+        t = norm(part).translate(AR_DIGITS)
+        # «المجموعة الأولى» is a group number, not the first round (but «الدورة المجمعة» is a round)
+        t = re.sub(r'المجموعه\s*(?:\d+|الاولي|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر)', ' ', t)
+        r = _round_one(t)
+        if r:
+            return r
+    return None
+
+
 def ordinal_of(ctx):
-    t = norm(ctx).translate(AR_DIGITS)
-    m = re.search(r'(?:group|المجموعه)\s*(\d+)', t)
-    return int(m.group(1)) if m else None
+    for part in reversed([p for p in (ctx or '').split(' / ') if p.strip()]):
+        t = norm(part).translate(AR_DIGITS)
+        m = re.search(r'(?:group|المجموعه)\s*(\d+)', t)
+        if m:
+            return int(m.group(1))
+    return None
 
 
 def db_rank(gid, ids):
