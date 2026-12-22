@@ -268,6 +268,12 @@ for rid in only:
     out=s[:a]+body+s[e:]
     out=out.replace('z-kfs.html',fn).replace('منطقة كفرالشيخ لكرة السلة',NAME).replace('منطقة كفرالشيخ','منطقة '+zn).replace('كفرالشيخ',zn)
     out=re.sub(r'(name="description" content=")[^"]*',lambda m:m.group(1)+E('%s: الأخبار والبطولات والمباريات والترتيب والأندية والملاعب، موسم 2026/2027.'%NAME),out,count=1)
+    # the shell is cloned from z-kfs.html, so title/og/twitter/h1 carried «منطقة كفر الشيخ» (owner 22 Dec 2026)
+    _t=E('منطقة '+zn+' | Egy Basketball')
+    out=re.sub(r'<title>.*?</title>','<title>%s</title>'%_t,out,count=1)
+    out=re.sub(r'(property="og:title" content=")[^"]*(")',lambda m:m.group(1)+_t+m.group(2),out,count=1)
+    out=re.sub(r'(name="twitter:title" content=")[^"]*(")',lambda m:m.group(1)+_t+m.group(2),out,count=1)
+    out=re.sub(r"(<h1 class='post-title entry-title'>).*?(</h1>)",lambda m:m.group(1)+E('منطقة '+zn)+m.group(2),out,count=1)
     out=re.sub(r'<link rel="alternate" hreflang="en"[^>]*>\n?','',out)
     open(R+'/p/'+fn,'w',encoding='utf8').write(out)
     print('zone home',fn,len(T),'champs',len(nw),'news',nm,'matches')

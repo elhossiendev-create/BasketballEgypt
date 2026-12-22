@@ -75,6 +75,7 @@ $RUN1 && python3 $S/central/gen_dakahlia.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/gen_zone_hubs.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/gen_assiut.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/zone_home.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/zone_titles_fix.py /tmp/gm >&2 || true   # zone pages: title/og/twitter/h1 from the zone name, not the KFS shell
 $RUN1 && python3 $S/central/gen_giza_men.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/portsaid_fixtures.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/add_ebf_links.py /tmp/gm >&2 || true
