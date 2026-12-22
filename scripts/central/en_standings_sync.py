@@ -8,7 +8,11 @@ table (header: Team P W L PF PA Diff Pts), identifies its group from the teams i
 the table from that group's finished matches (win 2, loss 1; difference, then points for), and
 rewrites the numbers and the order. Team cells keep their own links and markup.
 
-Tables whose teams do not match one group exactly are left alone and reported.
+Which group a table belongs to is decided from the page, not from "the first group with these
+teams" (Main, 22 Dec 2026): the page's own tournament must match the group's tournament, and when
+the same team set plays in more than one stage (a first and a second round robin, a first and a
+second qualifier) the round named by the table's own heading decides. A table that cannot be pinned
+down to exactly one group is left alone and reported as REVIEW — never written from a guess.
 
 Usage: en_standings_sync.py ROOT [--apply] [PAGE ...]
 """
@@ -73,8 +77,120 @@ for g in c.execute("SELECT id FROM groups"):
     if teams:
         groups.setdefault(teams, []).append(g['id'])
 
+# stage / group metadata: which tournament a stage belongs to, a stage's Arabic name, a group's
+# stage and ordinal. Used to place a table on the page it sits on, not on the first group it fits.
+STAGE_TOURN = {r['id']: r['tournament_id'] for r in c.execute("SELECT id,tournament_id FROM stages")}
+STAGE_NAME = {r['id']: (r['name_ar'] or '') for r in c.execute("SELECT id,name_ar FROM stages")}
+G_STAGE = {r['id']: r['stage_id'] for r in c.execute("SELECT id,stage_id FROM groups")}
+G_ORD = {r['id']: r['ordinal'] for r in c.execute("SELECT id,ordinal FROM groups")}
+
+
+def fmt_gids(gids):
+    out = []
+    for g in gids:
+        st = G_STAGE.get(g)
+        out.append('g%s (%s)' % (g, STAGE_NAME.get(st, '?')))
+    return ', '.join(out)
+
+
+def page_tournament(s):
+    """The tournament the page is about, from the stage and group pages it links to."""
+    tids = set()
+    for m in re.finditer(r'(?:\.\./)*(?:en/p/|p/)?st-(\d+)\.html', s):
+        t = STAGE_TOURN.get(int(m.group(1)))
+        if t:
+            tids.add(t)
+    if len(tids) == 1:
+        return tids.pop()
+    tids = set()
+    for m in re.finditer(r'(?:\.\./)*(?:en/p/|p/)?g-(\d+)\.html', s):
+        t = STAGE_TOURN.get(G_STAGE.get(int(m.group(1))))
+        if t:
+            tids.add(t)
+    return tids.pop() if len(tids) == 1 else None
+
+
+HEADING = re.compile(r'<h[1-4][^>]*>(.*?)</h[1-4]>', re.S)
+AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+
+
+def heading_context(s, pos, n=3):
+    """The headings above a table: the table's own section tells us which round it belongs to."""
+    hs = HEADING.findall(s[:pos])
+    txt = [re.sub(r'<[^>]+>', ' ', h).strip() for h in hs[-n:]]
+    return ' / '.join(t for t in txt if t)
+
+
+def round_of(ctx):
+    t = norm(ctx).translate(AR_DIGITS)
+    if not t:
+        return None
+    # «المجموعة الأولى» is a group number, not the first round: drop group references first
+    # (but never «الدورة المجمعة», which does name a round).
+    t = re.sub(r'المجموعه\s*(?:\d+|الاولي|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر)', ' ', t)
+    if re.search(r'overall|both rounds|combined|after both|total|المجموع(?!ه)|الاجمالي|الدورين', t):
+        return 'combined'
+    if re.search(r'second|round two|round 2|2nd|الثاني', t):
+        return 'second'
+    if re.search(r'first|round one|round 1|1st|الاول', t):
+        return 'first'
+    return None
+
+
+def ordinal_of(ctx):
+    t = norm(ctx).translate(AR_DIGITS)
+    m = re.search(r'(?:group|المجموعه)\s*(\d+)', t)
+    return int(m.group(1)) if m else None
+
+
+def db_rank(gid, ids):
+    """The order the database already ranks this group in, when it covers exactly these teams.
+
+    The DB `standings` rows are computed by the site's own pipeline with the owner's tie rule
+    (head-to-head first, then overall difference). Sorting on difference alone would overturn a
+    head-to-head result: on Alexandria U14 boys group 23 the DB ranks Wadi Degla 7th and El
+    Montasser 8th (both 9 points) while a difference-only sort puts El Montasser first.
+    """
+    rows = c.execute("SELECT team_id, rank FROM standings WHERE group_id=?", (gid,)).fetchall()
+    m = {r['team_id']: r['rank'] for r in rows if r['rank'] is not None}
+    if m and set(m) == set(ids):
+        return [t for t, _ in sorted(m.items(), key=lambda kv: kv[1])]
+    return None
+
+
+def pick_group(ids, ctx, tour):
+    """Exactly one group for this table, or None with the reason it stays untouched."""
+    cands = list(groups.get(frozenset(ids)) or [])
+    if not cands:
+        return None, 'no group with exactly these teams'
+    rnd = round_of(ctx)
+    if rnd == 'combined':
+        return None, 'REVIEW: combined table across rounds (%s)' % fmt_gids(cands)
+    narrowed = cands
+    if tour:
+        same = [g for g in narrowed if STAGE_TOURN.get(G_STAGE.get(g)) == tour]
+        if same:
+            narrowed = same
+        else:
+            return None, 'REVIEW: the only group for these teams is in another tournament (%s)' % fmt_gids(narrowed)
+    if len(narrowed) > 1 and rnd in ('first', 'second'):
+        want = 'الثاني' if rnd == 'second' else 'الاول'
+        f = [g for g in narrowed if want in norm(STAGE_NAME.get(G_STAGE.get(g), ''))]
+        if f:
+            narrowed = f
+    if len(narrowed) > 1:
+        o = ordinal_of(ctx)
+        if o:
+            f = [g for g in narrowed if G_ORD.get(g) == o]
+            if f:
+                narrowed = f
+    if len(narrowed) == 1:
+        return narrowed[0], 'ok'
+    return None, 'REVIEW: ambiguous team set (%s)' % fmt_gids(narrowed)
+
 TROW = re.compile(r'<tr>(.*?)</tr>', re.S)
 TCELL = re.compile(r'<td[^>]*>(.*?)</td>', re.S)
+TDFULL = re.compile(r'<td[^>]*>.*?</td>', re.S)
 HEAD = re.compile(r'<th[^>]*>([^<]*)</th>', re.S)
 TABLE = re.compile(r'<table.*?</table>', re.S)
 
@@ -133,7 +249,51 @@ def compute(gid):
     return order
 
 
-def fix_table(tbl):
+IDS_CACHE = {}
+
+
+def table_ids(tbl):
+    """The team ids a standings table lists (None when it is not one / cannot be resolved)."""
+    if tbl in IDS_CACHE:
+        return IDS_CACHE[tbl]
+    res = (None, None)
+    hdr = [cell_text(x) for x in HEAD.findall(tbl)]
+    if 'Team' not in hdr or 'Pts' not in hdr or 'P' not in hdr:
+        res = (None, 'not a standings table')
+    elif 'PF' not in hdr or 'PA' not in hdr:
+        res = (None, 'no PF/PA columns')
+    else:
+        rows = [r for r in TROW.findall(tbl) if '<td' in r]
+        cells = [TCELL.findall(r) for r in rows]
+        if any(len(cs) < len(hdr) for cs in cells):
+            res = (None, 'row shape')
+        else:
+            known = frozenset(t for t in (team_id_of(cs[1]) for cs in cells) if t)
+            ids = set()
+            why = None
+            for cs in cells:
+                tid = team_id_of(cs[1]) or resolve_in_group(cell_text(cs[1]), known, len(cells))
+                if not tid:
+                    why = 'unknown team %r' % cell_text(cs[1])[:30]
+                    break
+                ids.add(tid)
+            res = (None, why) if why else (frozenset(ids), None)
+    IDS_CACHE[tbl] = res
+    return res
+
+
+def same_value(have, want):
+    def k(x):
+        x = re.sub(r'<[^>]+>', '', str(x))
+        x = re.sub(r'[\u200e\u200f\u2066-\u2069]', '', x)
+        return x.replace('+', '').strip()
+    return k(have) == k(want)
+
+
+def fix_table(tbl, ctx='', tour=None):
+    _ids, early = table_ids(tbl)
+    if early:
+        return tbl, early
     hdr = [cell_text(x) for x in HEAD.findall(tbl)]
     if 'Team' not in hdr or 'Pts' not in hdr or 'P' not in hdr:
         return tbl, 'not a standings table'
@@ -157,22 +317,43 @@ def fix_table(tbl):
             return tbl, 'unknown team %r' % cell_text(cells[1])[:30]
         parsed.append((tid, r, cells))
     ids = frozenset(t for t, _, _ in parsed)
-    gids = groups.get(ids)
-    if not gids:
-        return tbl, 'no group with exactly these teams'
-    order = compute(gids[0])
+    gid, why = pick_group(ids, ctx, tour)
+    if gid is None:
+        return tbl, why
+    order = compute(gid)
     if not order or frozenset(t for t, _ in order) != ids:
         return tbl, 'group results do not cover these teams'
+    ranked = db_rank(gid, ids)
+    if ranked:
+        stats = dict(order)
+        order = [(t, stats[t]) for t in ranked]
+    # never write a table whose numbers disagree with the DB standings row for that team: the
+    # mismatch would mean the walkover/tie rules were applied differently somewhere.
+    dbrows = {r['team_id']: r for r in c.execute("SELECT * FROM standings WHERE group_id=?", (gid,))}
+    for t, d in order:
+        r = dbrows.get(t)
+        if not r:
+            continue
+        if (r['played'], r['wins'], r['losses'], r['pf'], r['pa'], r['pts']) != (d['p'], d['w'], d['l'], d['pf'], d['pa'], d['pts']):
+            return tbl, 'REVIEW: numbers disagree with DB standings for team %s' % id2row.get(t, {}).get('name_ar', t)
     row_by_team = {t: (r, cells) for t, r, cells in parsed}
     out_rows = []
     for i, (t, d) in enumerate(order, 1):
         r, cells = row_by_team[t]
         vals = [str(i), cells[1], str(d['p']), str(d['w']), str(d['l']), str(d['pf']), str(d['pa']),
                 ('%+d' % (d['pf'] - d['pa'])), '<b>%d</b>' % d['pts']]
+        full = TDFULL.findall(r)
         new_cells = []
         for j, cell in enumerate(cells):
             style = re.match(r'<td([^>]*)>', cell)
-            new_cells.append('<td%s>%s</td>' % (style.group(1) if style else '', vals[j] if j < len(vals) else cell_text(cell)))
+            want = vals[j] if j < len(vals) else cell_text(cell)
+            # a cell whose value is already right keeps its own markup (the direction marks and
+            # the '+/-' spelling on Diff are formatting, not a wrong number — rewriting them
+            # churned 60+ tables a night and hid the handful of real fixes)
+            if same_value(cell_text(cell), want) and j < len(full):
+                new_cells.append(full[j])
+            else:
+                new_cells.append('<td%s>%s</td>' % (style.group(1) if style else '', want))
         out_rows.append('<tr>%s</tr>' % ''.join(new_cells))
     new_tbl = tbl
     for old, new in zip(body_rows, out_rows):
@@ -191,14 +372,38 @@ def main():
         if '>Pts<' not in s:
             continue
         orig = s
-        for tbl in TABLE.findall(s):
-            new, why = fix_table(tbl)
+        tour = page_tournament(s)
+        if not tour:
+            # these pages carry no stage/group links, so the tournament comes from the tables
+            # themselves: the competition most of them belong to (one stray table from another
+            # competition must not drag the page there).
+            votes = {}
+            for m in TABLE.finditer(s):
+                ids, _ = table_ids(m.group(0))
+                cands = list(groups.get(ids) or []) if ids else []
+                for g in cands:
+                    t = STAGE_TOURN.get(G_STAGE.get(g))
+                    if t:
+                        votes[t] = votes.get(t, 0.0) + 1.0 / len(cands)
+            if votes:
+                best = max(votes, key=votes.get)
+                if votes[best] >= 1.5:
+                    tour = best
+        out = []
+        last = 0
+        for m in TABLE.finditer(s):
+            tbl = m.group(0)
+            new, why = fix_table(tbl, heading_context(s, m.start()), tour)
             if why == 'changed':
-                s = s.replace(tbl, new, 1)
+                out.append(s[last:m.start()])
+                out.append(new)
+                last = m.end()
                 changed_tables += 1
             elif why not in ('unchanged', 'not a standings table'):
                 skipped += 1
                 notes.append('%s: %s' % (os.path.relpath(p, ROOT), why))
+        out.append(s[last:])
+        s = ''.join(out)
         if s != orig:
             changed_pages += 1
             touched.append(os.path.relpath(p, ROOT))
@@ -208,8 +413,9 @@ def main():
           % (changed_pages, changed_tables, skipped, '' if APPLY else '(dry)'))
     for t in touched:
         print('  page', t)
-    for n in notes[:20]:
-        print('  skip', n)
+    for n in notes:
+        if n.split(': ', 1)[-1].startswith('REVIEW'):
+            print('  review', n)
 
 
 if __name__ == '__main__':
