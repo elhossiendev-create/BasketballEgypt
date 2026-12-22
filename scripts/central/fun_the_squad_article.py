@@ -30,7 +30,7 @@ URL = 'https://egybasketball.com/p/%s.html' % SLUG
 OG_IMG = 'https://egybasketball.com/img/fun-the-squad-alexandria-2026-12-22-v2.jpg'
 PHOTO = 'fun-the-squad-team-2026-12-22.jpg'
 DESC = ('مواجهة ودية بين فريق The\u00a0Squad\u00a0Cairo وفريق Alexandria\u00a0Basketball\u00a0Elite، '
-        'الجمعة ٢٥ ديسمبر ٢٠٢٦، ٩:٠٠ مساءً، بالصالة المغطاة بمدينة جامعة سموحة بالإسكندرية\n'
+        'الجمعة ٢٥ ديسمبر ٢٠٢٦، ٩:٠٠ مساءً، بالصالة المغطاة بمدينة جامعة سموحة بالإسكندرية&#10;'
         'Friendly game: The Squad Cairo vs Alexandria Basketball Elite, Friday, 25 December 2026 '
         'at 9:00 PM, Smouha University City Hall, Alexandria.')
 E = html.escape
