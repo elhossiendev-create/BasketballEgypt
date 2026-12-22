@@ -128,11 +128,13 @@ def main():
     ap.add_argument('--score-a', required=True)
     ap.add_argument('--team-b', required=True)
     ap.add_argument('--score-b', required=True)
+    ap.add_argument('--series', default='', help='series tag drawn above the footer, e.g. «من قلب الملعب»')
     ap.add_argument('--digits', default='en', choices=('en', 'ar'))
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
 
     a.title = ar(a.title, a.digits)
+    a.series = ar(a.series, a.digits)
     a.kicker = ar(a.kicker, a.digits)
     a.sub = ar(a.sub, a.digits)
 
@@ -179,6 +181,16 @@ def main():
            anchor='lm', direction='rtl', language='ar')
     d.text((92, cy + 34), ar(a.score_b, a.digits), font=font(96, 'Black'), fill=GOLD, anchor='lm')
     d.rounded_rectangle([W // 2 - 34, cy - 8, W // 2 + 34, cy + 2], radius=5, fill=WHITE)
+
+    # series tag (fixed identity of an interview series, e.g. «من قلب الملعب»)
+    if a.series:
+        fs = 30
+        wtag = int(d.textlength(a.series, font=font(fs, 'Bold'), direction='rtl', language='ar')) + 56
+        x0 = (W - wtag) // 2
+        y0 = H - 150 - 62
+        d.rounded_rectangle([x0, y0, x0 + wtag, y0 + 50], radius=25, fill=NAVY)
+        d.text((x0 + wtag // 2, y0 + 25), a.series, font=font(fs, 'Bold'), fill=ORANGE,
+               anchor='mm', direction='rtl', language='ar')
 
     # footer band
     d.rectangle([0, H - 150, W, H], fill=NAVY)

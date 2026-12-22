@@ -1,18 +1,19 @@
 [
-  {
-    "slug": "walid-gezira-telecom",
-    "match_id": 5718,
-    "image": "/img/opinion/walid-gezira-telecom.png",
-    "w": 1080,
-    "h": 1350,
-    "title_ar": "رأي كابتن وليد أبو سريع في مباراة الجزيرة والمصرية للاتصالات",
-    "title_en": "Captain Walid Abu Saree on Gezira vs Telecom Egypt",
-    "sub_ar": "نهائيات منطقة القاهرة — ناشئين تحت ١٨ سنة ٢٦/٢٧",
-    "sub_en": "Cairo Region Finals — U18 Boys 2026/27",
-    "alt_ar": "رأي كابتن وليد أبو سريع في مباراة الجزيرة والمصرية للاتصالات — الجزيرة 73 - 67 المصرية للاتصالات",
-    "alt_en": "Captain Walid Abu Saree on Gezira vs Telecom Egypt — Gezira 73 - 67 Telecom Egypt",
-    "comp_page": "p/c-u18-boys.html",
-    "comp_page_en": "en/p/c-u18-boys.html",
-    "audio": null
-  }
+ {
+  "slug": "walid-gezira-telecom",
+  "match_id": 5718,
+  "image": "/img/opinion/walid-gezira-telecom.png",
+  "w": 1080,
+  "h": 1350,
+  "title_ar": "رأي كابتن وليد أبو سريع في مباراة الجزيرة والمصرية للاتصالات",
+  "title_en": "Captain Walid Abu Saree on Gezira vs Telecom Egypt",
+  "sub_ar": "نهائيات منطقة القاهرة — ناشئين تحت ١٨ سنة ٢٦/٢٧",
+  "sub_en": "Cairo Region Finals — U18 Boys 2026/27",
+  "alt_ar": "رأي كابتن وليد أبو سريع في مباراة الجزيرة والمصرية للاتصالات — الجزيرة 73 - 67 المصرية للاتصالات",
+  "alt_en": "Captain Walid Abu Saree on Gezira vs Telecom Egypt — Gezira 73 - 67 Telecom Egypt",
+  "comp_page": "p/c-u18-boys.html",
+  "comp_page_en": "en/p/c-u18-boys.html",
+  "audio": null,
+  "series": "من قلب الملعب"
+ }
 ]
