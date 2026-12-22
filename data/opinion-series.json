@@ -1,0 +1,11 @@
+{
+  "series": "من قلب الملعب",
+  "sub": "نهائيات منطقة القاهرة — ناشئين تحت ١٨ سنة ٢٦/٢٧",
+  "cards": [
+    {"order": 1, "layout": "guest", "name": "كابتن وليد أبو سريع", "role": "", "out": "img/opinion/series/01-walid-abu-saree.png"},
+    {"order": 2, "layout": "guest", "name": "كابتن شريف الجندي", "role": "", "out": "img/opinion/series/02-sherif-el-gendy.png"},
+    {"order": 3, "layout": "guest", "name": "كابتن محمد جيزة", "role": "المدير الفني لفريق الجزيرة تحت ١٨ سنة أولاد", "out": "img/opinion/series/03-mohamed-gezah.png"},
+    {"order": 4, "layout": "guest", "name": "كابتن حسين", "role": "أحد نجوم فريق الجزيرة تحت ١٨ سنة أولاد", "out": "img/opinion/series/04-hussein.png"},
+    {"order": 5, "layout": "closing", "name": "Egy Basketball", "role": "", "out": "img/opinion/series/05-closing.png"}
+  ]
+}
