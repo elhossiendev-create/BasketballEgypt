@@ -137,6 +137,7 @@ $RUN2 && python3 $S/central/fix_group_standings.py /tmp/gm --apply >&2 || true  
 $RUN1 && python3 $S/central/cairo_u18g_round2.py --apply >&2 || true   # مواعيد وصالات مباريات الترتيب (الدورة المجمعة التانية) لمنطقة القاهرة ١٨ بنات من بوستر الاتحاد — idempotent
 $RUN2 && python3 $S/central/cards_unify.py /tmp/gm >&2 || true   # كروت المباريات: اسم الفريق هو الرابط، من غير رابط «النادي» المنفصل
 $RUN2 && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
+$RUN2 && python3 $S/central/alex_comp_cards.py /tmp/gm >&2 || true   # Alexandria age-group comp pages: append the cards for matches recorded after the page was built
 $RUN2 && python3 $S/central/coaches_pages.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/club_coach_line.py /tmp/gm >&2 || true
 $RUN2 && python3 $S/central/og_fill.py /tmp/gm >&2 || true
