@@ -151,6 +151,7 @@ $RUN2A && python3 $S/central/sl_label_allyanz.py /tmp/gm >&2 || true   # دور�
 $RUN2A && python3 $S/central/declared_wins.py >&2 || true   # declared wins (finished match, winner known, score never recorded): seeds the table the standings readers use
 $RUN2A && python3 $S/central/cairo_u18g_finals_results.py /tmp/gm >&2 || true   # Cairo U18 girls finals (stage 315) results from the EBF posters, idempotent + standings
 $RUN2A && python3 $S/central/premb_men_r6_2026_12_22.py /tmp/gm >&2 || true   # Premier B men round 6 from the EBF sheets (matches + official group tables + cards), idempotent
+$RUN2A && python3 $S/central/tm_pages_refresh.py /tmp/gm >&2 || true   # every existing team page rebuilt from the DB (locked-group records included); a failing team is logged and skipped
 $RUN2A && python3 $S/central/fix_group_standings.py /tmp/gm --apply >&2 || true   # standings recomputed from each group's finished matches and its table rebuilt, so the group/stage pages never lag a late result
 $RUN1 && python3 $S/central/cairo_u18g_round2.py --apply >&2 || true   # مواعيد وصالات مباريات الترتيب (الدورة المجمعة التانية) لمنطقة القاهرة ١٨ بنات من بوستر الاتحاد — idempotent
 $RUN2A && python3 $S/central/cards_unify.py /tmp/gm >&2 || true   # كروت المباريات: اسم الفريق هو الرابط، من غير رابط «النادي» المنفصل
