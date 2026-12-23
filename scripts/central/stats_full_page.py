@@ -26,7 +26,7 @@ TITLE = opt('--title', 'إحصائيات نهائيات منطقة القاهر�
 DESC = opt('--desc', 'إحصائيات لاعبات الزهور في نهائيات منطقة القاهرة تحت ١٤ ٢٠٢٦/٢٠٢٧ — كل الأعمدة الرسمية: تسجيل، ثلاثيات، رميات حرة، ريباوند، أسيست، ستيل، بلوك، أخطاء، نقاط وكفاءة (EF) وترتيب اللاعبات.')
 SOURCE = opt('--source', 'كشف لجنة الإحصاء بالاتحاد المصري لكرة السلة — نهائيات منطقة القاهرة تحت ١٤ بنات ٢٦/٢٧ (كشف الإجمالي). الأرقام كما وردت في الكشف الرسمي.')
 COMP = opt('--comp', 'c-u14-girls.html')
-MIN_GP = int(opt('--min-gp', 3))   # owner rule 23 Dec 2026: a player needs this many games to enter the top-5
+MIN_GP = int(opt('--min-gp', 0))   # owner 23 Dec 2026 (latest): no games minimum — every player ranks by average EF per game, GP shown
 URL = 'https://egybasketball.com/' + PAGE
 
 c = sqlite3.connect(DB)
@@ -123,8 +123,11 @@ def tournament_top5(lang):
         items.append('<li><b>%d. %s</b> — EF %d · %s %.1f <span style="color:#6b7280;font-size:12px">(%s)</span></li>'
                      % (i, link, int(r['ef'] or 0), ('EF/G' if lang == 'en' else 'EF/ماتش'), efpg, gtxt))
     head = 'Top 5 players in the final round (average EF per game)' if lang == 'en' else 'أفضل ٥ لاعبات في الدور النهائي (بمتوسط الكفاءة لكل مباراة)'
-    note = ('Ranked by average EF per game; at least %d games to qualify.' % MIN_GP if lang == 'en'
-            else 'الترتيب بمتوسط الكفاءة لكل مباراة، وأي لاعبة لعبت أقل من %d مباريات مش داخلة.' % MIN_GP)
+    note = (('Ranked by average EF per game (total EF ÷ games played); every player is included.'
+             if MIN_GP <= 0 else 'Ranked by average EF per game; at least %d games to qualify.' % MIN_GP)
+            if lang == 'en' else
+            ('الترتيب بمتوسط الكفاءة لكل مباراة (مجموع EF ÷ عدد مبارياتها) لكل اللاعبات بدون حد أدنى للمباريات.'
+             if MIN_GP <= 0 else 'الترتيب بمتوسط الكفاءة لكل مباراة، وأي لاعبة لعبت أقل من %d مباريات مش داخلة.' % MIN_GP))
     return ('<div class="t5"><h2>%s</h2><ol>%s</ol><p class="n5">%s</p></div>' % (head, ''.join(items), note))
 
 def top5_block(rows, lang='ar'):
@@ -142,9 +145,11 @@ def top5_block(rows, lang='ar'):
             gtxt = 'مباراة واحدة' if gp == 1 else ('مباراتين' if gp == 2 else '%d مباريات' % gp)
         items.append('<li><b>%d. %s</b> — EF %d · %s %.1f <span style="color:#6b7280;font-size:12px">(%s)</span></li>'
                      % (i, nm, int(r['ef'] or 0), ('EF/G' if lang == 'en' else 'EF/ماتش'), efpg, gtxt))
-    note = (('Ranked by average EF per game; a player needs at least %d games to qualify.' % MIN_GP)
+    note = (('Ranked by average EF per game (total EF ÷ games played); every player is included.'
+             if MIN_GP <= 0 else 'Ranked by average EF per game; a player needs at least %d games to qualify.' % MIN_GP)
             if lang == 'en' else
-            ('الترتيب بمتوسط الكفاءة لكل مباراة (مجموع EF ÷ عدد مبارياتها)، وأي لاعبة لعبت أقل من %d مباريات مش داخلة في الترتيب.' % MIN_GP))
+            ('الترتيب بمتوسط الكفاءة لكل مباراة (مجموع EF ÷ عدد مبارياتها) لكل اللاعبات بدون حد أدنى للمباريات.'
+             if MIN_GP <= 0 else 'الترتيب بمتوسط الكفاءة لكل مباراة (مجموع EF ÷ عدد مبارياتها)، وأي لاعبة لعبت أقل من %d مباريات مش داخلة في الترتيب.' % MIN_GP))
     head = 'Top 5 by average efficiency per game (EF/G)' if lang == 'en' else 'أفضل ٥ لاعبات بمتوسط الكفاءة لكل مباراة (EF/ماتش)'
     return ('<div class="t5"><h2>%s</h2><ol>%s</ol><p class="n5">%s</p></div>'
             % (head, ''.join(items), note))
