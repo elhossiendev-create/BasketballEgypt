@@ -16,6 +16,10 @@ DAY_BANNERS = {
 }
 # whole competition blocks that are finished and belong on their own tournament pages
 DONE_BLOCKS = (('<!--WBLA-M-START-->', '<!--WBLA-M-END-->'),)
+# The v2 design layer hides the site's matches strip (#ms-top) because the homepage now carries a
+# new tabbed block. This page has no replacement block, so the strip stays visible here: without it
+# the page is a bare day index with no games on it.
+SHOW = ('<style data-ms-show="1">#ms-top,.ms-top{display:block!important}</style>')
 DAY_LINK = re.compile(r'<a\b[^>]*href="day-(\d{4}-\d\d-\d\d)\.html"[^>]*>.*?</a>', re.S)
 
 
@@ -49,6 +53,8 @@ for rel in PAGES:
         if TODAY > last:
             s = re.sub(re.escape(mark) + r'.*?</p></div>', '', s, flags=re.S)
     s = prune_day_index(s, TODAY)
+    if 'data-ms-show="1"' not in s and '<!--MS-->' in s:
+        s = s.replace('<!--MS-->', SHOW + '<!--MS-->', 1)
     if len(s) != before:
         open(p, 'w', encoding='utf-8').write(s)
         print('matches cleanup: %s -%d bytes' % (rel, before - len(s)))
