@@ -249,6 +249,7 @@ $RUN2A && python3 $S/central/stage_cards_db_refresh.py /tmp/gm --recent=30 >&2 |
 # Runs after the card refresh so a table is never overwritten by the block rebuild.
 $RUN2A && python3 $S/central/tables_first.py /tmp/gm p/c-u18-boys.html 252,314 --apply >&2 || true
 $RUN2A && python3 $S/central/tables_first.py /tmp/gm p/c-u18-girls.html 258,315 --apply >&2 || true
+$RUN2A && python3 $S/central/stage_cards_refresh.py /tmp/gm 315 p/c-u18-girls.html >&2 || true   # cards in the stage block on the competition page follow the DB after a late result
 $RUN2A && python3 $S/central/tables_first.py /tmp/gm p/c-alex-u18-boys.html 223,269 --apply >&2 || true
 $RUN2A && python3 $S/central/tables_first.py /tmp/gm p/c-alex-u20-girls.html 95,243 --apply >&2 || true
 # the English twin of sync_group_standings: English tables recomputed from the DB (approved alias

@@ -6,7 +6,7 @@ The stage pages were built once and never regenerated, so a card could still sho
 kick-off time or no result after the match was played. This rewrites each card in place:
 team order, score, status and time come from the DB; the map link and the date link are kept.
 
-Usage: stage_cards_refresh.py ROOT STAGE_ID [--dry]
+Usage: stage_cards_refresh.py ROOT STAGE_ID [PAGE] [--dry]
 """
 import html
 import io
@@ -38,7 +38,11 @@ def main():
     root = (sys.argv[1] if len(sys.argv) > 1 else "/tmp/gm").rstrip("/")
     stage = int(sys.argv[2])
     dry = "--dry" in sys.argv
-    page = os.path.join(root, "p", "st-%d.html" % stage)
+    # an optional page lets the same rewrite run on a competition page, whose stage block carries
+    # the same cards and used to keep an old score after a result was entered
+    arg = [a for a in sys.argv[3:] if not a.startswith("--")]
+    page = (os.path.join(root, arg[0].lstrip("/")) if arg
+            else os.path.join(root, "p", "st-%d.html" % stage))
     if not os.path.exists(page):
         sys.exit("no page %s" % page)
     con = sqlite3.connect(DB)
