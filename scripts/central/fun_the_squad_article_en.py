@@ -28,7 +28,7 @@ TITLE = 'Alexandria × Cairo: a friendly on Friday, 25 December'
 DATE_EN = '22 December 2026'
 URL = 'https://egybasketball.com/en/p/%s.html' % SLUG
 AR_URL = 'https://egybasketball.com/p/%s.html' % AR_SLUG
-OG_IMG = 'https://egybasketball.com/img/fun-the-squad-alexandria-2026-12-22-v3-en.jpg'
+OG_IMG = 'https://egybasketball.com/img/fun-the-squad-team-2026-12-22-share.jpg'
 PHOTO = 'fun-the-squad-team-2026-12-22.jpg'
 DESC = ('A friendly game between The Squad Cairo and Alexandria Basketball Elite, Friday 25 December '
         '2026 at 9:00 PM, at the covered hall in Smouha University City, Alexandria.')
@@ -216,7 +216,7 @@ def build():
     head = head.replace(OLD_TITLE, TITLE).replace(OLD_DESC, DESC)
     # the shell writes the apostrophe in its description as an HTML entity
     head = head.replace(html.escape(OLD_DESC, quote=True), DESC)
-    head = head.replace(OLD_IMG, 'fun-the-squad-alexandria-2026-12-22-v3-en.jpg')
+    head = head.replace(OLD_IMG, 'fun-the-squad-team-2026-12-22-share.jpg')
     head = re.sub(r"<h3 class='post-title entry-title'>.*?</h3>",
                   lambda m: H1, head, count=1, flags=re.S)
     extra = ''.join([

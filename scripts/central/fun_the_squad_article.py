@@ -27,7 +27,7 @@ SHELL = 'p/fun-zawat-cairo-team-2026-12-18.html'
 TITLE = 'الإسكندرية × القاهرة.. ودية الجمعة ٢٥ ديسمبر'
 DATE_AR = '٢٢ ديسمبر ٢٠٢٦'
 URL = 'https://egybasketball.com/p/%s.html' % SLUG
-OG_IMG = 'https://egybasketball.com/img/fun-the-squad-alexandria-2026-12-22-v3.jpg'
+OG_IMG = 'https://egybasketball.com/img/fun-the-squad-team-2026-12-22-share.jpg'
 PHOTO = 'fun-the-squad-team-2026-12-22.jpg'
 DESC = ('مواجهة ودية بين فريق The\u00a0Squad\u00a0Cairo وفريق Alexandria\u00a0Basketball\u00a0Elite، '
         'الجمعة ٢٥ ديسمبر ٢٠٢٦، ٩:٠٠ مساءً، بالصالة المغطاة بمدينة جامعة سموحة بالإسكندرية&#10;'
@@ -241,7 +241,7 @@ def build():
     # head + breadcrumbs + h1: the shell's own strings, swapped for ours
     head = head.replace(OLD_TITLE, TITLE).replace(OLD_DESC, DESC)
     head = head.replace(OLD_SLUG + '.html', SLUG + '.html')
-    head = head.replace(OLD_IMG, 'fun-the-squad-alexandria-2026-12-22-v3.jpg')
+    head = head.replace(OLD_IMG, 'fun-the-squad-team-2026-12-22-share.jpg')
     # H1: Arabic first, the Latin team names together on their own isolated line (owner 22 Dec:
     # the mixed-direction headline broke mid-word on a phone)
     h1 = ('<h1 class="post-title entry-title"><span class="h1a">%s</span>'
