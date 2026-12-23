@@ -186,7 +186,8 @@ $RUN2A && python3 $S/central/nav_slim.py /tmp/gm p/st-258.html >&2 || true   # o
 $RUN2A && python3 $S/central/stage_table_rebuild.py /tmp/gm p/c-u18-girls.html 72 >&2 || true   # owner 21 Dec: stage table from ALL finished matches of the stage — never drop the last round
 $RUN2A && python3 $S/central/stage_cards_from_db.py /tmp/gm p/c-u18-girls.html 258 >&2 || true   # a restored or newly added match appears in the stage list
 $RUN2A && python3 $S/central/stage_cards_from_db.py /tmp/gm p/st-258.html 258 >&2 || true
-$RUN2A && python3 $S/central/placement_first_round_note.py /tmp/gm p/c-u18-girls.html p/c-u18-boys.html p/c-u14-boys.html p/c-cairo-u14-boys.html p/g-280.html p/g-281.html p/g-287.html p/g-288.html >&2 || true   # owner 21 Dec: placement tables = «الدورة المجمعة الأولى», no «بطل»/«تأهل» before the second round
+$RUN2A && python3 $S/central/placement_first_round_note.py /tmp/gm p/c-u18-boys.html p/c-u14-boys.html p/c-cairo-u14-boys.html p/g-280.html p/g-281.html >&2 || true   # owner 21 Dec: placement tables = «الدورة المجمعة الأولى», no «بطل»/«تأهل» before the second round
+$RUN2A && python3 $S/central/placement_first_round_note.py /tmp/gm --remove p/c-u18-girls.html p/g-287.html p/g-288.html p/st-258.html >&2 || true   # ناشئات ١٨: الدورة المجمعة التانية شغالة، فسطر «الدورة المجمعة الأولى» بيتشال (قرار المستخدم ٢٣ ديسمبر)
 $RUN2A && python3 $S/central/placement_two_rounds.py /tmp/gm p/c-u18-girls.html 258 >&2 || true   # owner 21 Dec: two round robins → two tables (الدورة المجمعة الأولى / الثانية)
 $RUN2A && python3 $S/central/placement_two_rounds.py /tmp/gm p/st-258.html 258 >&2 || true
 $RUN2A && python3 $S/central/placement_from_standings.py /tmp/gm p/c-u18-girls.html 258 >&2 || true   # owner 21 Dec: placement block = two tables from DB `standings`, split by group membership (never by overall rank, never a merged table)

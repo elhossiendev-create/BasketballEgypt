@@ -25,6 +25,9 @@ def clean(text):
     return out
 
 
+REMOVE = '--remove' in sys.argv   # owner 23 Dec 2026: the second round-robin is running, so the note goes
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     root = '/tmp/gm'
@@ -35,6 +38,14 @@ def main():
         s = open(p, encoding='utf-8').read()
         before = s
         s = clean(s)
+        if REMOVE:
+            s2 = re.sub(r'<!--first-round-note-->.*?</p>', '', s, flags=re.S)
+            if s2 != s:
+                open(p, 'w', encoding='utf-8').write(s2)
+                print('note removed', rel)
+            else:
+                print('no note', rel)
+            continue
         if '<!--first-round-note-->' not in s:
             if HEAD.search(s):
                 s = HEAD.sub(lambda m: m.group(1) + NOTE, s)
