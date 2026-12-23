@@ -8,7 +8,10 @@ import team_link as TL
 ROOT=sys.argv[1] if len(sys.argv)>1 else '/tmp/gm'
 TODAY=datetime.date.fromisoformat(sys.argv[2]) if len(sys.argv)>2 else datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date()
 DAYS=21
-PAST=35
+# p/matches.html is the page for today and what is still to come: finished games live on the
+# results pages, not here (user rule, 23 Dec 2026). The homepage strip keeps its own -2..+2
+# window through KR below.
+PAST=0
 E=html.escape
 WD=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
 MO={1:'يناير',2:'فبراير',3:'مارس',4:'أبريل',5:'مايو',6:'يونيو',7:'يوليو',8:'أغسطس',9:'سبتمبر',10:'أكتوبر',11:'نوفمبر',12:'ديسمبر'}

@@ -1169,23 +1169,19 @@ def _mlist(en):
     return '<!--WBLA-M-START-->' + ''.join(b) + '<!--WBLA-M-END-->'
 
 
+# The tournament finished on 20 Dec 2026. The user's rule for p/matches.html is that it carries
+# today's and tomorrow's games only, and anything finished lives on the results pages, so the block
+# is no longer inserted; the loop below only strips it from the pages that still carry it. The
+# finished games stay reachable from wbla-2026-matches.html and the tournament hub.
 for _en, _f in ((False, ROOT + '/p/matches.html'), (True, ROOT + '/en/p/en-matches.html')):
     if not os.path.exists(_f):
         continue
     _s = open(_f, encoding='utf-8').read()
-    _s = re.sub(r'<!--WBLA-M-START-->.*?<!--WBLA-M-END-->', '', _s, flags=re.S)
-    _k = _s.find('<script>(function(){try{var f=function(d)')
-    if _k <= 0:
-        _k = _s.find('<!--FX-START-->')
-    if _k <= 0:
-        _k = _s.find('</h1>')
-        _k = _k + 5 if _k > 0 else -1
-    if _k <= 0:
-        print('matches list: marker missing in', _f)
+    if '<!--WBLA-M-START-->' not in _s:
         continue
-    _s = _s[:_k] + _mlist(_en) + _s[_k:]
+    _s = re.sub(r'<!--WBLA-M-START-->.*?<!--WBLA-M-END-->', '', _s, flags=re.S)
     open(_f, 'w', encoding='utf-8').write(_s)
-    print('matches list: WBLA block in', _f)
+    print('matches list: WBLA block removed from', _f)
 
 
 # ---- the English hub under its twin name: a real page, not a "this page moved" stub ----
