@@ -95,9 +95,11 @@ RELATED = [('https://egybasketball.com/en/p/en-fun-zawat-cairo-team-2026-12-18.h
            ('https://egybasketball.com/en/p/en-fun-rodelfarag-night-2026-12-04.html',
             'A basketball night with the taste of «the three that did not drop» at Rod El Farag Youth Center')]
 
-H1 = ('<h1 class="post-title entry-title"><span class="h1a">Alexandria × Cairo: a friendly on Friday</span>'
+# the English shell hides its own <h1> (the design shows the title in a h3.post-title), so the
+# headline goes where the shell's visible title was
+H1 = ('<h3 class="post-title entry-title"><span class="h1a">Alexandria × Cairo: a friendly on Friday</span>'
       '<span class="h1b" dir="ltr"><span class="h1n">The Squad Cairo</span> <span class="h1n">vs</span> '
-      '<span class="h1n">Alexandria Basketball Elite</span></span></h1>')
+      '<span class="h1n">Alexandria Basketball Elite</span></span></h3>')
 
 CSS = """<style data-ts="1">
 .post-title{font-size:22px;line-height:1.5}
