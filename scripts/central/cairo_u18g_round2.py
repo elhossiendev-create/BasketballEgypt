@@ -33,7 +33,7 @@ FIXTURES = [
     # (time, team_a, team_b, group, venue)
     ('14:00', 1, 11, GROUP_14, VENUE_STADIUM),    # الاهلي × هليوبوليس
     ('16:00', 6, 17, GROUP_14, VENUE_STADIUM),    # الجزيرة × مصر للبترول
-    ('13:00', 16, 5, GROUP_58, VENUE_AINSHAMS),   # الشمس × مصر للتامين
+    ('13:00', 16, 5, GROUP_58, VENUE_AINSHAMS),   # الشمس × مصر للتأمين
     ('15:00', 26, 3, GROUP_58, VENUE_AINSHAMS),   # الزهور × مدينة نصر
 ]
 

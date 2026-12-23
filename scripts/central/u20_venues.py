@@ -3,9 +3,9 @@
 import re,glob,sys
 ROOT=sys.argv[1].rstrip('/'); DRY='--dry' in sys.argv
 M=[ # (A ar,B ar,A en,B en,time,old ar,old en,new ar,new en,new href)
- ('الجزيرة','مصر للتامين','Gezira Club','Misr Lel Tameen','06:00','مصر للتامين','Misr Lel Tameen','الجزيرة','Gezira Club','t-gezira-club.html'),
+ ('الجزيرة','مصر للتأمين','Gezira Club','Misr Lel Tameen','06:00','مصر للتأمين','Misr Lel Tameen','الجزيرة','Gezira Club','t-gezira-club.html'),
  ('طلائع الجيش','المصرية للاتصالات','Talaea El Gaish','Telecom Egypt','06:00','المصرية للاتصالات','Telecom Egypt','الشبان المسيحية','YMCA','t-ymca.html'),
- ('الاهلي','الزهور','Al Ahly','Zohour','07:30','مصر للتامين','Misr Lel Tameen','الجزيرة','Gezira Club','t-gezira-club.html'),
+ ('الاهلي','الزهور','Al Ahly','Zohour','07:30','مصر للتأمين','Misr Lel Tameen','الجزيرة','Gezira Club','t-gezira-club.html'),
  ('الشمس','بتروجيت','El Shams','Petrojet','07:30','المصرية للاتصالات','Telecom Egypt','الشبان المسيحية','YMCA','t-ymca.html')]
 DATE=re.compile(r'(?:السبت|الأحد|الاثنين|الإثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|Sat|Sun|Mon|Tue|Wed|Thu|Fri) (\d\d/\d\d)')
 def txt(r): return re.sub(r'\|+','|',re.sub(r'\s+',' ',re.sub(r'<[^>]+>','|',r))).strip()

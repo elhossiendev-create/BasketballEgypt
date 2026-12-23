@@ -93,7 +93,7 @@ def team_ids(c):
             ids[name] = tid
     # the sheet spells two clubs differently from the DB row
     ids['الترام'] = ids.get('الترام السكندري', ids.get('الترام'))
-    ids['مصر للتأمين'] = ids.get('مصر للتامين', ids.get('مصر للتأمين'))
+    ids['مصر للتأمين'] = ids.get('مصر للتأمين', ids.get('مصر للتأمين'))
     return ids
 
 

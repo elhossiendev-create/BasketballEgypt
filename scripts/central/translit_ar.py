@@ -24,7 +24,7 @@ OFFICIAL = {
     "إنبي": "ENPPI", "بتروجيت": "Petrojet", "بتروسبورت": "Petrosport", "وادي دجلة": "Wadi Degla",
     "البنك الأهلي": "National Bank of Egypt", "بنك مصر": "Banque Misr", "القناة": "Canal",
     "السكة الحديد": "Egyptian Railways", "المصرية للاتصالات": "Telecom Egypt",
-    "مصر للتامين": "Misr Insurance", "مصر للتأمين": "Misr Insurance",
+    "مصر للتأمين": "Misr Insurance", "مصر للتأمين": "Misr Insurance",
     # frequent Cairo / Delta club names
     "الشمس": "El Shams", "الجيش": "El Geish", "المصرية الاتصالات": "Telecom Egypt", "البطل": "El Batal", "الحوار": "El Hewar", "الترام": "El Tram", "النوبي": "El Nubi", "الحرمين": "El Haramein", "الزهور": "El Zohour", "هليوبوليس": "Heliopolis",
     "مدينة نصر": "Madinet Nasr", "الترام السكندري": "El Tram El Sekandari", "الحوار": "El Hewar",

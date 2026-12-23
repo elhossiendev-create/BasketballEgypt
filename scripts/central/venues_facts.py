@@ -99,7 +99,7 @@ c.execute("update venue_places set area='حدائق الأهرام',area_source=
 c.commit()
 c.execute("update venue_places set area='الدقي',area_source=? where id=68 and kind='venue'",(SRC,))
 c.commit()
-# user 2026-11-29 21:32: Misr Insurance (Giza #58), Sayd October #69, 6 October #60 -> 6 أكتوبر (same spelling as #63's existing area so filters group). #5 مصر للتامين (Cairo) untouched: ambiguous.
+# user 2026-11-29 21:32: Misr Insurance (Giza #58), Sayd October #69, 6 October #60 -> 6 أكتوبر (same spelling as #63's existing area so filters group). #5 مصر للتأمين (Cairo) untouched: ambiguous.
 c.execute("update venue_places set area='6 أكتوبر',area_source=? where id in (58,60,69) and kind='venue'",(SRC,))
 c.commit()
 c.execute("update venue_places set area='كومبوند نيو جيزة',area_source=? where id=66 and kind='venue'",(SRC,))

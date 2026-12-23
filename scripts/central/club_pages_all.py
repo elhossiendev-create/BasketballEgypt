@@ -74,7 +74,7 @@ def build(cid):
     c=db.execute("select id,name_ar,name_en,region_id,lat,lon from clubs where id=?",(cid,)).fetchone()
     if not c: return None
     name=c['name_ar']; rid=c['region_id']
-    # display name: the spelling the club's own teams use most often (e.g. مصر للتأمين vs مصر للتامين)
+    # display name: the spelling the club's own teams use most often (e.g. مصر للتأمين vs مصر للتأمين)
     name=official(c['name_ar'])
     reg=db.execute("select name_ar from regions where id=?",(rid,)).fetchone()
     rname=reg[0] if reg else ''

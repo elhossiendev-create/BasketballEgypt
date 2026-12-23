@@ -25,7 +25,7 @@ EXTRA={'التجمع':'El Tagamoa','القطامية':'El Katameya','الاول'
  'المركز الأوليمبي بالمعادي':'El Maadi Olympic Centre','المركز الاوليمبي بالمعادي':'El Maadi Olympic Centre',
  'الأمير عبد الله الفيصل':'Prince Abdallah Al Faisal','الامير عبد الله الفيصل':'Prince Abdallah Al Faisal',
  'حسن مصطفى':'Hassan Moustafa','البنك الأهلي':'National Bank of Egypt','البنك الاهلي':'National Bank of Egypt',
- 'مصر للتأمين':'Misr Insurance','مصر للتامين':'Misr Insurance','قناة السويس':'Suez Canal','القناة':'Canal',
+ 'مصر للتأمين':'Misr Insurance','مصر للتأمين':'Misr Insurance','قناة السويس':'Suez Canal','القناة':'Canal',
  'الأهلي':'Al Ahly','الاهلي':'Al Ahly','الزمالك':'Zamalek','سبورتنج':'Sporting','سموحة':'Smouha',
  'الاتحاد':'El Ittihad','الشمس':'El Shams','الطيران':'El Tayaran','وادي دجلة':'Wadi Degla','شيراتون':'Sheraton',
  'بتروسبورت':'Petro Sport','ريباوند':'Rebound','كلوب وان':'Club One','المشروع القومي للبطل الاولمبي':'National Project for the Olympic Champion',
