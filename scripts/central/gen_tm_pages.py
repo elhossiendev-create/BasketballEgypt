@@ -52,6 +52,15 @@ def build(tid):
       where (m.team_a_id=? or m.team_b_id=?) and m.status<>'cancelled' and m.match_date>='2026-08-01' order by m.match_date""",(tid,tid)).fetchall()
     bytr={}
     for m in matches: bytr.setdefault((m['tournament_id'],m['trn']),[]).append(m)
+    # a group whose table is locked to an official federation sheet: the team page must show that
+    # record, not the few matches we happen to hold (owner via Main, 23 Dec 2026)
+    LOCKED={}
+    for _r in db.execute("""select s.tournament_id, st.played, st.wins, st.losses, t.name_ar
+                            from standings st join official_standings_groups o on o.group_id=st.group_id
+                            join groups g on g.id=st.group_id join stages s on s.id=g.stage_id
+                            join tournaments t on t.id=s.tournament_id
+                            where st.team_id=?""",(tid,)):
+        LOCKED[_r[0]]=(_r[1],_r[2],_r[3],_r[4])
     parts=['<div dir="rtl" style="text-align:right"><h1 class="pt">%s</h1>'%name]
     club=club_page(t['club_id'])
     cname=t['cname'] or name
@@ -69,12 +78,15 @@ def build(tid):
         up=[m for m in ms if (m['score_a'] is None or m['score_b'] is None) and m['status']!='finished']
         w=sum(1 for m in played if (m['score_a']>m['score_b'])==(m['team_a_id']==tid))
         l=len(played)-w
+        rec_locked=LOCKED.get(trid)
+        if rec_locked: w,l=rec_locked[1],rec_locked[2]
         if played:
             d=max(m['match_date'] for m in played if m['match_date'])
             if d and (not last_played or d>last_played): last_played=d
         tpage=tname2page.get(trn)
         parts.append('<h2>%s%s</h2>'%(('<a href="%s">%s</a>'%(tpage,trn)) if tpage else trn,
-            (' <small>(%d فوز، %d خسارة)</small>'%(w,l)) if played else ''))
+            (' <small>(%d مباراة، %d فوز، %d خسارة)</small>'%(rec_locked[0],w,l)) if rec_locked else
+             ((' <small>(%d فوز، %d خسارة)</small>'%(w,l)) if played else '')))
         parts.append('<style>%s</style>'%MCSS)
         def card(m,mode='up'):
             ml='m-%d.html'%m['id']
@@ -120,7 +132,12 @@ def build(tid):
     last_txt=('آخر نتيجة مسجلة %d/%d/%d'%tuple(reversed([int(x) for x in last_played.split('-')]))) if last_played else 'لسه مفيش نتايج مسجلة'
     draws=len(played_rows)-wins-losses
     rec=('%d فوز و%d خسارة'%(wins,losses))+(' و%d تعادل'%draws if draws>0 else '')
-    desc=('%s في %s موسم 2026/2027: %d ماتش مسجل، %s، %s. النتائج والمواعيد كاملة على Egy Basketball.'%(name, trn_short or 'البطولات المصرية', len(played_rows), rec, last_txt))
+    if LOCKED:
+        _lk=sorted(LOCKED.items())[0][1]
+        desc=('%s في %s موسم 2026/2027: %d مباراة، %d فوز و%d خسارة حسب جدول الاتحاد، %s. النتائج والترتيب على Egy Basketball.'
+              %(name,_lk[3],_lk[0],_lk[1],_lk[2],last_txt))
+    else:
+        desc=('%s في %s موسم 2026/2027: %d ماتش مسجل، %s، %s. النتائج والمواعيد كاملة على Egy Basketball.'%(name, trn_short or 'البطولات المصرية', len(played_rows), rec, last_txt))
     if len(desc)<140: desc=desc.replace('كاملة على','كاملة ومحدّثة آليًا على')
     if len(desc)>155: desc=desc[:152].rsplit(' ',1)[0]+'.'
     METAD='<meta name="description" content="%s"/>'%desc.replace('"','&quot;')
