@@ -93,6 +93,39 @@ def table(rows):
 
 
 
+
+TEAM_KEYS = {33: 'sporting', 38: 'gaish', 39: 'smouha', 44: 'ittihad'}
+
+
+def tournament_top5(lang):
+    """أفضل ٥ لاعبات في الدور النهائي كله (EF لكل مباراة) — الطلب (Main, 23 Dec 2026)."""
+    rows = list(c.execute("""select p.id pid, p.full_name_ar ar, p.full_name_en en, s.team_id tid, s.gp, s.ef, s.pts, r.jersey_raw jraw
+        from player_season_stats s join players p on p.id=s.player_id
+        join rosters r on r.player_id=p.id and r.team_id=s.team_id and r.tournament_id=s.tournament_id
+        where s.tournament_id=4 order by (cast(s.ef as real)/max(1,s.gp)) desc, s.ef desc, s.pts desc limit 5"""))
+    items = []
+    for i, r in enumerate(rows, 1):
+        key = TEAM_KEYS.get(r['tid'], 'team')
+        base = '%s-u14g-%s' % (key, (r['jraw'] or '0').replace('/', '-'))
+        fn = 'player-%s-%d.html' % (base, r['pid'])
+        if not os.path.exists(os.path.join(ROOT, 'p', fn)):
+            fn = 'player-%s.html' % base
+        if lang == 'en':
+            fn = 'en-' + fn
+            if not os.path.exists(os.path.join(ROOT, 'en/p', fn)):
+                fn = fn[3:]
+        name = r['en'] if (lang == 'en' and r['en']) else r['ar']
+        efpg = (r['ef'] or 0) / max(1, int(r['gp'] or 1))
+        gp = int(r['gp'] or 0)
+        gtxt = ('%d game%s' % (gp, '' if gp == 1 else 's')) if lang == 'en' else ('مباراة واحدة' if gp == 1 else ('مباراتين' if gp == 2 else '%d مباريات' % gp))
+        link = ('<a href="%s">%s</a>' % (E(fn), E(name))) if os.path.exists(os.path.join(ROOT, 'p', fn if not lang == 'en' else 'en/p/' + fn)) else E(name)
+        items.append('<li><b>%d. %s</b> — %s %.1f <span style="color:#6b7280;font-size:12px">(%s)</span></li>'
+                     % (i, link, ('EF/G' if lang == 'en' else 'EF/ماتش'), efpg, gtxt))
+    head = 'Top 5 players in the final round (all six games)' if lang == 'en' else 'أفضل ٥ لاعبات في الدور النهائي (الست ماتشات كلها)'
+    note = ('Ranked by EF per game across the whole final round.' if lang == 'en'
+            else 'الترتيب بالـEF لكل مباراة على مستوى الدور النهائي كله.')
+    return ('<div class="t5"><h2>%s</h2><ol>%s</ol><p class="n5">%s</p></div>' % (head, ''.join(items), note))
+
 def top5_block(rows, lang='ar'):
     """أفضل ٥ لاعبات بالـEF لكل مباراة — الطلب (Main, 23 Dec 2026): الترتيب بالمعدل مش بالإجمالي."""
     top = rows[:5]
@@ -170,7 +203,7 @@ def main():
         '<meta property="og:description" content="', E(DESC), '"><meta property="og:url" content="', URL, '">',
         '<meta property="og:locale" content="', ('en_US' if LANG == 'en' else 'ar_EG'), '">',
         '<meta name="twitter:card" content="summary_large_image">',
-        '<style>', CSS, '</style></head><body><main>', head, top5_block(rows, LANG), table(rows), src, '</main></body></html>'])
+        '<style>', CSS, '</style></head><body><main>', head, (tournament_top5(LANG) if '--top5-tournament' in args else top5_block(rows, LANG)), table(rows), src, '</main></body></html>'])
     if APPLY:
         io.open(os.path.join(ROOT, PAGE), 'w', encoding='utf8').write(page)
     print('%s: %d players, %d linked %s' % (PAGE, len(rows), sum(1 for _, l in rows if l), 'written' if APPLY else 'dry'))
