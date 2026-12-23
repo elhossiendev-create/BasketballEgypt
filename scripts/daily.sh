@@ -13,15 +13,16 @@ mkdir -p /tmp/central /tmp/learn2
 rsync -a --exclude 'multi_v3.db' --exclude '__pycache__' "$S/central/" /tmp/central/ 2>/dev/null
 rsync -a --exclude '__pycache__' "$S/learn2/" /tmp/learn2/ 2>/dev/null
 for f in "$S"/*.py; do ln -sf "$f" /tmp/"$(basename "$f")"; done
-RUN1=false; RUN2A=false; RUN2B=false; RUN2C=false
-# owner 23 Dec 2026: the tail is two runs (tail1 / tail2) so a per-command time limit cannot cut it
-# in the middle; `tail` and `all` still run both, in order.
+RUN1=false; RUN2A=false; RUN2B=false; RUN2B2=false; RUN2C=false
+# owner 23 Dec 2026: the tail runs as tail1..tail4 so a per-command time limit cannot cut it
+# in the middle; `tail` and `all` still run every part, in order.
 [ "$STAGE" = head ] && RUN1=true
 [ "$STAGE" = tail1 ] && RUN2A=true
 [ "$STAGE" = tail2 ] && RUN2B=true
-[ "$STAGE" = tail3 ] && RUN2C=true
-[ "$STAGE" = tail ] && RUN2A=true && RUN2B=true && RUN2C=true
-[ "$STAGE" = all ] && RUN1=true && RUN2A=true && RUN2B=true && RUN2C=true
+[ "$STAGE" = tail3 ] && RUN2B2=true
+[ "$STAGE" = tail4 ] && RUN2C=true
+[ "$STAGE" = tail ] && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true
+[ "$STAGE" = all ] && RUN1=true && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true
 RUN2=$RUN2C
 cd /tmp/gm || exit 1
 git checkout -q main && git pull -q --ff-only 2>/dev/null
@@ -312,42 +313,43 @@ $RUN2B && python3 $S/wbla_home_results.py /tmp/gm >&2 || true   # homepage WBLA 
 # The box-score step first: it stores each finished game's player lines, which the leaders page reads.
 # official results + player lines live in the repo, so no database state can drop them
 $RUN2B && python3 $S/central/wbla_official.py /tmp/gm >&2 || true
-$RUN2B && python3 $S/central/refresh_finished_match_pages.py /tmp/gm --apply >&2 || true
+$RUN2B && date -Iseconds > /tmp/central/tail2.done
+$RUN2B2 && python3 $S/central/refresh_finished_match_pages.py /tmp/gm --apply >&2 || true
 # a finished match whose card is still «×» (older generators wrote no score slot) gets its result from the DB
-$RUN2B && python3 $S/central/finished_vs_cards.py /tmp/gm --apply >&2 || true   # a finished WBLA match whose Arabic page still shows no score is rebuilt from the database
+$RUN2B2 && python3 $S/central/finished_vs_cards.py /tmp/gm --apply >&2 || true   # a finished WBLA match whose Arabic page still shows no score is rebuilt from the database
 
-$RUN2B && python3 $S/central/allianz_box_import.py --apply >&2 || true   # Allianz box scores scraped from the federation platform (JSON snapshots in /tmp/allianz)
-$RUN2B && python3 $S/central/box_score_pages.py /tmp/gm >&2 || true   # any match with a box score in the DB gets its p/box-<id>.html page
-$RUN2B && python3 $S/central/box_link_inject.py /tmp/gm >&2 || true   # and the «إحصائيات المباراة كاملة» button on its match page
-$RUN2B && python3 $S/central/wbla_boxscores.py /tmp/gm >&2 || true
-$RUN2B && python3 $S/central/wbla_match_redirects.py /tmp/gm >&2 || true   # one page per match: p/wbla-match-<id>.html redirects to p/m-<id>.html, links and sitemap follow
-$RUN2B && python3 $S/central/winner_marks.py /tmp/gm >&2 || true   # winner in bold green with a check wherever a score is shown; group leaders marked on standings
-$RUN2B && python3 $S/central/team_name_split.py /tmp/gm >&2 || true   # mixed Latin+Arabic team names stay whole on phones (one line each)
-$RUN2B && python3 $S/central/wbla_seo_cluster.py /tmp/gm >&2 || true
-$RUN2B && python3 $S/central/fr_wbla_match_pages.py /tmp/gm >&2 || true   # French match pages for every WBLA match with a result
-$RUN2B && python3 $S/central/fr_wbla_pages.py /tmp/gm >&2 || true   # French tournament / results / team pages rebuilt from the database
-$RUN2B && python3 $S/central/wbla_placements.py /tmp/gm >&2 || true
-$RUN2B && python3 $S/central/wbla_champion.py /tmp/gm >&2 || true   # champion line on the hub, the standings page and the results page once the final has a score   # «تصفية المراكز» on the tournament page (AR+EN) from the DB, so placement results stay in one place
-$RUN2B && python3 $S/central/wbla_final_pages.py /tmp/gm >&2 || true   # WBLA بعد النهائي: الدور النهائي + الأرباع وجداول اللاعبين في صفحة النهائي، وخبر التتويج وعنوان/وصف البطولة (يشتغل بعد أي rebuild)
+$RUN2B2 && python3 $S/central/allianz_box_import.py --apply >&2 || true   # Allianz box scores scraped from the federation platform (JSON snapshots in /tmp/allianz)
+$RUN2B2 && python3 $S/central/box_score_pages.py /tmp/gm >&2 || true   # any match with a box score in the DB gets its p/box-<id>.html page
+$RUN2B2 && python3 $S/central/box_link_inject.py /tmp/gm >&2 || true   # and the «إحصائيات المباراة كاملة» button on its match page
+$RUN2B2 && python3 $S/central/wbla_boxscores.py /tmp/gm >&2 || true
+$RUN2B2 && python3 $S/central/wbla_match_redirects.py /tmp/gm >&2 || true   # one page per match: p/wbla-match-<id>.html redirects to p/m-<id>.html, links and sitemap follow
+$RUN2B2 && python3 $S/central/winner_marks.py /tmp/gm >&2 || true   # winner in bold green with a check wherever a score is shown; group leaders marked on standings
+$RUN2B2 && python3 $S/central/team_name_split.py /tmp/gm >&2 || true   # mixed Latin+Arabic team names stay whole on phones (one line each)
+$RUN2B2 && python3 $S/central/wbla_seo_cluster.py /tmp/gm >&2 || true
+$RUN2B2 && python3 $S/central/fr_wbla_match_pages.py /tmp/gm >&2 || true   # French match pages for every WBLA match with a result
+$RUN2B2 && python3 $S/central/fr_wbla_pages.py /tmp/gm >&2 || true   # French tournament / results / team pages rebuilt from the database
+$RUN2B2 && python3 $S/central/wbla_placements.py /tmp/gm >&2 || true
+$RUN2B2 && python3 $S/central/wbla_champion.py /tmp/gm >&2 || true   # champion line on the hub, the standings page and the results page once the final has a score   # «تصفية المراكز» on the tournament page (AR+EN) from the DB, so placement results stay in one place
+$RUN2B2 && python3 $S/central/wbla_final_pages.py /tmp/gm >&2 || true   # WBLA بعد النهائي: الدور النهائي + الأرباع وجداول اللاعبين في صفحة النهائي، وخبر التتويج وعنوان/وصف البطولة (يشتغل بعد أي rebuild)
 # university basketball hub page (documented results only)
 # DISABLED 07/12: builds the university basketball hub page; not approved yet.
 # $RUN2B && python3 $S/central/uni_basketball.py /tmp/gm >&2 || true
 # DISABLED 07/12: adds a «كرة السلة الجامعية» item to the main nav on every page; nav stays as live until approved.
 # $RUN2B && python3 $S/central/menu_uni.py /tmp/gm >&2 || true
-$RUN2B && python3 $S/ga_add.py >&2 || true
-$RUN2B && python3 $S/central/super_news_hub.py /tmp/gm >&2 || true
+$RUN2B2 && python3 $S/ga_add.py >&2 || true
+$RUN2B2 && python3 $S/central/super_news_hub.py /tmp/gm >&2 || true
 # DISABLED 2026-12-07: output is behind live (drops venue links + share row, worse og:title) - see docs/build-steps-disabled.md
-$RUN2B && python3 $S/central/verified_results_pages.py /tmp/gm >&2 || true
-$RUN2B && python3 $S/central/super_home_poll.py /tmp/gm >&2 || true
-$RUN2B && python3 $S/central/super_card_score.py /tmp/gm >&2 || true
-$RUN2B && python3 $S/ga_add.py >&2 || true
+$RUN2B2 && python3 $S/central/verified_results_pages.py /tmp/gm >&2 || true
+$RUN2B2 && python3 $S/central/super_home_poll.py /tmp/gm >&2 || true
+$RUN2B2 && python3 $S/central/super_card_score.py /tmp/gm >&2 || true
+$RUN2B2 && python3 $S/ga_add.py >&2 || true
 # social meta must carry each page's own title and description: normalise, then fail the build if anything is left
-$RUN2B && python3 $S/central/news_dedupe_wbla.py /tmp/gm >&2 || true   # نسخة أصلية واحدة لكل خبر ماتش WBLA والباقي canonical عليها + تصحيح تواريخ النشر
-$RUN2B && python3 $S/central/alias_promote.py /tmp/gm >&2 || true   # الصفحات اللي المستخدم قرر ترفيعها (خبرين فرنسي + match center + ١٢ قسم WBLA + أخبار فرنسي) canonical على نفسها
-$RUN2B && python3 $S/central/og_own_page_all.py /tmp/gm >&2 || true   # كل صفحة: og/twitter من الصفحة نفسها (عنوان/وصف/url) وصورة مشاركة مناسبة — ممنوع صورة فريق على صفحة مش بتاعته (بيتخطى صفحات التحويل)
-$RUN2B && python3 $S/central/match_result_inject.py /tmp/gm --apply >&2 || true   # run before the gates: a page rebuilt earlier in this part must show its result first
+$RUN2B2 && python3 $S/central/news_dedupe_wbla.py /tmp/gm >&2 || true   # نسخة أصلية واحدة لكل خبر ماتش WBLA والباقي canonical عليها + تصحيح تواريخ النشر
+$RUN2B2 && python3 $S/central/alias_promote.py /tmp/gm >&2 || true   # الصفحات اللي المستخدم قرر ترفيعها (خبرين فرنسي + match center + ١٢ قسم WBLA + أخبار فرنسي) canonical على نفسها
+$RUN2B2 && python3 $S/central/og_own_page_all.py /tmp/gm >&2 || true   # كل صفحة: og/twitter من الصفحة نفسها (عنوان/وصف/url) وصورة مشاركة مناسبة — ممنوع صورة فريق على صفحة مش بتاعته (بيتخطى صفحات التحويل)
+$RUN2B2 && python3 $S/central/match_result_inject.py /tmp/gm --apply >&2 || true   # run before the gates: a page rebuilt earlier in this part must show its result first
 # part 2 finished: stamp it, so part 3 can prove the generators before it really ran
-$RUN2B && date -Iseconds > /tmp/central/tail2.done
+$RUN2B2 && date -Iseconds > /tmp/central/tail3.done
 if $RUN2C; then
   python3 $S/central/normalize_seo_og.py /tmp/gm >&2
   python3 $S/central/check_seo_og.py /tmp/gm >&2 || { echo "BUILD FAILED: SEO meta mismatch (og/twitter != page title/description)" >&2; exit 1; }
@@ -368,6 +370,7 @@ fi
 # part 3: refuse to look successful when an earlier part never finished (a cut run leaves no stamp)
 if $RUN2C && [ ! -s /tmp/central/tail1.done ]; then echo 'ALERT build: tail1 did not finish (no /tmp/central/tail1.done)' >&2; fi
 if $RUN2C && [ ! -s /tmp/central/tail2.done ]; then echo 'ALERT build: tail2 did not finish (no /tmp/central/tail2.done)' >&2; fi
+if $RUN2C && [ ! -s /tmp/central/tail3.done ]; then echo 'ALERT build: tail3 did not finish (no /tmp/central/tail3.done)' >&2; fi
 $RUN2C && python3 $S/central/matches_strip_row.py /tmp/gm >&2 || true
 $RUN2C && python3 $S/central/matches_en.py /tmp/gm >&2 || true
 $RUN2C && python3 $S/central/match_page_extras.py /tmp/gm --all >&2 || true
