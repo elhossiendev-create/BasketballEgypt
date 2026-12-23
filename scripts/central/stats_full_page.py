@@ -102,7 +102,7 @@ def tournament_top5(lang):
     rows = list(c.execute("""select p.id pid, p.full_name_ar ar, p.full_name_en en, s.team_id tid, s.gp, s.ef, s.pts, r.jersey_raw jraw
         from player_season_stats s join players p on p.id=s.player_id
         join rosters r on r.player_id=p.id and r.team_id=s.team_id and r.tournament_id=s.tournament_id
-        where s.tournament_id=4 order by s.ef desc, s.pts desc limit 5"""))
+        where s.tournament_id=4 and s.gp>=2 order by s.ef desc, s.pts desc limit 5"""))
     items = []
     for i, r in enumerate(rows, 1):
         key = TEAM_KEYS.get(r['tid'], 'team')
@@ -128,7 +128,7 @@ def tournament_top5(lang):
 
 def top5_block(rows, lang='ar'):
     """أفضل ٥ لاعبات بالـEF لكل مباراة — الطلب (Main, 23 Dec 2026): الترتيب بالمعدل مش بالإجمالي."""
-    top = rows[:5]
+    top = [r for r in rows if int(r[0]['gp'] or 0) >= 2][:5]  # owner rule 23 Dec: one-game players stay out of the top-5
     items = []
     for i, (r, link) in enumerate(top, 1):
         efpg = (r['ef'] or 0) / max(1, int(r['gp'] or 1))
