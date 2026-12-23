@@ -39,6 +39,8 @@ $RUN1 && python3 $S/central/dk_mark_withdrawals.py --apply >&2 || true   # ال�
 $RUN1 && python3 $S/central/news_abc_training_course_row.py >&2 || true   # خبر دورة الاتحاد العربي: الصف في جدول news
 $RUN1 && python3 $S/central/news_abc_training_course_2027.py /tmp/gm >&2 || true
 
+$RUN1 && python3 $S/central/news_dk_u18_girls_leaders_row.py >&2 || true
+$RUN1 && python3 $S/central/news_dk_u18_girls_leaders.py /tmp/gm >&2 || true
 # published «ارجع للعب» players must each have an AR+EN profile page (owner via Main, 16 Dec 2026):
 # the players list links every card to gb-player-<id>.html, so a new approved player used to get a dead link
 $RUN1 && python3 $S/central/gen_gb_players.py 2>&1 | tail -3 >&2 || true
