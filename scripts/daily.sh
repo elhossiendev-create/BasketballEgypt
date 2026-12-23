@@ -143,6 +143,7 @@ $RUN1 && python3 $S/central/cairo_u18g_round2.py --apply >&2 || true   # موا�
 $RUN2A && python3 $S/central/cards_unify.py /tmp/gm >&2 || true   # كروت المباريات: اسم الفريق هو الرابط، من غير رابط «النادي» المنفصل
 $RUN2A && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/alex_comp_cards.py /tmp/gm >&2 || true   # Alexandria age-group comp pages: append the cards for matches recorded after the page was built
+$RUN2A && python3 $S/central/alex_u14g_final_round.py /tmp/gm --apply >&2 || true   # Alex U14 girls final round: one round robin (stage 288), table = the zone poster, st-282 redirects
 $RUN2A && python3 $S/central/coaches_pages.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/club_coach_line.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/og_fill.py /tmp/gm >&2 || true

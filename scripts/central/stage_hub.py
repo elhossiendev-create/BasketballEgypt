@@ -3,6 +3,7 @@
 Shell/head comes from the stage's first group page (g-<id>.html) so site chrome stays identical."""
 import sqlite3,re,sys,os,html,datetime,json
 ROOT=(sys.argv[1] if len(sys.argv)>1 else '/tmp/gm').rstrip('/')
+ONLY=int(sys.argv[2]) if len(sys.argv)>2 and sys.argv[2].isdigit() else None  # optional single-stage rebuild
 E=lambda s:html.escape(str(s),quote=True)
 c=sqlite3.connect('/tmp/central/multi_v3.db'); c.row_factory=sqlite3.Row
 B='https://egybasketball.com/'
@@ -13,7 +14,7 @@ def _ld(nm):
 MC=_ld('match_card'); TL=_ld('team_link'); MC.load_coaches(); MC.load_stages()
 n=0
 stages=c.execute("""select st.id,st.name_ar sn,t.id tid,t.name_ar tn,r.name_ar rn,s.label sea from stages st join tournaments t on t.id=st.tournament_id join seasons s on s.id=t.season_id join regions r on r.id=t.region_id
-  where exists(select 1 from matches m where m.stage_id=st.id) and s.label like '2026%'""").fetchall()
+  where exists(select 1 from matches m where m.stage_id=st.id) and s.label like '2026%'"""+(" and st.id=%d"%ONLY if ONLY else "")).fetchall()
 for st in stages:
     sid=st['id']
     groups=c.execute("select id,name_ar from groups where stage_id=? order by ordinal,id",(sid,)).fetchall()
