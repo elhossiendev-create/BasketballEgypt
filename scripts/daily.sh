@@ -236,6 +236,7 @@ $RUN2A && python3 $S/central/stats_section.py /tmp/gm --apply >&2 || true   # ق
 $RUN2A && python3 $S/central/nav_stats_link.py /tmp/gm --apply >&2 || true
 $RUN2A && python3 $S/central/fun_the_squad_article.py /tmp/gm --apply >&2 || true
 $RUN2A && python3 $S/central/fun_the_squad_article_en.py /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/news_qatar_volunteering_card.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/nav_mobile_scroll.py /tmp/gm --apply >&2 || true   # شريط المنيو على الموبايل: سكرول باين (22 ديسمبر)   # «إحصائيات» في المنيو على كل صفحة (idempotent)   # صفحة إحصائيات مستقلة للبنات (لينك ثابت يتشير)   # الجزيرة ناشئات 14: كشف الإحصائيات الرسمي على صفحة الفريق + صفحة لكل لاعبة (بأسمائها بموافقة المستخدم 22 ديسمبر)
 # owner rule 21/12: a result that lands must show on its stage block's cards the same night. The
 # full-block rebuild (cairo_comp_gen --refresh) also throws away tables inserted into the block,
