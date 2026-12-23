@@ -9,17 +9,23 @@ E=html.escape
 MO={1:'يناير',2:'فبراير',3:'مارس',4:'أبريل',5:'مايو',6:'يونيو',7:'يوليو',8:'أغسطس',9:'سبتمبر',10:'أكتوبر',11:'نوفمبر',12:'ديسمبر'}
 today=(datetime.datetime.utcnow()+datetime.timedelta(hours=2)).date().isoformat()
 c=sqlite3.connect('/tmp/central/multi_v3.db')
-rows=c.execute("select slug,title_ar,summary_ar,published_on from news where status='published' and slug not like 'preview-%' and slug not like 'leader-%' and slug not like 'match-%' and published_on<=? order by published_on desc, rowid desc limit ?",(today,N)).fetchall()
+rows=c.execute("select slug,title_ar,summary_ar,published_on,image from news where status='published' and slug not like 'preview-%' and slug not like 'leader-%' and slug not like 'match-%' and published_on<=? order by published_on desc, rowid desc limit ?",(today,N)).fetchall()
 for _s in PINNED:
     if _s not in [r[0] for r in rows]:
-        rows+=c.execute("select slug,title_ar,summary_ar,published_on from news where status='published' and slug=?",(_s,)).fetchall()
+        rows+=c.execute("select slug,title_ar,summary_ar,published_on,image from news where status='published' and slug=?",(_s,)).fetchall()
 boxes=''
-for slug,t,sm,pd in rows:
+for slug,t,sm,pd,im in rows:
     d=datetime.date.fromisoformat(pd)
-    boxes+='<div class="nw"><small>%d %s %d</small><h3><a href="p/news-%s.html">%s</a></h3><p>%s</p></div>'%(d.day,MO[d.month],d.year,slug,E(t),E((sm or '')[:160]))
+    th=('<a href="p/news-%s.html"><img src="%s" alt="%s" loading="lazy" style="width:100%%;border-radius:10px;margin:0 0 8px"></a>'
+        % (slug, E(im if str(im).startswith(('../','img/')) else 'img/'+str(im)), E(t))) if im else ''
+    boxes+='<div class="nw">%s<small>%d %s %d</small><h3><a href="p/news-%s.html">%s</a></h3><p>%s</p></div>'%(th,d.day,MO[d.month],d.year,slug,E(t),E((sm or '')[:160]))
 blk='<!--NWL-->'+boxes+'<!--/NWL-->'
 p=R+'/index.html'; s=open(p,encoding='utf8').read()
-if '<!--NWL-->' in s: s=re.sub(r'<!--NWL-->.*?<!--/NWL-->',lambda m:blk,s,count=1,flags=re.S)
+if '<!--NWL-->' in s and '<!--/NWL-->' in s: s=re.sub(r'<!--NWL-->.*?<!--/NWL-->',lambda m:blk,s,count=1,flags=re.S)
+elif '<!--NWL-->' in s:
+    i=s.index('<!--NWL-->'); k=s.find('<!--NWD-->',i)
+    if k<0: k=s.find('</div>',i)
+    s=s[:i]+blk+s[k:]
 else:
     a='<div class="news">'; i=s.find(a)
     if i<0: print('anchor missing'); raise SystemExit(0)

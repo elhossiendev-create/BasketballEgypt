@@ -68,8 +68,10 @@ for lang, cfg in CFG.items():
     src = io.open(os.path.join(ROOT, cfg['shell']), encoding='utf8').read()
     body = io.open(cfg['body'], encoding='utf8').read()
     up = '../../' if lang != 'ar' else '../'
-    img = ('<img src="%simg/%s-portrait.jpg" width="1080" height="1350" alt="%s" '
-           'style="max-height:520px;width:100%%;object-fit:cover;object-position:top">' % (up, IMG, cfg['alt']))
+    img = ('<img src="%simg/%s-share.jpg" width="1200" height="630" alt="%s" '
+           'style="width:100%%;border-radius:12px;margin:0 0 14px">'
+           '<img src="%simg/%s-portrait.jpg" width="1080" height="1350" alt="%s" '
+           'style="max-height:520px;width:100%%;object-fit:cover;object-position:top">' % (up, IMG, cfg['alt'], up, IMG, cfg['alt']))
     s = src
     s = re.sub(r'<title>.*?</title>', '<title>%s | Egy Basketball</title>' % cfg['title'], s, count=1, flags=re.S)
     s = re.sub(r'<meta name="description" content=".*?"', '<meta name="description" content="%s"' % cfg['desc'], s, count=1, flags=re.S)
