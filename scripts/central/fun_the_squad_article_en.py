@@ -97,6 +97,8 @@ RELATED = [('https://egybasketball.com/en/p/en-fun-zawat-cairo-team-2026-12-18.h
 
 # the English shell hides its own <h1> (the design shows the title in a h3.post-title), so the
 # headline goes where the shell's visible title was
+BODY_H1 = ('<h1 class="ts-h1"><span class="ts-h1a">Alexandria × Cairo: a friendly on Friday</span>'
+           '<span class="ts-h1b">The Squad Cairo vs Alexandria Basketball Elite</span></h1>')
 H1 = ('<h3 class="post-title entry-title"><span class="h1a">Alexandria × Cairo: a friendly on Friday</span>'
       '<span class="h1b" dir="ltr"><span class="h1n">The Squad Cairo</span> <span class="h1n">vs</span> '
       '<span class="h1n">Alexandria Basketball Elite</span></span></h3>')
@@ -107,6 +109,9 @@ CSS = """<style data-ts="1">
 .post-title .h1b{display:block;direction:ltr;unicode-bidi:isolate;font-size:15px;line-height:1.55;color:#E8590C;margin-top:8px;font-weight:800}
 .post-title .h1n{white-space:nowrap}
 @media(min-width:641px){.post-title{font-size:26px}.post-title .h1b{font-size:17px}}
+.tsx .ts-h1{margin:0 0 6px;font-size:23px;line-height:1.4;color:#16233a;font-weight:800}
+.tsx .ts-h1 .ts-h1a{display:block}
+.tsx .ts-h1 .ts-h1b{display:block;direction:ltr;unicode-bidi:isolate;font-size:15px;line-height:1.55;color:#E8590C;margin-top:6px;font-weight:800}
 .tsx{font-size:17px;line-height:1.95;color:#1B2A41}
 .tsx p{margin:0 0 15px}
 .tsx h2{font-size:19px;line-height:1.55;margin:30px 0 12px;padding:0 0 7px;border-bottom:3px solid #E8590C;color:#16233a}
@@ -154,7 +159,7 @@ def sh(tag=''):
 
 
 def body_html():
-    h = [CSS, '<div class="nw tsx">',
+    h = [CSS, '<div class="nw tsx">', BODY_H1,
          '<p class="dt">Fun · %s</p>' % DATE_EN,
          '<figure class="ts-hero" style="margin:0"><img src="../../img/%s" width="1024" height="986" '
          'alt="The Squad Cairo players at their training session at Rod El Farag before facing '
