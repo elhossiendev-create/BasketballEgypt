@@ -21,7 +21,15 @@ for slug,t,sm,pd,im in rows:
     boxes+='<div class="nw">%s<small>%d %s %d</small><h3><a href="p/news-%s.html">%s</a></h3><p>%s</p></div>'%(th,d.day,MO[d.month],d.year,slug,E(t),E((sm or '')[:160]))
 blk='<!--NWL-->'+boxes+'<!--/NWL-->'
 p=R+'/index.html'; s=open(p,encoding='utf8').read()
-if '<!--NWL-->' in s and '<!--/NWL-->' in s: s=re.sub(r'<!--NWL-->.*?<!--/NWL-->',lambda m:blk,s,count=1,flags=re.S)
+if '<!--NWL-->' in s and '<!--/NWL-->' in s:
+    # owner 23 Dec 2026: the newest news must be the FIRST card in the news grid, not buried under an
+    # older hand-built list, so the block is always moved to the very start of the first .news grid.
+    s=re.sub(r'<!--NWL-->.*?<!--/NWL-->','',s,count=1,flags=re.S)
+    a='<div class="news">'; i=s.find(a)
+    if i>=0:
+        i+=len(a); s=s[:i]+blk+s[i:]
+    else:
+        s=blk+s
 elif '<!--NWL-->' in s:
     i=s.index('<!--NWL-->'); k=s.find('<!--NWD-->',i)
     if k<0: k=s.find('</div>',i)
