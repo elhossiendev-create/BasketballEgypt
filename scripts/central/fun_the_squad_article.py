@@ -226,8 +226,18 @@ def build():
         raise SystemExit('shell markers not found in ' + SHELL)
     head = s[:i]
     tail = s[j:]
-    # drop the other article's English twin link (this article has no English version)
-    head = re.sub(r"<div class='u1'><a class='lgx' href='[^']*' hreflang='en'>English</a></div>", '', head)
+    # the shell's English twin link: point it at this article's own English page
+    head = re.sub(r"<div class='u1'><a class='lgx' href='[^']*' hreflang='en'>English</a></div>",
+                  "<div class='u1'><a class='lgx' href='../en/p/en-fun-the-squad-alexandria-2026-12-22.html'"
+                  " hreflang='en'>English</a></div>", head)
+    # hreflang pair with the English page (the shell's own pair pointed at the zawat story)
+    head = re.sub(r'<link rel="alternate" hreflang="(en|ar|x-default)"[^>]*>', '', head)
+    head = head.replace('</head>', ''.join([
+        '<link rel="alternate" hreflang="ar" href="', URL, '">',
+        '<link rel="alternate" hreflang="en" '
+        'href="https://egybasketball.com/en/p/en-fun-the-squad-alexandria-2026-12-22.html">',
+        '<link rel="alternate" hreflang="x-default" href="', URL, '">',
+        '</head>']), 1)
     # head + breadcrumbs + h1: the shell's own strings, swapped for ours
     head = head.replace(OLD_TITLE, TITLE).replace(OLD_DESC, DESC)
     head = head.replace(OLD_SLUG + '.html', SLUG + '.html')
