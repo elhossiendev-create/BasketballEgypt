@@ -50,20 +50,20 @@ PREP = [
      'on Thursday.'),
     ('The Squad is a group of friends who came up playing pickup together in Rod El-Farag. Those '
      'regular runs turned into a real team, with its own name and its own identity.'),
-    ('This time they leave the usual court and take on an Alexandria side. It's a game that mixes '
+    ("This time they leave the usual court and take on an Alexandria side. It's a game that mixes "
      'real competition with the fun of the sport and the friendships behind it.'),
 ]
 SQUAD_H = 'THE SQUAD | THE ROSTER 🏀'
 SQUAD_LEAD = 'The Squad will roll with 10 players (names as the team gave them):'
 SQUAD = ['فؤش', 'محمود', 'جودة', 'هشام', 'وليد', 'حازم', 'كريم', 'عمران', 'أحمد غلاب']
 CAPTAIN = ('كابتن الحسيني', 'player and head coach')
-SQUAD_TAIL = ('Captain El-Husseini runs the team as head coach and plays too, so he's coaching and '
-              'playing at the same time.')
+SQUAD_TAIL = ("Captain El-Husseini runs the team as head coach and plays too, so he's coaching "
+              "and playing at the same time.")
 ALEX_H = 'ALEXANDRIA vs CAIRO | BATTLE FOR THE COURT'
 ALEX = [
     ('Alexandria Basketball Elite Team hosts the game on its home floor at Smouha University City, '
      'bringing players from Cairo and Alexandria onto the same court.'),
-    ('No league table is on the line here. It's a chance to trade notes, enjoy the game and compete, '
+    ("No league table is on the line here. It's a chance to trade notes, enjoy the game and compete, "
      'and both teams want to play well and win.'),
 ]
 DET_H = 'MATCH DETAILS'
