@@ -16,6 +16,26 @@ DAY_BANNERS = {
 }
 # whole competition blocks that are finished and belong on their own tournament pages
 DONE_BLOCKS = (('<!--WBLA-M-START-->', '<!--WBLA-M-END-->'),)
+DAY_LINK = re.compile(r'<a\b[^>]*href="day-(\d{4}-\d\d-\d\d)\.html"[^>]*>.*?</a>', re.S)
+
+
+def prune_day_index(s, today):
+    """The «مباريات حسب اليوم» index lists day pages: keep today onwards, drop the past."""
+    i = s.find('<!--DAYS-->')
+    j = s.find('<!--/DAYS-->', i)
+    if i < 0 or j < 0:
+        return s
+    block = s[i:j]
+
+    def keep(m):
+        try:
+            d = datetime.date.fromisoformat(m.group(1))
+        except ValueError:
+            return m.group(0)
+        return m.group(0) if d >= today else ''
+
+    new = DAY_LINK.sub(keep, block)
+    return s[:i] + new + s[j:]
 
 for rel in PAGES:
     p = os.path.join(ROOT, rel)
@@ -28,6 +48,7 @@ for rel in PAGES:
     for mark, last in DAY_BANNERS.items():
         if TODAY > last:
             s = re.sub(re.escape(mark) + r'.*?</p></div>', '', s, flags=re.S)
+    s = prune_day_index(s, TODAY)
     if len(s) != before:
         open(p, 'w', encoding='utf-8').write(s)
         print('matches cleanup: %s -%d bytes' % (rel, before - len(s)))
