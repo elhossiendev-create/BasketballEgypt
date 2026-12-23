@@ -23,6 +23,7 @@ CSV = sys.argv[1]
 DB = '/tmp/central/multi_v3.db'
 OUT = '/tmp/dk_add_missing.json'
 APPLY = '--apply' in sys.argv
+FIXTURES = '--fixtures' in sys.argv   # allow rows with no score: inserted as scheduled fixtures (no result)
 ROWS = []
 for a in sys.argv[2:]:
     if a.startswith('--'):
@@ -142,7 +143,7 @@ for n in ROWS:
     if not tour:
         report['skipped'].append(dict(item, reason='no tournament for age/gender %s/%s' % (age, cat)))
         continue
-    if not sa or not sb:
+    if (not sa or not sb) and not FIXTURES:
         report['skipped'].append(dict(item, reason='score missing in sheet'))
         continue
     st0, grp0 = stage_group(tour)
@@ -151,6 +152,7 @@ for n in ROWS:
         report['skipped'].append(dict(item, reason='team not unique in tournament',
                                       a_candidates=ida, b_candidates=idb, tournament=tour))
         continue
+    scheduled = not (sa and sb)
     key = (tour, date, ida[0], idb[0], sa, sb)
     if key in seen:
         report['skipped'].append(dict(item, reason='duplicate sheet row in this batch'))
@@ -166,16 +168,18 @@ for n in ROWS:
     vid = venue_id(field)
     walk = 1 if {sa, sb} == {'0', '20'} else 0
     rec = dict(item, tournament=tour, stage=st, group=grp, venue=vid, field=field,
-               time=parse_time(tme), round_no=round_no(grp, date),
-               team_a=ida[0], team_b=idb[0], score_a=int(sa), score_b=int(sb), walkover=walk,
-               names=[tname[ida[0]], tname[idb[0]]])
+               time=parse_time(tme), round_no=round_no(grp, date), scheduled=scheduled,
+               team_a=ida[0], team_b=idb[0],
+               score_a=None if scheduled else int(sa), score_b=None if scheduled else int(sb),
+               walkover=walk, names=[tname[ida[0]], tname[idb[0]]])
     report['added'].append(rec)
     if APPLY:
         cur = db.execute("""insert into matches (tournament_id, stage_id, group_id, match_date, match_time,
                             venue_id, team_a_id, team_b_id, score_a, score_b, status, is_walkover,
                             result_missing, version, round_no, sheet_verified, notes)
-                            values (?,?,?,?,?,?,?,?,?,?, 'finished', ?, 0, 1, ?, 1, ?)""",
-                         (tour, st, grp, date, rec['time'], vid, ida[0], idb[0], int(sa), int(sb),
+                            values (?,?,?,?,?,?,?,?,?,?, ?, ?, 0, 1, ?, 1, ?)""",
+                         (tour, st, grp, date, rec['time'], vid, ida[0], idb[0],
+                          rec['score_a'], rec['score_b'], 'scheduled' if scheduled else 'finished',
                           walk, rec['round_no'], 'شيت لجنة منطقة الدقهلية ودمياط %s' % item['row']))
         rec['new_id'] = cur.lastrowid
 if APPLY:
