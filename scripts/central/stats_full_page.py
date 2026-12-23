@@ -26,6 +26,7 @@ TITLE = opt('--title', 'إحصائيات نهائيات منطقة القاهر�
 DESC = opt('--desc', 'إحصائيات لاعبات الزهور في نهائيات منطقة القاهرة تحت ١٤ ٢٠٢٦/٢٠٢٧ — كل الأعمدة الرسمية: تسجيل، ثلاثيات، رميات حرة، ريباوند، أسيست، ستيل، بلوك، أخطاء، نقاط وكفاءة (EF) وترتيب اللاعبات.')
 SOURCE = opt('--source', 'كشف لجنة الإحصاء بالاتحاد المصري لكرة السلة — نهائيات منطقة القاهرة تحت ١٤ بنات ٢٦/٢٧ (كشف الإجمالي). الأرقام كما وردت في الكشف الرسمي.')
 COMP = opt('--comp', 'c-u14-girls.html')
+MIN_GP = int(opt('--min-gp', 2))   # owner rule 23 Dec 2026: a player needs this many games to enter the top-5
 URL = 'https://egybasketball.com/' + PAGE
 
 c = sqlite3.connect(DB)
@@ -102,7 +103,7 @@ def tournament_top5(lang):
     rows = list(c.execute("""select p.id pid, p.full_name_ar ar, p.full_name_en en, s.team_id tid, s.gp, s.ef, s.pts, r.jersey_raw jraw
         from player_season_stats s join players p on p.id=s.player_id
         join rosters r on r.player_id=p.id and r.team_id=s.team_id and r.tournament_id=s.tournament_id
-        where s.tournament_id=4 and s.gp>=2 order by s.ef desc, s.pts desc limit 5"""))
+        where s.tournament_id=4 and s.gp>=? order by s.ef desc, s.pts desc limit 5""", (MIN_GP,)))
     items = []
     for i, r in enumerate(rows, 1):
         key = TEAM_KEYS.get(r['tid'], 'team')
@@ -128,7 +129,7 @@ def tournament_top5(lang):
 
 def top5_block(rows, lang='ar'):
     """أفضل ٥ لاعبات بالـEF لكل مباراة — الطلب (Main, 23 Dec 2026): الترتيب بالمعدل مش بالإجمالي."""
-    top = [r for r in rows if int(r[0]['gp'] or 0) >= 2][:5]  # owner rule 23 Dec: one-game players stay out of the top-5
+    top = [r for r in rows if int(r[0]['gp'] or 0) >= MIN_GP][:5]
     items = []
     for i, (r, link) in enumerate(top, 1):
         efpg = (r['ef'] or 0) / max(1, int(r['gp'] or 1))
@@ -141,10 +142,9 @@ def top5_block(rows, lang='ar'):
             gtxt = 'مباراة واحدة' if gp == 1 else ('مباراتين' if gp == 2 else '%d مباريات' % gp)
         items.append('<li><b>%d. %s</b> — EF %d · %s %.1f <span style="color:#6b7280;font-size:12px">(%s)</span></li>'
                      % (i, nm, int(r['ef'] or 0), ('EF/G' if lang == 'en' else 'EF/ماتش'), efpg, gtxt))
-    one = sum(1 for r, _ in top if int(r['gp'] or 0) == 1)
-    note = (('%d of them played a single game; the ranking is on total EF.' % one)
+    note = (('Ranked by total efficiency (EF); a player needs at least %d games to enter.' % MIN_GP)
             if lang == 'en' else
-            ('%d منهم لعبوا مباراة واحدة بس، فالرقم لكل مباراة على عيّنة صغيرة.' % one))
+            ('الترتيب بالكفاءة الإجمالية (EF)، وأي لاعبة لعبت أقل من %d مباريات مش داخلة في الترتيب.' % MIN_GP))
     head = 'Top 5 by total efficiency (EF)' if lang == 'en' else 'أفضل ٥ لاعبات بالكفاءة الإجمالية (EF)'
     return ('<div class="t5"><h2>%s</h2><ol>%s</ol><p class="n5">%s</p></div>'
             % (head, ''.join(items), note))
