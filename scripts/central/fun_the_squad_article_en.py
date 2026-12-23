@@ -25,13 +25,13 @@ AR_SLUG = 'fun-the-squad-alexandria-2026-12-22'
 PAGE = 'en/p/%s.html' % SLUG
 SHELL = 'en/p/en-fun-zawat-cairo-team-2026-12-18.html'
 TITLE = 'Alexandria × Cairo: a friendly on Friday, 25 December'
-DATE_EN = '22 December 2026'
+DATE_EN = 'December 22, 2026'
 URL = 'https://egybasketball.com/en/p/%s.html' % SLUG
 AR_URL = 'https://egybasketball.com/p/%s.html' % AR_SLUG
 OG_IMG = 'https://egybasketball.com/img/fun-the-squad-team-2026-12-22-share.jpg'
 PHOTO = 'fun-the-squad-team-2026-12-22.jpg'
-DESC = ('A friendly game between The Squad Cairo and Alexandria Basketball Elite, Friday 25 December '
-        '2026 at 9:00 PM, at the covered hall in Smouha University City, Alexandria.')
+DESC = ('The Squad Cairo head to Alexandria to face Alexandria Basketball Elite in a friendly on '
+        'Friday, December 25, 2026 at 9:00 PM, at the covered hall at Smouha University City.')
 E = html.escape
 
 OLD_SLUG = 'en-fun-zawat-cairo-team-2026-12-18'
@@ -41,52 +41,51 @@ OLD_DESC = ("Zawat Cairo's final session at Rod El Farag Youth Center before hea
             'luxurious train.')
 OLD_IMG = 'fun-zawat-cairo-alexandria-2026-12-18.jpg'
 
-INTRO = ('From Rod El-Farag to the bride of the Mediterranean: a new trip for The Squad Cairo, who '
-         'travel to face Alexandria Basketball Elite Team on the evening of Friday 25 December 2026, '
-         'in a friendly game at the covered hall in Smouha University City, Alexandria.')
-PREP_H = 'Special preparations before the game'
+INTRO = ('The Squad Cairo is taking the show on the road. On Friday, December 25, 2026, they face '
+         'Alexandria Basketball Elite Team in a friendly at the covered hall at Smouha University '
+         'City in Alexandria.')
+PREP_H = 'One more session before the trip'
 PREP = [
-    ('As part of the build-up, The Squad players put in an extra training session on Monday to raise '
-     'their readiness for the challenge ahead, before travelling to Alexandria on Thursday.'),
-    ('The Squad is a group of friends brought together by their love of basketball. They used to play '
-     'together in the Rod El-Farag area, until those regular games turned into a team with a name and '
-     'a spirit of its own.'),
-    ('This time the team leaves its usual court for a new experience against a side from Alexandria, '
-     'in a game that mixes competition, the fun of the sport and the spirit of friendship.'),
+    ('The players added an extra session on Monday to get sharp for the game, then head to Alexandria '
+     'on Thursday.'),
+    ('The Squad is a group of friends who came up playing pickup together in Rod El-Farag. Those '
+     'regular runs turned into a real team, with its own name and its own identity.'),
+    ('This time they leave the usual court and take on an Alexandria side. It's a game that mixes '
+     'real competition with the fun of the sport and the friendships behind it.'),
 ]
-SQUAD_H = 'THE SQUAD | THE EXPECTED ROSTER 🏀'
-SQUAD_LEAD = 'The Squad go into the game with a roster of 10 players (names as given by the team):'
+SQUAD_H = 'THE SQUAD | THE ROSTER 🏀'
+SQUAD_LEAD = 'The Squad will roll with 10 players (names as the team gave them):'
 SQUAD = ['فؤش', 'محمود', 'جودة', 'هشام', 'وليد', 'حازم', 'كريم', 'عمران', 'أحمد غلاب']
 CAPTAIN = ('كابتن الحسيني', 'player and head coach')
-SQUAD_TAIL = ('The captain, El-Husseini, leads the team as head coach while also playing, an '
-              'arrangement that mixes coaching leadership with the spirit of playing together.')
+SQUAD_TAIL = ('Captain El-Husseini runs the team as head coach and plays too, so he's coaching and '
+              'playing at the same time.')
 ALEX_H = 'ALEXANDRIA vs CAIRO | BATTLE FOR THE COURT'
 ALEX = [
-    ('On the other side, Alexandria Basketball Elite Team host the game on their own court in Smouha '
-     'University City, in a meeting that brings together basketball players from Cairo and Alexandria.'),
-    ('Away from official league calculations, the game carries a competitive edge of its own: a chance '
-     'to swap experience and enjoy the sport, with each team wanting to show its best and win.'),
+    ('Alexandria Basketball Elite Team hosts the game on its home floor at Smouha University City, '
+     'bringing players from Cairo and Alexandria onto the same court.'),
+    ('No league table is on the line here. It's a chance to trade notes, enjoy the game and compete, '
+     'and both teams want to play well and win.'),
 ]
 DET_H = 'MATCH DETAILS'
-DET = [('🏀 The game', 'Alexandria Basketball Elite Team × The Squad Cairo'),
-       ('📅 Date', 'Friday 25 December 2026'),
+DET = [('🏀 The game', 'Alexandria Basketball Elite Team vs The Squad Cairo'),
+       ('📅 Date', 'Friday, December 25, 2026'),
        ('⏰ Tip-off', '9:00 PM'),
        ('📍 Venue', 'Covered hall – Smouha University City'),
-       ('🏆 Game type', 'Friendly game')]
-LIVE_H = 'LIVE STREAM | WATCH THE GAME 📺'
-LIVE_1 = ('Friends and followers can watch the game live online on the Alexandria Basketball Elite '
-          'Team YouTube channel.')
+       ('🏆 Game type', 'Friendly')]
+LIVE_H = 'LIVE STREAM | WATCH IT LIVE 📺'
+LIVE_1 = ('Friends and fans can watch the game live on the Alexandria Basketball Elite Team YouTube '
+          'channel.')
 LIVE_YT = ('📺 Live channel: <a class="ts-u" href="https://www.youtube.com/@basketballelite00" '
            'rel="nofollow noopener" target="_blank">https://www.youtube.com/@basketballelite00</a>')
-LIVE_2 = ('Team news and stream announcements are on their Facebook page: '
+LIVE_2 = ('Team news and stream updates go up on their Facebook page: '
           '<a href="https://www.facebook.com/profile.php?id=100086578006574" rel="nofollow noopener" '
           'target="_blank">Alexandria Basketball Elite Team page</a>')
-END_H = 'Friday is the day.. and the ball is the judge! 🔥'
+END_H = 'See you Friday. Let the ball decide. 🔥'
 END = [
-    'From Rod El-Farag to Alexandria: a new trip, and one team brought together by a love of basketball.',
-    'Will The Squad come back to Cairo with a win, or will Alex Elite use home court and their crowd '
-    'to settle it their way?',
-    '<b>Alexandria vs Cairo – Battle for the Court!</b>',
+    'Rod El-Farag to Alexandria: a new trip for a team built on a shared love of basketball.',
+    'Can The Squad head home with a win, or does Alex Elite ride home court and its crowd to the '
+    'finish?',
+    '<b>Alexandria vs Cairo – Battle for the Court.</b>',
     'Follow the trip, the game and the final score on Egy Basketball.',
     '🏀 Egy Basketball | More Than a Game',
 ]
