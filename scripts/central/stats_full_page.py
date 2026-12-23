@@ -39,7 +39,7 @@ def players():
         from rosters r join players p on p.id=r.player_id
         join player_season_stats s on s.player_id=r.player_id and s.team_id=r.team_id and s.tournament_id=r.tournament_id
         where r.team_id=? and r.tournament_id=?
-        order by s.ef desc, s.pts desc, p.id""", (TEAM, TOUR)))
+        order by (cast(s.ef as real)/max(1,s.gp)) desc, s.ef desc, s.pts desc, p.id""", (TEAM, TOUR)))
     # player page link: the page family written by u14_finals_player_pages.py
     key = opt('--key', 'zohour')
     gen = 'g' if LANG == 'ar' else 'g'
@@ -63,8 +63,8 @@ def players():
 
 
 HEADS = {
- 'ar': ['#', 'اللاعبة', 'قميص', 'لعب', 'دقايق', 'FG', 'FG٪', '3P', '3P٪', 'FT', 'FT٪', 'OR', 'DR', 'TOT', 'AS', 'TO', 'ST', 'BS', 'PF', 'PTS', 'EF', 'الترتيب'],
- 'en': ['#', 'Player', 'Shirt', 'GP', 'Min', 'FG', 'FG%', '3P', '3P%', 'FT', 'FT%', 'OR', 'DR', 'TOT', 'Ast', 'TO', 'Stl', 'Blk', 'PF', 'Pts', 'EF', 'Rank'],
+ 'ar': ['#', 'اللاعبة', 'قميص', 'لعب', 'دقايق', 'FG', 'FG٪', '3P', '3P٪', 'FT', 'FT٪', 'OR', 'DR', 'TOT', 'AS', 'TO', 'ST', 'BS', 'PF', 'PTS', 'EF', 'EF/ماتش', 'الترتيب'],
+ 'en': ['#', 'Player', 'Shirt', 'GP', 'Min', 'FG', 'FG%', '3P', '3P%', 'FT', 'FT%', 'OR', 'DR', 'TOT', 'Ast', 'TO', 'Stl', 'Blk', 'PF', 'Pts', 'EF', 'EF/G', 'Rank'],
 }
 
 
@@ -83,13 +83,38 @@ def table(rows):
                  '%d/%d' % (g(r['p3m']), g(r['p3a'])), pct(r['p3m'], r['p3a']),
                  '%d/%d' % (g(r['ftm']), g(r['fta'])), pct(r['ftm'], r['fta']),
                  g(r['orb']), g(r['drb']), g(r['trb']), g(r['ast']), g(r['tov']), g(r['st']),
-                 g(r['blk']), g(r['pf']), g(r['pts']), g(r['ef']), i]
-        cls = ['rk', 'nm', '', '', 'mins', 'fg', 'fg', 'fg', 'fg', 'fg', 'fg', '', '', '', '', '', '', '', '', 'hi', 'ef', 'rk']
+                 g(r['blk']), g(r['pf']), g(r['pts']), g(r['ef']),
+                 ('%.1f' % ((r['ef'] or 0) / max(1, g(r['gp'])))), i]
+        cls = ['rk', 'nm', '', '', 'mins', 'fg', 'fg', 'fg', 'fg', 'fg', 'fg', '', '', '', '', '', '', '', '', 'hi', 'ef', 'ef', 'rk']
         out.append('<tr>' + ''.join('<td class="%s">%s</td>' % (cl, v) for cl, v in zip(cls, cells)) + '</tr>')
     return ('<div class="wrap"><div class="scroll"><table><thead><tr>' +
             ''.join('<th>%s</th>' % h for h in HEADS[LANG]) +
             '</tr></thead><tbody>' + ''.join(out) + '</tbody></table></div></div>')
 
+
+
+def top5_block(rows, lang='ar'):
+    """أفضل ٥ لاعبات بالـEF لكل مباراة — الطلب (Main, 23 Dec 2026): الترتيب بالمعدل مش بالإجمالي."""
+    top = rows[:5]
+    items = []
+    for i, (r, link) in enumerate(top, 1):
+        efpg = (r['ef'] or 0) / max(1, int(r['gp'] or 1))
+        name = r['full_name_en'] if (lang == 'en' and r['full_name_en']) else r['full_name_ar']
+        nm = ('<a href="%s">%s</a>' % (E(link), E(name)) if link else E(name))
+        gp = int(r['gp'] or 0)
+        if lang == 'en':
+            gtxt = '%d game%s' % (gp, '' if gp == 1 else 's')
+        else:
+            gtxt = 'مباراة واحدة' if gp == 1 else ('مباراتين' if gp == 2 else '%d مباريات' % gp)
+        items.append('<li><b>%d. %s</b> — %s %.1f <span style="color:#6b7280;font-size:12px">(%s)</span></li>'
+                     % (i, nm, ('EF/G' if lang == 'en' else 'EF/ماتش'), efpg, gtxt))
+    one = sum(1 for r, _ in top if int(r['gp'] or 0) == 1)
+    note = (('%d of them played a single game, so the per-game figure carries a small sample.' % one)
+            if lang == 'en' else
+            ('%d منهم لعبوا مباراة واحدة بس، فالرقم لكل مباراة على عيّنة صغيرة.' % one))
+    head = 'Top 5 by EF per game' if lang == 'en' else 'أفضل ٥ لاعبات بالـEF لكل مباراة'
+    return ('<div class="t5"><h2>%s</h2><ol>%s</ol><p class="n5">%s</p></div>'
+            % (head, ''.join(items), note))
 
 CSS = """
 *{box-sizing:border-box}
@@ -114,6 +139,11 @@ td.mins,td.fg{color:#5b6b7f}
 .src a{color:#B23A2E}
 .tm{font-size:16px;margin:16px 0 6px;padding:8px 12px;background:#16233a;color:#FFF4E8;border-radius:10px}
 .tm span{font-size:12px;font-weight:400;opacity:.85}
+.t5{margin-top:12px;background:#fff;border:2px solid #E8590C;border-radius:14px;padding:12px 14px}
+.t5 h2{font-size:16px;margin:0 0 8px;color:#1B2A41}
+.t5 ol{margin:0;padding-inline-start:22px}
+.t5 li{margin:4px 0;font-size:14px}
+.t5 .n5{margin:8px 0 0;font-size:12px;color:#6b7280}
 @media(max-width:420px){.hero h1{font-size:17px}table{font-size:12px}th,td{padding:7px 5px}}
 """
 
@@ -140,7 +170,7 @@ def main():
         '<meta property="og:description" content="', E(DESC), '"><meta property="og:url" content="', URL, '">',
         '<meta property="og:locale" content="', ('en_US' if LANG == 'en' else 'ar_EG'), '">',
         '<meta name="twitter:card" content="summary_large_image">',
-        '<style>', CSS, '</style></head><body><main>', head, table(rows), src, '</main></body></html>'])
+        '<style>', CSS, '</style></head><body><main>', head, top5_block(rows, LANG), table(rows), src, '</main></body></html>'])
     if APPLY:
         io.open(os.path.join(ROOT, PAGE), 'w', encoding='utf8').write(page)
     print('%s: %d players, %d linked %s' % (PAGE, len(rows), sum(1 for _, l in rows if l), 'written' if APPLY else 'dry'))
