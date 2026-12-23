@@ -149,6 +149,8 @@ $RUN2A && python3 $S/central/match_pages_missing.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/sl_match_desc.py /tmp/gm >&2 || true   # وصف صفحات مباريات السوبر: التاريخ والصالة والوقت من الداتابيز (الباني بيقصّها)
 $RUN2A && python3 $S/central/sl_label_allyanz.py /tmp/gm >&2 || true   # دوري أليانز الممتاز: أي صفحة رجعت تقول «السوبر» تترجع «أليانز الممتاز» (السوبر = كأس السوبر بس)
 $RUN2A && python3 $S/central/declared_wins.py >&2 || true   # declared wins (finished match, winner known, score never recorded): seeds the table the standings readers use
+$RUN2A && python3 $S/central/cairo_u16b_58_results.py /tmp/gm >&2 || true   # Cairo U16 boys 5-8 placement results + table, idempotent
+$RUN2A && python3 $S/central/stage_block_rebuild.py /tmp/gm p/c-u16-boys.html 317 >&2 || true   # that stage block: state, table, cards from the DB
 $RUN2A && python3 $S/central/cairo_u18g_finals_results.py /tmp/gm >&2 || true   # Cairo U18 girls finals (stage 315) results from the EBF posters, idempotent + standings
 $RUN2A && python3 $S/central/premb_men_r6_2026_12_22.py /tmp/gm >&2 || true   # Premier B men round 6 from the EBF sheets (matches + official group tables + cards), idempotent
 $RUN2A && python3 $S/central/tm_pages_refresh.py /tmp/gm >&2 || true   # every existing team page rebuilt from the DB (locked-group records included); a failing team is logged and skipped
