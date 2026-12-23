@@ -49,9 +49,17 @@ for r in db.execute("""select id, group_id, team_a_id a, team_b_id b from matche
     if w == a: calc[g][a]['w'] += 1; calc[g][b]['l'] += 1
     else: calc[g][b]['w'] += 1; calc[g][a]['l'] += 1
 
+# groups whose table comes straight from an official federation sheet are never recomputed from our
+# (partial) match list - see official_standings_groups
+try:
+    LOCKED = {r[0] for r in db.execute("select group_id from official_standings_groups")}
+except sqlite3.OperationalError:
+    LOCKED = set()
 teams = {r['id']: r for r in db.execute("select id, name_ar, slug from teams")}
 report = []
 for gid, tmap in sorted(calc.items()):
+    if gid in LOCKED:
+        continue
     old = stored.get(gid, {})
     diffs, extras = [], []
     for tid, c in tmap.items():
