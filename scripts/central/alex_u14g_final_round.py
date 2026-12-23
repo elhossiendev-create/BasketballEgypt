@@ -26,6 +26,7 @@ POSTER = {  # official zone poster, 23 Dec 2026
     'الاتحاد السكندري أ': (3, 1, 2, 149, 216, 4),
 }
 E = lambda s: html.escape(str(s), quote=True)
+EN_NAME = {}
 
 c = sqlite3.connect(DB)
 c.row_factory = sqlite3.Row
@@ -60,6 +61,14 @@ def check(order):
     return bad
 
 
+def load_en_names():
+    try:
+        for r in c.execute("select t.name_ar a, n.name_en e from teams t join names_en n on n.kind='team' and n.id=t.id where n.name_en is not null and n.name_en!=''"):
+            EN_NAME[r['a']] = r['e']
+    except Exception:
+        pass
+
+
 def rows_html(order, en=False):
     out = []
     for i, (name, d) in enumerate(order, 1):
@@ -73,7 +82,7 @@ def rows_html(order, en=False):
                    '<td style="padding:7px 10px;border-bottom:1px solid #eee">%d</td>'
                    '<td style="padding:7px 10px;border-bottom:1px solid #eee" dir="ltr">%+d</td>'
                    '<td style="padding:7px 10px;border-bottom:1px solid #eee;font-weight:700">%d</td></tr>'
-                   % (i, E(name), d['p'], d['w'], d['l'], d['f'], d['a'], diff, d['pts']))
+                   % (i, E(EN_NAME.get(name, name) if en else name), d['p'], d['w'], d['l'], d['f'], d['a'], diff, d['pts']))
     return ''.join(out)
 
 
@@ -131,6 +140,7 @@ def insert_block(path, blk, anchors):
     return True
 
 
+load_en_names()
 order = table()
 bad = check(order)
 if bad:
