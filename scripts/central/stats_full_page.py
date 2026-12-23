@@ -39,7 +39,7 @@ def players():
         from rosters r join players p on p.id=r.player_id
         join player_season_stats s on s.player_id=r.player_id and s.team_id=r.team_id and s.tournament_id=r.tournament_id
         where r.team_id=? and r.tournament_id=?
-        order by (cast(s.ef as real)/max(1,s.gp)) desc, s.ef desc, s.pts desc, p.id""", (TEAM, TOUR)))
+        order by s.ef desc, s.pts desc, p.id""", (TEAM, TOUR)))
     # player page link: the page family written by u14_finals_player_pages.py
     key = opt('--key', 'zohour')
     gen = 'g' if LANG == 'ar' else 'g'
@@ -102,7 +102,7 @@ def tournament_top5(lang):
     rows = list(c.execute("""select p.id pid, p.full_name_ar ar, p.full_name_en en, s.team_id tid, s.gp, s.ef, s.pts, r.jersey_raw jraw
         from player_season_stats s join players p on p.id=s.player_id
         join rosters r on r.player_id=p.id and r.team_id=s.team_id and r.tournament_id=s.tournament_id
-        where s.tournament_id=4 order by (cast(s.ef as real)/max(1,s.gp)) desc, s.ef desc, s.pts desc limit 5"""))
+        where s.tournament_id=4 order by s.ef desc, s.pts desc limit 5"""))
     items = []
     for i, r in enumerate(rows, 1):
         key = TEAM_KEYS.get(r['tid'], 'team')
@@ -119,11 +119,11 @@ def tournament_top5(lang):
         gp = int(r['gp'] or 0)
         gtxt = ('%d game%s' % (gp, '' if gp == 1 else 's')) if lang == 'en' else ('مباراة واحدة' if gp == 1 else ('مباراتين' if gp == 2 else '%d مباريات' % gp))
         link = ('<a href="%s">%s</a>' % (E(fn), E(name))) if os.path.exists(os.path.join(ROOT, 'p', fn if not lang == 'en' else 'en/p/' + fn)) else E(name)
-        items.append('<li><b>%d. %s</b> — %s %.1f <span style="color:#6b7280;font-size:12px">(%s)</span></li>'
-                     % (i, link, ('EF/G' if lang == 'en' else 'EF/ماتش'), efpg, gtxt))
-    head = 'Top 5 players in the final round (all six games)' if lang == 'en' else 'أفضل ٥ لاعبات في الدور النهائي (الست ماتشات كلها)'
-    note = ('Ranked by EF per game across the whole final round.' if lang == 'en'
-            else 'الترتيب بالـEF لكل مباراة على مستوى الدور النهائي كله.')
+        items.append('<li><b>%d. %s</b> — EF %d · %s %.1f <span style="color:#6b7280;font-size:12px">(%s)</span></li>'
+                     % (i, link, int(r['ef'] or 0), ('EF/G' if lang == 'en' else 'EF/ماتش'), efpg, gtxt))
+    head = 'Top 5 players in the final round (total EF, all six games)' if lang == 'en' else 'أفضل ٥ لاعبات في الدور النهائي (بالكفاءة الإجمالية على الست ماتشات)'
+    note = ('Ranked by total EF across the whole final round.' if lang == 'en'
+            else 'الترتيب بالكفاءة الإجمالية (مجموع EF) على مستوى الدور النهائي كله.')
     return ('<div class="t5"><h2>%s</h2><ol>%s</ol><p class="n5">%s</p></div>' % (head, ''.join(items), note))
 
 def top5_block(rows, lang='ar'):
@@ -139,13 +139,13 @@ def top5_block(rows, lang='ar'):
             gtxt = '%d game%s' % (gp, '' if gp == 1 else 's')
         else:
             gtxt = 'مباراة واحدة' if gp == 1 else ('مباراتين' if gp == 2 else '%d مباريات' % gp)
-        items.append('<li><b>%d. %s</b> — %s %.1f <span style="color:#6b7280;font-size:12px">(%s)</span></li>'
-                     % (i, nm, ('EF/G' if lang == 'en' else 'EF/ماتش'), efpg, gtxt))
+        items.append('<li><b>%d. %s</b> — EF %d · %s %.1f <span style="color:#6b7280;font-size:12px">(%s)</span></li>'
+                     % (i, nm, int(r['ef'] or 0), ('EF/G' if lang == 'en' else 'EF/ماتش'), efpg, gtxt))
     one = sum(1 for r, _ in top if int(r['gp'] or 0) == 1)
-    note = (('%d of them played a single game, so the per-game figure carries a small sample.' % one)
+    note = (('%d of them played a single game; the ranking is on total EF.' % one)
             if lang == 'en' else
             ('%d منهم لعبوا مباراة واحدة بس، فالرقم لكل مباراة على عيّنة صغيرة.' % one))
-    head = 'Top 5 by EF per game' if lang == 'en' else 'أفضل ٥ لاعبات بالـEF لكل مباراة'
+    head = 'Top 5 by total efficiency (EF)' if lang == 'en' else 'أفضل ٥ لاعبات بالكفاءة الإجمالية (EF)'
     return ('<div class="t5"><h2>%s</h2><ol>%s</ol><p class="n5">%s</p></div>'
             % (head, ''.join(items), note))
 
@@ -188,7 +188,7 @@ def main():
     link = '<a href="%s">%s</a>' % (E(team_page), E(tname)) if os.path.exists(os.path.join(ROOT, 'p', team_page)) else E(tname)
     head = ('<div class="hero"><h1>%s</h1><p>%s · %d %s · %s</p></div>' % (
         E(TITLE), link, len(rows), ('players' if LANG == 'en' else 'لاعبة'),
-        ('ranked by efficiency (EF)' if LANG == 'en' else 'مرتّبة بالكفاءة (EF)')))
+        ('ranked by total efficiency (EF)' if LANG == 'en' else 'مرتّبة بالكفاءة الإجمالية (EF)')))
     src = ('<p class="src">%s%s<br>%s · <a href="%s">%s</a></p>' % (
         ('Source: ' if LANG == 'en' else 'المصدر: '), E(SOURCE),
         ('Last updated: 23 December 2026' if LANG == 'en' else 'آخر تحديث: ٢٣ ديسمبر ٢٠٢٦'),
