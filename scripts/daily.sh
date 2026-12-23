@@ -335,6 +335,8 @@ $RUN2B2 && python3 $S/central/refresh_finished_match_pages.py /tmp/gm --apply >&
 $RUN2B2 && python3 $S/central/finished_vs_cards.py /tmp/gm --apply >&2 || true   # a finished WBLA match whose Arabic page still shows no score is rebuilt from the database
 
 $RUN2B2 && python3 $S/central/allianz_box_import.py --apply >&2 || true   # Allianz box scores scraped from the federation platform (JSON snapshots in /tmp/allianz)
+# every transcribed official FIBA box-score sheet in data/box-scores/ is (re)imported idempotently, so a restored or rebuilt DB keeps them
+$RUN2B2 && for _bs in "$(dirname "$S")"/data/box-scores/20??-??-??-*.json; do case "$_bs" in *2026-12-14-alex-u20-g7.json|*2026-12-15-alex-u20-g9-g10.json|*2026-12-19-alex-u14g-finals.json) continue;; esac; [ -f "$_bs" ] || continue; python3 $S/central/box_score_import.py "$_bs" --db /tmp/central/multi_v3.db >&2 || true; done  # the three skipped sheets hold rows the owner has not cleared yet (their player lines do not add up to the team totals)
 $RUN2B2 && python3 $S/central/box_score_pages.py /tmp/gm >&2 || true   # any match with a box score in the DB gets its p/box-<id>.html page
 $RUN2B2 && python3 $S/central/box_link_inject.py /tmp/gm >&2 || true   # and the «إحصائيات المباراة كاملة» button on its match page
 $RUN2B2 && python3 $S/central/wbla_boxscores.py /tmp/gm >&2 || true
