@@ -18,6 +18,7 @@ GROUP_NAME = 'الترتيب من الخامس إلى الثامن'
 # (match id, home score, away score) - only what the poster shows; a match with no result stays as is
 RESULTS = {
     5787: (64, 51),   # المصرية للاتصالات (أ) - طلائع الجيش (أ)
+    5788: (61, 66),   # وادي دجلة المعادي - هليوبوليس (أ): poster prints هليوبوليس 66 - 61 وادي دجلة
 }
 
 
