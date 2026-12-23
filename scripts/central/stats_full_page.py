@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""صفحة إحصائيات فريق بكامل أعمدة كشف لجنة الإحصاء (عربي/إنجليزي) — أرقام من الداتابيز، أسماء مربوطة بصفحات اللاعبين.
+
+Owner via Main (23 Dec 2026): «صفحة إحصائيات عربي وإنجليزي لكل فريق بجداول اللاعبين
+(GP, Min, FG, 3P, FT, OR, DR, TOT, AS, TO, ST, BS, PF, PTS, EF) + عمود الترتيب، وربط أسماء
+اللاعبين بصفحاتهم». Same page family as gezira-u14g-finals-stats.html but with the full sheet columns.
+
+Usage: stats_full_page.py ROOT --team ID --tournament ID --page p/<slug>.html --lang ar|en [--apply]
+"""
+import html, io, os, sqlite3, sys
+
+DB = '/tmp/central/multi_v3.db'
+E = html.escape
+args = sys.argv[1:]
+def opt(n, d=None):
+    return args[args.index(n) + 1] if n in args else d
+
+ROOT = next((a for a in args if a.startswith('/')), '/tmp/gm').rstrip('/')
+APPLY = '--apply' in args
+TEAM = int(opt('--team', 26))
+TOUR = int(opt('--tournament', 3))
+PAGE = opt('--page', 'p/zohour-u14g-finals-stats.html')
+LANG = opt('--lang', 'ar')
+TITLE = opt('--title', 'إحصائيات نهائيات منطقة القاهرة — الزهور ناشئات تحت ١٤ (٢٦/٢٧)')
+DESC = opt('--desc', 'إحصائيات لاعبات الزهور في نهائيات منطقة القاهرة تحت ١٤ ٢٠٢٦/٢٠٢٧ — كل الأعمدة الرسمية: تسجيل، ثلاثيات، رميات حرة، ريباوند، أسيست، ستيل، بلوك، أخطاء، نقاط وكفاءة (EF) وترتيب اللاعبات.')
+SOURCE = opt('--source', 'كشف لجنة الإحصاء بالاتحاد المصري لكرة السلة — نهائيات منطقة القاهرة تحت ١٤ بنات ٢٦/٢٧ (كشف الإجمالي). الأرقام كما وردت في الكشف الرسمي.')
+COMP = opt('--comp', 'c-u14-girls.html')
+URL = 'https://egybasketball.com/' + PAGE
+
+c = sqlite3.connect(DB)
+c.row_factory = sqlite3.Row
+
+
+def players():
+    rows = list(c.execute("""select r.jersey_raw, p.id pid, p.full_name_ar, p.full_name_en,
+            s.gp, s.minutes, s.fgm, s.fga, s.p3m, s.p3a, s.ftm, s.fta, s.orb, s.drb, s.trb,
+            s.ast, s.tov, s.st, s.blk, s.pf, s.pts, s.ef
+        from rosters r join players p on p.id=r.player_id
+        join player_season_stats s on s.player_id=r.player_id and s.team_id=r.team_id and s.tournament_id=r.tournament_id
+        where r.team_id=? and r.tournament_id=?
+        order by s.ef desc, s.pts desc, p.id""", (TEAM, TOUR)))
+    # player page link: the page family written by u14_finals_player_pages.py
+    key = opt('--key', 'zohour')
+    gen = 'g' if LANG == 'ar' else 'g'
+    used = set()
+    out = []
+    for r in rows:
+        base = ('en-player-%s-u14%s-%s' % (key, gen, (r['jersey_raw'] or '0').replace('/', '-'))) if LANG == 'en' \
+            else ('player-%s-u14%s-%s' % (key, gen, (r['jersey_raw'] or '0').replace('/', '-')))
+        ar_dir = 'en/p/' if LANG == 'en' else 'p/'
+        cand = [base + '-%d.html' % r['pid'], base + '.html']
+        link = None
+        for cn in cand:
+            if cn in used:
+                continue
+            if os.path.exists(os.path.join(ROOT, ar_dir, cn)):
+                link = cn
+                used.add(cn)
+                break
+        out.append((r, link))
+    return out
+
+
+HEADS = {
+ 'ar': ['#', 'اللاعبة', 'قميص', 'لعب', 'دقايق', 'FG', 'FG٪', '3P', '3P٪', 'FT', 'FT٪', 'OR', 'DR', 'TOT', 'AS', 'TO', 'ST', 'BS', 'PF', 'PTS', 'EF', 'الترتيب'],
+ 'en': ['#', 'Player', 'Shirt', 'GP', 'Min', 'FG', 'FG%', '3P', '3P%', 'FT', 'FT%', 'OR', 'DR', 'TOT', 'Ast', 'TO', 'Stl', 'Blk', 'PF', 'Pts', 'EF', 'Rank'],
+}
+
+
+def pct(m, a):
+    return ('%.1f' % (100.0 * (m or 0) / a)) if a else '0.0'
+
+
+def table(rows):
+    out = []
+    for i, (r, link) in enumerate(rows, 1):
+        g = lambda v: int(v or 0)
+        name = r['full_name_en'] if (LANG == 'en' and r['full_name_en']) else r['full_name_ar']
+        nm = ('<a href="%s">%s</a>' % (E(link), E(name)) if link else E(name))
+        cells = [i, nm, E(str(r['jersey_raw'] or '')), g(r['gp']), E(r['minutes'] or ''),
+                 '%d/%d' % (g(r['fgm']), g(r['fga'])), pct(r['fgm'], r['fga']),
+                 '%d/%d' % (g(r['p3m']), g(r['p3a'])), pct(r['p3m'], r['p3a']),
+                 '%d/%d' % (g(r['ftm']), g(r['fta'])), pct(r['ftm'], r['fta']),
+                 g(r['orb']), g(r['drb']), g(r['trb']), g(r['ast']), g(r['tov']), g(r['st']),
+                 g(r['blk']), g(r['pf']), g(r['pts']), g(r['ef']), i]
+        cls = ['rk', 'nm', '', '', 'mins', 'fg', 'fg', 'fg', 'fg', 'fg', 'fg', '', '', '', '', '', '', '', '', 'hi', 'ef', 'rk']
+        out.append('<tr>' + ''.join('<td class="%s">%s</td>' % (cl, v) for cl, v in zip(cls, cells)) + '</tr>')
+    return ('<div class="wrap"><div class="scroll"><table><thead><tr>' +
+            ''.join('<th>%s</th>' % h for h in HEADS[LANG]) +
+            '</tr></thead><tbody>' + ''.join(out) + '</tbody></table></div></div>')
+
+
+CSS = """
+*{box-sizing:border-box}
+body{margin:0;background:#FFF7EC;color:#1B2A41;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.5}
+main{max-width:980px;margin:0 auto;padding:14px 12px 28px}
+.hero{background:linear-gradient(135deg,#16233a,#2b4266);color:#FFF4E8;border-radius:16px;padding:16px 14px}
+.hero h1{font-size:19px;margin:0 0 6px;line-height:1.45}
+.hero p{margin:0;font-size:13px;opacity:.92}
+.wrap{margin-top:12px;background:#fff;border:1px solid #e5d5c2;border-radius:14px;overflow:hidden}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:1000px}
+th,td{padding:8px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid #f0e6d8}
+thead th{background:#16233a;color:#FFF4E8;font-weight:600;font-size:11.5px}
+tbody tr:nth-child(even){background:#FDF8F1}
+td.nm{text-align:right;font-weight:600}
+td.nm a{color:#1B2A41;text-decoration:none}
+td.rk{color:#8a7a66;font-size:11px}
+td.hi{font-weight:700;color:#B23A2E}
+td.ef{font-weight:800;color:#1f6b3a}
+td.mins,td.fg{color:#5b6b7f}
+.src{margin-top:12px;font-size:12px;color:#6b7280;line-height:1.8}
+.src a{color:#B23A2E}
+.tm{font-size:16px;margin:16px 0 6px;padding:8px 12px;background:#16233a;color:#FFF4E8;border-radius:10px}
+.tm span{font-size:12px;font-weight:400;opacity:.85}
+@media(max-width:420px){.hero h1{font-size:17px}table{font-size:12px}th,td{padding:7px 5px}}
+"""
+
+
+def main():
+    rows = players()
+    tname = c.execute("select case when ?='en' then coalesce(nullif(name_en,''),name_ar) else name_ar end from teams where id=?", (LANG, TEAM)).fetchone()[0]
+    team_page = 't-tm-%05d.html' % TEAM
+    link = '<a href="%s">%s</a>' % (E(team_page), E(tname)) if os.path.exists(os.path.join(ROOT, 'p', team_page)) else E(tname)
+    head = ('<div class="hero"><h1>%s</h1><p>%s · %d %s · %s</p></div>' % (
+        E(TITLE), link, len(rows), ('players' if LANG == 'en' else 'لاعبة'),
+        ('ranked by efficiency (EF)' if LANG == 'en' else 'مرتّبة بالكفاءة (EF)')))
+    src = ('<p class="src">%s%s<br>%s · <a href="%s">%s</a></p>' % (
+        ('Source: ' if LANG == 'en' else 'المصدر: '), E(SOURCE),
+        ('Last updated: 23 December 2026' if LANG == 'en' else 'آخر تحديث: ٢٣ ديسمبر ٢٠٢٦'),
+        E(COMP), ('competition page' if LANG == 'en' else 'صفحة البطولة')))
+    page = ''.join([
+        '<!DOCTYPE html><html dir="', ('ltr' if LANG == 'en' else 'rtl'), '" lang="', LANG, '"><head><meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<title>', E(TITLE), ' | Egy Basketball</title>',
+        '<meta name="description" content="', E(DESC), '">',
+        '<link rel="canonical" href="', URL, '">',
+        '<meta property="og:type" content="article"><meta property="og:title" content="', E(TITLE), '">',
+        '<meta property="og:description" content="', E(DESC), '"><meta property="og:url" content="', URL, '">',
+        '<meta property="og:locale" content="', ('en_US' if LANG == 'en' else 'ar_EG'), '">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<style>', CSS, '</style></head><body><main>', head, table(rows), src, '</main></body></html>'])
+    if APPLY:
+        io.open(os.path.join(ROOT, PAGE), 'w', encoding='utf8').write(page)
+    print('%s: %d players, %d linked %s' % (PAGE, len(rows), sum(1 for _, l in rows if l), 'written' if APPLY else 'dry'))
+
+
+if __name__ == '__main__':
+    main()
