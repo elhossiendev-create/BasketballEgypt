@@ -1,8 +1,8 @@
 {
- "competition": "Alexandria League (Men, Division 1)",
- "tournament_id": 110,
- "stage_name_ar": "الدور التمهيدي الأول",
- "source_note": "FIBA Box Score sheet, Alexandria League game 3, Wednesday 23 Dec 2026 (image from the owner 23 Dec 2026). Player rows checked against the sheet totals.",
+ "competition": "Alex Zone (U14 Boys) - Finals",
+ "tournament_id": 2,
+ "stage_name_ar": "مباريات ٢٣ ديسمبر ٢٠٢٦",
+ "source_note": "FIBA Box Score sheet, Alex Zone U14 Boys Finals game 3, Wednesday 23 Dec 2026 (image from the owner 23 Dec 2026). Player rows checked against the sheet totals.",
  "games": [
   {
    "game_no": 3,
@@ -19,9 +19,9 @@
    "teams": [
     {
      "side": "a",
-     "team_id": null,
-     "name_ar": "سبورتنج",
-     "name_en": "Alexandria Sporting Club",
+     "team_id": 33,
+     "name_ar": "سبورتنج أ",
+     "name_en": "Sporting A",
      "code": "ASC",
      "score": 43,
      "quarters": [
@@ -486,9 +486,9 @@
     },
     {
      "side": "b",
-     "team_id": null,
-     "name_ar": "الاتحاد السكندري",
-     "name_en": "Ittihad Alexandria Club",
+     "team_id": 44,
+     "name_ar": "الاتحاد السكندري أ",
+     "name_en": "Ittihad Alexandria A",
      "code": "ISC",
      "score": 71,
      "quarters": [
