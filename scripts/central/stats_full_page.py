@@ -26,7 +26,7 @@ TITLE = opt('--title', 'إحصائيات نهائيات منطقة القاهر�
 DESC = opt('--desc', 'إحصائيات لاعبات الزهور في نهائيات منطقة القاهرة تحت ١٤ ٢٠٢٦/٢٠٢٧ — كل الأعمدة الرسمية: تسجيل، ثلاثيات، رميات حرة، ريباوند، أسيست، ستيل، بلوك، أخطاء، نقاط وكفاءة (EF) وترتيب اللاعبات.')
 SOURCE = opt('--source', 'كشف لجنة الإحصاء بالاتحاد المصري لكرة السلة — نهائيات منطقة القاهرة تحت ١٤ بنات ٢٦/٢٧ (كشف الإجمالي). الأرقام كما وردت في الكشف الرسمي.')
 COMP = opt('--comp', 'c-u14-girls.html')
-MIN_GP = int(opt('--min-gp', 0))   # owner 23 Dec 2026 (latest): no games minimum — every player ranks by average EF per game, GP shown
+MIN_GP = int(opt('--min-gp', 3))   # owner rule 23 Dec 2026 (restored): 3 games minimum to enter the top-5
 URL = 'https://egybasketball.com/' + PAGE
 
 c = sqlite3.connect(DB)
