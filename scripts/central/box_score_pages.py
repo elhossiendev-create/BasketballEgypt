@@ -183,12 +183,16 @@ def render_team(g, t):
              '<tr><th></th><th></th><th></th>'
              '<th>ت/م</th><th>%</th><th></th><th>ت/م</th><th>%</th><th></th>'
              '<th>ت/م</th><th>%</th><th></th><th>ت/م</th><th>%</th><th></th><th></th></tr></thead><tbody>')
+    def jn(v):
+        # the sheet marks starters with '*' and the captain with 'C' next to the number;
+        # the page shows those with the ★ and (ك) markers, so the number column keeps digits only
+        return E((v or '').replace('*', '').replace('C', '').strip())
     for p in players:
         nm = E(p['name_ar']) + (' (ك)' if p['is_captain'] else '')
         star = '★ ' if p['is_starter'] else ''
         if p['is_dnp']:
             h.append('<tr class="dnp"><td class="n">%s%s</td><td>%s</td><td colspan="14">لم يشارك</td></tr>'
-                     % (star, nm, E(p['jersey'] or '')))
+                     % (star, nm, jn(p['jersey'])))
             continue
         h.append('<tr><td class="n">%s%s</td><td>%s</td><td>%s</td>'
                  '<td>%s</td><td>%s</td><td></td>'
@@ -196,7 +200,7 @@ def render_team(g, t):
                  '<td>%s</td><td>%s</td><td></td>'
                  '<td>%s</td><td>%s</td><td></td>'
                  '<td class="pts">%s</td></tr>'
-                 % (star, nm, E(p['jersey'] or ''), E(p['minutes'] or '—'),
+                 % (star, nm, jn(p['jersey']), E(p['minutes'] or '—'),
                     shot(p['fgm'], p['fga'], p['fg_pct']), pct(p['fg_pct']),
                     shot(p['p2m'], p['p2a'], p['p2_pct']), pct(p['p2_pct']),
                     shot(p['p3m'], p['p3a'], p['p3_pct']), pct(p['p3_pct']),
