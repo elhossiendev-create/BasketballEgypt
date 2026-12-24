@@ -113,6 +113,10 @@ def hashtags(slug):
 items=c.execute("select slug,title_ar,summary_ar,body_html,image,image_w,image_h,image_alt,published_on,source_note,label,keywords,jsonld from news where status='published' order by published_on desc,rowid desc").fetchall()
 li=''
 for slug,t,sm,b,im,iw,ih,alt,pd,src,lab,kw,jl in items:
+    if not (b or '').strip():
+        # a published row with an empty body would render an empty page and wipe the live one;
+        # skip it and keep whatever is already on the site (the row is reported, not published).
+        continue
     fn='news-'+slug+'.html'
     # OWNER RULE 2026-12-07: no new automatic news pages. Rebuild existing match/preview pages only.
     if (slug.startswith('match-') or slug.startswith('preview-')) and not os.path.exists(ROOT+'/p/'+fn):
