@@ -68,7 +68,9 @@ for f in sorted(os.listdir(ROOT+'/p')):
     slugs.append(slug)
 for slug in slugs:
     h=open(ROOT+'/p/'+slug+'.html',encoding='utf-8').read()
-    h1=clean(re.findall(r'<h1[^>]*>(.*?)</h1>',h,re.S)[0]); team=nm(h1)
+    _h1=re.findall(r'<h1[^>]*>(.*?)</h1>',h,re.S)
+    if not _h1: continue          # a page without an <h1> has no team name to build from
+    h1=clean(_h1[0]); team=nm(h1)
     data={}
     for r in re.findall(r'<tr[^>]*>(.*?)</tr>',h,re.S):
         tds=[clean(x) for x in re.findall(r'<td[^>]*>(.*?)</td>',r,re.S)]

@@ -345,6 +345,8 @@ $RUN2B2 && for _bs in "$(dirname "$S")"/data/box-scores/20??-??-??-*.json; do ca
 $RUN2B2 && python3 $S/central/box_score_pages.py /tmp/gm >&2 || true   # any match with a box score in the DB gets its p/box-<id>.html page
 $RUN2B2 && python3 $S/central/box_link_inject.py /tmp/gm >&2 || true   # and the «إحصائيات المباراة كاملة» button on its match page
 $RUN2B2 && python3 $S/central/fix_pipe_hrefs.py /tmp/gm --apply >&2 || true   # cards whose href was built from the competition label («s | alexandria | u16.html») point back at the real page; idempotent
+$RUN2B2 && python3 $S/central/fix_lang_links.py /tmp/gm --apply >&2 || true   # English/French pages that link to the other edition by a name that was never generated
+$RUN2B2 && python3 $S/central/redirect_stubs.py /tmp/gm --apply >&2 || true   # old URLs that live only in _redirects also answer on GitHub Pages
 $RUN2B2 && python3 $S/central/wbla_boxscores.py /tmp/gm >&2 || true
 $RUN2B2 && python3 $S/central/wbla_match_redirects.py /tmp/gm >&2 || true   # one page per match: p/wbla-match-<id>.html redirects to p/m-<id>.html, links and sitemap follow
 $RUN2B2 && python3 $S/central/winner_marks.py /tmp/gm >&2 || true   # winner in bold green with a check wherever a score is shown; group leaders marked on standings
