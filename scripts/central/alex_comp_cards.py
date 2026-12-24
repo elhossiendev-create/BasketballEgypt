@@ -21,6 +21,13 @@ def ld(n):
 MC = ld('match_card'); MC.load_coaches(); MC.load_stages(); MC.load_venue_maps(); TL = ld('team_link')
 c = sqlite3.connect('/tmp/central/multi_v3.db'); c.row_factory = sqlite3.Row
 def longdate(ds): return MC.longdate(ds) if ds else ''
+def block_span(s, sid):
+    m = re.search(r'<details class="pv-stg"[^>]*id="st%d"[^>]*>' % sid, s)
+    if not m:
+        return None
+    i = m.start()
+    j = s.find('</details>', i)
+    return (i, j + len('</details>'))
 total = 0
 for tid, fn in PAGES.items():
     if ONLY and fn not in ONLY:
@@ -38,8 +45,12 @@ for tid, fn in PAGES.items():
         left join venues v on v.id=m.venue_id
         where m.tournament_id=? order by m.match_date,m.id""", (tid,)):
         marker = 'data-mu="m-%d.html"' % m['id']
-        had = marker in s
         sid = c.execute('select stage_id from matches where id=?', (m['id'],)).fetchone()[0]
+        # a card is only "already there" when it sits inside its own stage's block: the same match
+        # must never be appended to another stage's block (that is how a page ends up with two cards
+        # for one match, one of them under the wrong stage).
+        _sp = block_span(s, sid)
+        had = marker in (s[_sp[0]:_sp[1]] if _sp else s)
         sname = c.execute('select name_ar from stages where id=?', (sid,)).fetchone()[0]
         # render the card the same way the page's own cards are rendered
         try:
