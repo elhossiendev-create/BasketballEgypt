@@ -55,6 +55,11 @@ for folder, prefix in (('en/p', ''), ('fr/p', '../')):
                 ar = os.path.join('p', base)
                 if base in ('en.html', 'en'):
                     en = os.path.join('en/p', 'en.html')
+                if base.startswith('wbla-club-'):
+                    ar = os.path.join('p', base)
+                    cands = [ar] if ok(ar) else []
+                    if cands:
+                        return 'href=%s%s%s%s' % (q, os.path.relpath(cands[0], folder), q, q)
                 plain = os.path.join('en/p', base)
                 cands = [c for c in (en, plain, ar) if ok(c)]
                 if cands:
