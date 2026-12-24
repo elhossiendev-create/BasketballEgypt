@@ -348,6 +348,7 @@ $RUN2B2 && python3 $S/central/fix_pipe_hrefs.py /tmp/gm --apply >&2 || true   # 
 $RUN2B2 && python3 $S/central/fix_lang_links.py /tmp/gm --apply >&2 || true   # English/French pages that link to the other edition by a name that was never generated
 $RUN2B2 && python3 $S/central/redirect_stubs.py /tmp/gm --apply >&2 || true   # old URLs that live only in _redirects also answer on GitHub Pages
 $RUN2B2 && python3 $S/central/drop_dead_links.py /tmp/gm --apply >&2 || true   # English news links (news paused) have no page to land on: unwrap them, keep the text
+$RUN2B2 && python3 $S/central/en_titles_fix.py /tmp/gm --apply >&2 || true   # no Arabic team name in an English page title (publish gate)
 $RUN2B2 && python3 $S/central/wbla_boxscores.py /tmp/gm >&2 || true
 $RUN2B2 && python3 $S/central/wbla_match_redirects.py /tmp/gm >&2 || true   # one page per match: p/wbla-match-<id>.html redirects to p/m-<id>.html, links and sitemap follow
 $RUN2B2 && python3 $S/central/winner_marks.py /tmp/gm >&2 || true   # winner in bold green with a check wherever a score is shown; group leaders marked on standings
