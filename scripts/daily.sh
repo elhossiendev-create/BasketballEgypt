@@ -143,6 +143,9 @@ $RUN2A && python3 $S/central/legends_hide.py /tmp/gm >&2 || true
 # The homepage «اليوم/أمس/غدًا» block and the day pages follow the Cairo date, so they are rebuilt
 # on every run (owner 20 Dec 2026: the block was still showing yesterday after midnight).
 $RUN2A && python3 $S/central/home_matches.py /tmp/gm >&2 || true
+# a date that has matches but no day page yet gets one (the shell is cloned from the nearest day
+# page and the cards come from the database), and the neighbours' prev/next links are fixed with it
+$RUN2A && python3 $S/central/mk_day_page.py /tmp/gm $(sqlite3 /tmp/central/multi_v3.db "select distinct match_date from matches where match_date between date('now','-7 day') and date('now','+21 day') and status!='cancelled' order by 1") >&2 || true
 $RUN2A && python3 $S/central/day_pages.py /tmp/gm $(TZ=Africa/Cairo date -d '+2 day' +%F) $(TZ=Africa/Cairo date -d '+1 day' +%F) $(TZ=Africa/Cairo date +%F) $(TZ=Africa/Cairo date -d '-1 day' +%F) $(TZ=Africa/Cairo date -d '-2 day' +%F) >&2 || true
 # a match added to the DB needs its page before the stage hub and the strip link to it
 $RUN2A && python3 $S/central/match_pages_missing.py /tmp/gm >&2 || true
