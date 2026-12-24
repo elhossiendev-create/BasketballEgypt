@@ -27,6 +27,17 @@ TPL = """<!DOCTYPE html>
 </body></html>
 """
 
+TPL_EN = """<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<title>Redirect — Egy Basketball</title>
+<link rel="canonical" href="{site}{dst}">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url={dst}">
+</head><body style="font-family:system-ui;text-align:center;padding:40px">
+<p>This page has moved. If it does not open by itself <a href="{dst}">tap here</a>.</p>
+</body></html>
+"""
+
 made = skipped = 0
 for line in open(os.path.join(ROOT, '_redirects'), encoding='utf8'):
     parts = line.split()
@@ -44,7 +55,8 @@ for line in open(os.path.join(ROOT, '_redirects'), encoding='utf8'):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
     if APPLY:
-        open(full, 'w', encoding='utf8').write(TPL.format(site=SITE, dst=dst))
+        tpl = TPL_EN if path.startswith('en/') else TPL
+        open(full, 'w', encoding='utf8').write(tpl.format(site=SITE, dst=dst))
     made += 1
 print('redirect_stubs: %d stub(s) %s, %d source(s) already had a file'
       % (made, 'written' if APPLY else '(dry run)', skipped))
