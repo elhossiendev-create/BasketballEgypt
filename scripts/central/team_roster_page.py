@@ -6,7 +6,9 @@ Rules baked in (owner, 2026-12-19):
  - men/women: photo/height/nationality only when the source published them;
  - missing data is simply absent (no «غير متاح» wording);
  - a page is generated only for a team that actually has a roster;
- - one roster row per (player, team, tournament): a move makes a new season row, never an edit.
+ - one roster row per (player, team, tournament): a move makes a new season row, never an edit;
+ - a roster row the owner corrected into another spelling of the same shirt number is kept in the DB with
+   status='duplicate' and never published (the record is not deleted).
 
 Usage: team_roster_page.py ROOT tournament_id [team_id ...]
 """
@@ -74,7 +76,7 @@ def staff(team_id):
 def roster_rows(team_id):
     return c.execute('''select r.jersey_number, r.position, r.is_captain, r.status, p.full_name_ar, p.birth_year
                         from rosters r join players p on p.id=r.player_id
-                        where r.team_id=? and r.tournament_id=?
+                        where r.team_id=? and r.tournament_id=? and coalesce(r.status,'')!='duplicate'
                         order by case when r.jersey_number is null then 999 else r.jersey_number end, p.full_name_ar''',
                      (team_id, TID)).fetchall()
 
