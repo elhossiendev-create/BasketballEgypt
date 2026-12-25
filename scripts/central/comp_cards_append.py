@@ -84,10 +84,12 @@ def main():
             bits.append(t)
         if r['vn']:
             bits.append('📍 ' + E(r['vn']))
-        cards.append('<div class="mc%s" data-mu="m-%d.html"><small><a href="m-%d.html">%s</a></small>'
-                     '<div class="vs">%s</div><small>%s</small></div>'
-                     % (' done' if r['status'] == 'finished' else '', r['id'], r['id'],
-                        E('%s | %s' % (st['tname'], adate(r['match_date']))), mid_html, ' | '.join(bits)))
+        has_page = os.path.exists(os.path.join(root, 'p', 'm-%d.html' % r['id']))
+        head = ('<a href="m-%d.html">%s</a>' % (r['id'], E('%s | %s' % (st['tname'], adate(r['match_date']))))
+                if has_page else E('%s | %s' % (st['tname'], adate(r['match_date']))))
+        cards.append('<div class="mc%s"%s><small>%s</small><div class="vs">%s</div><small>%s</small></div>'
+                     % (' done' if r['status'] == 'finished' else '',
+                        (' data-mu="m-%d.html"' % r['id']) if has_page else '', head, mid_html, ' | '.join(bits)))
     block = '<h3 style="font-size:16px;color:#1B2A41;margin:18px 0 6px">%s</h3>' % E(st['name_ar']) + ''.join(cards)
 
     anchor = s.find('المباريات والنتائج')
