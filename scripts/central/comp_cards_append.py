@@ -21,6 +21,12 @@ MO = {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل', 5: 'م
 E = html.escape
 
 
+def _full_ar(d):
+    import datetime
+    dt = datetime.date.fromisoformat(d)
+    return '%s %d %s %d' % (WD[dt.weekday()], dt.day, MO[dt.month], dt.year)
+
+
 def adate(d):
     import datetime
     dt = datetime.date.fromisoformat(d)
@@ -92,6 +98,18 @@ def main():
     if apply_:
         open(path, 'w', encoding='utf-8').write(s[:cut] + block + s[cut:])
     print('%s stage %d (%s): %d cards %s' % (page_rel, sid, st['name_ar'], len(cards), '' if apply_ else '(dry)'))
+
+    # keep the page's own summary line in step with the new totals
+    con2 = sqlite3.connect(DB)
+    tid = con2.execute('select tournament_id from stages where id=?', (sid,)).fetchone()[0]
+    n, stg, d1, d2 = con2.execute('select count(*), count(distinct stage_id), min(match_date), max(match_date)'
+                                 ' from matches where tournament_id=?', (tid,)).fetchone()
+    if apply_:
+        txt = open(path, encoding='utf-8').read()
+        txt = re.sub(r'\d+ مباريات في (?:\d+ مرحلة|مرحلتين|\d+ مراحل)، من [^،]+ إلى [^،]+',
+                     '%d مباريات في %s، من %s إلى %s' % (n, 'مرحلتين' if stg == 2 else ('%d مراحل' % stg),
+                                                        _full_ar(d1), _full_ar(d2)), txt, count=1)
+        open(path, 'w', encoding='utf-8').write(txt)
     return 0
 
 
