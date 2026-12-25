@@ -164,12 +164,14 @@ def numbers(con, tours):
 
 def standings(con, tours, limit=6):
     q = ','.join('?' * len(tours))
-    return con.execute(
-        'select g.name_ar gname, t.name_ar team, s.played p, s.wins w, s.losses l, s.pts pts, s.diff df'
+    rows = con.execute(
+        'select g.name_ar gname, t.name_ar team, s.played p, s.wins w, s.losses l, s.pts pts, s.diff df,'
+        ' s.rank rk, g.id gid'
         ' from standings s join groups g on g.id=s.group_id join stages st on st.id=g.stage_id'
         ' join teams t on t.id=s.team_id'
-        ' where st.tournament_id in (%s) and s.played>0 order by s.rank, s.pts desc limit %d' % (q, limit),
+        ' where st.tournament_id in (%s) and s.played>0 order by g.id, s.rank, s.pts desc' % q,
         tours).fetchall()
+    return rows
 
 
 def categories(con, tours):
@@ -211,7 +213,11 @@ def upcoming(con, tours, n=6):
 def build(con, h, lang):
     ar = lang == 'ar'
     nm = numbers(con, h['tours'])
-    std = standings(con, h['tours'], 6)
+    std_all = standings(con, h['tours'], 6)
+    if h['kind'] == 'groups':
+        std = [r for r in std_all if (r['rk'] or 99) <= 4]
+    else:
+        std = std_all[:8]
     res = results(con, h['tours'], 6)
     upc = upcoming(con, h['tours'], 6)
     cats = categories(con, h['tours']) if h['kind'] == 'region' else []
@@ -230,10 +236,12 @@ def build(con, h, lang):
                                                                E(h['intro_ar'] if ar else h['intro_en'])))
     # numbers
     P.append('<div class="nums">')
-    for v, lab in ((nm['teams'], 'فريق' if ar else 'teams'),
-                   (nm['fin'], 'مباراة مكتملة' if ar else 'matches played'),
-                   (nm['pts'], 'نقطة مسجلة' if ar else 'points scored'),
-                   (nm['sch'], 'مباراة قادمة' if ar else 'fixtures ahead')):
+    tiles = [(nm['teams'], 'فريق' if ar else 'teams'),
+             (nm['fin'], 'مباراة مكتملة' if ar else 'matches played'),
+             (nm['pts'], 'نقطة مسجلة' if ar else 'points scored')]
+    if nm['sch']:
+        tiles.append((nm['sch'], 'مباراة قادمة' if ar else 'fixtures ahead'))
+    for v, lab in tiles:
         P.append('<div class="num"><b>%s</b><span>%s</span></div>' % (v, E(lab)))
     P.append('</div>')
     # standings / categories
@@ -246,15 +254,31 @@ def build(con, h, lang):
             P.append('<tr><td>%s</td><td>%d</td><td>%d</td><td>%s</td></tr>'
                      % (E(c['age']), c['ms'], c['fin'], E(c['top']) if c['top'] else '—'))
         P.append('</tbody></table></div>')
-    if std:
-        P.append('<h2>%s</h2><div class="card"><table><thead><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>'
-                 % ('الترتيب' if ar else 'Standings', '#' if ar else '#',
-                    'الفريق' if ar else 'Team', 'لعب' if ar else 'P',
-                    'فوز' if ar else 'W', 'خسارة' if ar else 'L', 'نقاط' if ar else 'Pts'))
-        for i, r in enumerate(std, 1):
-            P.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td></tr>'
-                     % (i, E(r['team']), r['p'], r['w'], r['pts']))
-        P.append('</tbody></table></div>')
+    if std and h['kind'] in ('league', 'groups'):
+        P.append('<h2>%s</h2>' % ('الترتيب' if ar else 'Standings'))
+        if h['kind'] == 'groups':
+            seen = []
+            for r in std:
+                if r['gname'] not in seen:
+                    seen.append(r['gname'])
+            for gname in seen:
+                rows_g = [r for r in std if r['gname'] == gname]
+                P.append('<div class="card" style="margin-bottom:10px"><b>%s</b><table><thead><tr>'
+                         '<th>#</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>'
+                         % (E(gname), 'الفريق' if ar else 'Team', 'لعب' if ar else 'P',
+                            'فوز' if ar else 'W', 'نقاط' if ar else 'Pts'))
+                for i, r in enumerate(rows_g, 1):
+                    P.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td></tr>'
+                             % (i, E(r['team']), r['p'], r['w'], r['pts']))
+                P.append('</tbody></table></div>')
+        else:
+            P.append('<div class="card"><table><thead><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>'
+                     % ('#', 'الفريق' if ar else 'Team', 'لعب' if ar else 'P',
+                        'فوز' if ar else 'W', 'خسارة' if ar else 'L', 'نقاط' if ar else 'Pts'))
+            for i, r in enumerate(std, 1):
+                P.append('<tr><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td></tr>'
+                         % (i, E(r['team']), r['p'], r['w'], r['pts']))
+            P.append('</tbody></table></div>')
     # results
     if res:
         P.append('<h2>%s</h2><div class="card"><ul>' % ('آخر النتائج' if ar else 'Latest results'))
