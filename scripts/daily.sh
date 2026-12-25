@@ -354,7 +354,8 @@ $RUN2B2 && python3 $S/central/box_score_pages.py /tmp/gm >&2 || true   # any mat
 $RUN2B2 && python3 $S/central/box_link_inject.py /tmp/gm >&2 || true   # and the «إحصائيات المباراة كاملة» button on its match page
 $RUN2B2 && python3 $S/central/rtl_score_fix.py /tmp/gm p/box-5773.html >&2 || true   # 86 on the right / 33 on the left in RTL flow (owner-approved pages only: box-5773)
 $RUN2B2 && python3 $S/central/dedupe_roster_rows.py /tmp/gm p/st-288.html en/p/st-288.html >&2 || true
-$RUN2B2 && python3 $S/central/hub_pages.py /tmp/gm --apply >&2 || true   # ٦ صفحات hub (ممتاز ب رجال/سيدات، WBLA، القاهرة، الإسكندرية، الجيزة) من القاعدة، عربي وإنجليزي   # merged players stop being printed twice in the «لاعبات الفرق الأربعة» tables
+$RUN2B2 && python3 $S/central/hub_pages.py /tmp/gm --apply >&2 || true
+$RUN2B2 && python3 $S/central/stats_ef_per_game.py /tmp/gm p/u14-boys-finals-stats.html p/gezira-u14g-finals-stats.html en/p/en-u14-boys-finals-stats.html en/p/en-u14-girls-finals-stats.html --apply >&2 || true   # كفاءة/ماتش عمود أساسي والترتيب عليه (حد أدنى ٥ مباريات) والإجمالي جنبه   # ٦ صفحات hub (ممتاز ب رجال/سيدات، WBLA، القاهرة، الإسكندرية، الجيزة) من القاعدة، عربي وإنجليزي   # merged players stop being printed twice in the «لاعبات الفرق الأربعة» tables
 $RUN2B2 && python3 $S/central/fix_pipe_hrefs.py /tmp/gm --apply >&2 || true   # cards whose href was built from the competition label («s | alexandria | u16.html») point back at the real page; idempotent
 $RUN2B2 && python3 $S/central/fix_lang_links.py /tmp/gm --apply >&2 || true   # English/French pages that link to the other edition by a name that was never generated
 $RUN2B2 && python3 $S/central/redirect_stubs.py /tmp/gm --apply >&2 || true   # old URLs that live only in _redirects also answer on GitHub Pages
