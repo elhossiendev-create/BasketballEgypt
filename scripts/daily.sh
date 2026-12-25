@@ -352,6 +352,7 @@ $RUN2B2 && python3 $S/central/allianz_box_import.py --apply >&2 || true   # Alli
 $RUN2B2 && for _bs in "$(dirname "$S")"/data/box-scores/20??-??-??-*.json; do case "$_bs" in *2026-12-14-alex-u20-g7.json|*2026-12-15-alex-u20-g9-g10.json|*2026-12-19-alex-u14g-finals.json) continue;; esac; [ -f "$_bs" ] || continue; python3 $S/central/box_score_import.py "$_bs" --db /tmp/central/multi_v3.db >&2 || true; done  # the three skipped sheets hold rows the owner has not cleared yet (their player lines do not add up to the team totals)
 $RUN2B2 && python3 $S/central/box_score_pages.py /tmp/gm >&2 || true   # any match with a box score in the DB gets its p/box-<id>.html page
 $RUN2B2 && python3 $S/central/box_link_inject.py /tmp/gm >&2 || true   # and the «إحصائيات المباراة كاملة» button on its match page
+$RUN2B2 && python3 $S/central/rtl_score_fix.py /tmp/gm p/box-5773.html >&2 || true   # 86 on the right / 33 on the left in RTL flow (owner-approved pages only: box-5773)
 $RUN2B2 && python3 $S/central/fix_pipe_hrefs.py /tmp/gm --apply >&2 || true   # cards whose href was built from the competition label («s | alexandria | u16.html») point back at the real page; idempotent
 $RUN2B2 && python3 $S/central/fix_lang_links.py /tmp/gm --apply >&2 || true   # English/French pages that link to the other edition by a name that was never generated
 $RUN2B2 && python3 $S/central/redirect_stubs.py /tmp/gm --apply >&2 || true   # old URLs that live only in _redirects also answer on GitHub Pages
