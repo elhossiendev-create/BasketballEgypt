@@ -236,6 +236,11 @@ $RUN2A && python3 $S/central/stats_full_page.py /tmp/gm --team 21 --tournament 3
 $RUN2A && python3 $S/central/zohour_stats_links.py /tmp/gm --apply >&2 || true   # لينك صفحة الإحصائيات من صفحة البطولة وصفحة الفريق
 $RUN2A && python3 $S/central/agg_box_to_season.py --tournament 4 --apply >&2 || true   # ناشئات ١٤ إسكندرية: تجميع كشوف FIBA في إحصائيات موسم
 $RUN2A && python3 $S/central/u14g_alex_pages.py /tmp/gm --apply >&2 || true   # صفحات لاعبات ناشئات ١٤ إسكندرية عربي/إنجليزي
+# owner 25 Dec 2026: name corrections from his word + merges he ruled on, then the stage-316 table
+$RUN2A && python3 $S/central/fix_player_name.py /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/merge_duplicate_player.py /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/stage_table.py 316 /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/match_mvp_block.py /tmp/gm 5772 5773 >&2 || true
 $RUN2A && python3 $S/central/stats_full_page.py /tmp/gm --team 39 --tournament 4 --page p/smouha-u14g-finals-stats.html --lang ar --key smouha --min-gp 3 --title 'إحصائيات الدور النهائي — سموحة ناشئات تحت ١٤ (٢٦/٢٧)' --comp c-alex-u14-girls.html --top5-tournament --apply >&2 || true
 $RUN2A && python3 $S/central/stats_full_page.py /tmp/gm --team 33 --tournament 4 --page p/sporting-u14g-finals-stats.html --lang ar --key sporting --min-gp 3 --title 'إحصائيات الدور النهائي — سبورتنج ناشئات تحت ١٤ (٢٦/٢٧)' --comp c-alex-u14-girls.html --top5-tournament --apply >&2 || true
 $RUN2A && python3 $S/central/stats_full_page.py /tmp/gm --team 38 --tournament 4 --page p/gaish-u14g-finals-stats.html --lang ar --key gaish --min-gp 3 --title 'إحصائيات الدور النهائي — الجيش ناشئات تحت ١٤ (٢٦/٢٧)' --comp c-alex-u14-girls.html --top5-tournament --apply >&2 || true
