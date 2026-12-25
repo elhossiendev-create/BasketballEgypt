@@ -13,6 +13,7 @@ import sys
 
 DB = '/tmp/central/multi_v3.db'
 STAGE = 317
+ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 GROUP_NAME = 'الترتيب من الخامس إلى الثامن'
 
 # (match id, home score, away score) - only what the poster shows; a match with no result stays as is
@@ -51,6 +52,11 @@ def main():
     for i, (tid,) in enumerate(rows, 1):
         c.execute("update standings set rank=? where group_id=? and team_id=?", (i, gid, tid))
     c.commit()
+    # pages that show this group/table must be rebuilt from the DB (owner rule: a manual fix becomes a script)
+    subprocess.run([sys.executable, '/tmp/central/group_table_refresh.py', ROOT, str(gid)], check=False)
+    subprocess.run([sys.executable, '/tmp/central/stage_hub.py', ROOT, str(STAGE)], check=False)
+    subprocess.run([sys.executable, '/tmp/central/cairo_comp_stage.py', 'p/c-u16-boys.html', str(STAGE)], check=False, cwd=ROOT)
+    subprocess.run(['bash', '/tmp/central/after_result.sh', ROOT], check=False)
     print('u16 boys 5-8: group %d, results %s' % (gid, sorted(RESULTS)))
     return 0
 
