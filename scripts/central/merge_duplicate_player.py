@@ -79,7 +79,9 @@ def main():
     c.commit()
 
     # re-aggregate the season totals from the official box scores
-    run('python3', os.path.join(HERE, 'agg_box_to_season.py'))
+    tour_ids = sorted({m.get('tournament_id') for _, _, m in todo if m.get('tournament_id')} or {4})
+    for t in tour_ids:
+        run('python3', os.path.join(HERE, 'agg_box_to_season.py'), '--tournament', str(t), '--apply')
     if match_ids:
         run('python3', os.path.join(HERE, 'box_score_pages.py'), ROOT, *[str(x) for x in sorted(match_ids)])
     for team, key, page, title in [
@@ -93,7 +95,7 @@ def main():
     run('python3', os.path.join(HERE, 'u14g_alex_pages.py'), ROOT, '--apply')
     if teams:
         run('python3', os.path.join(HERE, 'team_roster_page.py'), ROOT, '4', *[str(t) for t in sorted(teams)])
-    run('python3', os.path.join(HERE, 'alex_u14g_tournament.py'), ROOT)
+    run('python3', os.path.join(HERE, 'alex_comp_cards.py'), ROOT)
 
 
 if __name__ == '__main__':

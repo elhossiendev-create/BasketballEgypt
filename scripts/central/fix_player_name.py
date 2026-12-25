@@ -96,7 +96,7 @@ def main():
     run('python3', os.path.join(HERE, 'u14g_alex_pages.py'), ROOT, '--apply')
     if teams:
         run('python3', os.path.join(HERE, 'team_roster_page.py'), ROOT, '4', *[str(t) for t in sorted(teams)])
-    run('python3', os.path.join(HERE, 'alex_u14g_tournament.py'), ROOT)
+    run('python3', os.path.join(HERE, 'alex_comp_cards.py'), ROOT)
 
     # nothing may keep the old spelling
     left = []
