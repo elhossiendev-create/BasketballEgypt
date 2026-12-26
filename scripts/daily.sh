@@ -354,7 +354,8 @@ $RUN2B2 && python3 $S/central/allianz_box_import.py --apply >&2 || true   # Alli
 $RUN2B2 && for _bs in "$(dirname "$S")"/data/box-scores/20??-??-??-*.json; do case "$_bs" in *2026-12-14-alex-u20-g7.json|*2026-12-15-alex-u20-g9-g10.json|*2026-12-19-alex-u14g-finals.json) continue;; esac; [ -f "$_bs" ] || continue; python3 $S/central/box_score_import.py "$_bs" --db /tmp/central/multi_v3.db >&2 || true; done  # the three skipped sheets hold rows the owner has not cleared yet (their player lines do not add up to the team totals)
 $RUN2B2 && python3 $S/central/box_score_pages.py /tmp/gm >&2 || true   # any match with a box score in the DB gets its p/box-<id>.html page
 $RUN2B2 && python3 $S/central/u14g_merge_dupes.py --apply >&2 || true   # لاعبة واحدة = رقم قميص واحد في نفس الفريق (كشوف تحت ١٤ ناشئات الإسكندرية): تمنع تكرار الاسم في الجداول
-$RUN2B2 && python3 $S/central/player_ar_names.py /tmp/gm --apply >&2 || true   # التهجئة العربية الرسمية لأسماء اللاعبين اللي الكشوف بتكتبهم لاتيني (data/player-names-ar.json)
+$RUN2B2 && python3 $S/central/player_ar_names.py /tmp/gm --apply >&2 || true
+$RUN2B2 && python3 $S/central/wadi_degla_u14g_names_ar.py /tmp/gm --apply >&2 || true   # تهجئة أسماء وادي دجلة تحت ١٤ بنات (اللاتيني اللي المالك مشأكده لسه بيفضل لاتيني)   # التهجئة العربية الرسمية لأسماء اللاعبين اللي الكشوف بتكتبهم لاتيني (data/player-names-ar.json)
 $RUN2B2 && python3 $S/central/box_link_inject.py /tmp/gm >&2 || true   # and the «إحصائيات المباراة كاملة» button on its match page
 $RUN2B2 && python3 $S/central/rtl_score_fix.py /tmp/gm p/box-5773.html >&2 || true   # 86 on the right / 33 on the left in RTL flow (owner-approved pages only: box-5773)
 $RUN2B2 && python3 $S/central/dedupe_roster_rows.py /tmp/gm p/st-288.html en/p/st-288.html >&2 || true
