@@ -355,6 +355,7 @@ $RUN2B2 && for _bs in "$(dirname "$S")"/data/box-scores/20??-??-??-*.json; do ca
 $RUN2B2 && python3 $S/central/box_score_pages.py /tmp/gm >&2 || true   # any match with a box score in the DB gets its p/box-<id>.html page
 $RUN2B2 && python3 $S/central/u14g_merge_dupes.py --apply >&2 || true   # لاعبة واحدة = رقم قميص واحد في نفس الفريق (كشوف تحت ١٤ ناشئات الإسكندرية): تمنع تكرار الاسم في الجداول
 $RUN2B2 && python3 $S/central/player_ar_names.py /tmp/gm --apply >&2 || true
+$RUN2B2 && python3 $S/central/coach_abdullah_ezz.py /tmp/gm >&2 || true   # صفحة كابتن عبدالله عز (مدير فني مصر للبترول ناشئات ١٨)
 $RUN2B2 && python3 $S/central/wadi_degla_u14g_names_ar.py /tmp/gm --apply >&2 || true
 $RUN2B2 && python3 $S/central/names_en_missing.py >&2 || true   # أسماء إنجليزي ناقصة للمسابقات (بتمنع عربي في عنوان الصفحة الإنجليزية)
 $RUN2B2 && python3 $S/central/ar_en_results_parity.py /tmp/gm --fix >&2 || true   # مطابقة النتايج عربي/إنجليزي: توأم إنجليزي لكل صفحة ماتش + نفس النتيجة ونفس الاتجاه   # تهجئة أسماء وادي دجلة تحت ١٤ بنات (اللاتيني اللي المالك مشأكده لسه بيفضل لاتيني)   # التهجئة العربية الرسمية لأسماء اللاعبين اللي الكشوف بتكتبهم لاتيني (data/player-names-ar.json)
