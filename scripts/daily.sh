@@ -355,7 +355,9 @@ $RUN2B2 && for _bs in "$(dirname "$S")"/data/box-scores/20??-??-??-*.json; do ca
 $RUN2B2 && python3 $S/central/box_score_pages.py /tmp/gm >&2 || true   # any match with a box score in the DB gets its p/box-<id>.html page
 $RUN2B2 && python3 $S/central/u14g_merge_dupes.py --apply >&2 || true   # لاعبة واحدة = رقم قميص واحد في نفس الفريق (كشوف تحت ١٤ ناشئات الإسكندرية): تمنع تكرار الاسم في الجداول
 $RUN2B2 && python3 $S/central/player_ar_names.py /tmp/gm --apply >&2 || true
-$RUN2B2 && python3 $S/central/wadi_degla_u14g_names_ar.py /tmp/gm --apply >&2 || true   # تهجئة أسماء وادي دجلة تحت ١٤ بنات (اللاتيني اللي المالك مشأكده لسه بيفضل لاتيني)   # التهجئة العربية الرسمية لأسماء اللاعبين اللي الكشوف بتكتبهم لاتيني (data/player-names-ar.json)
+$RUN2B2 && python3 $S/central/wadi_degla_u14g_names_ar.py /tmp/gm --apply >&2 || true
+$RUN2B2 && python3 $S/central/names_en_missing.py >&2 || true   # أسماء إنجليزي ناقصة للمسابقات (بتمنع عربي في عنوان الصفحة الإنجليزية)
+$RUN2B2 && python3 $S/central/ar_en_results_parity.py /tmp/gm --fix >&2 || true   # مطابقة النتايج عربي/إنجليزي: توأم إنجليزي لكل صفحة ماتش + نفس النتيجة ونفس الاتجاه   # تهجئة أسماء وادي دجلة تحت ١٤ بنات (اللاتيني اللي المالك مشأكده لسه بيفضل لاتيني)   # التهجئة العربية الرسمية لأسماء اللاعبين اللي الكشوف بتكتبهم لاتيني (data/player-names-ar.json)
 $RUN2B2 && python3 $S/central/box_link_inject.py /tmp/gm >&2 || true   # and the «إحصائيات المباراة كاملة» button on its match page
 $RUN2B2 && python3 $S/central/rtl_score_fix.py /tmp/gm p/box-5773.html >&2 || true   # 86 on the right / 33 on the left in RTL flow (owner-approved pages only: box-5773)
 $RUN2B2 && python3 $S/central/dedupe_roster_rows.py /tmp/gm p/st-288.html en/p/st-288.html >&2 || true
