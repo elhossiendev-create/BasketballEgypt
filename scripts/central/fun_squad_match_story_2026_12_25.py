@@ -30,7 +30,7 @@ IMG = 'fun-squad-alex-elite-story-2026-12-25.jpg'
 URL = 'https://egybasketball.com/p/%s.html' % SLUG
 TITLE = 'خسرنا الماتش.. بس كسبنا اللمة والضحك والذكريات'
 DESC = ('حكاية ماتش The Squad Cairo أمام Alex Elite في صالة المدينة الجامعية بسموحة: النتيجة ٧٤–٨٢، '
-        'وثلاثيات وضحك وحكايات من قلب الملعب — بنص صاحب الحكاية.')
+        'وثلاثيات وضحك وحكايات من قلب الملعب، بنص صاحب الحكاية.')
 OLD_SLUG = 'fun-the-squad-alexandria-2026-12-22'
 SIBLINGS = [
     ('fun-zawat-cairo-team-2026-12-18', 'الذوات القاهري يستعد للإسكندرية: ثلاثيات بالجملة واعتراضات على حكم مش موجود'),
@@ -88,6 +88,11 @@ def body_html():
     o.append('<div class="rel"><b>حكايات تانية من القسم</b>' + ''.join(
         '<a href="https://egybasketball.com/p/%s.html">%s</a>' % (s, E(t)) for s, t in SIBLINGS) + '</div>')
     o.append('<!--SHR--><div class="ts-share"><span class="ts-shl">عجبتك الحكاية؟ ابعت اللينك</span></div>')
+    o.append('<div class="byline" style="font-size:13.5px;color:#6b7280;font-weight:700;margin:18px 0 6px;'
+             'border-top:1px solid #e5d5c2;padding-top:10px">إعداد: الحسين محمود محمد</div>')
+    o.append('<div class="byc" style="text-align:center;font-size:13px;color:#6b7280;margin:0 0 12px">للتواصل: '
+             '<a href="mailto:elhossien@egybasketball.com" style="color:#E8590C;text-decoration:none">'
+             'elhossien@egybasketball.com</a></div>')
     o.append('<p class="src">المصدر: نص صاحب الموقع (فريق The Squad Cairo) — اتنشر زي ما هو. تاريخ النشر: ٢٦ ديسمبر ٢٠٢٦.</p>')
     o.append('</div>')
     return ''.join(o)
@@ -100,11 +105,12 @@ def main():
     s = re.sub(r'<title>[^<]*</title>', '<title>%s | Egy Basketball</title>' % E(TITLE), s, count=1)
     s = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + URL + m.group(2), s, count=1)
     s = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + E(DESC) + m.group(2), s, count=1)
-    s = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + E(TITLE) + ' | Egy Basketball' + m.group(2), s)
-    s = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + E(DESC) + m.group(2), s)
-    s = re.sub(r"(<meta property='og:url' content=')[^']*(')", lambda m: m.group(1) + URL + m.group(2), s)
-    s = re.sub(r'(<meta name="twitter:title" content=")[^"]*(")', lambda m: m.group(1) + E(TITLE) + ' | Egy Basketball' + m.group(2), s)
-    s = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")', lambda m: m.group(1) + E(DESC) + m.group(2), s)
+    # the shell writes <meta property='og:title' content="..."/> (single-quoted key, double-quoted value)
+    s = re.sub(r"(<meta property='og:title' content=\")[^\"]*(\")", lambda m: m.group(1) + E(TITLE) + ' | Egy Basketball' + m.group(2), s)
+    s = re.sub(r"(<meta property='og:description' content=\")[^\"]*(\")", lambda m: m.group(1) + E(DESC) + m.group(2), s)
+    s = re.sub(r"(<meta property='og:url' content=['\"]?)[^'\"]*(['\"]?)", lambda m: m.group(1) + URL + m.group(2), s)
+    s = re.sub(r"(<meta name='twitter:title' content=\")[^\"]*(\")", lambda m: m.group(1) + E(TITLE) + ' | Egy Basketball' + m.group(2), s)
+    s = re.sub(r"(<meta name='twitter:description' content=\")[^\"]*(\")", lambda m: m.group(1) + E(DESC) + m.group(2), s)
     s = s.replace('https://egybasketball.com/img/fun-the-squad-team-2026-12-22-share.jpg', 'https://egybasketball.com/img/%s' % IMG)
     # h1
     s = re.sub(r'<h1 class="post-title entry-title">.*?</h1>',
