@@ -44,6 +44,7 @@ LABELS = {
     'كفاءة': 'EFF', 'أسيست': 'AST', 'رقم': 'No', 'اللاعبة': 'Player',
 }
 
+CAPTAIN = ('(ك)', '(c)')
 NOTE_EN = ('Numbers are copied exactly from the official Egyptian Basketball Federation box score, '
            'including its totals line. Latin spellings are kept as printed on the sheet. '
            '★ starter · (c) captain.')
@@ -56,6 +57,7 @@ AR_WD = {'الاثنين': 0, 'الثلاثاء': 1, 'الأربعاء': 2, 'ا�
 
 
 def main():
+    CAP = ('(ك)', '(c)')
     db = sqlite3.connect(DB)
     db.row_factory = sqlite3.Row
     name_en = {}
@@ -170,6 +172,7 @@ def main():
                    '<link rel="alternate" hreflang="en" href="%s/en/p/box-%d.html">\n'
                    '<link rel="alternate" hreflang="x-default" href="%s/p/box-%d.html">'
                    % (SITE, mid, SITE, mid, SITE, mid, SITE, mid), h, count=1)
+        h = h.replace('(ك)', '(c)')   # captain marker, Arabic on the source page
         os.makedirs(os.path.join(ROOT, 'en', 'p'), exist_ok=True)
         open(os.path.join(ROOT, 'en', 'p', 'box-%d.html' % mid), 'w', encoding='utf-8').write(h)
         # Arabic side: add the alternate pair if missing
