@@ -16,7 +16,8 @@ _sp=_iu.spec_from_file_location('translit_ar','/tmp/central/translit_ar.py'); _t
 def _en_name(pid,ar_name):
     # the venue's own English name in the DB wins (owner renamed صالة الاتحاد to كمال شلبي with an EN name)
     try:
-        _r=__import__('sqlite3').connect('/tmp/central/multi_v3.db').execute('select name_en from venues where id=?',(pid,)).fetchone()
+        _r=__import__('sqlite3').connect('/tmp/central/multi_v3.db').execute(
+            'select name_en from venues where name_ar=? and name_en is not null and name_en<>""',(ar_name,)).fetchone()
         if _r and _r[0] and not __import__('re').search('[\u0600-\u06FF]',_r[0]): return _r[0]
     except Exception: pass
     v=VEN_EN.get(pid) or ''
