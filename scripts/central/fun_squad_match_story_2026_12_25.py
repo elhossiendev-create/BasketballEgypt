@@ -107,6 +107,11 @@ def main():
     s = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")', lambda m: m.group(1) + E(DESC) + m.group(2), s)
     s = s.replace('https://egybasketball.com/img/fun-the-squad-team-2026-12-22-share.jpg', 'https://egybasketball.com/img/%s' % IMG)
     # h1
+    s = re.sub(r'<h1 class="post-title entry-title">.*?</h1>',
+               '<h1 class="post-title entry-title"><span class="h1a">%s</span>'
+               '<span class="h1b" dir="ltr"><span class="h1n">The Squad Cairo</span> <span class="h1n">74</span>'
+               ' <span class="h1n">-</span> <span class="h1n">82</span> <span class="h1n">Alex Elite</span></span></h1>'
+               % E(TITLE), s, count=1, flags=re.S)
     s = re.sub(r"<h1 class='post-title'>.*?</h1>",
                "<h1 class='post-title'><span class='h1a'>%s</span>"
                "<span class='h1b'><span class='h1n'>The Squad Cairo</span> <span class='h1n'>74</span>"
