@@ -163,6 +163,7 @@ $RUN2A && python3 $S/central/cards_unify.py /tmp/gm >&2 || true   # كروت ا�
 $RUN2A && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/alex_comp_cards.py /tmp/gm >&2 || true   # Alexandria age-group comp pages: append the cards for matches recorded after the page was built
 $RUN2A && python3 $S/central/alex_u14g_final_round.py /tmp/gm --apply >&2 || true   # Alex U14 girls final round: one round robin (stage 288), table = the zone poster, st-282 redirects
+$RUN2A && python3 $S/central/alex_u14g_both_rounds_table.py /tmp/gm --apply >&2 || true   # Alex U14 girls: الجدول التراكمي للدورتين المجمعتين (٦ مباريات لكل فريق) على صفحة الدورة الثانية وصفحة البطولة
 $RUN2A && python3 $S/central/coaches_pages.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/club_coach_line.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/og_fill.py /tmp/gm >&2 || true
