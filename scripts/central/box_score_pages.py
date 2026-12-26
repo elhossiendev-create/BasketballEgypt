@@ -258,6 +258,47 @@ def render_team(g, t):
     return ''.join(h)
 
 
+
+def honours(g):
+    """MVP الماتش + أفضل ٥ لاعبات لكل فريق — الترتيب بعمود الكفاءة (EF) زي الكشف الرسمي."""
+    teams = g['teams']
+
+    def ranked(t):
+        pl = [r for r in t['rows'] if r['row_type'] == 'player' and not r['is_dnp']]
+        pl.sort(key=lambda r: (-(r['eff'] if r['eff'] is not None else -999),
+                               -(r['pts'] or 0), r['sort_order']))
+        return pl
+
+    pool = [(t, r) for t in teams for r in ranked(t)]
+    if not pool:
+        return []
+    pool.sort(key=lambda tr: (-(tr[1]['eff'] if tr[1]['eff'] is not None else -999),
+                              -(tr[1]['pts'] or 0), tr[1]['sort_order']))
+    mt, mv = pool[0]
+    out = ['<h2>MVP الماتش</h2>',
+           '<div class="mvp" style="border:1px solid #E8590C;border-radius:10px;padding:10px 14px;'
+           'background:#FFF4E8;margin:6px 0 14px">',
+           '<div style="font-size:19px;font-weight:700">%s</div>' % E(mv['name_ar']),
+           '<div style="font-weight:400;font-size:14px;margin:2px 0 4px"><span>رقم</span> %s · %s</div>'
+           % (E((mv['jersey'] or '').replace('*', '').replace('C', '').strip()), E(mt['name'])),
+           '<div style="margin-top:4px"><span>نقاط</span> %s · <span>ريباوند</span> %s · <span>أسيست</span> %s'
+           ' · <span>سرقات</span> %s · <span>كفاءة</span> <b>%s</b></div>'
+           % (num(mv['pts']), num(mv['trb']), num(mv['ast']), num(mv['st']), num(mv['eff'])),
+           '</div>',
+           '<h2>أفضل ٥ لاعبات في كل فريق</h2>']
+    for t in teams:
+        out.append('<h3>%s</h3>' % E(t['name']))
+        out.append('<div class="scroll"><table class="bx"><thead><tr><th>الرقم</th><th>اللاعبة</th>'
+                   '<th>نقاط</th><th>ريباوند</th><th>أسيست</th><th>كفاءة</th></tr></thead><tbody>')
+        for r in ranked(t)[:5]:
+            out.append('<tr><td>%s</td><td class="n">%s</td><td>%s</td><td>%s</td><td>%s</td><td><b>%s</b></td></tr>'
+                       % (E((r['jersey'] or '').replace('*', '').replace('C', '').strip()),
+                          E(r['name_ar']) + (' (ك)' if r['is_captain'] else ''),
+                          num(r['pts']), num(r['trb']), num(r['ast']), num(r['eff'])))
+        out.append('</tbody></table></div>')
+    return out
+
+
 def render(g, siblings=None):
     m, meta, teams = g['m'], g['meta'], g['teams']
     A, B = teams[0], teams[1]
@@ -343,8 +384,9 @@ def render(g, siblings=None):
     body = ['<div class="wrap">',
             '<div class="crumbs"><a href="/">الرئيسية</a> › <a href="/p/matches.html">المباريات</a> › '
             '<a href="/p/results.html">النتائج</a> › %s</div>' % E('%s × %s' % (A['name'], B['name'])),
-            '<h2 style="margin-top:6px">نتيجة الأرباع</h2>', ''.join(q),
-            render_team(g, A), render_team(g, B),
+            '<h2 style="margin-top:6px">نتيجة الأرباع</h2>', ''.join(q)]
+    body += honours(g)
+    body += [render_team(g, A), render_team(g, B),
             '<h2>إحصائيات الفريقين</h2>', ''.join(cmpH), chk_line]
     if siblings and len(siblings) > 1:
         body.append('<h2>مباريات %s</h2><ul class="fx">' % E(m['st']))

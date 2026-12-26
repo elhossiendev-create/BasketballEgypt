@@ -40,8 +40,10 @@ LABELS = {
     'نقاط لكل استحواذ': 'Points per possession', 'مدة التقدم': 'Time with lead',
     'تغييرات التقدم': 'Lead changes', 'مرات التعادل': 'Times tied',
     'كل المباريات': 'All matches', 'الأرقام من ورقة الإحصاء الرسمية ·': 'Official box score ·',
-    'مدة المباراة:': 'Game duration:', 'وقت التقرير:': 'Report generated:', 'ملاحظة المصدر:': 'Source note:',
+    'مدة المباراة:': 'Game duration:', 'وقت التقرير:': 'Report generated:', 'ملاحظة المصدر:': 'Source note:',    'MVP الماتش': 'Match MVP', 'أفضل ٥ لاعبات في كل فريق': 'Top 5 players per team',
+    'كفاءة': 'EFF', 'أسيست': 'AST', 'رقم': 'No', 'اللاعبة': 'Player',
 }
+
 NOTE_EN = ('Numbers are copied exactly from the official Egyptian Basketball Federation box score, '
            'including its totals line. Latin spellings are kept as printed on the sheet. '
            '★ starter · (c) captain.')
