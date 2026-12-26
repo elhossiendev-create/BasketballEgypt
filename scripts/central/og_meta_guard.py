@@ -14,6 +14,7 @@ Usage:
 Exit code 1 when any page fails.
 """
 import html
+import io
 import os
 import re
 import subprocess
@@ -35,6 +36,25 @@ def get(pat, s):
 
 
 SKIP = re.compile(r'http-equiv=["\']refresh["\']', re.I)
+
+
+def fix(path):
+    """Rewrite og:title / twitter:title so they match the page <title> (explicit --fix only)."""
+    src = io.open(path, encoding='utf-8', errors='ignore').read()
+    t = re.search(r'<title[^>]*>(.*?)</title>', src, re.S | re.I)
+    if not t:
+        return 0
+    title = t.group(1).strip()
+    out, n = src, 0
+    for rx in (r'(<meta[^>]+property=["\']og:title["\'][^>]+content=["\'])(.*?)(["\'])',
+               r'(<meta[^>]+name=["\']twitter:title["\'][^>]+content=["\'])(.*?)(["\'])'):
+        m = re.search(rx, out, re.S | re.I)
+        if m and m.group(2).strip() != title:
+            out = out[:m.start(2)] + title + out[m.end(2):]
+            n += 1
+    if n:
+        io.open(path, 'w', encoding='utf-8').write(out)
+    return n
 
 
 def check(path):
@@ -61,7 +81,8 @@ def check(path):
 
 def targets():
     if '--files' in sys.argv:
-        return [os.path.join(ROOT, f) if not f.startswith('/') else f for f in sys.argv[sys.argv.index('--files') + 1:]]
+        return [os.path.join(ROOT, f) if not f.startswith('/') else f
+                for f in sys.argv[sys.argv.index('--files') + 1:] if not f.startswith('--')]
     if '--changed' in sys.argv:
         out = subprocess.run(['git', '-C', ROOT, 'status', '--porcelain', '--untracked-files=all'],
                              capture_output=True, text=True).stdout
@@ -82,16 +103,24 @@ def targets():
 def main():
     files = targets()
     fails = 0
+    do_fix = '--fix' in sys.argv
+    fixed = 0
     for f in files:
         if not os.path.exists(f):
             continue
+        if do_fix:
+            n = fix(f)
+            if n:
+                fixed += 1
+                print('OG FIXED %s (%d field(s))' % (os.path.relpath(f, ROOT), n))
         bad = check(f)
         if bad:
             fails += 1
             print('OG FAIL %s' % os.path.relpath(f, ROOT))
             for b in bad:
                 print('   - %s' % b)
-    print('og_meta_guard: %d page(s) checked, %d failing' % (len(files), fails))
+    print('og_meta_guard: %d page(s) checked, %d failing%s'
+          % (len(files), fails, (', %d fixed' % fixed) if do_fix else ''))
     return 1 if fails else 0
 
 
