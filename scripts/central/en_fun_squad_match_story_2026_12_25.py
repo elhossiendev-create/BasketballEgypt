@@ -142,11 +142,11 @@ def main():
     s = re.sub(r'<title>[^<]*</title>', '<title>%s | Egy Basketball</title>' % E(TITLE), s, count=1)
     s = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + URL + m.group(2), s, count=1)
     s = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + E(DESC) + m.group(2), s, count=1)
-    s = re.sub(r"(<meta property='og:title' content=\")[^\"]*(\")", lambda m: m.group(1) + E(TITLE) + ' | Egy Basketball' + m.group(2), s)
-    s = re.sub(r"(<meta property='og:description' content=\")[^\"]*(\")", lambda m: m.group(1) + E(DESC) + m.group(2), s)
-    s = re.sub(r"(<meta property='og:url' content=['\"]?)[^'\"]*(['\"]?)", lambda m: m.group(1) + URL + m.group(2), s)
-    s = re.sub(r"(<meta name='twitter:title' content=\")[^\"]*(\")", lambda m: m.group(1) + E(TITLE) + ' | Egy Basketball' + m.group(2), s)
-    s = re.sub(r"(<meta name='twitter:description' content=\")[^\"]*(\")", lambda m: m.group(1) + E(DESC) + m.group(2), s)
+    s = re.sub(r"(<meta property=['\"]og:title['\"] content=\")[^\"]*(\")", lambda m: m.group(1) + E(TITLE) + ' | Egy Basketball' + m.group(2), s)
+    s = re.sub(r"(<meta property=['\"]og:description['\"] content=\")[^\"]*(\")", lambda m: m.group(1) + E(DESC) + m.group(2), s)
+    s = re.sub(r"(<meta property=['\"]og:url['\"] content=['\"]?)[^'\"]*(['\"]?)", lambda m: m.group(1) + URL + m.group(2), s)
+    s = re.sub(r"(<meta name=['\"]twitter:title['\"] content=\")[^\"]*(\")", lambda m: m.group(1) + E(TITLE) + ' | Egy Basketball' + m.group(2), s)
+    s = re.sub(r"(<meta name=['\"]twitter:description['\"] content=\")[^\"]*(\")", lambda m: m.group(1) + E(DESC) + m.group(2), s)
     s = s.replace('https://egybasketball.com/img/fun-the-squad-team-2026-12-22-share.jpg', 'https://egybasketball.com/img/%s' % IMG)
     s = re.sub(r'<h1 class="ts-h1">.*?</h1>',
                '<h1 class="ts-h1"><span class="ts-h1a">%s</span>'

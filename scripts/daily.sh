@@ -453,6 +453,9 @@ $RUN2C && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true
 # PUBLISH GATE (owner 19 Dec 2026): a build that shows a recorded result as missing/wrong, or an
 # already-played match as upcoming, or Arabic in an English title, must not be published.
 if $RUN2C; then
+  # share-card guard: a page whose og:title/twitter:title disagrees with its own <title> would be
+  # shared on Facebook/WhatsApp with the wrong words (owner caught this on a cloned article, 26 Dec 2026)
+  python3 $S/central/og_meta_guard.py /tmp/gm --changed >&2 || { echo "BUILD FAILED: og/twitter title does not match the page title — see the OG FAIL lines above; nothing was published" >&2; exit 1; }
   python3 $S/central/preflight_audit.py /tmp/gm --json > /tmp/central/audit_report.json 2>&1 || true
   python3 $S/central/preflight_audit.py /tmp/gm >&2 || { echo "BUILD FAILED: preflight audit found blocking issues — see /tmp/central/audit_report.json; nothing was published" >&2; exit 1; }
 fi
