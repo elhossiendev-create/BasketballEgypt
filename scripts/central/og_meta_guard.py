@@ -73,7 +73,7 @@ def targets():
         return files
     files = []
     for d in ('p', 'en/p'):
-        for name in os.listdir(os.path.join(ROOT, d)):
+        for name in (os.listdir(os.path.join(ROOT, d)) if os.path.isdir(os.path.join(ROOT, d)) else []):
             if name.endswith('.html'):
                 files.append(os.path.join(ROOT, d, name))
     return files
