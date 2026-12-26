@@ -259,21 +259,48 @@ def render_team(g, t):
 
 
 
+def _minsec(v):
+    """'27:36' -> 1656 ثانية (لكسر التعادل بدقايق اللعب)."""
+    if not v:
+        return 0
+    parts = str(v).split(':')
+    try:
+        return int(parts[0]) * 60 + (int(parts[1]) if len(parts) > 1 else 0)
+    except ValueError:
+        return 0
+
+
+def _jersey(v):
+    try:
+        return int(str(v or '0').replace('*', '').replace('C', '').strip() or 0)
+    except ValueError:
+        return 999
+
+
+def rank_key(r):
+    """قاعدة كسر التعادل المعتمدة (المالك عبر Main، ٢٦ ديسمبر ٢٠٢٦):
+    الكفاءة (EF) ← النقاط ← الريباوند ← دقايق اللعب ← رقم القميص (الأصغر أولاً)."""
+    return (-(r['eff'] if r['eff'] is not None else -999),
+            -(r['pts'] or 0),
+            -(r['trb'] or 0),
+            -_minsec(r['minutes']),
+            _jersey(r['jersey']))
+
+
 def honours(g):
-    """MVP الماتش + أفضل ٥ لاعبات لكل فريق — الترتيب بعمود الكفاءة (EF) زي الكشف الرسمي."""
+    """MVP الماتش + أفضل ٥ لاعبات لكل فريق — الترتيب بعمود الكفاءة (EF) زي الكشف الرسمي،
+    وبكسر التعادل الموثّق في rank_key."""
     teams = g['teams']
 
     def ranked(t):
         pl = [r for r in t['rows'] if r['row_type'] == 'player' and not r['is_dnp']]
-        pl.sort(key=lambda r: (-(r['eff'] if r['eff'] is not None else -999),
-                               -(r['pts'] or 0), r['sort_order']))
+        pl.sort(key=rank_key)
         return pl
 
     pool = [(t, r) for t in teams for r in ranked(t)]
     if not pool:
         return []
-    pool.sort(key=lambda tr: (-(tr[1]['eff'] if tr[1]['eff'] is not None else -999),
-                              -(tr[1]['pts'] or 0), tr[1]['sort_order']))
+    pool.sort(key=lambda tr: rank_key(tr[1]))
     mt, mv = pool[0]
     out = ['<h2>MVP الماتش</h2>',
            '<div class="mvp" style="border:1px solid #E8590C;border-radius:10px;padding:10px 14px;'
@@ -285,7 +312,9 @@ def honours(g):
            ' · <span>سرقات</span> %s · <span>كفاءة</span> <b>%s</b></div>'
            % (num(mv['pts']), num(mv['trb']), num(mv['ast']), num(mv['st']), num(mv['eff'])),
            '</div>',
-           '<h2>أفضل ٥ لاعبات في كل فريق</h2>']
+           '<h2>أفضل ٥ لاعبات في كل فريق</h2>',
+           '<p class="tb-note" style="color:#666;font-size:13px;margin:0 0 8px">الترتيب بالكفاءة، وعند التعادل: النقاط، '
+           'ثم الريباوند، ثم دقايق اللعب، ثم رقم القميص.</p>']
     for t in teams:
         out.append('<h3>%s</h3>' % E(t['name']))
         out.append('<div class="scroll"><table class="bx"><thead><tr><th>الرقم</th><th>اللاعبة</th>'

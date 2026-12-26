@@ -40,7 +40,9 @@ LABELS = {
     'نقاط لكل استحواذ': 'Points per possession', 'مدة التقدم': 'Time with lead',
     'تغييرات التقدم': 'Lead changes', 'مرات التعادل': 'Times tied',
     'كل المباريات': 'All matches', 'الأرقام من ورقة الإحصاء الرسمية ·': 'Official box score ·',
-    'مدة المباراة:': 'Game duration:', 'وقت التقرير:': 'Report generated:', 'ملاحظة المصدر:': 'Source note:',    'MVP الماتش': 'Match MVP', 'أفضل ٥ لاعبات في كل فريق': 'Top 5 players per team',
+    'مدة المباراة:': 'Game duration:', 'وقت التقرير:': 'Report generated:', 'ملاحظة المصدر:': 'Source note:',    'الترتيب بالكفاءة، وعند التعادل: النقاط، ثم الريباوند، ثم دقايق اللعب، ثم رقم القميص.':
+        'Ranked by efficiency; ties broken by points, then rebounds, then minutes played, then jersey number.',
+    'MVP الماتش': 'Match MVP', 'أفضل ٥ لاعبات في كل فريق': 'Top 5 players per team',
     'كفاءة': 'EFF', 'أسيست': 'AST', 'رقم': 'No', 'اللاعبة': 'Player',
 }
 
@@ -132,6 +134,11 @@ def main():
                        ('مباريات مرحلة ١٦ سنة ناشئات', 'U16 girls stage matches'),
                        ('الدوري الممتاز رجال', 'Men Premier League'), ('دوري أليانز', 'Allianz League')):
             h = h.replace(ar, en)
+        # tie-break rule line (owner-approved, 26 Dec 2026)
+        h = re.sub(r'<p class="tb-note"[^>]*>.*?</p>',
+                   '<p class="tb-note" style="color:#666;font-size:13px;margin:0 0 8px">Ranked by '
+                   'efficiency; ties broken by points, then rebounds, then minutes played, then jersey '
+                   'number.</p>', h, flags=re.S)
         # source note + legend
         h = re.sub(r'الأرقام منقولة كما وردت[^<]*', NOTE_EN, h)
         h = re.sub(r'★\s*أساسي\s*·\s*\(ك\)\s*كابتن\.?', '★ starter · (c) captain.', h)
