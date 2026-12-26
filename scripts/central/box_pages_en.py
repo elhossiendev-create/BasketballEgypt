@@ -61,8 +61,12 @@ def main():
     db = sqlite3.connect(DB)
     db.row_factory = sqlite3.Row
     name_en = {}
-    for r in db.execute("select name_ar, name_en from box_scores where name_en is not null and name_en<>''"):
+    # the newest sheet's Latin spelling wins: an older sheet's OCR slip must not override it
+    for r in db.execute("select name_ar, name_en from box_scores where name_en is not null and name_en<>'' "
+                        "order by match_id desc"):
         name_en.setdefault(r['name_ar'], r['name_en'])
+    for r in db.execute("select full_name_ar, full_name_en from players where full_name_en is not null and full_name_en<>''"):
+        name_en[r['full_name_ar']] = r['full_name_en']   # canonical player record wins outright
     tour_en = {}
     for r in db.execute("select name_ar, name_en from names_en where kind='tournament' and name_en is not null and name_en<>''"):
         tour_en.setdefault(r['name_ar'], r['name_en'])
