@@ -163,6 +163,7 @@ $RUN2A && python3 $S/central/declared_wins.py >&2 || true   # declared wins (fin
 $RUN2A && python3 $S/central/cairo_u16b_58_results.py /tmp/gm >&2 || true   # Cairo U16 boys 5-8 placement results + table, idempotent
 $RUN2A && python3 $S/central/cairo_u16b_placement_1_4_fixtures.py >&2 || true   # القاهرة ١٦ ناشئين: مواعيد تحديد المراكز ١–٤ (٢٧ ديسمبر) — مواعيد بس، من غير نتايج
 $RUN2A && python3 $S/central/alex_u14b_finals_2026_12_27.py >&2 || true   # إسكندرية ١٤ أولاد: نتيجتي نهائي المنطقة ٢٧ ديسمبر بالأرباع من كشوف EBF الرسمية (من غير أسماء لاعبين)
+$RUN2A && python3 $S/central/allianz_5249_2026_12_27.py >&2 || true   # أليانز رجال: سبورتنج ٦٨–٥٧ الزهور ٢٧ ديسمبر من منصة الاتحاد الرسمية (نتيجة + أرباع، من غير أسماء)
 $RUN2A && python3 $S/central/egypt_cup_women_r16_2026_12_27.py >&2 || true   # كأس مصر سيدات دور الـ16: ماتش ٢٧ ديسمبر (سموحة × البنك الأهلي) بتاريخه من غير ميعاد ولا صالة (البوست الرسمي مفيهوش)
 $RUN2A && python3 $S/central/giza_u18g_58_fixtures_2026_12_27.py >&2 || true   # الجيزة ناشئات ١٨: مواعيد تحديد المراكز ٥–٨ (٦ مباريات، ٢٩ و٣١ ديسمبر و٢ يناير) من كشف الاتحاد — مواعيد بس
 $RUN2A && python3 $S/central/giza_u18g_58_coaches_2026_12_27.py >&2 || true   # مدربو تحديد المراكز ٥–٨ ناشئات ١٨ الجيزة (٦ مدربين، من غير «كابتن» على اسم أول بس)
