@@ -352,7 +352,8 @@ def fix_table(tbl, ctx='', tour=None):
         if not r:
             continue
         if (r['played'], r['wins'], r['losses'], r['pf'], r['pa'], r['pts']) != (d['p'], d['w'], d['l'], d['pf'], d['pa'], d['pts']):
-            return tbl, 'REVIEW: numbers disagree with DB standings for team %s' % id2row.get(t, {}).get('name_ar', t)
+            _r = id2row.get(t)
+            return tbl, 'REVIEW: numbers disagree with DB standings for team %s' % (_r['name_ar'] if _r is not None else t)
     row_by_team = {t: (r, cells) for t, r, cells in parsed}
     out_rows = []
     for i, (t, d) in enumerate(order, 1):

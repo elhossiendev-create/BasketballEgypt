@@ -148,6 +148,9 @@ $RUN2A && python3 $S/central/home_matches.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/mk_day_page.py /tmp/gm $(sqlite3 /tmp/central/multi_v3.db "select distinct match_date from matches where match_date between date('now','-7 day') and date('now','+21 day') and status!='cancelled' order by 1") >&2 || true
 $RUN2A && python3 $S/central/day_pages.py /tmp/gm $(TZ=Africa/Cairo date -d '+2 day' +%F) $(TZ=Africa/Cairo date -d '+1 day' +%F) $(TZ=Africa/Cairo date +%F) $(TZ=Africa/Cairo date -d '-1 day' +%F) $(TZ=Africa/Cairo date -d '-2 day' +%F) >&2 || true
 # a match added to the DB needs its page before the stage hub and the strip link to it
+# Premier B women week 13 (EBF posters, 27 Dec 2026): the 8 results + the printed table go into the DB
+# and both groups are locked on it, before the match pages and the group tables are built.
+$RUN2A && python3 $S/central/prembw_week13_2026_12_27.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/match_pages_missing.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/sl_match_desc.py /tmp/gm >&2 || true   # وصف صفحات مباريات السوبر: التاريخ والصالة والوقت من الداتابيز (الباني بيقصّها)
 $RUN2A && python3 $S/central/sl_label_allyanz.py /tmp/gm >&2 || true   # دوري أليانز الممتاز: أي صفحة رجعت تقول «السوبر» تترجع «أليانز الممتاز» (السوبر = كأس السوبر بس)
@@ -407,6 +410,9 @@ if $RUN2C; then
   python3 $S/central/check_score_blocks.py /tmp/gm >&2 || { echo "BUILD FAILED: a team's score is not inside that team's own block" >&2; exit 1; }
   # standings tables follow the database: rewrite the numbers first, then fail if anything is still off
   python3 $S/central/sync_group_standings.py /tmp/gm >&2
+  # a group table synced here leaves its stage page (st-<id>) one build behind, because stage_hub.py
+  # copies the group page earlier in the build: rebuild only the stages whose group page is newer.
+  python3 $S/central/stage_hub_stale.py /tmp/gm >&2 || true
   python3 $S/central/check_standings.py /tmp/gm >&2 || { echo "BUILD FAILED: a standings table disagrees with the database" >&2; exit 1; }
   # a link must never go through a doubled path segment (p/p/tm-00006.html was a 404 on the day pages)
   python3 $S/central/check_links.py /tmp/gm >&2 || { echo "BUILD FAILED: a page links through a doubled path (p/p/...); run scripts/central/check_links.py to list them" >&2; exit 1; }

@@ -21,7 +21,14 @@ else:
 c=sqlite3.connect('/tmp/central/multi_v3.db');G=collections.defaultdict(list)
 for g,a,b,x,y,wo in c.execute("select group_id,team_a_id,team_b_id,score_a,score_b,is_walkover from matches where group_id is not null and status='finished' and score_a is not null and score_b is not null"):G[g].append((a,b,x,y,wo))
 bad=0;n=0
+# a group locked on the federation's printed table (official_standings_groups) is deliberately not the
+# recompute of our own still-partial match list, so it is never reported as a mismatch here.
+try:
+    LOCKED={r[0] for r in c.execute("select group_id from official_standings_groups")}
+except Exception:
+    LOCKED=set()
 for g,in c.execute("select distinct group_id from standings"):
+    if g in LOCKED: continue
     T=collections.defaultdict(lambda:[0]*6);n+=1
     for a,b,x,y,wo in G.get(g,[]):
         for t,f,ag in((a,x,y),(b,y,x)):T[t][0]+=1;T[t][3]+=f;T[t][4]+=ag
