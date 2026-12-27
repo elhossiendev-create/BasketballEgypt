@@ -166,6 +166,7 @@ $RUN2A && python3 $S/central/alex_u14b_finals_2026_12_27.py >&2 || true   # إس
 $RUN2A && python3 $S/central/egypt_cup_women_r16_2026_12_27.py >&2 || true   # كأس مصر سيدات دور الـ16: ماتش ٢٧ ديسمبر (سموحة × البنك الأهلي) بتاريخه من غير ميعاد ولا صالة (البوست الرسمي مفيهوش)
 $RUN2A && python3 $S/central/giza_u18g_58_fixtures_2026_12_27.py >&2 || true   # الجيزة ناشئات ١٨: مواعيد تحديد المراكز ٥–٨ (٦ مباريات، ٢٩ و٣١ ديسمبر و٢ يناير) من كشف الاتحاد — مواعيد بس
 $RUN2A && python3 $S/central/giza_u18g_58_coaches_2026_12_27.py >&2 || true   # مدربو تحديد المراكز ٥–٨ ناشئات ١٨ الجيزة (٦ مدربين، من غير «كابتن» على اسم أول بس)
+$RUN2A && python3 $S/central/giza_u18_u20_14_coaches_2026_12_27.py >&2 || true   # مدربو تحديد المراكز ١–٤ للجيزة (ناشئات ١٨ + شابات ٢٠)
 $RUN2A && python3 $S/central/stage_block_rebuild.py /tmp/gm p/c-u16-boys.html 317 >&2 || true   # that stage block: state, table, cards from the DB
 $RUN2A && python3 $S/central/cairo_u18g_finals_results.py /tmp/gm >&2 || true   # Cairo U18 girls finals (stage 315) results from the EBF posters, idempotent + standings
 $RUN2A && python3 $S/central/premb_men_r6_2026_12_22.py /tmp/gm >&2 || true   # Premier B men round 6 from the EBF sheets (matches + official group tables + cards), idempotent
