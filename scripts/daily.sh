@@ -156,6 +156,7 @@ $RUN2A && python3 $S/central/murtabit_u16g_final_2026_12_26.py >&2 || true
 $RUN2A && python3 $S/central/prembw_week13_2026_12_27.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/match_pages_missing.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/murtabit_r8_refresh.py /tmp/gm >&2 || true   # z-ebf-murtabit-r8: the merged section rebuilt from the DB, so no result recorded after the page was first written goes missing
+$RUN2A && python3 $S/central/murtabit_final_series_note.py /tmp/gm >&2 || true   # صفحة لقاء ناشئات ١٦ في النهائي: سطر السلسلة (كبار + ناشئات) محسوب من الداتابيز، ومفيش بطل
 $RUN2A && python3 $S/central/sl_match_desc.py /tmp/gm >&2 || true   # وصف صفحات مباريات السوبر: التاريخ والصالة والوقت من الداتابيز (الباني بيقصّها)
 $RUN2A && python3 $S/central/sl_label_allyanz.py /tmp/gm >&2 || true   # دوري أليانز الممتاز: أي صفحة رجعت تقول «السوبر» تترجع «أليانز الممتاز» (السوبر = كأس السوبر بس)
 $RUN2A && python3 $S/central/declared_wins.py >&2 || true   # declared wins (finished match, winner known, score never recorded): seeds the table the standings readers use

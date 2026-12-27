@@ -67,17 +67,26 @@ for sid, sn in c.execute('select id,name_ar from stages where tournament_id in (
     if c.execute('select count(*) from matches where stage_id=?', (sid,)).fetchone()[0] == 0:
         body.append('<p style="color:#555">مرحلة %s: تُحدد الفرق والمواعيد بعد نهاية المرحلة السابقة.</p>' % E(sn))
 
-# the U16 girls final is a series of four games: say where the series stands, never a champion
-fin = c.execute("select count(*), sum(case when m.team_a_id=510 and m.score_a>m.score_b then 1 "
-                "when m.team_b_id=510 and m.score_b>m.score_a then 1 else 0 end) "
-                "from matches m join stages s on s.id=m.stage_id where s.tournament_id=88 and "
-                "s.name_ar='الدور النهائي' and m.status='finished' and m.score_a is not null").fetchone()
-if fin and fin[0]:
+# the Murtabit final is decided by the combined senior + U16 girls results: show the series as it
+# stands, one line per category, and never a champion (owner via Main, 27 Dec 2026)
+finals = c.execute("""select t.name_ar tname,a.name_ar an,sa.name_ar wn,m.score_a,m.score_b,m.match_date
+      from matches m join stages s on s.id=m.stage_id join tournaments t on t.id=m.tournament_id
+      join teams a on a.id=m.team_a_id join teams b on b.id=m.team_b_id
+      join teams sa on sa.id=(case when m.score_a>m.score_b then m.team_a_id else m.team_b_id end)
+      where s.tournament_id in (87,88) and s.name_ar='الدور النهائي' and m.status='finished'
+        and m.score_a is not null order by m.match_date,m.id""").fetchall()
+if finals:
+    wins = {}
+    lines = []
+    for tname, an, wn, sa, sb, d in finals:
+        wins[wn] = wins.get(wn, 0) + 1
+        cat = 'الكبار' if 'سيدات' in (tname or '') else 'ناشئات تحت ١٦'
+        lines.append('%s (%s) %d–%d' % (wn, cat, max(sa, sb), min(sa, sb)))
+    score = ' · '.join('%s %d' % (k, v) for k, v in sorted(wins.items(), key=lambda kv: -kv[1]))
     body.append('<p style="background:#FFF4E8;border:1px solid #E8590C;border-radius:12px;padding:10px 14px;'
-                'margin:12px 0"><b>الدور النهائي (ناشئات تحت ١٦):</b> البطولة بتتحسم بمجموع ٤ لقاءات — '
-                'اتلعب %s لحد دلوقتي، والأهلي متقدم في السلسلة %s. مفيش بطل معروف قبل ما السلسلة تخلص.</p>'
-                % ('لقاء واحد' if fin[0] == 1 else '%d لقاءات' % fin[0],
-                   ('١–٠' if fin[1] == 1 else '%d–%d' % (fin[1], fin[0] - fin[1]))))
+                'margin:12px 0"><b>سلسلة نهائي دوري المرتبط:</b> اللقب بيتحسم بمجموع نتايج الكبار وناشئات تحت ١٦ '
+                'مع بعض — كل لقاء بيتحسب للفريق الفايز في فئته. المسجل لحد دلوقتي: %s. '
+                '<b>السلسلة %s</b>، ومفيش بطل لحد ما السلسلة تخلص.</p>' % (' · '.join(lines), score))
 
 body.append('<h3 style="color:#1B2A41;margin:14px 0 6px">المباريات</h3>')
 for m in c.execute("""select m.match_date d,m.match_time tm,m.status st,m.is_walkover wo,m.score_a sa,m.score_b sb,
