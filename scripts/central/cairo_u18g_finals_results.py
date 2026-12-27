@@ -26,6 +26,10 @@ RESULTS = [
     ('2026-12-23', 6, 11, 69, 62),    # الجزيرة - هليوبوليس
     ('2026-12-23', 16, 3, 63, 47),    # الشمس - مدينة نصر
     ('2026-12-23', 26, 5, 57, 50),    # الزهور - مصر للتأمين (poster 23 Dec 2026, «انتهاء المباراة»)
+    # poster 27 Dec 2026, «انتهاء المباراة» — the third-round pair of the 5th-8th band. The poster
+    # carries no date, so the row stays undated instead of inventing one (the date question went back
+    # to the owner).
+    (None, 3, 5, 56, 25),             # مدينة نصر - مصر للتأمين
 ]
 
 
@@ -43,9 +47,14 @@ def main():
     touched, added = set(), []
     for date, a, b, sa, sb in RESULTS:
         gid = band(c, a, b)
-        row = c.execute("select id from matches where tournament_id=? and match_date=? and "
-                        "((team_a_id=? and team_b_id=?) or (team_a_id=? and team_b_id=?))",
-                        (TOUR, date, a, b, b, a)).fetchone()
+        if date:
+            row = c.execute("select id from matches where tournament_id=? and match_date=? and "
+                            "((team_a_id=? and team_b_id=?) or (team_a_id=? and team_b_id=?))",
+                            (TOUR, date, a, b, b, a)).fetchone()
+        else:
+            row = c.execute("select id from matches where tournament_id=? and stage_id=? and match_date is null and "
+                            "((team_a_id=? and team_b_id=?) or (team_a_id=? and team_b_id=?))",
+                            (TOUR, STAGE, a, b, b, a)).fetchone()
         if row:
             c.execute("update matches set score_a=?, score_b=?, status='finished' where id=?", (sa, sb, row[0]))
         else:
