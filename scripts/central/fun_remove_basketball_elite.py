@@ -26,6 +26,29 @@ EXTERNAL = [r'https?://(?:www\.)?youtube\.com/@basketballelite00[^"\'<> ]*',
 
 removed_pages, touched = [], []
 
+# The 25 Dec news story (AR+EN) carries the same two links inside its LIVE STREAM block. Owner via Main
+# (27 Dec 2026): «شيل لينكنهم وظبط الخبر من غير لينكاتهم» — strip the anchors and leave one clean sentence,
+# changing no facts. Applied before the generic sweep so no half-sentence is left behind.
+NEWS_FIX = [
+    ('p/fun-squad-alex-elite-story-2026-12-25.html',
+     r'(<h2>LIVE STREAM[^<]*</h2>)(?:(?!<h2>).)*?(?=<h2>)',
+     r'\1<p>المباراة كانت على الهواء مباشرة أونلاين.</p>'),
+    ('en/p/en-fun-squad-alex-elite-story-2026-12-25.html',
+     r'(<h2>LIVE STREAM[^<]*</h2>)(?:(?!<h2>).)*?(?=<h2>)',
+     r'\1<p>The game was streamed live online.</p>'),
+]
+for rel, pat, rep in NEWS_FIX:
+    p = os.path.join(ROOT, rel)
+    if not os.path.exists(p):
+        continue
+    s = open(p, encoding='utf-8').read()
+    if 'basketballelite00' not in s and '100086578006574' not in s:
+        continue
+    s2 = re.sub(pat, rep, s, count=1, flags=re.S)
+    if s2 != s:
+        open(p, 'w', encoding='utf-8').write(s2)
+        touched.append(rel)
+
 for rel in PAGES:
     p = os.path.join(ROOT, rel)
     if os.path.exists(p):
