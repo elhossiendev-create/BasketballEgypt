@@ -263,8 +263,10 @@ $RUN2A && python3 $S/central/stats_full_page.py /tmp/gm --team 38 --tournament 4
 $RUN2A && python3 $S/central/stats_full_page.py /tmp/gm --team 44 --tournament 4 --page p/ittihad-u14g-finals-stats.html --lang ar --key ittihad --min-gp 3 --title 'إحصائيات الدور النهائي — الاتحاد السكندري ناشئات تحت ١٤ (٢٦/٢٧)' --comp c-alex-u14-girls.html --top5-tournament --apply >&2 || true
 $RUN2A && python3 $S/central/stats_section.py /tmp/gm --apply >&2 || true   # قسم الإحصائيات: فهرس الكشوف الرسمية + SportsTeam/Person JSON-LD
 $RUN2A && python3 $S/central/nav_stats_link.py /tmp/gm --apply >&2 || true
-$RUN2A && python3 $S/central/fun_the_squad_article.py /tmp/gm --apply >&2 || true
-$RUN2A && python3 $S/central/fun_the_squad_article_en.py /tmp/gm --apply >&2 || true
+# DISABLED 27/12: المالك طلب مسح موضوع «باسكتبول ايليت» من الطرائف — السكربت ده كان بيعيد بناء الصفحة كل بيلد
+# $RUN2A && python3 $S/central/fun_the_squad_article.py /tmp/gm --apply >&2 || true
+# DISABLED 27/12: نفس السبب (النسخة الإنجليزية)
+# $RUN2A && python3 $S/central/fun_the_squad_article_en.py /tmp/gm --apply >&2 || true
 $RUN2A && python3 $S/central/news_qatar_volunteering_card.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/nav_mobile_scroll.py /tmp/gm --apply >&2 || true   # شريط المنيو على الموبايل: سكرول باين (22 ديسمبر)   # «إحصائيات» في المنيو على كل صفحة (idempotent)   # صفحة إحصائيات مستقلة للبنات (لينك ثابت يتشير)   # الجزيرة ناشئات 14: كشف الإحصائيات الرسمي على صفحة الفريق + صفحة لكل لاعبة (بأسمائها بموافقة المستخدم 22 ديسمبر)
 # owner rule 21/12: a result that lands must show on its stage block's cards the same night. The
@@ -475,6 +477,7 @@ $RUN2C && python3 $S/central/champions_series.py /tmp/gm >&2 || true
 # link guard, second pass, last: generators after the first pass (hub, news pin, hreflang) can add a
 # link to a page that is not there, so the repair is repeated once everything else has written.
 $RUN2C && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/fun_remove_basketball_elite.py /tmp/gm >&2 || true   # مسح موضوع باسكتبول ايليت من الطرائف ولينكات قنواتهم (طلب المالك ٢٧ ديسمبر)
 # PUBLISH GATE (owner 19 Dec 2026): a build that shows a recorded result as missing/wrong, or an
 # already-played match as upcoming, or Arabic in an English title, must not be published.
 if $RUN2C; then
