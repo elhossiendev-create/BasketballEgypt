@@ -162,6 +162,7 @@ $RUN2A && python3 $S/central/sl_label_allyanz.py /tmp/gm >&2 || true   # دور�
 $RUN2A && python3 $S/central/declared_wins.py >&2 || true   # declared wins (finished match, winner known, score never recorded): seeds the table the standings readers use
 $RUN2A && python3 $S/central/cairo_u16b_58_results.py /tmp/gm >&2 || true   # Cairo U16 boys 5-8 placement results + table, idempotent
 $RUN2A && python3 $S/central/cairo_u16b_placement_1_4_fixtures.py >&2 || true   # القاهرة ١٦ ناشئين: مواعيد تحديد المراكز ١–٤ (٢٧ ديسمبر) — مواعيد بس، من غير نتايج
+$RUN2A && python3 $S/central/alex_u14b_finals_2026_12_27.py >&2 || true   # إسكندرية ١٤ أولاد: نتيجتي نهائي المنطقة ٢٧ ديسمبر بالأرباع من كشوف EBF الرسمية (من غير أسماء لاعبين)
 $RUN2A && python3 $S/central/stage_block_rebuild.py /tmp/gm p/c-u16-boys.html 317 >&2 || true   # that stage block: state, table, cards from the DB
 $RUN2A && python3 $S/central/cairo_u18g_finals_results.py /tmp/gm >&2 || true   # Cairo U18 girls finals (stage 315) results from the EBF posters, idempotent + standings
 $RUN2A && python3 $S/central/premb_men_r6_2026_12_22.py /tmp/gm >&2 || true   # Premier B men round 6 from the EBF sheets (matches + official group tables + cards), idempotent
