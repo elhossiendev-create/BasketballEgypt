@@ -20,7 +20,7 @@ import sys
 DB = '/tmp/central/multi_v3.db'
 TOUR, STAGE = 9, 322
 DATE = '2026-12-27'
-AHLY, ZOHOUR = 333, 26
+AHLY, ZOHOUR = 1, 26  # team 1 is the record stage 322 already uses (match 5807); 333 is a duplicate Ahly row
 SA, SB = 97, 53
 # team totals as printed: pts, fgm, fga, p3m, p3a, ast, trb
 TOTALS = {AHLY: dict(pts=97, fgm=37, fga=71, p3m=9, p3a=24, ast=24, trb=51),
