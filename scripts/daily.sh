@@ -21,6 +21,9 @@ RUN1=false; RUN2A=false; RUN2B=false; RUN2B2=false; RUN2C=false
 [ "$STAGE" = tail2 ] && RUN2B=true
 [ "$STAGE" = tail3 ] && RUN2B2=true
 [ "$STAGE" = tail4 ] && RUN2C=true
+[ "$STAGE" = tail5 ] && RUN2D=true
+[ "$STAGE" = tail6 ] && RUN2E=true
+[ "$STAGE" = tail7 ] && RUN2F=true
 [ "$STAGE" = tail ] && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true
 [ "$STAGE" = all ] && RUN1=true && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true
 RUN2=$RUN2C
@@ -469,37 +472,37 @@ $RUN2C && python3 $S/central/normalize_names.py /tmp/gm --apply >&2 || true
 $RUN2C && python3 $S/central/search_index.py /tmp/gm >&2 || true   # data/search-index.json for the 404 page search
 $RUN2C && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true   # repair any internal link whose target page is missing (rewrite to the real page, else unlink)
 # hreflang alternates: normalise after every page writer (WBLA cluster, match blocks, link guard), then fail the build if any alternate still points at another page
-if $RUN2C; then
+if $RUN2D; then
   python3 $S/central/normalize_hreflang.py /tmp/gm >&2
   python3 $S/central/normalize_hreflang.py /tmp/gm --check >&2 || { echo "BUILD FAILED: hreflang mismatch (an alternate points at another page)" >&2; exit 1; }
 fi
 # thin stub pages (empty club pages, redirect stubs) stay out of the index until they carry real content
-$RUN2C && (cd /tmp/gm && python3 $S/central/apply_thin_noindex.py --apply >&2) || true
-$RUN2C && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
-$RUN2C && python3 $S/central/head_selfref_guard.py /tmp/gm >&2 || true   # every page's canonical/og:url/JSON-LD must point at itself, not at the shell it was cloned from
-$RUN2C && python3 $S/central/orphan_noindex.py /tmp/gm >&2 || true   # match pages whose row left the DB: noindex + out of sitemap-matches
-$RUN2C && python3 $S/news_guard.py /tmp/gm >&2 || true
-$RUN2C && python3 $S/central/superleague_hub.py /tmp/gm >&2 || true   # competition hub: standings, latest results, next matches, links to both group tables
-$RUN2C && python3 $S/central/news_pin.py /tmp/gm >&2 || true   # pinned news (data/news-pinned.json) stays first in the news list and the homepage block
-$RUN2C && python3 $S/player_guard.py /tmp/gm >&2 || true
-$RUN2C && python3 $S/title_guard.py /tmp/gm check >&2 || true
-$RUN2C && python3 $S/central/strip_unknown_labels.py /tmp/gm >&2 || true
-$RUN2C && python3 $S/strip_stage_labels.py /tmp/gm >&2 || true   # owner 20 Dec: no stage name inside a match card label   # owner 17 Dec: a missing time/hall stays empty, the words «لم يُعلن» never appear
-$RUN2C && python3 $S/central/data_freshness.py /tmp/gm >&2 || true
-$RUN2C && python3 $S/central/en_social_meta.py /tmp/gm --apply --sync >&2 || true   # og/twitter title+description على كل الصفحات الإنجليزية من عنوان الصفحة ووصفها
-$RUN2C && python3 $S/central/check_og_titles.py /tmp/gm >&2 || true   # كل og:title/twitter:title لازم يوصف صفحته نفسها (مش صفحة اتنسخت منها)
-$RUN2C && python3 $S/central/fix_weekdays.py /tmp/gm >&2 || true   # يوم الأسبوع يتحسب من التاريخ (تصحيح تلقائي)
-$RUN2C && python3 $S/central/check_dup_home.py /tmp/gm >&2 || true   # ممنوع نفس الخبر/اللينك يظهر مرتين في الرئيسية
+$RUN2D && (cd /tmp/gm && python3 $S/central/apply_thin_noindex.py --apply >&2) || true
+$RUN2D && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
+$RUN2D && python3 $S/central/head_selfref_guard.py /tmp/gm >&2 || true   # every page's canonical/og:url/JSON-LD must point at itself, not at the shell it was cloned from
+$RUN2D && python3 $S/central/orphan_noindex.py /tmp/gm >&2 || true   # match pages whose row left the DB: noindex + out of sitemap-matches
+$RUN2D && python3 $S/news_guard.py /tmp/gm >&2 || true
+$RUN2D && python3 $S/central/superleague_hub.py /tmp/gm >&2 || true   # competition hub: standings, latest results, next matches, links to both group tables
+$RUN2D && python3 $S/central/news_pin.py /tmp/gm >&2 || true   # pinned news (data/news-pinned.json) stays first in the news list and the homepage block
+$RUN2E && python3 $S/player_guard.py /tmp/gm >&2 || true
+$RUN2E && python3 $S/title_guard.py /tmp/gm check >&2 || true
+$RUN2E && python3 $S/central/strip_unknown_labels.py /tmp/gm >&2 || true
+$RUN2E && python3 $S/strip_stage_labels.py /tmp/gm >&2 || true   # owner 20 Dec: no stage name inside a match card label   # owner 17 Dec: a missing time/hall stays empty, the words «لم يُعلن» never appear
+$RUN2E && python3 $S/central/data_freshness.py /tmp/gm >&2 || true
+$RUN2E && python3 $S/central/en_social_meta.py /tmp/gm --apply --sync >&2 || true   # og/twitter title+description على كل الصفحات الإنجليزية من عنوان الصفحة ووصفها
+$RUN2E && python3 $S/central/check_og_titles.py /tmp/gm >&2 || true   # كل og:title/twitter:title لازم يوصف صفحته نفسها (مش صفحة اتنسخت منها)
+$RUN2E && python3 $S/central/fix_weekdays.py /tmp/gm >&2 || true   # يوم الأسبوع يتحسب من التاريخ (تصحيح تلقائي)
+$RUN2E && python3 $S/central/check_dup_home.py /tmp/gm >&2 || true   # ممنوع نفس الخبر/اللينك يظهر مرتين في الرئيسية
 # «صناعة الأبطال» (Making Champions): the series pages + the menu entry on every page, after all page
 # writers, so a nightly rebuild never drops the section or its menu link.
-$RUN2C && python3 $S/central/champions_series.py /tmp/gm >&2 || true
+$RUN2E && python3 $S/central/champions_series.py /tmp/gm >&2 || true
 # link guard, second pass, last: generators after the first pass (hub, news pin, hreflang) can add a
 # link to a page that is not there, so the repair is repeated once everything else has written.
-$RUN2C && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true
+$RUN2E && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true
 $RUN2A && python3 $S/central/fun_remove_basketball_elite.py /tmp/gm >&2 || true   # مسح موضوع باسكتبول ايليت من الطرائف ولينكات قنواتهم (طلب المالك ٢٧ ديسمبر)
 # PUBLISH GATE (owner 19 Dec 2026): a build that shows a recorded result as missing/wrong, or an
 # already-played match as upcoming, or Arabic in an English title, must not be published.
-if $RUN2C; then
+if $RUN2F; then
   # share-card guard: a page whose og:title/twitter:title disagrees with its own <title> would be
   # shared on Facebook/WhatsApp with the wrong words (owner caught this on a cloned article, 26 Dec 2026)
   python3 $S/central/og_title_sync.py /tmp/gm --changed >&2 || true   # البطاقة الاجتماعية بتقول عنوان الصفحة نفسه
@@ -512,16 +515,16 @@ python3 $S/central/cairo_u18b_stats_links.py /tmp/gm >&2 || true   # سايت م
   python3 $S/central/preflight_audit.py /tmp/gm --json > /tmp/central/audit_report.json 2>&1 || true
   python3 $S/central/preflight_audit.py /tmp/gm >&2 || { echo "BUILD FAILED: preflight audit found blocking issues — see /tmp/central/audit_report.json; nothing was published" >&2; exit 1; }
 fi
-$RUN2C && git status --short | wc -l
-$RUN2C && bash $S/subcheck.sh
-$RUN2C && python3 $S/central/minor_names_guard.py /tmp/gm >&2 || true   # owner 21 Dec: under-14 player names stay private (no public roster/export/JSON/metadata/page); duplicate source rows are never merged
-$RUN2C && python3 $S/central/match_result_inject.py /tmp/gm --apply >&2 || true   # a finished match's page shows its result, never the old fixture line
-$RUN2C && python3 $S/central/opinion_covers_apply.py /tmp/gm >&2 || true   # opinion covers (data/opinion-covers.json) on match pages + competition centre, re-applied after every rebuild
+$RUN2F && git status --short | wc -l
+$RUN2F && bash $S/subcheck.sh
+$RUN2F && python3 $S/central/minor_names_guard.py /tmp/gm >&2 || true   # owner 21 Dec: under-14 player names stay private (no public roster/export/JSON/metadata/page); duplicate source rows are never merged
+$RUN2F && python3 $S/central/match_result_inject.py /tmp/gm --apply >&2 || true   # a finished match's page shows its result, never the old fixture line
+$RUN2F && python3 $S/central/opinion_covers_apply.py /tmp/gm >&2 || true   # opinion covers (data/opinion-covers.json) on match pages + competition centre, re-applied after every rebuild
 
 # Cloudflare Pages backup mirror (basket-egypt.pages.dev): mirror the build that was just written, so the
 # backup is never a day behind the live site (owner 21 Dec 2026: «فين النتايج» على نسخة pages.dev).
 # GitHub Pages stays primary: a mirror failure is loud but never fails the build.
-$RUN2C && { bash $S/pages_deploy.sh 2>&1 | tail -4 >&2 || echo "MIRROR FAILED: basket-egypt.pages.dev لم يتحدث (GitHub Pages غير متأثر)" >&2; }
+$RUN2F && { bash $S/pages_deploy.sh 2>&1 | tail -4 >&2 || echo "MIRROR FAILED: basket-egypt.pages.dev لم يتحدث (GitHub Pages غير متأثر)" >&2; }
 
 python3 $S/central/cairo_u18b_combined_standings.py /tmp/gm >&2 || true   # الترتيب النهائي بإجمالي الدورتين المجمعتين (تحت ١٨ ولاد القاهرة) — بعد بناء المراحل
 python3 $S/central/gharbia_u14g_champion_badge.py /tmp/gm >&2 || true   # بادج بطل دوري الغربية ناشئات تحت 14 (ماتريكس)
