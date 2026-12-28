@@ -25,6 +25,9 @@ OVERLAY = ('<a class="ml" href="m-%s.html" aria-label="%s" style="position:absol
 HEAD_LINK = ('<a href="%s" style="position:relative;z-index:2;color:#E8590C;font-weight:700;'
              'text-decoration:underline">%s</a>')
 
+STYLE = ('<style data-mcl="1">.mc a:not(.ml),.mc button{position:relative;z-index:2}'
+         '</style>')
+
 CARD = re.compile(
     r'<div class="mc(?P<cls>[^"]*)" data-mu="m-(?P<id>\d+)\.html">'
     r'<small><a href="m-(?P=id)\.html">(?P<head>.*?)</a></small>'
@@ -40,6 +43,9 @@ def main():
     done = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'p', 'day-*.html'))):
         s = io.open(path, encoding='utf8').read()
+        if 'data-mcl="1"' not in s and '</head>' in s:
+            s = s.replace('</head>', STYLE + '</head>', 1)
+            io.open(path, 'w', encoding='utf8').write(s)
         if 'class="ml"' in s:
             continue
 
