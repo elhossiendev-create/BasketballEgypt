@@ -24,7 +24,7 @@ db = sqlite3.connect('/tmp/central/multi_v3.db')
 def day_matches(day):
     rows = db.execute("""
         select m.match_time, m.status, m.score_a, m.score_b, m.team_a_id, m.team_b_id,
-               ta.name_ar, tb.name_ar, v.name_ar, t.name_ar, ag.code, ag.max_age, sg.name_ar, m.id
+               ta.name_ar, tb.name_ar, v.name_ar, t.name_ar, ag.code, ag.max_age, sg.name_ar, m.id, sg.id
         from matches m
         join tournaments t on t.id = m.tournament_id
         join age_groups ag on ag.id = t.age_group_id
@@ -42,15 +42,15 @@ def day_matches(day):
         if code.startswith('u20'): return 'شباب' if code.endswith('boys') else 'شابات'
         return 'ناشئين' if code.endswith('boys') else 'ناشئات'
     out = []
-    for (tm, st, sa, sb, ia, ib, na, nb, vn, tn, code, agmax, sgn, mid) in rows:
+    for (tm, st, sa, sb, ia, ib, na, nb, vn, tn, code, agmax, sgn, mid, sid) in rows:
         key = rank(catg(code), tn or '', sgn or '', agmax or '', day.isoformat(), tm or '')
-        out.append((key, tm, st, sa, sb, na, nb, vn, tn, mid))
+        out.append((key, tm, st, sa, sb, na, nb, vn, tn, mid, sid))
     out.sort(key=lambda x: x[0])
     return out
 
 
 def card(item, show_date=None):
-    _k, tm, st, sa, sb, na, nb, vn, tn, mid = item
+    _k, tm, st, sa, sb, na, nb, vn, tn, mid, sid = item
     if st == 'finished' and sa is not None and sb is not None:
         mid_txt = '%s - %s' % (sa, sb)
     elif st == 'postponed':
@@ -61,10 +61,28 @@ def card(item, show_date=None):
     if show_date:
         lg = '%s · %s' % (lg, show_date)
     meta = E(vn) if vn else ''
-    return ('<div class="v2-match"><div class="lg">%s</div><div class="row">'
+    # Owner (28 Dec 2026): tapping anywhere on the card must open the match page; the
+    # competition name stays its own link to the stage page. An overlay anchor does both —
+    # a link cannot wrap another link, so the competition link sits above the overlay.
+    stage_href = ''
+    if sid and os.path.exists(os.path.join(ROOT, 'p', 'st-%d.html' % sid)):
+        stage_href = 'p/st-%d.html' % sid
+    if stage_href:
+        lg_html = ('<a class="v2-lg" href="%s" style="position:relative;z-index:2;'
+                   'color:#E8590C;font-weight:700;text-decoration:underline">%s</a>'
+                   % (stage_href, E(tn or '')))
+        if show_date:
+            lg_html = '%s · %s' % (lg_html, show_date)
+    else:
+        lg_html = lg
+    match_href = 'p/m-%d.html' % mid
+    return ('<div class="v2-match" style="position:relative">'
+            '<a class="v2-ml" href="%s" aria-label="%s × %s" '
+            'style="position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;border-radius:12px"></a>'
+            '<div class="lg">%s</div><div class="row">'
             '<div class="tm">%s</div><div class="sc" style="font-size:15px;color:#E8590C">%s</div>'
             '<div class="tm" style="text-align:left">%s</div></div>%s</div>'
-            % (lg, E(na), E(mid_txt), E(nb),
+            % (match_href, E(na), E(nb), lg_html, E(na), E(mid_txt), E(nb),
                ('<div class="meta">%s</div>' % meta) if meta else ''))
 
 
