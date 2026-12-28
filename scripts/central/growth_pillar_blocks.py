@@ -42,6 +42,10 @@ WOMEN = one("select count(*) from matches m join tournaments t on t.id=m.tournam
             "join age_groups a on a.id=t.age_group_id join seasons s on s.id=t.season_id "
             "where %s and a.code like '%%women%%'" % SEASON)
 
+CLUBS = one("select count(*) from clubs")
+GOVS = one("select count(distinct region_id) from clubs where region_id is not null")
+ALLTEAMS = one("select count(*) from teams")
+
 PAGES = {
     'p/standings.html': dict(
         title='ترتيب دوري السلة المصري 2026',
@@ -88,6 +92,27 @@ PAGES = {
              ('كام لاعب في فريق كرة السلة؟', '٥ لاعبين على الملعب، وعدد أكبر على دكة البدلاء.'),
              ('مدة مباراة كرة السلة كام؟', 'أربع أرباع × ١٠ دقايق في قوانين الاتحاد الدولي، ووقت إضافي ٥ دقايق لو التعادل.'),
              ('ارتفاع سلة كرة السلة كام؟', '٣٫٠٥ متر عن الأرض.')]),
+    'p/clubs.html': dict(
+        title='دليل أندية كرة السلة المصرية',
+        lines=['دليل أندية كرة السلة المصرية بيجمع %d نادي على %d منطقة، و%d فريق بيلعبوا في بطولات '
+               'موسم ٢٠٢٦/٢٠٢٧.' % (CLUBS, GOVS, ALLTEAMS),
+               'الأندية متقسمة حسب المنطقة، وفيه قسم للأندية اللي بتلعب في الدوريات الوطنية وقسم للمنتخبات.'],
+        faq=[('كام نادي كرة سلة في مصر على الموقع؟',
+              '%d نادي في الداتابيز على %d منطقة، و%d فريق مشارك في بطولات الموسم.' % (CLUBS, GOVS, ALLTEAMS)),
+             ('الأندية متقسمة إزاي في الدليل؟',
+              'حسب المنطقة، وفيه قسم للأندية في الدوريات الوطنية وقسم للمنتخبات.'),
+             ('فين ملاعب الأندية وصالاتها؟',
+              'صفحة ملاعب وصالات بتجمع %d ملعب وصالة موثقة في الداتابيز.' % VENUES)]),
+    'p/venues.html': dict(
+        title='ملاعب وصالات وأكاديميات كرة السلة في مصر',
+        lines=['دليل ملاعب وصالات كرة السلة في مصر: %d ملعب وصالة موثقة في الداتابيز، ومعاها أكاديميات '
+               'وأماكن اللعب الحر.' % VENUES,
+               'كل ملعب وصالة مذكورة باسمها ومنطقتها، عشان تعرف أقرب مكان تلعب فيه كرة سلة.'],
+        faq=[('كام ملعب وصالة كرة سلة في مصر على الموقع؟', '%d ملعب وصالة في الداتابيز.' % VENUES),
+             ('فين أكاديميات كرة السلة؟',
+              'الصفحة فيها قسم للأكاديميات وأماكن اللعب الحر جنب الملاعب والصالات.'),
+             ('ألاقي مين الأندية اللي بتلعب في مصر؟',
+              'صفحة دليل أندية كرة السلة المصرية بتجمع %d نادي على %d منطقة.' % (CLUBS, GOVS))]),
 }
 
 
@@ -117,7 +142,8 @@ for rel, cfg in PAGES.items():
         continue
     s = io.open(path, encoding='utf8').read()
     s = re.sub(re.escape(S) + r'.*?' + re.escape(E), '', s, flags=re.S)
-    m = re.search(r'<h1[^>]*>.*?</h1>', s, re.S)
+    ms = list(re.finditer(r'<h1[^>]*>.*?</h1>', s, re.S))
+    m = next((x for x in ms if 'post-title' not in x.group(0)), ms[0] if ms else None)
     if not m:
         print('no h1', rel)
         continue
