@@ -178,6 +178,7 @@ $RUN2A && python3 $S/central/cairo_u18g_finals_results.py /tmp/gm >&2 || true   
 $RUN2A && python3 $S/central/premb_men_r6_2026_12_22.py /tmp/gm >&2 || true   # Premier B men round 6 from the EBF sheets (matches + official group tables + cards), idempotent
 $RUN2A && python3 $S/central/tm_pages_refresh.py /tmp/gm >&2 || true   # every existing team page rebuilt from the DB (locked-group records included); a failing team is logged and skipped
 $RUN2A && python3 $S/central/fix_group_standings.py /tmp/gm --apply >&2 || true   # standings recomputed from each group's finished matches and its table rebuilt, so the group/stage pages never lag a late result
+$RUN2A && python3 $S/central/comp_standings_split.py /tmp/gm/p/c-u16-girls.html 46 >&2 || true   # صفحة البطولة: جدول ترتيب منفصل لكل مجموعة في «دوري النخبة» (طلب المالك ٢٨ ديسمبر)
 $RUN1 && python3 $S/central/cairo_u18g_round2.py --apply >&2 || true   # مواعيد وصالات مباريات الترتيب (الدورة المجمعة التانية) لمنطقة القاهرة ١٨ بنات من بوستر الاتحاد — idempotent
 $RUN2A && python3 $S/central/cards_unify.py /tmp/gm >&2 || true   # كروت المباريات: اسم الفريق هو الرابط، من غير رابط «النادي» المنفصل
 $RUN2A && python3 $S/central/match_venue_line.py /tmp/gm --apply >&2 || true   # ماتش مربوط بصالة بعد ما صفحته اتبنت: يضيف سطر الملعب والخريطة
