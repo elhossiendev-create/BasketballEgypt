@@ -498,6 +498,8 @@ if $RUN2C; then
   # shared on Facebook/WhatsApp with the wrong words (owner caught this on a cloned article, 26 Dec 2026)
   python3 $S/central/og_title_sync.py /tmp/gm --changed >&2 || true   # البطاقة الاجتماعية بتقول عنوان الصفحة نفسه
   python3 $S/central/og_meta_guard.py /tmp/gm --changed >&2 || { echo "BUILD FAILED: og/twitter title does not match the page title — see the OG FAIL lines above; nothing was published" >&2; exit 1; }
+python3 $S/central/cairo_u18g_stats_links.py /tmp/gm >&2 || true   # سايت ماب + لينكات الصفحة من المرحلة وصفحات الفرق
+python3 $S/central/cairo_u18g_finals_stats.py /tmp/gm >&2 || true   # صفحة إحصائيات نهائيات تحت ١٨ بنات (عربي + إنجليزي) من الكشوف الرسمية
   python3 $S/central/preflight_audit.py /tmp/gm --json > /tmp/central/audit_report.json 2>&1 || true
   python3 $S/central/preflight_audit.py /tmp/gm >&2 || { echo "BUILD FAILED: preflight audit found blocking issues — see /tmp/central/audit_report.json; nothing was published" >&2; exit 1; }
 fi

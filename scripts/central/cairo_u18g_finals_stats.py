@@ -1,0 +1,216 @@
+# -*- coding: utf-8 -*-
+"""Player statistics page for the Cairo U18 girls finals (2026/27) — Arabic + English.
+
+Data: the owner's computed CSV of all 63 players in the four final teams
+(/downloads/u18g_finals_stats_all4-6dd1e2a4.csv) plus the official EBF sheets' shooting splits
+for Al Ahly and Gezira (Totals), which the CSV does not carry. Every number is copied, never
+recomputed, except the site rating, which is the sheet's own rule: EF × 40 ÷ total minutes.
+
+Players who played fewer than 4 games, or fewer than 10 minutes a match, go to a separate
+«خارج الترتيب» table instead of the team table; the owner asked for Sedra Haytham (3 games) to be
+marked «3 games only».
+
+Usage: cairo_u18g_finals_stats.py [ROOT]
+"""
+import csv
+import html
+import io
+import json
+import os
+import re
+import sys
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm'
+CSV = '/downloads/u18g_finals_stats_all4-6dd1e2a4.csv'
+SITE = 'https://egybasketball.com'
+AR = 'cairo-u18g-finals-stats.html'
+EN = 'en-cairo-u18g-finals-stats.html'
+E = html.escape
+
+TEAM_AR = {
+    'Al Ahly U18 Girls': ('الأهلي', 't-al-ahly.html'),
+    'El Gezira U18 Girls': ('الجزيرة', 't-tm-00006.html'),
+    'Heliopolis U18 Girls': ('هليوبوليس', 't-tm-00011.html'),
+    'Misr Petroleum U18 Girls': ('مصر للبترول', 't-tm-00017.html'),
+}
+TEAM_EN = {
+    'Al Ahly U18 Girls': 'Al Ahly',
+    'El Gezira U18 Girls': 'El Gezira',
+    'Heliopolis U18 Girls': 'Heliopolis',
+    'Misr Petroleum U18 Girls': 'Misr Petroleum',
+}
+
+# Shooting splits from the official Totals sheets (FG, 3P, FT), keyed by (team, player).
+SHOOTING = {
+    ('Al Ahly U18 Girls', 'Kenda Walid'): ('14/20', '0/0', '0/1'),
+    ('Al Ahly U18 Girls', 'Sara Saleh'): ('15/51', '11/36', '17/28'),
+    ('Al Ahly U18 Girls', 'Zeina Wael'): ('0/5', '0/5', '0/2'),
+    ('Al Ahly U18 Girls', 'Kenzy Mokhtar'): ('6/24', '0/10', '4/6'),
+    ('Al Ahly U18 Girls', 'Habiba Mahmoud'): ('15/32', '4/13', '6/8'),
+    ('Al Ahly U18 Girls', 'Jouri Nezar'): ('34/61', '2/10', '20/30'),
+    ('Al Ahly U18 Girls', 'GANNA OSAMA'): ('2/4', '0/2', '0/0'),
+    ('Al Ahly U18 Girls', 'Hana Shokry'): ('4/10', '1/3', '2/4'),
+    ('Al Ahly U18 Girls', 'Hala Motaz'): ('8/25', '1/2', '3/5'),
+    ('Al Ahly U18 Girls', 'Hanin Hani'): ('0/2', '0/1', '0/0'),
+    ('Al Ahly U18 Girls', 'Hanin Hany'): ('2/9', '2/2', '3/4'),
+    ('Al Ahly U18 Girls', 'Aliaa Hassan'): ('7/20', '3/7', '4/9'),
+    ('Al Ahly U18 Girls', 'Leila Hossam'): ('40/94', '18/56', '17/22'),
+    ('Al Ahly U18 Girls', 'Alin Mohamed'): ('5/20', '1/10', '5/8'),
+    ('Al Ahly U18 Girls', 'Hana Antar'): ('2/4', '0/0', '0/2'),
+    ('Al Ahly U18 Girls', 'Sedra Haytham'): ('17/29', '0/1', '6/12'),
+    ('El Gezira U18 Girls', 'Hala Ashraf'): ('7/36', '3/18', '11/19'),
+    ('El Gezira U18 Girls', 'Farida Sherif'): ('2/5', '1/3', '1/4'),
+    ('El Gezira U18 Girls', 'Hana Ammar'): ('0/0', '0/0', '0/0'),
+    ('El Gezira U18 Girls', 'Alma Ahmed'): ('10/50', '6/28', '4/10'),
+    ('El Gezira U18 Girls', 'Talia Genedy'): ('2/5', '0/1', '0/2'),
+    ('El Gezira U18 Girls', 'Galila Hassan'): ('0/0', '0/0', '0/0'),
+    ('El Gezira U18 Girls', 'Dana Genedy'): ('38/95', '8/44', '20/28'),
+    ('El Gezira U18 Girls', 'Basma AbdelHamed'): ('7/18', '1/4', '6/8'),
+    ('El Gezira U18 Girls', 'Karma Badr'): ('1/3', '0/0', '3/4'),
+    ('El Gezira U18 Girls', 'FATEMA HASSAN'): ('3/7', '1/3', '3/4'),
+    ('El Gezira U18 Girls', 'Fatima Hatem'): ('6/24', '2/12', '2/12'),
+    ('El Gezira U18 Girls', 'Lama Tarek'): ('35/94', '14/36', '26/33'),
+    ('El Gezira U18 Girls', 'Rodaina Amr'): ('1/5', '0/0', '0/0'),
+    ('El Gezira U18 Girls', 'Nada Haleem'): ('28/60', '1/9', '7/19'),
+    ('El Gezira U18 Girls', 'Hana Taher'): ('0/0', '0/0', '0/0'),
+}
+
+ORDER = ['Al Ahly U18 Girls', 'El Gezira U18 Girls', 'Heliopolis U18 Girls', 'Misr Petroleum U18 Girls']
+
+
+def load():
+    rows = list(csv.DictReader(io.open(CSV, encoding='utf8')))
+    for r in rows:
+        r['gp'] = int(r['gp'])
+        for k in ('pts', 'reb', 'ast', 'stl', 'blk', 'ef'):
+            r[k] = int(r[k])
+        r['rating'] = float(r['rating_per40'])
+        r['mpg'] = float(r['min_per_game'])
+        r['ok'] = r['qualifies'] == 'True'
+    return rows
+
+
+def reason(r):
+    if r['gp'] < 4:
+        return '3 games only' if r['gp'] == 3 else '%d games only' % r['gp']
+    return 'under 10 min a game'
+
+
+def table(rows, lang):
+    head = (['#', 'اللاعبة', 'لعب', 'دقايق', 'نقاط', 'ريباوند', 'أسيست', 'ستيل', 'بلوك', 'FG', '3P', 'FT',
+             'تقييم/٤٠ دقيقة', 'EF'] if lang == 'ar' else
+            ['#', 'Player', 'GP', 'MIN', 'PTS', 'REB', 'AST', 'STL', 'BLK', 'FG', '3P', 'FT', 'Rating/40', 'EF'])
+    out = ['<div class="scroll"><table><thead><tr>' + ''.join('<th>%s</th>' % E(h) for h in head) +
+           '</tr></thead><tbody>']
+    for i, r in enumerate(rows, 1):
+        shoot = SHOOTING.get((r['team'], r['player']))
+        cells = ['<td class="rk">%d</td>' % i, '<td class="nm">%s</td>' % E(r['player']),
+                 '<td>%d</td>' % r['gp'], '<td class="mins">%s</td>' % E(r['minutes']),
+                 '<td class="hi">%d</td>' % r['pts'], '<td>%d</td>' % r['reb'], '<td>%d</td>' % r['ast'],
+                 '<td>%d</td>' % r['stl'], '<td>%d</td>' % r['blk']]
+        cells += ['<td class="fg">%s</td>' % E(x) for x in shoot] if shoot else ['<td></td>'] * 3
+        cells += ['<td class="efg">%.1f</td>' % r['rating'], '<td class="ef">%d</td>' % r['ef']]
+        out.append('<tr>' + ''.join(cells) + '</tr>')
+    out.append('</tbody></table></div>')
+    return ''.join(out)
+
+
+def out_table(rows, lang):
+    head = (['اللاعبة', 'الفريق', 'لعب', 'دقايق/ماتش', 'نقاط', 'EF', 'ملاحظة'] if lang == 'ar' else
+            ['Player', 'Team', 'GP', 'MIN/game', 'PTS', 'EF', 'Note'])
+    out = ['<div class="scroll"><table><thead><tr>' + ''.join('<th>%s</th>' % E(h) for h in head) +
+           '</tr></thead><tbody>']
+    for r in rows:
+        note = '3 games only' if r['gp'] == 3 else (
+            '%d games' % r['gp'] if r['gp'] < 4 else 'under 10 min a game')
+        team = TEAM_AR[r['team']][0] if lang == 'ar' else TEAM_EN[r['team']]
+        out.append('<tr><td class="nm">%s</td><td>%s</td><td>%d</td><td>%.1f</td><td>%d</td><td>%d</td>'
+                   '<td class="nt">%s</td></tr>'
+                   % (E(r['player']), E(team), r['gp'], r['mpg'], r['pts'], r['ef'], E(note)))
+    out.append('</tbody></table></div>')
+    return ''.join(out)
+
+
+STYLE = ('<style data-stats="1">.wrap{margin:0 0 18px}.scroll{overflow-x:auto}'
+         'table{width:100%;border-collapse:collapse;font-size:14px}'
+         'th,td{border-bottom:1px solid #eee;padding:6px 8px;text-align:center;white-space:nowrap}'
+         'th{background:#1B2A41;color:#fff;font-weight:700}'
+         'td.nm{text-align:right;font-weight:700;color:#1B2A41}td.rk{color:#666}'
+         'td.hi{font-weight:800;color:#E8590C}td.efg{font-weight:800}'
+         'h2.tm{margin:18px 0 8px;font-size:19px;color:#1B2A41}h2.tm span{font-size:14px;color:#666;font-weight:400}'
+         '</style>')
+
+
+def build(lang, rows):
+    by = {t: [r for r in rows if r['team'] == t] for t in ORDER}
+    for t in by:
+        by[t].sort(key=lambda r: (-r['rating'], -r['ef']))
+    qual = sum(1 for r in rows if r['ok'])
+    if lang == 'ar':
+        title = 'إحصائيات نهائيات منطقة القاهرة — ناشئات تحت ١٨ (٢٦/٢٧) | Egy Basketball'
+        h1 = 'إحصائيات نهائيات منطقة القاهرة — ناشئات تحت ١٨ (٢٦/٢٧)'
+        desc = ('إحصائيات لاعبات نهائيات منطقة القاهرة لكرة السلة ناشئات تحت ١٨ موسم ٢٠٢٦/٢٠٢٧: '
+                '٤ فرق و٦٣ لاعبة، جدول لكل فريق بالنقاط والريباوند والأسيست والستيل والبلوك والتصويب '
+                'وتقييم الموقع لكل ٤٠ دقيقة، من الكشوف الرسمية.')
+        lead = ('٤ فرق · ٦٣ لاعبة · كل فريق في جدوله · مرتّبة بتقييم الموقع (EF × ٤٠ ÷ الدقايق الكلية) '
+                'داخل فريقها. الأرقام من كشوف لجنة الإحصاء الرسمية، والتصويب (FG · 3P · FT) من كشف Totals '
+                'الرسمي للأهلي والجزيرة.')
+    else:
+        title = 'Cairo U18 girls finals statistics (26/27) | Egy Basketball'
+        h1 = 'Cairo U18 girls finals statistics (26/27)'
+        desc = ('Player statistics for the Cairo region U18 girls basketball finals 2026/2027: four teams, '
+                '63 players, a table per team with points, rebounds, assists, steals, blocks, shooting and '
+                'the site rating per 40 minutes, from the official score sheets.')
+        lead = ('4 teams · 63 players · one table per team · sorted by the site rating '
+                '(EF × 40 ÷ total minutes) inside each team. Numbers come from the official statistics '
+                'committee sheets; shooting splits (FG · 3P · FT) come from the official Totals sheet for '
+                'Al Ahly and El Gezira.')
+    body = ['<div class="hero"><h1>%s</h1><p>%s</p></div>' % (E(h1), E(lead))]
+    for t in ORDER:
+        name = TEAM_AR[t] if lang == 'ar' else (TEAM_EN[t], None)
+        if lang == 'ar':
+            nm, href = TEAM_AR[t]
+            head = '<h2 class="tm"><a href="%s">%s</a> <span>%d لاعبة</span></h2>' % (href, E(nm), len(by[t]))
+        else:
+            head = '<h2 class="tm">%s <span>%d players</span></h2>' % (E(TEAM_EN[t]), len(by[t]))
+        body.append(head + '<div class="wrap">' + table([r for r in by[t] if r['ok']], lang) + '</div>')
+    outside = [r for r in rows if not r['ok']]
+    if outside:
+        outside.sort(key=lambda r: (-r['rating']))
+        body.append('<h2 class="tm">%s</h2><div class="wrap">%s</div>'
+                    % ('خارج الترتيب' if lang == 'ar' else 'Outside the ranking', out_table(outside, lang)))
+    canon = '%s/%s/%s' % (SITE, 'p' if lang == 'ar' else 'en/p', AR if lang == 'ar' else EN)
+    other = '%s/%s/%s' % (SITE, 'en/p' if lang == 'ar' else 'p', EN if lang == 'ar' else AR)
+    ld = {"@context": "https://schema.org", "@type": "Dataset",
+          "name": h1, "description": desc, "url": canon, "inLanguage": lang,
+          "isAccessibleForFree": True,
+          "creator": {"@type": "Organization", "name": "Egy Basketball", "url": SITE + "/"}}
+    shell = io.open(os.path.join(ROOT, 'p/gezira-u14g-finals-stats.html'), encoding='utf8').read()
+    head_end = shell.index('</head>')
+    head_html = shell[:head_end]
+    head_html = re.sub(r'<title>.*?</title>', '<title>%s</title>' % E(title), head_html, flags=re.S)
+    head_html = re.sub(r'<meta name="description" content="[^"]*"',
+                       '<meta name="description" content="%s"' % E(desc), head_html)
+    head_html = re.sub(r'<link rel="canonical" href="[^"]*"', '<link rel="canonical" href="%s"' % canon, head_html)
+    for prop, val in (('og:title', title), ('og:description', desc), ('og:url', canon)):
+        head_html = re.sub(r'<meta property="%s" content="[^"]*"' % prop,
+                           '<meta property="%s" content="%s"' % (prop, E(val)), head_html)
+    head_html = re.sub(r'<link rel="alternate" hreflang="[^"]*"[^>]*>', '', head_html)
+    alt = ('<link rel="alternate" hreflang="ar" href="%s/p/%s"/>'
+           '<link rel="alternate" hreflang="en" href="%s/en/p/%s"/>'
+           '<link rel="alternate" hreflang="x-default" href="%s/p/%s"/>' % (SITE, AR, SITE, EN, SITE, AR))
+    head_html += alt + STYLE + '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
+    tail = shell[head_end:]
+    body_start = tail.index('<main>') + len('<main>')
+    body_end = tail.index('<div class="nsh"') if '<div class="nsh"' in tail else tail.rindex('<script>')
+    page = head_html + '</head>' + tail[:body_start] + ''.join(body) + tail[body_end:]
+    path = os.path.join(ROOT, 'p' if lang == 'ar' else 'en/p', AR if lang == 'ar' else EN)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    io.open(path, 'w', encoding='utf8').write(page)
+    print('wrote', path, len(page), 'qualified', qual)
+
+
+if __name__ == '__main__':
+    rows = load()
+    build('ar', rows)
+    build('en', rows)
