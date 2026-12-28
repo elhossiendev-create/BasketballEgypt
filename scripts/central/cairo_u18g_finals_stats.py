@@ -108,6 +108,12 @@ SHOOTING = {
 }
 
 
+ANCHOR = {
+    'Al Ahly U18 Girls': 'ahly',
+    'El Gezira U18 Girls': 'gezira',
+    'Heliopolis U18 Girls': 'heliopolis',
+    'Misr Petroleum U18 Girls': 'misr-petroleum',
+}
 ORDER = ['Al Ahly U18 Girls', 'El Gezira U18 Girls', 'Heliopolis U18 Girls', 'Misr Petroleum U18 Girls']
 
 
@@ -201,9 +207,11 @@ def build(lang, rows):
         name = TEAM_AR[t] if lang == 'ar' else (TEAM_EN[t], None)
         if lang == 'ar':
             nm, href = TEAM_AR[t]
-            head = '<h2 class="tm"><a href="%s">%s</a> <span>%d لاعبة</span></h2>' % (href, E(nm), len(by[t]))
+            head = ('<h2 class="tm" id="%s"><a href="%s">%s</a> <span>%d لاعبة</span></h2>'
+                    % (ANCHOR[t], href, E(nm), len(by[t])))
         else:
-            head = '<h2 class="tm">%s <span>%d players</span></h2>' % (E(TEAM_EN[t]), len(by[t]))
+            head = ('<h2 class="tm" id="%s">%s <span>%d players</span></h2>'
+                    % (ANCHOR[t], E(TEAM_EN[t]), len(by[t])))
         body.append(head + '<div class="wrap">' + table(by[t], lang) + '</div>')
     canon = '%s/%s/%s' % (SITE, 'p' if lang == 'ar' else 'en/p', AR if lang == 'ar' else EN)
     other = '%s/%s/%s' % (SITE, 'en/p' if lang == 'ar' else 'p', EN if lang == 'ar' else AR)
