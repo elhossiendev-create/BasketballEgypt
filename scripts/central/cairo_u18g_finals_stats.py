@@ -73,7 +73,40 @@ SHOOTING = {
     ('El Gezira U18 Girls', 'Rodaina Amr'): ('1/5', '0/0', '0/0'),
     ('El Gezira U18 Girls', 'Nada Haleem'): ('28/60', '1/9', '7/19'),
     ('El Gezira U18 Girls', 'Hana Taher'): ('0/0', '0/0', '0/0'),
+    ('Heliopolis U18 Girls', 'Amina Kareem'): ('6/34', '1/13', '7/16'),
+    ('Heliopolis U18 Girls', 'Laila Khaled'): ('15/41', '0/0', '20/26'),
+    ('Heliopolis U18 Girls', 'Julia Ramy'): ('0/0', '0/0', '0/0'),
+    ('Heliopolis U18 Girls', 'Noureen Eslam'): ('1/1', '0/0', '0/2'),
+    ('Heliopolis U18 Girls', 'Talia Moanes'): ('6/21', '1/4', '0/2'),
+    ('Heliopolis U18 Girls', 'Leia Waleed'): ('5/23', '3/12', '6/10'),
+    ('Heliopolis U18 Girls', 'Ola Omar'): ('7/19', '0/0', '6/13'),
+    ('Heliopolis U18 Girls', 'Talia Ahmed'): ('11/45', '2/18', '15/28'),
+    ('Heliopolis U18 Girls', 'Habiba Basel'): ('34/103', '17/69', '10/14'),
+    ('Heliopolis U18 Girls', 'Lena AbdelHady'): ('2/18', '1/6', '4/12'),
+    ('Heliopolis U18 Girls', 'Laila Sherif'): ('0/13', '0/3', '10/12'),
+    ('Heliopolis U18 Girls', 'Batol Nedal'): ('0/2', '0/1', '0/0'),
+    ('Heliopolis U18 Girls', 'Cilina Gourge'): ('0/0', '0/0', '0/0'),
+    ('Heliopolis U18 Girls', 'Dana Ahmed'): ('3/12', '2/7', '4/6'),
+    ('Heliopolis U18 Girls', 'HANNA AMR'): ('0/1', '0/0', '0/0'),
+    ('Heliopolis U18 Girls', 'Salma Omar'): ('0/2', '0/2', '1/2'),
+    ('Heliopolis U18 Girls', 'Sherifa Khaled'): ('0/0', '0/0', '0/0'),
+    ('Heliopolis U18 Girls', 'Gana Ahmed'): ('9/20', '1/3', '2/4'),
+    ('Misr Petroleum U18 Girls', 'MAI IBRAHEM'): ('0/6', '0/5', '0/0'),
+    ('Misr Petroleum U18 Girls', 'Shaza Sameh'): ('23/66', '12/44', '15/19'),
+    ('Misr Petroleum U18 Girls', 'Retag Mohamed'): ('6/25', '3/9', '4/6'),
+    ('Misr Petroleum U18 Girls', 'Mounira Hossam'): ('0/0', '0/0', '0/0'),
+    ('Misr Petroleum U18 Girls', 'Sara AboBakr'): ('13/41', '6/22', '7/18'),
+    ('Misr Petroleum U18 Girls', 'Lara Amr'): ('0/0', '0/0', '0/0'),
+    ('Misr Petroleum U18 Girls', 'Lareen Hamza'): ('0/2', '0/0', '0/0'),
+    ('Misr Petroleum U18 Girls', 'Farah Ahmed'): ('0/3', '0/1', '0/0'),
+    ('Misr Petroleum U18 Girls', 'Rokaya Gamal'): ('7/52', '3/21', '7/16'),
+    ('Misr Petroleum U18 Girls', 'Farida Yasser'): ('2/7', '0/0', '2/4'),
+    ('Misr Petroleum U18 Girls', 'Habiba Gamal'): ('42/100', '12/42', '51/69'),
+    ('Misr Petroleum U18 Girls', 'Mariam Wael'): ('5/36', '0/11', '13/21'),
+    ('Misr Petroleum U18 Girls', 'Mariam Osama'): ('2/18', '1/9', '5/14'),
+    ('Misr Petroleum U18 Girls', 'Jana Sameh'): ('10/36', '3/15', '11/18'),
 }
+
 
 ORDER = ['Al Ahly U18 Girls', 'El Gezira U18 Girls', 'Heliopolis U18 Girls', 'Misr Petroleum U18 Girls']
 
@@ -108,7 +141,7 @@ def table(rows, lang):
                  '<td>%d</td>' % r['gp'], '<td class="mins">%s</td>' % E(r['minutes']),
                  '<td class="hi">%d</td>' % r['pts'], '<td>%d</td>' % r['reb'], '<td>%d</td>' % r['ast'],
                  '<td>%d</td>' % r['stl'], '<td>%d</td>' % r['blk']]
-        cells += ['<td class="fg">%s</td>' % E(x) for x in shoot] if shoot else ['<td></td>'] * 3
+        cells += ['<td class="fg">%s</td>' % E(x) for x in (shoot or ('0/0', '0/0', '0/0'))]
         cells += ['<td class="efg">%.1f</td>' % r['rating'], '<td class="ef">%d</td>' % r['ef']]
         out.append('<tr>' + ''.join(cells) + '</tr>')
     out.append('</tbody></table></div>')
