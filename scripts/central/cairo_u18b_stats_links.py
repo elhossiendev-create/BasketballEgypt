@@ -41,7 +41,7 @@ if os.path.exists(st):
 else:
     print('missing st-322')
 
-for tm in ('t-al-ahly.html', 't-tm-00006.html'):
+for tm in ('t-al-ahly.html', 't-tm-00006.html', 't-tm-00022.html', 't-tm-00026.html'):
     p = os.path.join(ROOT, 'p', tm)
     if not os.path.exists(p):
         print('missing', tm)

@@ -39,11 +39,15 @@ def ar(n):
 SOURCE = ('شيت لجنة الإحصاء الرسمي: نهائيات منطقة القاهرة تحت ١٨ أولاد ٢٦/٢٧ '
           '(نسخة الإجمالي + المتوسط لكل مباراة) — أرسله المستخدم ٢٨ ديسمبر ٢٠٢٦')
 
-ORDER = ['Ahly U18 Boys', 'El Gezira U18 Boys']
+ORDER = ['Ahly U18 Boys', 'El Gezira U18 Boys', 'WE U18 Boys', 'Zohour U18 Boys']
 TEAM_AR = {'Ahly U18 Boys': ('الأهلي', 't-al-ahly.html', 1),
-           'El Gezira U18 Boys': ('الجزيرة', 't-tm-00006.html', 6)}
-TEAM_EN = {'Ahly U18 Boys': 'Al Ahly', 'El Gezira U18 Boys': 'El Gezira'}
-ANCHOR = {'Ahly U18 Boys': 'ahly', 'El Gezira U18 Boys': 'gezira'}
+           'El Gezira U18 Boys': ('الجزيرة', 't-tm-00006.html', 6),
+           'WE U18 Boys': ('المصرية للاتصالات', 't-tm-00022.html', 22),
+           'Zohour U18 Boys': ('الزهور', 't-tm-00026.html', 26)}
+TEAM_EN = {'Ahly U18 Boys': 'Al Ahly', 'El Gezira U18 Boys': 'El Gezira',
+           'WE U18 Boys': 'WE (Telecom Egypt)', 'Zohour U18 Boys': 'El Zohour'}
+ANCHOR = {'Ahly U18 Boys': 'ahly', 'El Gezira U18 Boys': 'gezira',
+          'WE U18 Boys': 'we', 'Zohour U18 Boys': 'zohour'}
 
 INT = ('gp', 'fgm', 'fga', '3pm', '3pa', 'ftm', 'fta', 'orb', 'drb', 'trb', 'ast', 'tov', 'stl', 'blk',
        'pf', 'pts', 'ef')
@@ -113,7 +117,7 @@ def build(lang, rows):
         title = 'إحصائيات نهائيات منطقة القاهرة — ناشئين تحت ١٨ (٢٦/٢٧) | Egy Basketball'
         h1 = 'إحصائيات نهائيات منطقة القاهرة — ناشئين تحت ١٨ (٢٦/٢٧)'
         desc = ('إحصائيات لاعبي نهائيات منطقة القاهرة لكرة السلة ناشئين تحت ١٨ موسم ٢٠٢٦/٢٠٢٧: '
-                'الأهلي والجزيرة، %s لاعب، جدول لكل فريق مرتّب بـEF لكل مباراة، بالنقاط والريباوند '
+                'الأهلي والجزيرة والمصرية للاتصالات والزهور، %s لاعب، جدول لكل فريق مرتّب بـEF لكل مباراة، بالنقاط والريباوند '
                 'والأسيست والستيل والبلوك والتصويب، من كشوف لجنة الإحصاء الرسمية.' % ar(n))
         lead = ('نهائيات منطقة القاهرة · ناشئين تحت ١٨ · %s لاعب · كل فريق في جدوله · الترتيب بـEF '
                 'لكل مباراة (Average per Match) تنازليًا، والـEF الإجمالي عمود إضافي. '
@@ -122,7 +126,7 @@ def build(lang, rows):
         title = 'Cairo U18 boys finals statistics (26/27) | Egy Basketball'
         h1 = 'Cairo U18 boys finals statistics (26/27)'
         desc = ('Player statistics for the Cairo region U18 boys basketball finals 2026/2027: '
-                'Al Ahly and El Gezira, %d players, a table per team ranked by EF per game, with points, '
+                'Al Ahly, El Gezira, WE and El Zohour, %d players, a table per team ranked by EF per game, with points, '
                 'rebounds, assists, steals, blocks and shooting, from the official score sheets.' % n)
         lead = ('Cairo region U18 boys finals · %d players · one table per team · ranked by EF per game, '
                 'highest first, with total EF as an extra column. Numbers come from the official '
