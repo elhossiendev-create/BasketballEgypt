@@ -429,7 +429,8 @@ $RUN2B2 && python3 $S/ga_add.py >&2 || true
 $RUN2B2 && python3 $S/central/news_dedupe_wbla.py /tmp/gm >&2 || true   # نسخة أصلية واحدة لكل خبر ماتش WBLA والباقي canonical عليها + تصحيح تواريخ النشر
 $RUN2B2 && python3 $S/central/alias_promote.py /tmp/gm >&2 || true   # الصفحات اللي المستخدم قرر ترفيعها (خبرين فرنسي + match center + ١٢ قسم WBLA + أخبار فرنسي) canonical على نفسها
 $RUN2B2 && python3 $S/central/og_own_page_all.py /tmp/gm >&2 || true   # كل صفحة: og/twitter من الصفحة نفسها (عنوان/وصف/url) وصورة مشاركة مناسبة — ممنوع صورة فريق على صفحة مش بتاعته (بيتخطى صفحات التحويل)
-$RUN2B2 && python3 $S/central/match_result_inject.py /tmp/gm --apply >&2 || true   # run before the gates: a page rebuilt earlier in this part must show its result first
+$RUN2B2 && python3 $S/central/match_result_inject.py /tmp/gm --apply >&2 || true
+python3 $S/central/alianz_quarters.py /tmp/gm >&2 || true   # دوري أليانز: نتيجة الأرباع (Q1–Q4) على صفحة كل ماتش من box_team_stats، والماتش الناقص شوط بيتخطى   # run before the gates: a page rebuilt earlier in this part must show its result first
 # part 2 finished: stamp it, so part 3 can prove the generators before it really ran
 $RUN2B2 && date -Iseconds > /tmp/central/tail3.done
 if $RUN2C; then
