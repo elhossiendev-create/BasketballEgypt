@@ -56,8 +56,12 @@ for rel in ('p/v-%d.html' % OLD, 'en/p/en-v-%d.html' % OLD):
     if os.path.exists(path):
         body = STUB
         if rel.startswith('en/'):
-            body = (body.replace('url=v-%d.html' % NEW, 'url=../p/v-%d.html' % NEW)
-                        .replace('href="v-%d.html"' % NEW, 'href="../p/v-%d.html"' % NEW))
+            body = ('<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">'
+                    '<meta http-equiv="refresh" content="0;url=../p/v-%d.html">'
+                    '<link rel="canonical" href="https://egybasketball.com/p/v-%d.html">'
+                    '<title>Zayed United</title></head><body>'
+                    '<p>This page moved: <a href="../p/v-%d.html">Zayed United</a></p></body></html>'
+                    % (NEW, NEW, NEW))
         io.open(path, 'w', encoding='utf8').write(body)
         print('stub', rel)
 sp = os.path.join(ROOT, 'sitemap-pages.xml')
