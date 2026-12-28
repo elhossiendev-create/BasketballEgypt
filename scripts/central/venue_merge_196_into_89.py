@@ -45,12 +45,15 @@ if not db.execute('select 1 from venue_alias where alias=? and venue_id=?', (OLD
     db.execute('insert into venue_alias(alias,venue_id,source) values(?,?,?)', (OLD_NAME, NEW, 'كلمة المالك ٢٨/١٢'))
 db.commit()
 
+PAGE = db.execute("select min(place_id) from venue_alias where venue_id=? and place_id is not null", (NEW,)).fetchone()[0] or NEW
+if not os.path.exists(os.path.join(ROOT, 'p/v-%d.html' % PAGE)):
+    PAGE = NEW
 STUB = ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
         '<meta http-equiv="refresh" content="0;url=v-%d.html">'
         '<link rel="canonical" href="https://egybasketball.com/p/v-%d.html">'
         '<title>%s</title></head><body>'
         '<p>الصفحة اتغيرت: <a href="v-%d.html">%s</a></p></body></html>'
-        % (NEW, NEW, NEW_NAME, NEW, NEW_NAME))
+        % (PAGE, PAGE, NEW_NAME, PAGE, NEW_NAME))
 for rel in ('p/v-%d.html' % OLD, 'en/p/en-v-%d.html' % OLD):
     path = os.path.join(ROOT, rel)
     if os.path.exists(path):
@@ -61,7 +64,7 @@ for rel in ('p/v-%d.html' % OLD, 'en/p/en-v-%d.html' % OLD):
                     '<link rel="canonical" href="https://egybasketball.com/p/v-%d.html">'
                     '<title>Zayed United</title></head><body>'
                     '<p>This page moved: <a href="../p/v-%d.html">Zayed United</a></p></body></html>'
-                    % (NEW, NEW, NEW))
+                    % (PAGE, PAGE, PAGE))
         io.open(path, 'w', encoding='utf8').write(body)
         print('stub', rel)
 sp = os.path.join(ROOT, 'sitemap-pages.xml')
