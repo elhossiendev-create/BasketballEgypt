@@ -3,8 +3,8 @@
 
 Sheets the owner sent:
   1) Giza U18 boys, placement 5–8 — teams زايد بونداك · مصر للتأمين · أبو الهول · الترسانة.
-     «زايد بونداك» has no team row in the database, and a new team needs the owner's word, so the
-     matches that involve it are NOT written here; the rest of the round is.
+     «زايد بونداك» = «زايد يونايتد» (owner-confirmed 28 Dec 2026), so its three matches are written
+     here against the existing team row (id 242, club-c158); no new team is created.
   2) Giza U20 boys, placement 5–8 — نيوجيزة · صيد الدقي · 6 أكتوبر · الزمالك, all at
      صالة جامعة مصر للعلوم والتكنولوجيا (venue created here).
   3) Giza U18 girls, placement 5–8 — already recorded as stage 331 (matches 5881–5886), verified
@@ -21,7 +21,8 @@ import sqlite3
 import sys
 
 DB = '/tmp/central/multi_v3.db'
-NOTE = 'من جدول منطقة الجيزة الرسمي (الدور النهائي — تحديد المراكز من الخامس إلى الثامن ٢٠٢٦/٢٠٢٧).'
+NOTE = ('من جدول منطقة الجيزة الرسمي (الدور النهائي — تحديد المراكز من الخامس إلى الثامن ٢٠٢٦/٢٠٢٧).'
+        ' الجدول الرسمي مكتوب فيه «زايد بونداك» وهو نفسه «زايد يونايتد».')
 
 TEAMS = {  # ids that already exist in the database
     'تأمين': 269,      # مصر للتأمين (أ)
@@ -31,6 +32,7 @@ TEAMS = {  # ids that already exist in the database
     'صيد الدقي': 289,
     '6 أكتوبر': 207,
     'الزمالك': 209,
+    'زايد': 242,      # زايد يونايتد — the official sheet spells it «زايد بونداك» (owner-confirmed 28 Dec)
 }
 
 # (tournament, stage name, [(date, time, home, away, venue)])
@@ -47,12 +49,15 @@ ROUNDS = [
         ('2026-12-28', '18:30', 'تأمين', 'أبو الهول', 'ZAID'),
         ('2026-12-30', '18:30', 'الترسانة', 'تأمين', 80),
         ('2027-01-01', '17:00', 'أبو الهول', 'الترسانة', 77),
+        ('2026-12-28', '17:00', 'زايد', 'الترسانة', 89),
+        ('2026-12-30', '17:00', 'زايد', 'أبو الهول', 80),
+        ('2027-01-01', '18:30', 'زايد', 'تأمين', 109),
     ]),
 ]
 VENUES = {'MUST': 'صالة جامعة مصر للعلوم والتكنولوجيا', 'ZAID': 'ملعب زايد بونداك'}
 GROUPS = {
     46: ['نيو جيزة', 'صيد الدقي', '6 أكتوبر', 'الزمالك'],
-    38: ['تأمين', 'أبو الهول', 'الترسانة'],
+    38: ['تأمين', 'أبو الهول', 'الترسانة', 'زايد'],
 }
 
 
