@@ -125,6 +125,7 @@ def load():
             r[k] = int(r[k])
         r['rating'] = float(r['rating_per40'])
         r['mpg'] = float(r['min_per_game'])
+        r['efpg'] = (r['ef'] / r['gp']) if r['gp'] else 0.0   # EF / مباراة — أساس الترتيب (قرار المالك ٢٨/١٢)
         r['ok'] = r['qualifies'] == 'True'
     return rows
 
@@ -136,14 +137,16 @@ def reason(r):
 
 
 def table(rows, lang):
-    head = (['#', 'اللاعبة', 'لعب', 'دقايق', 'نقاط', 'ريباوند', 'أسيست', 'ستيل', 'بلوك', 'FG', '3P', 'FT',
-             'تقييم/٤٠ دقيقة', 'EF'] if lang == 'ar' else
-            ['#', 'Player', 'GP', 'MIN', 'PTS', 'REB', 'AST', 'STL', 'BLK', 'FG', '3P', 'FT', 'Rating/40', 'EF'])
+    head = (['#', 'اللاعبة', 'EF / مباراة', 'لعب', 'دقايق', 'نقاط', 'ريباوند', 'أسيست', 'ستيل', 'بلوك',
+             'FG', '3P', 'FT', 'تقييم/٤٠ دقيقة', 'EF'] if lang == 'ar' else
+            ['#', 'Player', 'EF / game', 'GP', 'MIN', 'PTS', 'REB', 'AST', 'STL', 'BLK', 'FG', '3P', 'FT',
+             'Rating/40', 'EF'])
     out = ['<div class="scroll"><table><thead><tr>' + ''.join('<th>%s</th>' % E(h) for h in head) +
            '</tr></thead><tbody>']
     for i, r in enumerate(rows, 1):
         shoot = SHOOTING.get((r['team'], r['player']))
         cells = ['<td class="rk">%d</td>' % i, '<td class="nm">%s</td>' % E(r['player']),
+                 '<td class="efpg">%.1f</td>' % r['efpg'],
                  '<td>%d</td>' % r['gp'], '<td class="mins">%s</td>' % E(r['minutes']),
                  '<td class="hi">%d</td>' % r['pts'], '<td>%d</td>' % r['reb'], '<td>%d</td>' % r['ast'],
                  '<td>%d</td>' % r['stl'], '<td>%d</td>' % r['blk']]
@@ -183,25 +186,26 @@ STYLE = ('<style data-stats="1">.wrap{margin:0 0 18px}.scroll{overflow-x:auto}'
 def build(lang, rows):
     by = {t: [r for r in rows if r['team'] == t] for t in ORDER}
     for t in by:
-        by[t].sort(key=lambda r: (-r['rating'], -r['ef']))
+        by[t].sort(key=lambda r: (-r['efpg'], -r['rating'], -r['ef']))
     qual = sum(1 for r in rows if r['ok'])
     if lang == 'ar':
         title = 'إحصائيات نهائيات منطقة القاهرة — ناشئات تحت ١٨ (٢٦/٢٧) | Egy Basketball'
         h1 = 'إحصائيات نهائيات منطقة القاهرة — ناشئات تحت ١٨ (٢٦/٢٧)'
         desc = ('إحصائيات لاعبات نهائيات منطقة القاهرة لكرة السلة ناشئات تحت ١٨ موسم ٢٠٢٦/٢٠٢٧: '
-                '٤ فرق و٦٣ لاعبة، جدول لكل فريق بالنقاط والريباوند والأسيست والستيل والبلوك والتصويب '
-                'وتقييم الموقع لكل ٤٠ دقيقة، من الكشوف الرسمية.')
-        lead = ('٤ فرق · ٦٣ لاعبة · كل فريق في جدوله · كل اللاعبات مرتّبات بتقييم الموقع '
-                '(EF × ٤٠ ÷ الدقايق الكلية) داخل فريقها. الأرقام من كشوف لجنة الإحصاء الرسمية.')
+                '٤ فرق و٦٣ لاعبة، جدول لكل فريق مرتّب بـEF لكل مباراة، بالنقاط والريباوند والأسيست '
+                'والستيل والبلوك والتصويب، من الكشوف الرسمية.')
+        lead = ('٤ فرق · ٦٣ لاعبة · كل فريق في جدوله · الترتيب بـEF لكل مباراة (Average per Match) '
+                'تنازليًا، وتقييم الموقع لكل ٤٠ دقيقة (EF × ٤٠ ÷ الدقايق الكلية) عمود إضافي للمعلومة. '
+                'الأرقام من كشوف لجنة الإحصاء الرسمية.')
     else:
         title = 'Cairo U18 girls finals statistics (26/27) | Egy Basketball'
         h1 = 'Cairo U18 girls finals statistics (26/27)'
         desc = ('Player statistics for the Cairo region U18 girls basketball finals 2026/2027: four teams, '
-                '63 players, a table per team with points, rebounds, assists, steals, blocks, shooting and '
-                'the site rating per 40 minutes, from the official score sheets.')
-        lead = ('4 teams · 63 players · one table per team · every player ranked by the site rating '
-                '(EF × 40 ÷ total minutes) inside her team. Numbers come from the official statistics '
-                'committee sheets.')
+                '63 players, a table per team ranked by EF per game, with points, rebounds, assists, steals, '
+                'blocks and shooting, from the official score sheets.')
+        lead = ('4 teams · 63 players · one table per team · ranked by EF per game (average per match), '
+                'highest first; the site rating per 40 minutes (EF × 40 ÷ total minutes) stays as an extra '
+                'column. Numbers come from the official statistics committee sheets.')
     body = ['<div class="hero"><h1>%s</h1><p>%s</p></div>' % (E(h1), E(lead))]
     for t in ORDER:
         name = TEAM_AR[t] if lang == 'ar' else (TEAM_EN[t], None)
