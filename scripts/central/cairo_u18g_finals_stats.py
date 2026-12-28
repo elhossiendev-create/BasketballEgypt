@@ -21,7 +21,7 @@ import re
 import sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm'
-CSV = '/downloads/u18g_finals_stats_all4-6dd1e2a4.csv'
+CSV = os.path.join(ROOT, 'data/u18g-finals-stats-2026-27.csv')
 SITE = 'https://egybasketball.com'
 AR = 'cairo-u18g-finals-stats.html'
 EN = 'en-cairo-u18g-finals-stats.html'
