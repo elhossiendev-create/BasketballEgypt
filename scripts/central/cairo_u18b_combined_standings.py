@@ -34,6 +34,7 @@ BANDS = [
     ('الترتيب من الأول إلى الرابع', 'الأول إلى الرابع', (280, 306)),
     ('الترتيب من الخامس إلى الثامن', 'الخامس إلى الثامن', (281, 307)),
 ]
+AHlY_NOTE = ('سجل الأهلي في النهائيات: ٦ فوز من ٦ (شامل ماتش تحديد المراكز ٢٤ ديسمبر)')
 START = '<!--comb-totals-start-->'
 END = '<!--comb-totals-end-->'
 E = html.escape
@@ -116,7 +117,7 @@ def render(rows):
     return ''.join(parts)
 
 
-def block(db):
+def block(db, note=None):
     out = [START,
            '<h2 id="comb" style="font-size:22px;color:#1B2A41">الترتيب النهائي — إجمالي الدورتين المجمعتين</h2>',
            '<div class="nw"><p>مجموع نتائج الدورة المجمعة الأولى والدورة المجمعة التانية لنهائيات دوري '
@@ -125,6 +126,8 @@ def block(db):
     for title, short, groups in BANDS:
         out.append('<h3 style="color:#1B2A41;margin:14px 0 6px">المراكز %s</h3>' % short)
         out.append(render(band_table(db, groups)))
+    if note:
+        out.append('<p style="font-weight:700;color:#1B2A41">%s</p>' % E(note))
     out.append('</div>')
     out.append(END)
     return '\n'.join(out)
@@ -151,7 +154,7 @@ def main():
     put(os.path.join(ROOT, 'p/st-314.html'), r'<h2 id="g\d+">', text)
     put(os.path.join(ROOT, 'p/st-252.html'), r'<h2 id="g\d+">', text)
     put(os.path.join(ROOT, 'p/c-u18-boys.html'),
-        r'<h3[^>]*>\s*نهائيات دوري السوبر — الترتيب من الأول إلى الرابع', text)
+        r'<h3[^>]*>\s*نهائيات دوري السوبر — الترتيب من الأول إلى الرابع', block(db, AHlY_NOTE))
 
 
 if __name__ == '__main__':
