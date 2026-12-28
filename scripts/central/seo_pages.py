@@ -196,6 +196,8 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
     _mp=vmu or PLACE.get(vid)
     _vl=[]
     if vn:
+        if os.path.exists(ROOT+'/p/v-%d.html'%vid): _vp=vid   # link the match's own venue page; the alias
+        # place id is a different numbering and pointed at another venue's page
         _vok=_vp and os.path.exists(ROOT+'/p/v-%d.html'%_vp)
         _vl.append('<b>مكان المباراة:</b> '+(('<a href="v-%d.html">%s</a>'%(_vp,E(vn))) if _vok else E(vn)))
         if _mp: _vl.append('<a href="%s" target="_blank" rel="noopener">الموقع على الخريطة</a>'%E(_mp,quote=True))
