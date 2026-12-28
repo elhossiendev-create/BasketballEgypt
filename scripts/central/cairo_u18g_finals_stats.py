@@ -185,19 +185,17 @@ def build(lang, rows):
         desc = ('إحصائيات لاعبات نهائيات منطقة القاهرة لكرة السلة ناشئات تحت ١٨ موسم ٢٠٢٦/٢٠٢٧: '
                 '٤ فرق و٦٣ لاعبة، جدول لكل فريق بالنقاط والريباوند والأسيست والستيل والبلوك والتصويب '
                 'وتقييم الموقع لكل ٤٠ دقيقة، من الكشوف الرسمية.')
-        lead = ('٤ فرق · ٦٣ لاعبة · كل فريق في جدوله · مرتّبة بتقييم الموقع (EF × ٤٠ ÷ الدقايق الكلية) '
-                'داخل فريقها. الأرقام من كشوف لجنة الإحصاء الرسمية، والتصويب (FG · 3P · FT) من كشف Totals '
-                'الرسمي للأهلي والجزيرة.')
+        lead = ('٤ فرق · ٦٣ لاعبة · كل فريق في جدوله · كل اللاعبات مرتّبات بتقييم الموقع '
+                '(EF × ٤٠ ÷ الدقايق الكلية) داخل فريقها. الأرقام من كشوف لجنة الإحصاء الرسمية.')
     else:
         title = 'Cairo U18 girls finals statistics (26/27) | Egy Basketball'
         h1 = 'Cairo U18 girls finals statistics (26/27)'
         desc = ('Player statistics for the Cairo region U18 girls basketball finals 2026/2027: four teams, '
                 '63 players, a table per team with points, rebounds, assists, steals, blocks, shooting and '
                 'the site rating per 40 minutes, from the official score sheets.')
-        lead = ('4 teams · 63 players · one table per team · sorted by the site rating '
-                '(EF × 40 ÷ total minutes) inside each team. Numbers come from the official statistics '
-                'committee sheets; shooting splits (FG · 3P · FT) come from the official Totals sheet for '
-                'Al Ahly and El Gezira.')
+        lead = ('4 teams · 63 players · one table per team · every player ranked by the site rating '
+                '(EF × 40 ÷ total minutes) inside her team. Numbers come from the official statistics '
+                'committee sheets.')
     body = ['<div class="hero"><h1>%s</h1><p>%s</p></div>' % (E(h1), E(lead))]
     for t in ORDER:
         name = TEAM_AR[t] if lang == 'ar' else (TEAM_EN[t], None)
@@ -206,12 +204,7 @@ def build(lang, rows):
             head = '<h2 class="tm"><a href="%s">%s</a> <span>%d لاعبة</span></h2>' % (href, E(nm), len(by[t]))
         else:
             head = '<h2 class="tm">%s <span>%d players</span></h2>' % (E(TEAM_EN[t]), len(by[t]))
-        body.append(head + '<div class="wrap">' + table([r for r in by[t] if r['ok']], lang) + '</div>')
-    outside = [r for r in rows if not r['ok']]
-    if outside:
-        outside.sort(key=lambda r: (-r['rating']))
-        body.append('<h2 class="tm">%s</h2><div class="wrap">%s</div>'
-                    % ('خارج الترتيب' if lang == 'ar' else 'Outside the ranking', out_table(outside, lang)))
+        body.append(head + '<div class="wrap">' + table(by[t], lang) + '</div>')
     canon = '%s/%s/%s' % (SITE, 'p' if lang == 'ar' else 'en/p', AR if lang == 'ar' else EN)
     other = '%s/%s/%s' % (SITE, 'en/p' if lang == 'ar' else 'p', EN if lang == 'ar' else AR)
     ld = {"@context": "https://schema.org", "@type": "Dataset",
