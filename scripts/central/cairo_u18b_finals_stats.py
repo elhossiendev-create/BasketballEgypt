@@ -77,14 +77,15 @@ def check(rows):
 
 
 def table(rows, lang):
-    head = (['#', 'اللاعب', 'EF / مباراة', 'لعب', 'دقايق', 'نقاط', 'ريباوند', 'أسيست', 'ستيل', 'بلوك',
-             'FG', '3P', 'FT', 'EF'] if lang == 'ar' else
-            ['#', 'Player', 'EF / game', 'GP', 'MIN', 'PTS', 'REB', 'AST', 'STL', 'BLK', 'FG', '3P', 'FT',
-             'EF'])
+    head = (['#', 'اللاعب', 'رقم', 'EF / مباراة', 'لعب', 'دقايق', 'نقاط', 'ريباوند', 'أسيست', 'ستيل',
+             'بلوك', 'FG', '3P', 'FT', 'EF'] if lang == 'ar' else
+            ['#', 'Player', 'No.', 'EF / game', 'GP', 'MIN', 'PTS', 'REB', 'AST', 'STL', 'BLK', 'FG', '3P',
+             'FT', 'EF'])
     out = ['<div class="scroll"><table><thead><tr>' + ''.join('<th>%s</th>' % E(h) for h in head) +
            '</tr></thead><tbody>']
     for i, r in enumerate(rows, 1):
         cells = ['<td class="rk">%d</td>' % i, '<td class="nm">%s</td>' % E(r['name']),
+                 '<td class="jersey">%s</td>' % E(r['no']),
                  '<td class="efpg">%.1f</td>' % r['efpg'],
                  '<td>%d</td>' % r['gp'], '<td class="mins">%s</td>' % E(r['minutes']),
                  '<td class="hi">%d</td>' % r['pts'], '<td>%d</td>' % r['trb'],
@@ -103,7 +104,7 @@ STYLE = ('<style data-stats="1">.wrap{margin:0 0 18px}.scroll{overflow-x:auto}'
          'th,td{border-bottom:1px solid #eee;padding:6px 8px;text-align:center;white-space:nowrap}'
          'th{background:#1B2A41;color:#fff;font-weight:700}'
          'td.nm{text-align:right;font-weight:700;color:#1B2A41}td.rk{color:#666}'
-         'td.hi{font-weight:800;color:#E8590C}td.efpg{font-weight:800;color:#1B2A41}'
+         'td.hi{font-weight:800;color:#E8590C}td.efpg{font-weight:800;color:#1B2A41}td.jersey{color:#666}'
          'h2.tm{margin:18px 0 8px;font-size:19px;color:#1B2A41}h2.tm span{font-size:14px;color:#666;font-weight:400}'
          '</style>')
 
