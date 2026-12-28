@@ -508,3 +508,5 @@ $RUN2C && python3 $S/central/opinion_covers_apply.py /tmp/gm >&2 || true   # opi
 # backup is never a day behind the live site (owner 21 Dec 2026: «فين النتايج» على نسخة pages.dev).
 # GitHub Pages stays primary: a mirror failure is loud but never fails the build.
 $RUN2C && { bash $S/pages_deploy.sh 2>&1 | tail -4 >&2 || echo "MIRROR FAILED: basket-egypt.pages.dev لم يتحدث (GitHub Pages غير متأثر)" >&2; }
+
+python3 $S/central/cairo_u18b_combined_standings.py /tmp/gm >&2 || true   # الترتيب النهائي بإجمالي الدورتين المجمعتين (تحت ١٨ ولاد القاهرة) — بعد بناء المراحل
