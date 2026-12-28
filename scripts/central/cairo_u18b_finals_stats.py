@@ -31,6 +31,11 @@ SITE = 'https://egybasketball.com'
 AR = 'cairo-u18b-finals-stats.html'
 EN = 'en-cairo-u18b-finals-stats.html'
 E = html.escape
+AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
+def ar(n):
+    return str(n).translate(AR_DIGITS)
 SOURCE = ('شيت لجنة الإحصاء الرسمي: نهائيات منطقة القاهرة تحت ١٨ أولاد ٢٦/٢٧ '
           '(نسخة الإجمالي + المتوسط لكل مباراة) — أرسله المستخدم ٢٨ ديسمبر ٢٠٢٦')
 
@@ -108,11 +113,11 @@ def build(lang, rows):
         title = 'إحصائيات نهائيات منطقة القاهرة — ناشئين تحت ١٨ (٢٦/٢٧) | Egy Basketball'
         h1 = 'إحصائيات نهائيات منطقة القاهرة — ناشئين تحت ١٨ (٢٦/٢٧)'
         desc = ('إحصائيات لاعبي نهائيات منطقة القاهرة لكرة السلة ناشئين تحت ١٨ موسم ٢٠٢٦/٢٠٢٧: '
-                'الأهلي والجزيرة، %d لاعب، جدول لكل فريق مرتّب بـEF لكل مباراة، بالنقاط والريباوند '
-                'والأسيست والستيل والبلوك والتصويب، من كشوف لجنة الإحصاء الرسمية.' % n)
-        lead = ('نهائيات منطقة القاهرة · ناشئين تحت ١٨ · %d لاعب · كل فريق في جدوله · الترتيب بـEF '
+                'الأهلي والجزيرة، %s لاعب، جدول لكل فريق مرتّب بـEF لكل مباراة، بالنقاط والريباوند '
+                'والأسيست والستيل والبلوك والتصويب، من كشوف لجنة الإحصاء الرسمية.' % ar(n))
+        lead = ('نهائيات منطقة القاهرة · ناشئين تحت ١٨ · %s لاعب · كل فريق في جدوله · الترتيب بـEF '
                 'لكل مباراة (Average per Match) تنازليًا، والـEF الإجمالي عمود إضافي. '
-                'الأرقام من كشوف لجنة الإحصاء الرسمية.' % n)
+                'الأرقام من كشوف لجنة الإحصاء الرسمية.' % ar(n))
     else:
         title = 'Cairo U18 boys finals statistics (26/27) | Egy Basketball'
         h1 = 'Cairo U18 boys finals statistics (26/27)'
@@ -128,8 +133,8 @@ def build(lang, rows):
             continue
         if lang == 'ar':
             nm, href, _ = TEAM_AR[t]
-            head = ('<h2 class="tm" id="%s"><a href="%s">%s</a> <span>%d لاعب</span></h2>'
-                    % (ANCHOR[t], href, E(nm), len(by[t])))
+            head = ('<h2 class="tm" id="%s"><a href="%s">%s</a> <span>%s لاعب</span></h2>'
+                    % (ANCHOR[t], href, E(nm), ar(len(by[t]))))
         else:
             head = ('<h2 class="tm" id="%s">%s <span>%d players</span></h2>'
                     % (ANCHOR[t], E(TEAM_EN[t]), len(by[t])))
