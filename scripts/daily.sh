@@ -143,6 +143,7 @@ $RUN2A && python3 $S/central/legends_hide.py /tmp/gm >&2 || true
 # The homepage «اليوم/أمس/غدًا» block and the day pages follow the Cairo date, so they are rebuilt
 # on every run (owner 20 Dec 2026: the block was still showing yesterday after midnight).
 $RUN2A && python3 $S/central/home_matches.py /tmp/gm >&2 || true
+python3 $S/central/seo_queries_2026_12_28.py /tmp/gm >&2 || true   # SEO: Search Console queries (28 Dec) - titles, definition page, internal links
 # a date that has matches but no day page yet gets one (the shell is cloned from the nearest day
 # page and the cards come from the database), and the neighbours' prev/next links are fixed with it
 $RUN2A && python3 $S/central/mk_day_page.py /tmp/gm $(sqlite3 /tmp/central/multi_v3.db "select distinct match_date from matches where match_date between date('now','-7 day') and date('now','+21 day') and status!='cancelled' order by 1") >&2 || true
