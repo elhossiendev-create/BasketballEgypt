@@ -80,8 +80,8 @@ def main():
             link = vmap
             if not link:
                 link = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(vn)
-            bits.append('📍 <a href="%s" target="_blank" rel="noopener" style="color:#E8590C">%s</a>'
-                        % (E(link), E(vn)))
+            bits.append('📍 %s · <a href="%s" target="_blank" rel="noopener" style="color:#E8590C">'
+                        'الموقع على الخريطة</a>' % (E(vn), E(link)))
         out.append(ROW % (mid, E(na or ''), E(nb or ''), centre, ' · '.join(bits)))
     out.append('<div class="nw"><p style="margin-top:18px"><a href="matches.html">كل المباريات</a></p></div>')
     body = ''.join(out)
