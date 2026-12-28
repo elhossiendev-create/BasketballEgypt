@@ -147,6 +147,7 @@ $RUN2A && python3 $S/central/home_matches.py /tmp/gm >&2 || true
 # page and the cards come from the database), and the neighbours' prev/next links are fixed with it
 $RUN2A && python3 $S/central/mk_day_page.py /tmp/gm $(sqlite3 /tmp/central/multi_v3.db "select distinct match_date from matches where match_date between date('now','-7 day') and date('now','+21 day') and status!='cancelled' order by 1") >&2 || true
 $RUN2A && python3 $S/central/day_pages.py /tmp/gm $(TZ=Africa/Cairo date -d '+2 day' +%F) $(TZ=Africa/Cairo date -d '+1 day' +%F) $(TZ=Africa/Cairo date +%F) $(TZ=Africa/Cairo date -d '-1 day' +%F) $(TZ=Africa/Cairo date -d '-2 day' +%F) >&2 || true
+python3 $S/central/day_cards_links.py /tmp/gm >&2 || true   # صفحات اليوم: الكارت كله يفتح صفحة الماتش واسم البطولة يفضل لينك للمرحلة
 # a match added to the DB needs its page before the stage hub and the strip link to it
 # Premier B women week 13 (EBF posters, 27 Dec 2026): the 8 results + the printed table go into the DB
 # and both groups are locked on it, before the match pages and the group tables are built.
