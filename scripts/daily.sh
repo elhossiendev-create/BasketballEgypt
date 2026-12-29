@@ -484,6 +484,7 @@ fi
 $RUN2D && (cd /tmp/gm && python3 $S/central/apply_thin_noindex.py --apply >&2) || true
 $RUN2D && python3 $S/sitemap_guard.py /tmp/gm >&2 || true
 $RUN2D && python3 $S/central/head_selfref_guard.py /tmp/gm >&2 || true   # every page's canonical/og:url/JSON-LD must point at itself, not at the shell it was cloned from
+python3 $S/central/dropped_fixtures_guard.py /tmp/gm >&2 || true   # owner-removed fixtures stay out: row, pages and sitemap
 $RUN2D && python3 $S/central/orphan_noindex.py /tmp/gm >&2 || true   # match pages whose row left the DB: noindex + out of sitemap-matches
 $RUN2D && python3 $S/news_guard.py /tmp/gm >&2 || true
 $RUN2D && python3 $S/central/superleague_hub.py /tmp/gm >&2 || true   # competition hub: standings, latest results, next matches, links to both group tables

@@ -1,0 +1,5 @@
+# Match ids the owner removed from a date. The guard deletes any such row and its pages
+# on every build so a re-run of an older insert script cannot bring them back.
+# 2026-12-29 Cairo finals: the two U16 boys fixtures were not played that day.
+5922
+5923
