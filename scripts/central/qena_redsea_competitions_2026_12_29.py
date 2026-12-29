@@ -81,7 +81,19 @@ TMADINA = team('م ش مدينة قنا', 'م ش مدينة قنا')
 TSTAD = team('استاد قنا', 'استاد قنا')
 TSAHA = team('الساحة', 'الساحة')
 
-# 3) Suhag hall
+# 3) the two halls the posts name
+r = c.execute('select id from venues where name_ar=?', ('ملعب استاد قنا',)).fetchone()
+if r:
+    VSTAD = r['id']
+else:
+    print('VENUE + ملعب استاد قنا')
+    VSTAD = None
+    if APPLY:
+        VSTAD = c.execute('insert into venues(name_ar,region_id) values(?,?)', ('ملعب استاد قنا', REGION)).lastrowid
+if APPLY and VSTAD:
+    c.execute('update matches set venue_id=? where id in (5927,5928) and venue_id is null', (VSTAD,))
+
+# 3b) Suhag hall
 r = c.execute('select id from venues where name_ar=?', ('ملعب سوهاج',)).fetchone()
 if r:
     VSUHAG = r['id']
@@ -95,8 +107,8 @@ if APPLY and VSUHAG:
 
 # 4) fixtures
 FIX = [
-    (T20, S20, '2026-12-28', 385, 394, 44, 29, None, 'بطولة منطقة قنا ناشئين ٢٠ سنة — ملعب استاد قنا'),
-    (T20, S20, '2026-12-27', TMADINA, 394, 52, 28, None, 'بطولة منطقة قنا ناشئين ٢٠ سنة'),
+    (T20, S20, '2026-12-28', 385, 394, 44, 29, 'VSTAD', 'بطولة منطقة قنا ناشئين ٢٠ سنة — ملعب استاد قنا'),
+    (T20, S20, '2026-12-27', TMADINA, 394, 52, 28, 'VSTAD', 'بطولة منطقة قنا ناشئين ٢٠ سنة'),
     (T18G, S18G, '2026-12-20', 387, 398, 34, 33, None, 'نهائي ناشئات ١٨ سنة (قنا/الأقصر/البحر الأحمر) — ملعب الغردقة'),
     (79, S79F, '2026-12-10', 398, 394, 36, 30, None, 'قبل نهائي ناشئات ١٦'),
     (79, S79F, '2026-12-10', 390, 387, 41, 14, None, 'قبل نهائي ناشئات ١٦'),
@@ -105,6 +117,8 @@ FIX = [
 ]
 added = 0
 for tid, sid, d, a, b, sa, sb, ven, note in FIX:
+    if ven == 'VSTAD':
+        ven = VSTAD
     if not (tid and sid and a and b):
         print('SKIP  (unresolved ids)', d, a, b)
         continue
