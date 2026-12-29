@@ -71,10 +71,18 @@ def one(db, day, dry):
     if i < 0 or k < 0 or k < i:
         return 'day-%s: no card block found' % day
     s2 = s[:i] + ''.join(cards) + s[k:]
-    # the visible count only: the <meta> description is left alone so og/twitter stay in step
-    body = s2.find('<body')
-    head, rest = s2[:body], s2[body:]
-    s2 = head + re.sub(r'(\d+) مباراة', '%d مباراة' % len(cards), rest, count=1)
+    # every count phrase on the page (visible text, meta, og, twitter) comes from the cards just built,
+    # with the Arabic plural the number needs: 1 مباراة / 2 مباراتان / 3-10 مباريات / 11+ مباراة
+    n = len(cards)
+    if n == 1:
+        phrase = 'مباراة واحدة'
+    elif n == 2:
+        phrase = 'مباراتان'
+    elif 3 <= n <= 10:
+        phrase = '%d مباريات' % n
+    else:
+        phrase = '%d مباراة' % n
+    s2 = re.sub(r'(?:\d+ مبار(?:اة|يات)|مباراتان|مباراة واحدة)', phrase, s2)
     if s2 == s:
         return 'day-%s: unchanged (%d cards)' % (day, len(cards))
     if not dry:
