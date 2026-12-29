@@ -1,5 +1,0 @@
-# Match ids whose DATE the owner removed while keeping the fixture: the guard clears match_date
-# on every build so a re-run of an older schedule import cannot put them back on that day.
-# 2026-12-29 Cairo: the U16 girls elite fixtures were not played that day; times kept as stored.
-5890
-5893
