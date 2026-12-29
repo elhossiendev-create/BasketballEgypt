@@ -391,10 +391,15 @@ def render(g, siblings=None):
         tot = next((r['pts'] for r in t['rows'] if r['row_type'] == 'totals'), None)
         ok = (ssum == tot)
         chk.append((t['name'], ssum, tot, ok))
-    chk_line = ('<p class="chk">✔ مجموع نقاط اللاعبين مطابق لسطر المجموع في الورقة: %s.</p>'
-                % ' · '.join('%s %d' % (E(n), s) for n, s, t_, ok in chk)) if all(x[3] for x in chk) else \
-               ('<p class="note">تنبيه: مجموع نقاط اللاعبين لا يطابق سطر المجموع في الورقة (%s).</p>'
-                % ' · '.join('%s: لاعبون %s / مجموع %s' % (E(n), s, t_) for n, s, t_, ok in chk if not ok))
+    # the self-check only means something when the sheet carries player rows: a sheet that publishes
+    # team totals alone (no player breakdown) would otherwise print a false warning on a public page
+    if any(t['rows'] and any(r['row_type'] == 'player' for r in t['rows']) for t in teams):
+        chk_line = ('<p class="chk">✔ مجموع نقاط اللاعبين مطابق لسطر المجموع في الورقة: %s.</p>'
+                    % ' · '.join('%s %d' % (E(n), s) for n, s, t_, ok in chk)) if all(x[3] for x in chk) else \
+                   ('<p class="note">تنبيه: مجموع نقاط اللاعبين لا يطابق سطر المجموع في الورقة (%s).</p>'
+                    % ' · '.join('%s: لاعبون %s / مجموع %s' % (E(n), s, t_) for n, s, t_, ok in chk if not ok))
+    else:
+        chk_line = ''
 
     meta_lines = []
     if meta.get('crew_chief'):
