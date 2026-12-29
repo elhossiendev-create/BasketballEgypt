@@ -505,6 +505,8 @@ $RUN2E && python3 $S/central/champions_series.py /tmp/gm >&2 || true
 # link to a page that is not there, so the repair is repeated once everything else has written.
 $RUN2E && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true
 $RUN2A && python3 $S/central/fun_remove_basketball_elite.py /tmp/gm >&2 || true   # مسح موضوع باسكتبول ايليت من الطرائف ولينكات قنواتهم (طلب المالك ٢٧ ديسمبر)
+$RUN2A && python3 $S/central/cairo_u16b_5923_back_to_placement_2026_12_29.py --apply >&2 || true   # ماتش 5923 (الأهلي ٩٠–٥٨ الجزيرة) في مرحلة تحديد المراكز ١–٤ للقاهرة تحت ١٦ (قرار المالك ٢٩ ديسمبر)
+$RUN2A && python3 $S/central/gharbia_u18_final_2026_12_29.py --apply >&2 || true   # الغربية تحت ١٨ أولاد: بلدية المحلة ٤٤–٥٩ طنطا، ٢٩ ديسمبر (صفحة المنطقة الرسمية)
 # PUBLISH GATE (owner 19 Dec 2026): a build that shows a recorded result as missing/wrong, or an
 # already-played match as upcoming, or Arabic in an English title, must not be published.
 if $RUN2F; then
