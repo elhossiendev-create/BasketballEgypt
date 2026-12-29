@@ -469,6 +469,7 @@ $RUN2C && python3 $S/central/placement_tables_split.py /tmp/gm p/z-dk-u18-girls.
 $RUN2C && python3 $S/central/final_placements.py /tmp/gm >&2 || true   # المراكز النهائية blocks (after page builds)
 $RUN1 && python3 $S/central/normalize_names.py /tmp/gm --apply >&2 || true   # owner 19 Dec: one name «أصحاب الجياد» and one final-stage name «الدور النهائي» on every page
 $RUN2C && python3 $S/central/champion_line.py /tmp/gm >&2 || true
+$RUN2C && python3 $S/central/venue_rename_apply.py /tmp/gm --apply >&2 || true   # أي اسم ملعب قديم في venue_alias بيتصلح في كل الصفحات
 $RUN2C && python3 $S/central/gharbia_u16g_title_note.py /tmp/gm >&2 || true   # الغربية ١٦ بنات: اللقب معلق وفيه مباراة فاصلة   # سطر «البطل» لدوري المرتبط (كبار + تحت ١٦: عدد المباريات المكتسبة) — قبل normalize_names عشان الاسم يتظبط
 $RUN2C && python3 $S/central/normalize_names.py /tmp/gm --apply >&2 || true
 $RUN2C && python3 $S/central/search_index.py /tmp/gm >&2 || true   # data/search-index.json for the 404 page search
