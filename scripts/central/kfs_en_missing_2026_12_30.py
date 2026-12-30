@@ -16,7 +16,7 @@ CHAMP = {'u14-boys': ('Desouk Youth Development', 'Kafr El Sheikh Club'),
 JOBS = [('u14-boys', 68, 'U14 boys'), ('u16-girls', 69, 'U16 girls')]
 c = sqlite3.connect(DB)
 en = {r[0]: (r[1] or r[0]) for r in c.execute('select name_ar, name_en from teams').fetchall()}
-FALLBACK = {'تنمية شبابية دسوق': 'Desouk Youth Development', 'نادي كفرالشيخ': 'Kafr El Sheikh Club',
+FALLBACK = {'مركز التنمية الشبابية بدسوق': 'Desouk Youth Development Centre', 'نادي كفرالشيخ': 'Kafr El Sheikh Club',
             'م ش الشمارقة': 'El Shamarqa Youth Centre', 'م.ش الشمارقة': 'El Shamarqa Youth Centre',
             'نادي سيتي': 'City Club', 'نادي بيلا': 'Bila Club', 'أكاديمية زون': 'Zone Academy',
             'اتحاد دسوق': 'Desouk Union', 'نادي ميت علوان': 'Mit Alwan Club', 'المشروع القومي': 'National Project',
