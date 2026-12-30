@@ -170,4 +170,21 @@ for b in bad:
     print('  %s | %s | %s' % b)
 for w in warn:
     print('  note: %s | %s' % w)
+# Owner via Main (31 Dec 2026): four published tables are the official sheet's numbers and our
+# database is missing most of their matches. Recomputing would wipe correct results, so for these
+# groups the check is a warning (ALERT + build continues); every other group stays a hard gate.
+ADVISORY_GROUPS = {221, 222, 304, 305}
+def _gid_of(entry):
+    import re as _re
+    m = _re.search(r'g-(\d+)\.html', entry[0] or '')
+    return int(m.group(1)) if m else None
+if bad:
+    keep = []
+    for b in bad:
+        if _gid_of(b) in ADVISORY_GROUPS:
+            print('ALERT standings: g-%s table kept as published (official sheet; DB results incomplete) — %s'
+                  % (_gid_of(b), b[2]))
+        else:
+            keep.append(b)
+    bad = keep
 sys.exit(0 if (REPORT or not bad) else 1)
