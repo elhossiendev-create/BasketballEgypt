@@ -527,7 +527,9 @@ python3 $S/central/kfs_seo_2026_12_30.py /tmp/gm >&2 || true
 python3 $S/central/kfs_en_missing_2026_12_30.py /tmp/gm >&2 || true   # النسخ الإنجليزية الناقصة لجداول كفر الشيخ   # SEO صفحات كفر الشيخ (عربي/إنجليزي + سكيما)   # جداول كفر الشيخ الرسمية (١٦ ولاد · ١٤ بنات · ٢٠ شباب)   # أبطال ووصيفين دوري كفر الشيخ (بوستر رسمي)   # الغربية تحت ١٤: إياب تحديد المركزين ٣–٤ + البرونزية لغزل المحلة   # بادج بطل الغربية تحت ١٨ شباب (طنطا) + صالة النهائي   # لينك المرحلة الجديدة والمجموعات على صفحات البطولة   # الدورة المجمعة الأولى: اسم المرحلة على الصفحات
 $RUN2A && python3 $S/central/alex_u14b_awards_2026_12_30.py /tmp/gm >&2 || true   # الجوائز الفردية الرسمية على صفحة مرحلة نهائيات الإسكندرية تحت ١٤
 $RUN2A && python3 $S/central/elite_u16_status_fix_2026_12_30.py --apply >&2 || true   # ماتشات النخبة ٢٨ ديسمبر: النتيجة موجودة فالحالة finished
-$RUN2A && python3 $S/central/alex_u14b_finals_sheet_2026_12_30.py --apply >&2 || true   # الإسكندرية تحت ١٤ أولاد: الدورتين المجمعتين كاملين من شيت اللجنة الرسمي
+$RUN2A && python3 $S/central/alex_u14b_finals_sheet_2026_12_30.py --apply >&2 || true
+$RUN2A && python3 $S/central/alex_u14b_finals_boxscores_2026_12_30.py --apply >&2 || true   # الإسكندرية تحت ١٤ أولاد: بوكسي الكشفين الرسميين بأسماء اللاعبين
+$RUN2A && python3 $S/central/alex_u18g_ittihad_olympic_2026_12_30.py --apply >&2 || true   # الإسكندرية ناشئات تحت ١٨: بوكس سكور الاتحاد ٥٢–٤٧ الأوليمبي (٢٨ ديسمبر) من الكشف الرسمي   # الإسكندرية تحت ١٤ أولاد: الدورتين المجمعتين كاملين من شيت اللجنة الرسمي
 $RUN2A && python3 $S/central/marei_latest_game_2026_12_29.py /tmp/gm >&2 || true   # عاصم مرعي: أحدث مباراة (٢٩ ديسمبر) على صفحته
 $RUN2A && python3 $S/central/egyptians_abroad_marei_2026_12_29.py /tmp/gm >&2 || true   # كارت عاصم مرعي في صفحة المصريين خارج مصر
 # PUBLISH GATE (owner 19 Dec 2026): a build that shows a recorded result as missing/wrong, or an

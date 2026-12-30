@@ -302,7 +302,7 @@ def honours(g):
         return []
     pool.sort(key=lambda tr: rank_key(tr[1]))
     mt, mv = pool[0]
-    out = ['<h2>أفضل لاعب في المباراة — تقييم الموقع (كفاءة EF)</h2>',
+    out = ['<h2>أفضل لاعبة في المباراة — تقييم الموقع (كفاءة EF)</h2>',
            '<div class="mvp" style="border:1px solid #E8590C;border-radius:10px;padding:10px 14px;'
            'background:#FFF4E8;margin:6px 0 14px">',
            '<div style="font-size:19px;font-weight:700">%s</div>' % E(mv['name_ar']),
