@@ -13,9 +13,10 @@ mkdir -p /tmp/central /tmp/learn2
 rsync -a --exclude 'multi_v3.db' --exclude '__pycache__' "$S/central/" /tmp/central/ 2>/dev/null
 rsync -a --exclude '__pycache__' "$S/learn2/" /tmp/learn2/ 2>/dev/null
 for f in "$S"/*.py; do ln -sf "$f" /tmp/"$(basename "$f")"; done
-RUN1=false; RUN2A=false; RUN2B=false; RUN2B2=false; RUN2C=false
+RUN0=false; RUN1=false; RUN2A=false; RUN2B=false; RUN2B2=false; RUN2C=false
 # owner 23 Dec 2026: the tail runs as tail1..tail4 so a per-command time limit cannot cut it
 # in the middle; `tail` and `all` still run every part, in order.
+[ "$STAGE" = pre ] && RUN0=true
 [ "$STAGE" = head ] && RUN1=true
 [ "$STAGE" = tail1 ] && RUN2A=true
 [ "$STAGE" = tail2 ] && RUN2B=true
@@ -25,15 +26,15 @@ RUN1=false; RUN2A=false; RUN2B=false; RUN2B2=false; RUN2C=false
 [ "$STAGE" = tail6 ] && RUN2E=true
 [ "$STAGE" = tail7 ] && RUN2F=true
 [ "$STAGE" = tail ] && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true
-[ "$STAGE" = all ] && RUN1=true && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true
+[ "$STAGE" = all ] && RUN0=true && RUN1=true && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true
 RUN2=$RUN2C
 cd /tmp/gm || exit 1
 git checkout -q main && git pull -q --ff-only 2>/dev/null
 # match titles: record them before anything runs, so the guard at the end can name any page whose
 # title moves back to the stuffed «نتيجة مباراة … | بطولة …» format (owner rule, via Main 14 Dec 2026)
-python3 $S/title_guard.py /tmp/gm snapshot >&2 || true
+$RUN0 && python3 $S/title_guard.py /tmp/gm snapshot >&2 || true
 # keep the DB in step with the published match pages before any rebuild
-python3 $S/central/sync_from_pages.py /tmp/gm --apply 2>&1 | tail -3 >&2 || true
+$RUN0 && python3 $S/central/sync_from_pages.py /tmp/gm --apply 2>&1 | tail -3 >&2 || true
 
 $RUN1 && python3 $S/central/news_ebf_players_committee_row.py >&2 || true   # خبر لجنة اللاعبين: الصف في جدول news عشان يفضل أول خبر في الرئيسية
 $RUN1 && python3 $S/central/news_ebf_players_committee_2026_12_23.py /tmp/gm >&2 || true
@@ -146,17 +147,17 @@ $RUN2A && python3 $S/central/legends_hide.py /tmp/gm >&2 || true
 # The homepage «اليوم/أمس/غدًا» block and the day pages follow the Cairo date, so they are rebuilt
 # on every run (owner 20 Dec 2026: the block was still showing yesterday after midnight).
 $RUN2A && python3 $S/central/home_matches.py /tmp/gm >&2 || true
-python3 $S/central/seo_queries_2026_12_28.py /tmp/gm >&2 || true   # SEO: Search Console queries (28 Dec) - titles, definition page, internal links
-python3 $S/central/fix_conflicting_robots.py /tmp/gm >&2 || true   # drop conflicting noindex robots meta
-python3 $S/central/growth_pillar_blocks.py /tmp/gm >&2 || true
-python3 $S/central/venue_merge_196_into_89.py /tmp/gm >&2 || true
-python3 $S/central/fix_match_venue_links.py /tmp/gm --apply >&2 || true   # لينك الملعب على صفحة الماتش يروح لصفحة الملعب الصح (الصفحات مرقّمة بالـplace id)   # «ملعب زايد بونداك» = «زايد يونايتد» (كلمة المالك ٢٨/١٢): دمج الملعب وتحويل الصفحة القديمة   # answer blocks + FAQPage on pillar pages + home links
+$RUN0 && python3 $S/central/seo_queries_2026_12_28.py /tmp/gm >&2 || true   # SEO: Search Console queries (28 Dec) - titles, definition page, internal links
+$RUN0 && python3 $S/central/fix_conflicting_robots.py /tmp/gm >&2 || true   # drop conflicting noindex robots meta
+$RUN0 && python3 $S/central/growth_pillar_blocks.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/venue_merge_196_into_89.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/fix_match_venue_links.py /tmp/gm --apply >&2 || true   # لينك الملعب على صفحة الماتش يروح لصفحة الملعب الصح (الصفحات مرقّمة بالـplace id)   # «ملعب زايد بونداك» = «زايد يونايتد» (كلمة المالك ٢٨/١٢): دمج الملعب وتحويل الصفحة القديمة   # answer blocks + FAQPage on pillar pages + home links
 # a date that has matches but no day page yet gets one (the shell is cloned from the nearest day
 # page and the cards come from the database), and the neighbours' prev/next links are fixed with it
 $RUN2A && python3 $S/central/mk_day_page.py /tmp/gm $(sqlite3 /tmp/central/multi_v3.db "select distinct match_date from matches where match_date between date('now','-7 day') and date('now','+21 day') and status!='cancelled' order by 1") >&2 || true
 $RUN2A && python3 $S/central/day_pages.py /tmp/gm $(TZ=Africa/Cairo date -d '+2 day' +%F) $(TZ=Africa/Cairo date -d '+1 day' +%F) $(TZ=Africa/Cairo date +%F) $(TZ=Africa/Cairo date -d '-1 day' +%F) $(TZ=Africa/Cairo date -d '-2 day' +%F) >&2 || true
-python3 $S/central/counts_sync.py /tmp/gm >&2 || true   # competition page descriptions: match/team counts recomputed from the DB
-python3 $S/central/day_cards_links.py /tmp/gm >&2 || true   # صفحات اليوم: الكارت كله يفتح صفحة الماتش واسم البطولة يفضل لينك للمرحلة
+$RUN0 && python3 $S/central/counts_sync.py /tmp/gm >&2 || true   # competition page descriptions: match/team counts recomputed from the DB
+$RUN0 && python3 $S/central/day_cards_links.py /tmp/gm >&2 || true   # صفحات اليوم: الكارت كله يفتح صفحة الماتش واسم البطولة يفضل لينك للمرحلة
 # a match added to the DB needs its page before the stage hub and the strip link to it
 # Premier B women week 13 (EBF posters, 27 Dec 2026): the 8 results + the printed table go into the DB
 # and both groups are locked on it, before the match pages and the group tables are built.
@@ -180,9 +181,9 @@ $RUN2A && true  # DISABLED 28 Dec: 97-53 is U16 on m-5875 >&2 || true   # الق
 $RUN2A && python3 $S/central/cairo_u16b_ahly_zohour_fix_2026_12_28.py >&2 || true   # تصحيح المالك ٢٨ ديسمبر: الأهلي ٩٧–٥٣ الزهور تحت ١٦ (ماتش 5875) ومسح السطر الغلط تحت ١٨
 $RUN2A && python3 $S/central/cairo_u18g_58_shams_zohour_2026_12_27.py >&2 || true   # ناشئات ١٨ القاهرة (٥–٨، الدورة المجمعة التانية): الشمس ٥٧–٥٢ الزهور ٢٧ ديسمبر من بوستر المنطقة الرسمي
 $RUN2A && python3 $S/central/cairo_u18b_5862_result_2026_12_26.py >&2 || true   # القاهرة تحت ١٨ ناشئين (الدورة المجمعة التانية): الزهور ٧٩–٦٨ المصرية للاتصالات ٢٦ ديسمبر (من المالك) + إعادة حساب جدول المجموعة
-python3 $S/central/cairo_2026_12_28_posters.py >&2 || true   # بوسترات ٢٨ ديسمبر (نهائيات القاهرة): مرحلة نهائي دوري النخبة تحت ١٦ + ماتشات ٥-٨ تحت ١٦/١٨ + مواعيد وصالات بنات تحت ١٦
-python3 $S/central/giza_placement_58_2026_12_28.py >&2 || true   # جداول الجيزة الرسمية (٢٨ ديسمبر): تحديد المراكز ٥-٨ تحت ٢٠ ولاد + تحت ١٨ ولاد
-python3 $S/central/u17g_elite_final_2026_12_28.py >&2 || true   # ناشئات ١٧: نهائي دوري النخبة — ٣ ماتشات مجدولة من كشف الاتحاد (بدون نتايج؛ ماتشات «جدلة النخيل» مستنية تأكيد الفريق)
+$RUN0 && python3 $S/central/cairo_2026_12_28_posters.py >&2 || true   # بوسترات ٢٨ ديسمبر (نهائيات القاهرة): مرحلة نهائي دوري النخبة تحت ١٦ + ماتشات ٥-٨ تحت ١٦/١٨ + مواعيد وصالات بنات تحت ١٦
+$RUN0 && python3 $S/central/giza_placement_58_2026_12_28.py >&2 || true   # جداول الجيزة الرسمية (٢٨ ديسمبر): تحديد المراكز ٥-٨ تحت ٢٠ ولاد + تحت ١٨ ولاد
+$RUN0 && python3 $S/central/u17g_elite_final_2026_12_28.py >&2 || true   # ناشئات ١٧: نهائي دوري النخبة — ٣ ماتشات مجدولة من كشف الاتحاد (بدون نتايج؛ ماتشات «جدلة النخيل» مستنية تأكيد الفريق)
 $RUN2A && python3 $S/central/egypt_cup_women_r16_2026_12_27.py >&2 || true   # كأس مصر سيدات دور الـ16: ماتش ٢٧ ديسمبر (سموحة × البنك الأهلي) بتاريخه من غير ميعاد ولا صالة (البوست الرسمي مفيهوش)
 $RUN2A && python3 $S/central/giza_u18g_58_fixtures_2026_12_27.py >&2 || true   # الجيزة ناشئات ١٨: مواعيد تحديد المراكز ٥–٨ (٦ مباريات، ٢٩ و٣١ ديسمبر و٢ يناير) من كشف الاتحاد — مواعيد بس
 $RUN2A && python3 $S/central/giza_u18g_58_coaches_2026_12_27.py >&2 || true   # مدربو تحديد المراكز ٥–٨ ناشئات ١٨ الجيزة (٦ مدربين، من غير «كابتن» على اسم أول بس)
@@ -196,8 +197,8 @@ $RUN2A && python3 $S/central/comp_standings_split.py /tmp/gm/p/c-u16-girls.html 
 $RUN1 && python3 $S/central/cairo_u18g_round2.py --apply >&2 || true   # مواعيد وصالات مباريات الترتيب (الدورة المجمعة التانية) لمنطقة القاهرة ١٨ بنات من بوستر الاتحاد — idempotent
 $RUN2A && python3 $S/central/cards_unify.py /tmp/gm >&2 || true   # كروت المباريات: اسم الفريق هو الرابط، من غير رابط «النادي» المنفصل
 $RUN2A && python3 $S/central/match_venue_line.py /tmp/gm --apply >&2 || true   # ماتش مربوط بصالة بعد ما صفحته اتبنت: يضيف سطر الملعب والخريطة
-python3 $S/central/stage_hub.py /tmp/gm >&2 || true
-python3 $S/central/stage_page_kooora.py /tmp/gm 332 >&2 || true   # صفحة نهائي دوري النخبة (تحت ١٦ بنات) بشكل كورة: أيام + سطور ماتشات (طلب المالك ٢٨ ديسمبر)
+$RUN0 && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/stage_page_kooora.py /tmp/gm 332 >&2 || true   # صفحة نهائي دوري النخبة (تحت ١٦ بنات) بشكل كورة: أيام + سطور ماتشات (طلب المالك ٢٨ ديسمبر)
 $RUN2A && python3 $S/central/alex_comp_cards.py /tmp/gm >&2 || true   # Alexandria age-group comp pages: append the cards for matches recorded after the page was built
 $RUN2A && python3 $S/central/alex_u14g_final_round.py /tmp/gm --apply >&2 || true   # Alex U14 girls final round: one round robin (stage 288), table = the zone poster, st-282 redirects
 $RUN2A && python3 $S/central/alex_u14g_both_rounds_table.py /tmp/gm --apply >&2 || true   # Alex U14 girls: الجدول التراكمي للدورتين المجمعتين (٦ مباريات لكل فريق) على صفحة الدورة الثانية وصفحة البطولة
@@ -434,7 +435,7 @@ $RUN2B2 && python3 $S/central/news_dedupe_wbla.py /tmp/gm >&2 || true   # نسخ
 $RUN2B2 && python3 $S/central/alias_promote.py /tmp/gm >&2 || true   # الصفحات اللي المستخدم قرر ترفيعها (خبرين فرنسي + match center + ١٢ قسم WBLA + أخبار فرنسي) canonical على نفسها
 $RUN2B2 && python3 $S/central/og_own_page_all.py /tmp/gm >&2 || true   # كل صفحة: og/twitter من الصفحة نفسها (عنوان/وصف/url) وصورة مشاركة مناسبة — ممنوع صورة فريق على صفحة مش بتاعته (بيتخطى صفحات التحويل)
 $RUN2B2 && python3 $S/central/match_result_inject.py /tmp/gm --apply >&2 || true
-python3 $S/central/quarters_block_all.py /tmp/gm >&2 || true   # نتيجة الأرباع (Q1–Q4) على صفحة كل ماتش عندنا له أرباع في box_team_stats، والماتش اللي مجموع أرباعه مش مطابق للنتيجة بيتخطى   # run before the gates: a page rebuilt earlier in this part must show its result first
+$RUN0 && python3 $S/central/quarters_block_all.py /tmp/gm >&2 || true   # نتيجة الأرباع (Q1–Q4) على صفحة كل ماتش عندنا له أرباع في box_team_stats، والماتش اللي مجموع أرباعه مش مطابق للنتيجة بيتخطى   # run before the gates: a page rebuilt earlier in this part must show its result first
 # part 2 finished: stamp it, so part 3 can prove the generators before it really ran
 $RUN2B2 && date -Iseconds > /tmp/central/tail3.done
 if $RUN2C; then
@@ -512,19 +513,19 @@ $RUN2A && python3 $S/central/cairo_elite_u16_girls_fix_2026_12_30.py --apply >&2
 $RUN2A && python3 $S/central/alex_u14b_finals_2026_12_29.py --apply >&2 || true   # الإسكندرية تحت ١٤ أولاد: نتايج نهائي ٢٩ ديسمبر من كشوف FIBA
 $RUN2A && python3 $S/central/alex_u14b_champion_badge_2026_12_30.py /tmp/gm >&2 || true   # بادج بطل نهائيات الإسكندرية تحت ١٤ (الاتحاد) على صفحة المرحلة
 # Cairo U20 girls: second round-robin stage + the 30 Dec fixtures (poster, via Main)
-python3 $S/central/cairo_u20g_r2_2026_12_30.py >&2 || true
-python3 $S/central/cairo_u20g_stage_rename_2026_12_30.py /tmp/gm >&2 || true
-python3 $S/central/cairo_u20_stage_names_2026_12_30.py /tmp/gm >&2 || true
-python3 $S/central/cairo_u20b_stage_names_2026_12_30.py /tmp/gm >&2 || true
-python3 $S/central/finals_round_names_2026_12_30.py /tmp/gm >&2 || true
-python3 $S/central/cairo_u16g_playoff_2026_12_30.py /tmp/gm >&2 || true   # نهائي بنات ١٦ نخبة القاهرة: جدول المجموعة + الماتش الفاصل   # أي «دور قبل نهائي» ٨ فرق جوه النهائيات = الدور الأول من النهائيات   # أسماء مراحل نهائيات القاهرة ٢٠ ولاد   # أسماء مراحل نهائيات القاهرة ٢٠ بنات
-python3 $S/central/stage_links_inject_2026_12_30.py /tmp/gm >&2 || true
-python3 $S/central/gharbia_u18b_final_badge_2026_12_30.py /tmp/gm >&2 || true
-python3 $S/central/gharbia_u14b_third_place_2026_12_30.py /tmp/gm >&2 || true
-python3 $S/central/kfs_champions_2026_12_30.py /tmp/gm >&2 || true
-python3 $S/central/kfs_tables_2026_12_30.py >&2 || true
-python3 $S/central/kfs_seo_2026_12_30.py /tmp/gm >&2 || true
-python3 $S/central/kfs_en_missing_2026_12_30.py /tmp/gm >&2 || true   # النسخ الإنجليزية الناقصة لجداول كفر الشيخ   # SEO صفحات كفر الشيخ (عربي/إنجليزي + سكيما)   # جداول كفر الشيخ الرسمية (١٦ ولاد · ١٤ بنات · ٢٠ شباب)   # أبطال ووصيفين دوري كفر الشيخ (بوستر رسمي)   # الغربية تحت ١٤: إياب تحديد المركزين ٣–٤ + البرونزية لغزل المحلة   # بادج بطل الغربية تحت ١٨ شباب (طنطا) + صالة النهائي   # لينك المرحلة الجديدة والمجموعات على صفحات البطولة   # الدورة المجمعة الأولى: اسم المرحلة على الصفحات
+$RUN0 && python3 $S/central/cairo_u20g_r2_2026_12_30.py >&2 || true
+$RUN0 && python3 $S/central/cairo_u20g_stage_rename_2026_12_30.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/cairo_u20_stage_names_2026_12_30.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/cairo_u20b_stage_names_2026_12_30.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/finals_round_names_2026_12_30.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/cairo_u16g_playoff_2026_12_30.py /tmp/gm >&2 || true   # نهائي بنات ١٦ نخبة القاهرة: جدول المجموعة + الماتش الفاصل   # أي «دور قبل نهائي» ٨ فرق جوه النهائيات = الدور الأول من النهائيات   # أسماء مراحل نهائيات القاهرة ٢٠ ولاد   # أسماء مراحل نهائيات القاهرة ٢٠ بنات
+$RUN0 && python3 $S/central/stage_links_inject_2026_12_30.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/gharbia_u18b_final_badge_2026_12_30.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/gharbia_u14b_third_place_2026_12_30.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/kfs_champions_2026_12_30.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/kfs_tables_2026_12_30.py >&2 || true
+$RUN0 && python3 $S/central/kfs_seo_2026_12_30.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/kfs_en_missing_2026_12_30.py /tmp/gm >&2 || true   # النسخ الإنجليزية الناقصة لجداول كفر الشيخ   # SEO صفحات كفر الشيخ (عربي/إنجليزي + سكيما)   # جداول كفر الشيخ الرسمية (١٦ ولاد · ١٤ بنات · ٢٠ شباب)   # أبطال ووصيفين دوري كفر الشيخ (بوستر رسمي)   # الغربية تحت ١٤: إياب تحديد المركزين ٣–٤ + البرونزية لغزل المحلة   # بادج بطل الغربية تحت ١٨ شباب (طنطا) + صالة النهائي   # لينك المرحلة الجديدة والمجموعات على صفحات البطولة   # الدورة المجمعة الأولى: اسم المرحلة على الصفحات
 $RUN2A && python3 $S/central/alex_u14b_awards_2026_12_30.py /tmp/gm >&2 || true   # الجوائز الفردية الرسمية على صفحة مرحلة نهائيات الإسكندرية تحت ١٤
 $RUN2A && python3 $S/central/elite_u16_status_fix_2026_12_30.py --apply >&2 || true   # ماتشات النخبة ٢٨ ديسمبر: النتيجة موجودة فالحالة finished
 $RUN2A && python3 $S/central/alex_u14b_finals_sheet_2026_12_30.py --apply >&2 || true
@@ -547,11 +548,11 @@ if $RUN2F; then
   # shared on Facebook/WhatsApp with the wrong words (owner caught this on a cloned article, 26 Dec 2026)
   python3 $S/central/og_title_sync.py /tmp/gm --changed >&2 || true   # البطاقة الاجتماعية بتقول عنوان الصفحة نفسه
   python3 $S/central/og_meta_guard.py /tmp/gm --changed >&2 || { echo "BUILD FAILED: og/twitter title does not match the page title — see the OG FAIL lines above; nothing was published" >&2; exit 1; }
-python3 $S/central/cairo_u18g_stats_links.py /tmp/gm >&2 || true   # سايت ماب + لينكات الصفحة من المرحلة وصفحات الفرق
-python3 $S/central/stats_no_exclusion_audit.py /tmp/gm >&2 || echo "STATS RULE VIOLATION: stats page with an exclusion or badge" >&2
-python3 $S/central/cairo_u18g_finals_stats.py /tmp/gm >&2 || true
-python3 $S/central/cairo_u18b_finals_stats.py /tmp/gm >&2 || true   # صفحة إحصائيات نهائيات تحت ١٨ أولاد (عربي + إنجليزي) من كشوف اللجنة الرسمية
-python3 $S/central/cairo_u18b_stats_links.py /tmp/gm >&2 || true   # سايت ماب + لينكات صفحة إحصائيات تحت ١٨ أولاد من المرحلة وصفحات الفرق   # صفحة إحصائيات نهائيات تحت ١٨ بنات (عربي + إنجليزي) من الكشوف الرسمية
+$RUN0 && python3 $S/central/cairo_u18g_stats_links.py /tmp/gm >&2 || true   # سايت ماب + لينكات الصفحة من المرحلة وصفحات الفرق
+$RUN0 && python3 $S/central/stats_no_exclusion_audit.py /tmp/gm >&2 || echo "STATS RULE VIOLATION: stats page with an exclusion or badge" >&2
+$RUN0 && python3 $S/central/cairo_u18g_finals_stats.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/cairo_u18b_finals_stats.py /tmp/gm >&2 || true   # صفحة إحصائيات نهائيات تحت ١٨ أولاد (عربي + إنجليزي) من كشوف اللجنة الرسمية
+$RUN0 && python3 $S/central/cairo_u18b_stats_links.py /tmp/gm >&2 || true   # سايت ماب + لينكات صفحة إحصائيات تحت ١٨ أولاد من المرحلة وصفحات الفرق   # صفحة إحصائيات نهائيات تحت ١٨ بنات (عربي + إنجليزي) من الكشوف الرسمية
   python3 $S/central/preflight_audit.py /tmp/gm --json > /tmp/central/audit_report.json 2>&1 || true
   python3 $S/central/preflight_audit.py /tmp/gm >&2 || { echo "BUILD FAILED: preflight audit found blocking issues — see /tmp/central/audit_report.json; nothing was published" >&2; exit 1; }
 fi
@@ -566,5 +567,5 @@ $RUN2F && python3 $S/central/opinion_covers_apply.py /tmp/gm >&2 || true   # opi
 # GitHub Pages stays primary: a mirror failure is loud but never fails the build.
 $RUN2F && { bash $S/pages_deploy.sh 2>&1 | tail -4 >&2 || echo "MIRROR FAILED: basket-egypt.pages.dev لم يتحدث (GitHub Pages غير متأثر)" >&2; }
 
-python3 $S/central/cairo_u18b_combined_standings.py /tmp/gm >&2 || true   # الترتيب النهائي بإجمالي الدورتين المجمعتين (تحت ١٨ ولاد القاهرة) — بعد بناء المراحل
-python3 $S/central/gharbia_u14g_champion_badge.py /tmp/gm >&2 || true   # بادج بطل دوري الغربية ناشئات تحت 14 (ماتريكس)
+$RUN0 && python3 $S/central/cairo_u18b_combined_standings.py /tmp/gm >&2 || true   # الترتيب النهائي بإجمالي الدورتين المجمعتين (تحت ١٨ ولاد القاهرة) — بعد بناء المراحل
+$RUN0 && python3 $S/central/gharbia_u14g_champion_badge.py /tmp/gm >&2 || true   # بادج بطل دوري الغربية ناشئات تحت 14 (ماتريكس)
