@@ -516,7 +516,8 @@ python3 $S/central/cairo_u20g_r2_2026_12_30.py >&2 || true
 python3 $S/central/cairo_u20g_stage_rename_2026_12_30.py /tmp/gm >&2 || true
 python3 $S/central/cairo_u20_stage_names_2026_12_30.py /tmp/gm >&2 || true
 python3 $S/central/cairo_u20b_stage_names_2026_12_30.py /tmp/gm >&2 || true
-python3 $S/central/finals_round_names_2026_12_30.py /tmp/gm >&2 || true   # أي «دور قبل نهائي» ٨ فرق جوه النهائيات = الدور الأول من النهائيات   # أسماء مراحل نهائيات القاهرة ٢٠ ولاد   # أسماء مراحل نهائيات القاهرة ٢٠ بنات
+python3 $S/central/finals_round_names_2026_12_30.py /tmp/gm >&2 || true
+python3 $S/central/cairo_u16g_playoff_2026_12_30.py /tmp/gm >&2 || true   # نهائي بنات ١٦ نخبة القاهرة: جدول المجموعة + الماتش الفاصل   # أي «دور قبل نهائي» ٨ فرق جوه النهائيات = الدور الأول من النهائيات   # أسماء مراحل نهائيات القاهرة ٢٠ ولاد   # أسماء مراحل نهائيات القاهرة ٢٠ بنات
 python3 $S/central/stage_links_inject_2026_12_30.py /tmp/gm >&2 || true
 python3 $S/central/gharbia_u18b_final_badge_2026_12_30.py /tmp/gm >&2 || true
 python3 $S/central/gharbia_u14b_third_place_2026_12_30.py /tmp/gm >&2 || true
