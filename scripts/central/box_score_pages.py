@@ -473,9 +473,17 @@ def render(g, siblings=None):
             ''.join(body),
             '<footer class="foot">الأرقام من ورقة الإحصاء الرسمية · <a href="/">egybasketball.com</a></footer>',
             '</body></html>']
+    # boys' sheets get masculine wording (the block was first written for the women's boxes)
+    page_s = '\n'.join(page)
+    _gc = sqlite3.connect(DB)
+    _g = _gc.execute('SELECT a.gender FROM matches m JOIN tournaments t ON t.id=m.tournament_id '
+                     'JOIN age_groups a ON a.id=t.age_group_id WHERE m.id=?', (mid,)).fetchone()
+    _gc.close()
+    if _g and (_g[0] or '').upper() == 'M':
+        page_s = page_s.replace('لاعبات', 'لاعبين').replace('اللاعبة', 'اللاعب').replace('لاعبة', 'لاعب')
     path = os.path.join(ROOT, 'p', slug + '.html')
     with open(path, 'w', encoding='utf8') as f:
-        f.write('\n'.join(page))
+        f.write(page_s)
     print('wrote %s (%d bytes) title=%d desc=%d' % (path, os.path.getsize(path), len(TITLE), len(DESC)))
     return {'match_id': mid, 'slug': slug, 'url': url, 'title': TITLE, 'desc': DESC,
             'teams': [A['name'], B['name']], 'score': [A['score'], B['score']],
