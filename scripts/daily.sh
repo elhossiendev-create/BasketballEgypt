@@ -508,6 +508,9 @@ $RUN2A && python3 $S/central/fun_remove_basketball_elite.py /tmp/gm >&2 || true 
 $RUN2A && python3 $S/central/cairo_u16b_5923_back_to_placement_2026_12_29.py --apply >&2 || true   # ماتش 5923 (الأهلي ٩٠–٥٨ الجزيرة) في مرحلة تحديد المراكز ١–٤ للقاهرة تحت ١٦ (قرار المالك ٢٩ ديسمبر)
 $RUN2A && python3 $S/central/gharbia_u18_final_2026_12_29.py --apply >&2 || true   # الغربية تحت ١٨ أولاد: بلدية المحلة ٤٤–٥٩ طنطا، ٢٩ ديسمبر (صفحة المنطقة الرسمية)
 $RUN2A && python3 $S/central/cairo_u20b_second_round_2026_12_30.py --apply >&2 || true   # القاهرة ٢٠ سنة شباب: مرحلة «الدورة المجمعة الثانية» وماتشي ٢٩ ديسمبر جواها (قرار المالك ٣٠ ديسمبر)
+$RUN2A && python3 $S/central/cairo_elite_u16_girls_fix_2026_12_30.py --apply >&2 || true   # جرين هيلز ودجلة النخيل مجموعة بنات: نتايج النخبة ٢٩ ديسمبر على ماتشات البنات (قرار المالك ٣٠ ديسمبر)
+$RUN2A && python3 $S/central/alex_u14b_finals_2026_12_29.py --apply >&2 || true   # الإسكندرية تحت ١٤ أولاد: نتايج نهائي ٢٩ ديسمبر من كشوف FIBA
+$RUN2A && python3 $S/central/alex_u14b_champion_badge_2026_12_30.py /tmp/gm >&2 || true   # بادج بطل نهائيات الإسكندرية تحت ١٤ (الاتحاد) على صفحة المرحلة
 # PUBLISH GATE (owner 19 Dec 2026): a build that shows a recorded result as missing/wrong, or an
 # already-played match as upcoming, or Arabic in an English title, must not be published.
 if $RUN2F; then
