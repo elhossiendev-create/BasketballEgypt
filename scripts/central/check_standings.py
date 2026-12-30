@@ -28,6 +28,8 @@ HDR = {'لعب': 'played', 'فوز': 'wins', 'خسارة': 'losses', 'تعادل
 
 def norm(x):
     x = html.unescape(x or '')
+    # the group table marks the top four with a promotion arrow (owner via Main, 31 Dec 2026)
+    x = x.replace('\u2191', ' ').replace('\u25b2', ' ')
     x = x.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ى', 'ي').replace('ة', 'ه')
     x = re.sub(r'[\u064B-\u065F\u200e\u200f\u2066-\u2069\u2066\u2069]', '', x)
     x = re.sub(r'[\(\)\[\]«»"\'\-–—]', ' ', x)
@@ -118,6 +120,8 @@ for f in sorted(os.listdir(ROOT + '/p')):
                 bad.append((f, name, '%s %d != %d' % (k, got, want)))
     for k, r in stored.items():
         if k not in seen:
+            if r['withdrawn']:
+                continue      # a withdrawn team is deliberately left off the page
             bad.append((f, r['name_ar'], 'stored row missing from the page'))
 
 # stored tables that lag their own finished results (a round entered after the table was

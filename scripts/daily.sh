@@ -537,7 +537,8 @@ $RUN2A && python3 $S/central/cairo_u16b_elite_final_2026_12_30.py --apply >&2 ||
 $RUN2A && python3 $S/central/cairo_u20g_ahly_nasr_2026_12_30.py --apply >&2 || true
 $RUN2A && python3 $S/central/alex_u18g_olympic_sporting_2026_12_29.py --apply >&2 || true
 $RUN2A && python3 $S/central/rename_miral_ramadan_2026_12_31.py --apply >&2 || true
-$RUN2A && python3 $S/central/mens_b_standings_2026_12_31.py --apply >&2 || true   # الممتاز ب رجال: جدولا المجموعتين من الجدول المطبوع الرسمي (٣١ ديسمبر)   # تصحيح اسم ميرال رمضان (أوليمبي ناشئات ١٨)   # إسكندرية ناشئات ١٨: الأوليمبي ٦٢–٧١ سبورتنج (٢٩ ديسمبر) بوكس سكور كامل   # القاهرة شابات ٢٠: الأهلي ٨٨–٦٩ مدينة نصر (٣٠ ديسمبر)
+$RUN2A && python3 $S/central/mens_b_standings_2026_12_31.py --apply >&2 || true
+$RUN2A && python3 $S/central/group_tables_full_2026_12_31.py /tmp/gm --apply >&2 || true   # جدول المجموعة: له/عليه/الفارق + علامة ↑ للأربعة الأوائل (بعد أي مزامنة جداول)   # الممتاز ب رجال: جدولا المجموعتين من الجدول المطبوع الرسمي (٣١ ديسمبر)   # تصحيح اسم ميرال رمضان (أوليمبي ناشئات ١٨)   # إسكندرية ناشئات ١٨: الأوليمبي ٦٢–٧١ سبورتنج (٢٩ ديسمبر) بوكس سكور كامل   # القاهرة شابات ٢٠: الأهلي ٨٨–٦٩ مدينة نصر (٣٠ ديسمبر)
 $RUN2A && python3 $S/central/recompute_group_standings.py 319 >&2 || true   # القاهرة ناشئين تحت ١٦: نهائي دوري النخبة (الزهور ب ٧٣–٦٥ مركز شباب الجزيرة) + بادج البطل
 $RUN2A && python3 $S/central/recompute_group_standings.py 322 >&2 || true   # الإسكندرية ناشئين تحت ١٦: مجموعة «المراكز ١–٤» + ٤ ماتشات بالتاريخ بس (٣١/١٢ و١/١)
 $RUN2A && python3 $S/central/recompute_group_standings.py 323 >&2 || true   # الإسكندرية ناشئين تحت ١٦: بوكس سكور ماتشين ٣٠ ديسمبر (الاتحاد ٨٤–٧١ الجياد، سموحة ٨٤–٨٠ سبورتنج)
