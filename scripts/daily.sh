@@ -511,6 +511,8 @@ $RUN2A && python3 $S/central/cairo_u20b_second_round_2026_12_30.py --apply >&2 |
 $RUN2A && python3 $S/central/cairo_elite_u16_girls_fix_2026_12_30.py --apply >&2 || true   # جرين هيلز ودجلة النخيل مجموعة بنات: نتايج النخبة ٢٩ ديسمبر على ماتشات البنات (قرار المالك ٣٠ ديسمبر)
 $RUN2A && python3 $S/central/alex_u14b_finals_2026_12_29.py --apply >&2 || true   # الإسكندرية تحت ١٤ أولاد: نتايج نهائي ٢٩ ديسمبر من كشوف FIBA
 $RUN2A && python3 $S/central/alex_u14b_champion_badge_2026_12_30.py /tmp/gm >&2 || true   # بادج بطل نهائيات الإسكندرية تحت ١٤ (الاتحاد) على صفحة المرحلة
+# Cairo U20 girls: second round-robin stage + the 30 Dec fixtures (poster, via Main)
+python3 $S/central/cairo_u20g_r2_2026_12_30.py >&2 || true
 $RUN2A && python3 $S/central/alex_u14b_awards_2026_12_30.py /tmp/gm >&2 || true   # الجوائز الفردية الرسمية على صفحة مرحلة نهائيات الإسكندرية تحت ١٤
 $RUN2A && python3 $S/central/elite_u16_status_fix_2026_12_30.py --apply >&2 || true   # ماتشات النخبة ٢٨ ديسمبر: النتيجة موجودة فالحالة finished
 $RUN2A && python3 $S/central/alex_u14b_finals_sheet_2026_12_30.py --apply >&2 || true   # الإسكندرية تحت ١٤ أولاد: الدورتين المجمعتين كاملين من شيت اللجنة الرسمي
