@@ -25,7 +25,12 @@ STAGE_EN = {
     'الدور التمهيدي الأول': 'first preliminary round',
     'الدور التمهيدي الثاني': 'second preliminary round',
 }
-TOUR_EN = {11: 'Cairo U18 Girls', 2: 'Alexandria U14 Boys', 5: 'Cairo U16 Boys', 4: 'Cairo U14 Girls'}
+STAGE_EN.update({'الدور الأول من النهائيات': 'Finals First Round',
+ 'الدور الأول من النهائيات - الجولة الأولى': 'Finals First Round - Leg 1',
+ 'الدور الأول من النهائيات - الجولة الثانية': 'Finals First Round - Leg 2',
+ 'الدور الأول من النهائيات الجولة الثاني': 'Finals First Round - Leg 2',
+ 'الدورة المجمعة الأولى': 'First Round Robin', 'الدورة المجمعة الثانية': 'Second Round Robin'})
+TOUR_EN = {13: 'Cairo Region U20 Boys', 15: 'Cairo Region U20 Girls', 11: 'Cairo U18 Girls', 2: 'Alexandria U14 Boys', 5: 'Cairo U16 Boys', 4: 'Cairo U14 Girls'}
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 

@@ -99,7 +99,7 @@ def tournament(ar):
     if m: return 'Giza Region U%s %s Festival'%(m.group(1),'Girls' if m.group(2)=='بنات' else 'Boys')
     return None
 _ST={'الدور الاول':'First Round','ملحق التمهيدي':'Preliminary Play-in','تمهيدي السوبر':'Super Preliminary','تمهيدي النخبه':'Elite Preliminary','قبل نهائي السوبر':'Super Semi-final',
-'الدور التمهيدي الاول':'First Preliminary Round','الدور التمهيدي الثاني':'Second Preliminary Round','الدور قبل النهائي':'Semi-final','ربع نهائي النخبه':'Elite Quarter-final',
+'الدور الأول من النهائيات':'Finals First Round','الدور الأول من النهائيات - الجولة الأولى':'Finals First Round - Leg 1','الدور الأول من النهائيات - الجولة الثانية':'Finals First Round - Leg 2','الدور الأول من النهائيات الجولة الثاني':'Finals First Round - Leg 2','الدورة المجمعة الأولى':'First Round Robin','الدورة المجمعة الثانية':'Second Round Robin','الدور التمهيدي الاول':'First Preliminary Round','الدور التمهيدي الثاني':'Second Preliminary Round','الدور قبل النهائي':'Semi-final','ربع نهائي النخبه':'Elite Quarter-final',
 'الدور قبل النهائي - الجوله الاولي':'Semi-final - Leg 1','الدور قبل النهائي - الجوله الثانيه':'Semi-final - Leg 2','المباريات القادمه':'Upcoming Matches',
 'دوري النخبه':'Elite League','دوري السوبر':'Super League','دوري السوبر - الدور الثاني':'Super League - Second Round','ملحق الدور التمهيدي':'Preliminary Round Play-in',
 'الدور الثاني':'Second Round','النهائيات':'Finals','مباريات':'Matches','الدور التمهيدي':'Preliminary Round','الاياب':'Return Leg','النهائي':'Final','ذهاب واياب':'Home and Away',
