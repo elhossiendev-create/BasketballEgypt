@@ -520,7 +520,8 @@ python3 $S/central/finals_round_names_2026_12_30.py /tmp/gm >&2 || true   # أي
 python3 $S/central/stage_links_inject_2026_12_30.py /tmp/gm >&2 || true
 python3 $S/central/gharbia_u18b_final_badge_2026_12_30.py /tmp/gm >&2 || true
 python3 $S/central/gharbia_u14b_third_place_2026_12_30.py /tmp/gm >&2 || true
-python3 $S/central/kfs_champions_2026_12_30.py /tmp/gm >&2 || true   # أبطال ووصيفين دوري كفر الشيخ (بوستر رسمي)   # الغربية تحت ١٤: إياب تحديد المركزين ٣–٤ + البرونزية لغزل المحلة   # بادج بطل الغربية تحت ١٨ شباب (طنطا) + صالة النهائي   # لينك المرحلة الجديدة والمجموعات على صفحات البطولة   # الدورة المجمعة الأولى: اسم المرحلة على الصفحات
+python3 $S/central/kfs_champions_2026_12_30.py /tmp/gm >&2 || true
+python3 $S/central/kfs_tables_2026_12_30.py >&2 || true   # جداول كفر الشيخ الرسمية (١٦ ولاد · ١٤ بنات · ٢٠ شباب)   # أبطال ووصيفين دوري كفر الشيخ (بوستر رسمي)   # الغربية تحت ١٤: إياب تحديد المركزين ٣–٤ + البرونزية لغزل المحلة   # بادج بطل الغربية تحت ١٨ شباب (طنطا) + صالة النهائي   # لينك المرحلة الجديدة والمجموعات على صفحات البطولة   # الدورة المجمعة الأولى: اسم المرحلة على الصفحات
 $RUN2A && python3 $S/central/alex_u14b_awards_2026_12_30.py /tmp/gm >&2 || true   # الجوائز الفردية الرسمية على صفحة مرحلة نهائيات الإسكندرية تحت ١٤
 $RUN2A && python3 $S/central/elite_u16_status_fix_2026_12_30.py --apply >&2 || true   # ماتشات النخبة ٢٨ ديسمبر: النتيجة موجودة فالحالة finished
 $RUN2A && python3 $S/central/alex_u14b_finals_sheet_2026_12_30.py --apply >&2 || true   # الإسكندرية تحت ١٤ أولاد: الدورتين المجمعتين كاملين من شيت اللجنة الرسمي
