@@ -531,7 +531,9 @@ $RUN2A && python3 $S/central/alex_u14b_finals_sheet_2026_12_30.py --apply >&2 ||
 $RUN2A && python3 $S/central/alex_u14b_finals_boxscores_2026_12_30.py --apply >&2 || true   # الإسكندرية تحت ١٤ أولاد: بوكسي الكشفين الرسميين بأسماء اللاعبين
 $RUN2A && python3 $S/central/alex_u18g_ittihad_olympic_2026_12_30.py --apply >&2 || true
 $RUN2A && python3 $S/central/alex_u16b_finals_2026_12_30.py --apply >&2 || true
-$RUN2A && python3 $S/central/alex_u16b_top4_group_2026_12_30.py --apply >&2 || true   # الإسكندرية ناشئين تحت ١٦: مجموعة «المراكز ١–٤» + ٤ ماتشات بالتاريخ بس (٣١/١٢ و١/١)
+$RUN2A && python3 $S/central/alex_u16b_top4_group_2026_12_30.py --apply >&2 || true
+$RUN2A && python3 $S/central/cairo_u16b_elite_final_2026_12_30.py --apply >&2 || true   # القاهرة ناشئين تحت ١٦: نهائي دوري النخبة (الزهور ب ٧٣–٦٥ مركز شباب الجزيرة) + بادج البطل
+$RUN2A && python3 $S/central/recompute_group_standings.py 322 >&2 || true   # الإسكندرية ناشئين تحت ١٦: مجموعة «المراكز ١–٤» + ٤ ماتشات بالتاريخ بس (٣١/١٢ و١/١)
 $RUN2A && python3 $S/central/recompute_group_standings.py 323 >&2 || true   # الإسكندرية ناشئين تحت ١٦: بوكس سكور ماتشين ٣٠ ديسمبر (الاتحاد ٨٤–٧١ الجياد، سموحة ٨٤–٨٠ سبورتنج)
 $RUN2A && python3 $S/central/cairo_u16b_elite_third_place_2026_12_30.py --apply >&2 || true   # القاهرة نخبة ١٦ ولاد: ماتش المركز الثالث (طلائع الجيش ب ٥١–٤٥ هليوبوليس الشروق) + مجموعة المرحلة   # الإسكندرية ناشئات تحت ١٨: بوكس سكور الاتحاد ٥٢–٤٧ الأوليمبي (٢٨ ديسمبر) من الكشف الرسمي   # الإسكندرية تحت ١٤ أولاد: الدورتين المجمعتين كاملين من شيت اللجنة الرسمي
 $RUN2A && python3 $S/central/marei_latest_game_2026_12_29.py /tmp/gm >&2 || true   # عاصم مرعي: أحدث مباراة (٢٩ ديسمبر) على صفحته
