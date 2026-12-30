@@ -511,6 +511,7 @@ $RUN2A && python3 $S/central/cairo_u20b_second_round_2026_12_30.py --apply >&2 |
 $RUN2A && python3 $S/central/cairo_elite_u16_girls_fix_2026_12_30.py --apply >&2 || true   # جرين هيلز ودجلة النخيل مجموعة بنات: نتايج النخبة ٢٩ ديسمبر على ماتشات البنات (قرار المالك ٣٠ ديسمبر)
 $RUN2A && python3 $S/central/alex_u14b_finals_2026_12_29.py --apply >&2 || true   # الإسكندرية تحت ١٤ أولاد: نتايج نهائي ٢٩ ديسمبر من كشوف FIBA
 $RUN2A && python3 $S/central/alex_u14b_champion_badge_2026_12_30.py /tmp/gm >&2 || true   # بادج بطل نهائيات الإسكندرية تحت ١٤ (الاتحاد) على صفحة المرحلة
+$RUN2A && python3 $S/central/alex_u14b_finals_sheet_2026_12_30.py --apply >&2 || true   # الإسكندرية تحت ١٤ أولاد: الدورتين المجمعتين كاملين من شيت اللجنة الرسمي
 # PUBLISH GATE (owner 19 Dec 2026): a build that shows a recorded result as missing/wrong, or an
 # already-played match as upcoming, or Arabic in an English title, must not be published.
 if $RUN2F; then
