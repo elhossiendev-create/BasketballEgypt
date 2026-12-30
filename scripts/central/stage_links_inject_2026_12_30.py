@@ -8,6 +8,10 @@ Usage: stage_links_inject_2026_12_30.py [ROOT]
 """
 import io, re, sqlite3, sys
 
+def _mpl(n):
+    return 'مباريات' if 3 <= n <= 10 else 'مباراة'
+
+
 ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 DB = '/tmp/central/multi_v3.db'
 JOBS = [  # page, stage, [(group id, label)], anchor stage id already in the list
@@ -29,7 +33,7 @@ for rel, sid, groups, prev in JOBS:
     o = s
     n, nm = names.get(sid, (0, ''))
     if 'href="st-%d.html"' % sid not in s:
-        li = '<li><a class="tl" href="st-%d.html">%s</a> — %d مباراة</li>' % (sid, nm, n)
+        li = '<li><a class="tl" href="st-%d.html">%s</a> — %d %s</li>' % (sid, nm, n, _mpl(n))
         m = re.search(r'(<li><a class="tl" href="st-%d\.html">[^<]*</a>[^<]*</li>)' % prev, s)
         if m:
             s = s[:m.end()] + li + s[m.end():]

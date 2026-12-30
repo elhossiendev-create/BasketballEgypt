@@ -9,6 +9,10 @@ Idempotent. Usage: cairo_u20_stage_names_2026_12_30.py [ROOT]
 """
 import io, re, sqlite3, sys
 
+def _mpl(n):
+    return 'مباريات' if 3 <= n <= 10 else 'مباراة'
+
+
 ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 DB = '/tmp/central/multi_v3.db'
 NAMES = {89: ('الدورة المجمعة الأولى', 'الدور الأول من النهائيات'),
@@ -32,7 +36,7 @@ for rel in PAGES:
     o = s
     for sid, (old, new) in NAMES.items():
         s = re.sub(r'(<a class="pv-step" href="#st%d"[^>]*><b>)%s(</b>)' % (sid, re.escape(old)), r'\g<1>%s\g<2>' % new, s)
-        s = re.sub(r'(<a class="tl" href="st-%d\.html">)%s(</a>\s*—\s*)\d+' % (sid, re.escape(old)), r'\g<1>%s\g<2>%d' % (new, counts.get(sid, 0)), s)
+        s = re.sub(r'(<a class="tl" href="st-%d\.html">)%s(</a>\s*—\s*)\d+' % (sid, re.escape(old)), r'\g<1>%s\g<2>%d %s' % (new, counts.get(sid, 0), _mpl(counts.get(sid, 0))), s)
         s = re.sub(r'(<h3[^>]*>)%s( — )' % re.escape(old), r'\g<1>%s\g<2>' % new, s)
     if s != o:
         io.open(p, 'w', encoding='utf8').write(s)
