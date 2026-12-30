@@ -17,6 +17,7 @@ BADGE = (START +
          'padding:12px 16px;margin:12px 0;font-weight:800;color:#1B2A41">'
          '🏆 بطل منطقة الغربية ناشئين تحت ١٨ سنة 2026/2027: طنطا'
          '<div style="font-weight:600;margin-top:6px">النهائي: طنطا ٥٩ – ٤٤ بلدية المحلة — الثلاثاء ٢٩ ديسمبر ٢٠٢٦ · صالة نادي طنطا</div>'
+         '<div style="font-weight:600;margin-top:4px;color:#5a4632">كما أعلنت منطقة الغربية: طنطا أنهت التمهيدي والنهائي بالعلامة الكاملة بدون أي هزيمة.</div>'
          '</div>' + END)
 
 c = sqlite3.connect(DB)
