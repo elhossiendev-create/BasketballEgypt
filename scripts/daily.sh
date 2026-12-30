@@ -529,7 +529,8 @@ $RUN2A && python3 $S/central/alex_u14b_awards_2026_12_30.py /tmp/gm >&2 || true 
 $RUN2A && python3 $S/central/elite_u16_status_fix_2026_12_30.py --apply >&2 || true   # ماتشات النخبة ٢٨ ديسمبر: النتيجة موجودة فالحالة finished
 $RUN2A && python3 $S/central/alex_u14b_finals_sheet_2026_12_30.py --apply >&2 || true
 $RUN2A && python3 $S/central/alex_u14b_finals_boxscores_2026_12_30.py --apply >&2 || true   # الإسكندرية تحت ١٤ أولاد: بوكسي الكشفين الرسميين بأسماء اللاعبين
-$RUN2A && python3 $S/central/alex_u18g_ittihad_olympic_2026_12_30.py --apply >&2 || true   # الإسكندرية ناشئات تحت ١٨: بوكس سكور الاتحاد ٥٢–٤٧ الأوليمبي (٢٨ ديسمبر) من الكشف الرسمي   # الإسكندرية تحت ١٤ أولاد: الدورتين المجمعتين كاملين من شيت اللجنة الرسمي
+$RUN2A && python3 $S/central/alex_u18g_ittihad_olympic_2026_12_30.py --apply >&2 || true
+$RUN2A && python3 $S/central/cairo_u16b_elite_third_place_2026_12_30.py --apply >&2 || true   # القاهرة نخبة ١٦ ولاد: ماتش المركز الثالث (طلائع الجيش ب ٥١–٤٥ هليوبوليس الشروق) + مجموعة المرحلة   # الإسكندرية ناشئات تحت ١٨: بوكس سكور الاتحاد ٥٢–٤٧ الأوليمبي (٢٨ ديسمبر) من الكشف الرسمي   # الإسكندرية تحت ١٤ أولاد: الدورتين المجمعتين كاملين من شيت اللجنة الرسمي
 $RUN2A && python3 $S/central/marei_latest_game_2026_12_29.py /tmp/gm >&2 || true   # عاصم مرعي: أحدث مباراة (٢٩ ديسمبر) على صفحته
 $RUN2A && python3 $S/central/egyptians_abroad_marei_2026_12_29.py /tmp/gm >&2 || true   # كارت عاصم مرعي في صفحة المصريين خارج مصر
 # PUBLISH GATE (owner 19 Dec 2026): a build that shows a recorded result as missing/wrong, or an
