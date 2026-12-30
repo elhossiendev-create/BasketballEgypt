@@ -63,10 +63,28 @@ for tid,code,agn in T:
         s=s.replace('<link rel="alternate" hreflang="x-default"','<link rel="alternate" hreflang="en" href="https://egybasketball.com/en/p/en-%s">\n<link rel="alternate" hreflang="x-default"'%fname(code),1)
     open(R+'p/'+fname(code),'w',encoding='utf8').write(s); rows_out.append(code)
 # hub
-hb=body=('<div dir="rtl" style="text-align:right"><h2 class="pt">منطقة كفر الشيخ</h2><p>دوري منطقة كفر الشيخ لكرة السلة، موسم 2026/2027: ترتيب الفرق في كل فئة سنية.</p><p>%s</p>'%chips(''))
+TPLK={r[0]:r[1] for r in db.execute("""select t.name_ar,l.page_slug from team_page_link l join teams t on t.id=l.team_id
+  where l.lang='ar' and l.page_slug is not null and t.club_id in (select id from clubs where region_id=?)""",(rid,)).fetchall()}
+CHAMP={'u18-girls':('نادي سيتي','نادي دسوق'),'u16-girls':('نادي دسوق','مركز التنمية الشبابية بدسوق'),
+ 'u14-girls':('م.ش الشمارقة','نادي سيتي'),'u16-boys':('مركز التنمية الشبابية بدسوق','نادي كفر الشيخ'),
+ 'u20-boys':('مركز التنمية الشبابية بدسوق','نادي كفر الشيخ'),'u18-boys':('نادي كفر الشيخ','نادي ميت علوان'),
+ 'u14-boys':('مركز التنمية الشبابية بدسوق','نادي كفر الشيخ')}
+hb=body=('<div dir="rtl" style="text-align:right"><h2 class="pt">منطقة كفر الشيخ</h2><p>دوري منطقة كفر الشيخ لكرة السلة، موسم 2026/2027: ترتيب الفرق في كل فئة سنية، والجداول الرسمية المنشورة.</p><p>%s</p>'%chips(''))
 for tid,code,agn in T:
-    rr=db.execute('select rank,team_name from imported_standings where tournament_id=? order by rank',(tid,)).fetchall()
-    hb+='<h3><a class="tl" href="%s">%s</a></h3><ol>%s</ol>'%(fname(code),E(agn),''.join('<li>%s</li>'%E(x[1]) for x in rr))
+    rr=db.execute('select rank,team_name,played,wins,losses,diff,pts from imported_standings where tournament_id=? order by rank',(tid,)).fetchall()
+    hb+='<h3 id="%s"><a class="tl" href="%s">%s</a></h3>'%(code,fname(code),E(agn))
+    ch=CHAMP.get(code)
+    if ch:
+        hb+=('<div style="background:#FFF4E8;border:1px solid #E8590C;border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:800;color:#1B2A41">'
+             '🏆 حصاد الموسم: البطل %s · الوصيف %s</div>')%(E(ch[0]),E(ch[1]))
+    if rr:
+        hb+=('<div style="overflow-x:auto"><table dir="rtl" style="width:100%%;border-collapse:collapse;font-size:14px"><thead><tr>'
+             +''.join('<th style="%s;background:#eee">%s</th>'%(CS,h) for h in ('#','الفريق','لعب','فوز','خسارة','الفارق','النقاط'))
+             +'</tr></thead><tbody>'
+             +''.join('<tr><td style="%s">%d</td><td style="%s"><a class="tl" href="%s">%s</a></td><td style="%s">%d</td><td style="%s">%d</td><td style="%s">%d</td><td style="%s">%s</td><td style="%s"><b>%d</b></td></tr>'
+                      %(CS,r[0],CS,TPLK.get(r[1]) or fname(code),E(r[1]),CS,r[2],CS,r[3],CS,r[4],CS,sgn(r[5] or 0),CS,r[6]) for r in rr)
+             +'</tbody></table></div>')
+    hb+='<p style="margin:6px 0 14px"><a class="tl" href="%s">الجدول الكامل والتفاصيل — %s</a></p>'%(fname(code),E(agn))
 hb+='</div>'
 s=hub; a,b=body_start(s),body_end(s); s=s[:a]+hb+s[b:]
 s=s.replace('z-portsaid','z-kfs').replace('بورسعيد','كفر الشيخ'); s=re.sub(r'<link rel="alternate" hreflang="en"[^>]*>\n?','',s)
