@@ -514,7 +514,8 @@ $RUN2A && python3 $S/central/alex_u14b_champion_badge_2026_12_30.py /tmp/gm >&2 
 # Cairo U20 girls: second round-robin stage + the 30 Dec fixtures (poster, via Main)
 python3 $S/central/cairo_u20g_r2_2026_12_30.py >&2 || true
 python3 $S/central/cairo_u20g_stage_rename_2026_12_30.py /tmp/gm >&2 || true
-python3 $S/central/cairo_u20_stage_names_2026_12_30.py /tmp/gm >&2 || true   # أسماء مراحل نهائيات القاهرة ٢٠ بنات
+python3 $S/central/cairo_u20_stage_names_2026_12_30.py /tmp/gm >&2 || true
+python3 $S/central/cairo_u20b_stage_names_2026_12_30.py /tmp/gm >&2 || true   # أسماء مراحل نهائيات القاهرة ٢٠ ولاد   # أسماء مراحل نهائيات القاهرة ٢٠ بنات
 python3 $S/central/stage_links_inject_2026_12_30.py /tmp/gm >&2 || true
 python3 $S/central/gharbia_u18b_final_badge_2026_12_30.py /tmp/gm >&2 || true
 python3 $S/central/gharbia_u14b_third_place_2026_12_30.py /tmp/gm >&2 || true   # الغربية تحت ١٤: إياب تحديد المركزين ٣–٤ + البرونزية لغزل المحلة   # بادج بطل الغربية تحت ١٨ شباب (طنطا) + صالة النهائي   # لينك المرحلة الجديدة والمجموعات على صفحات البطولة   # الدورة المجمعة الأولى: اسم المرحلة على الصفحات
