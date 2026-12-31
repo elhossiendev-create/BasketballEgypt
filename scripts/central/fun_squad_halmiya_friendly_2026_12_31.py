@@ -41,6 +41,7 @@ DATE_ISO = '2026-12-31T13:00:00+02:00'
 URL = 'https://egybasketball.com/p/%s.html' % SLUG
 PHOTO = PHOTO or 'fun-squad-halmiya-2026-12-31-team.jpg'
 OG_IMG = 'https://egybasketball.com/img/fun-squad-halmiya-2026-12-31-share.jpg'
+ALT = 'فريق The Squad Cairo في ملعب مركز شباب الحلمية قبل المباراة'
 BYLINE = 'إعداد: الحسين محمود محمد'
 SITE_MAIL = 'info@egybasketball.com'
 E = html.escape
@@ -269,6 +270,12 @@ def build():
         }, ensure_ascii=False), '</script>'])
     head = head.replace('</head>', extra + '</head>', 1)
     head = dedupe_social(head)
+    # a share card reads better without the site suffix, and the image needs alt text
+    head = re.sub(r'(<meta\s+(?:property|name)=[\'"](?:og:title|twitter:title)[\'"]\s+content=)[\'"][^\'"]*[\'"]',
+                  lambda m: m.group(1) + '"' + E(TITLE) + '"', head)
+    alt = ('<meta property="og:image:alt" content="%s">'
+           '<meta name="twitter:image:alt" content="%s">' % (E(ALT), E(ALT)))
+    head = head.replace('</head>', alt + '</head>', 1)
     out = head + "<div class='post-body entry-content float-container'>" + body_html() + tail
     if APPLY:
         io.open(os.path.join(ROOT, PAGE), 'w', encoding='utf8').write(out)
