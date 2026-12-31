@@ -133,6 +133,8 @@
     if(!PHASE1.some(function(r){return r.test(path);})) return;
 
     document.documentElement.classList.add('eb-p1');
+    if(/^\/p\/m-[^\/]+\.html$/.test(path)) document.documentElement.classList.add('eb-match');
+    if(/^\/p\/t-[^\/]+\.html$/.test(path)) document.documentElement.classList.add('eb-team');
     var pref=null; try{pref=localStorage.getItem('eb-theme');}catch(e){}
     var dark=pref!=='light';
     var root=document.documentElement;
