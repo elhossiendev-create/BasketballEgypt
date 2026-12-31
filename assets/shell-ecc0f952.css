@@ -2581,3 +2581,15 @@ html.theme-2027 .v2t-tile.loss b{color:#fca5a5 !important}
 @media(max-width:640px){.v2t-tiles{grid-template-columns:repeat(2,1fr)}}
 .v2t-name{border:0 !important;border-bottom:0 !important;padding:0 !important;text-decoration:none !important}
 .v2t-hero+.v2t-sr,.v2t-hero h2{box-shadow:none !important}
+
+/* mobile: one nav only (hamburger) */
+@media(max-width:760px){
+  html.eb-p1 .hdr nav{display:none !important}
+  html.eb-p1 .v2-mh .theme-slot{position:static !important;margin:0 6px 0 0 !important;order:-1}
+  html.eb-p1 .v2-mh .theme-toggle{padding:6px 10px !important;font-size:12px !important;border-radius:10px !important}
+}
+/* home: no empty sidebar column, its links move into the hero */
+html.eb-noside aside.sidebar-container,html.eb-noside .sidebar-container{display:none !important}
+html.eb-noside .centered{margin-left:auto !important;margin-right:auto !important;max-width:1200px !important}
+html.eb-noside .bg-photo,html.eb-noside .bg-photo-overlay{display:none !important}
+.v2h-side-link{font-size:13.5px !important;padding:11px 16px !important}
