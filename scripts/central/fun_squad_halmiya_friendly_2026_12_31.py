@@ -65,7 +65,7 @@ SQUAD = [('نور', 'مركز 5', 'مهمته تأمين المنطقة تحت �
          ('حسن', 'مركز 3', 'الجناح المتحرك'),
          ('كريم', 'مركز 4', 'دعم إضافي تحت السلة')]
 STAFF = [('كابتن جوده', 'الكابتن الكبير — المدير الفني'),
-         ('كابتن كريم', 'دفع ١٢٠ جنيه')]
+         ('كابتن كريم', '')]
 CAPTAIN = ('الحسين', 'لاعب', 'وفي أوقات الضرورة مسؤول التنظيم والعلاقات العامة وفض الاشتباكات! 😂')
 OTHER = ('وعلى الجانب الآخر، فريق مركز شباب الحلمية بقيادة كابتن باسل، ومعاه هوبا وعبد الرحمن ومازن وبوده.')
 OPP_H = '🔵 تشكيل مركز شباب الحلمية'
@@ -178,13 +178,17 @@ def body_html():
     h.append('<p>%s</p>' % E(SQUAD_LEAD))
     # الكابتن الكبير أول اسم في الطاقم، مش وسط اللاعبين (المالك ٣١ ديسمبر ٢٠٢٦)
     h.append('<div class="ts-squad">%s</div>' % ''.join(
-        '<div class="ts-pl cap"><span class="ts-n">★</span><span><b>%s</b><small>%s</small></span></div>'
-        % (E(n), E(note)) for n, note in STAFF))
+        '<div class="ts-pl cap"><span class="ts-n">★</span><span><b>%s</b>%s</span></div>'
+        % (E(n), ('<small>%s</small>' % E(note)) if note else '') for n, note in STAFF))
     cards = ['<div class="ts-pl"><span class="ts-n">%d</span><span><b>%s</b><small>%s — %s</small></span></div>'
              % (i, E(n), E(pos), E(note)) for i, (n, pos, note) in enumerate(SQUAD, 1)]
     cards.append('<div class="ts-pl cap"><span class="ts-n">6</span><span><b>%s</b><small>%s — %s</small></span></div>'
                  % (E(CAPTAIN[0]), E(CAPTAIN[1]), E(CAPTAIN[2])))
     h.append('<div class="ts-squad">%s</div>' % ''.join(cards))
+    h.append('<p class="ts-note" style="background:#FFF4E8;border:1px solid #E8590C;border-radius:12px;'
+             'padding:10px 14px;margin:14px 0;font-size:16px;line-height:1.9">%s</p>' % E(
+        'وصل كابتن كريم متأخر، فركب أوبر سكوتر بـ١٢٠ جنيه، وكان ليه دور مهم في إنهاء المباراة… '
+        'لأنه ماكانش عارف مين فريقه.'))
     h.append('<h2>%s</h2>' % E(OPP_H))
     h.append('<p>%s</p>' % E(OPP_LEAD))
     h.append('<figure class="ts-hero" style="margin:14px 0 6px"><img src="../img/%s" alt="%s"></figure>'
