@@ -123,11 +123,8 @@ def tournament_top5(lang):
         items.append('<li><b>%d. %s</b> — EF %d · %s %.1f <span style="color:#6b7280;font-size:12px">(%s)</span></li>'
                      % (i, link, int(r['ef'] or 0), ('EF/G' if lang == 'en' else 'EF/ماتش'), efpg, gtxt))
     head = 'Top 5 players in the final round (average EF per game)' if lang == 'en' else 'أفضل ٥ لاعبات في الدور النهائي (بمتوسط الكفاءة لكل مباراة)'
-    note = (('Ranked by average EF per game (total EF ÷ games played); every player is included.'
-             if MIN_GP <= 0 else 'Ranked by average EF per game; at least %d games to qualify.' % MIN_GP)
-            if lang == 'en' else
-            ('الترتيب بمتوسط الكفاءة لكل مباراة (مجموع EF ÷ عدد مبارياتها) لكل اللاعبات بدون حد أدنى للمباريات.'
-             if MIN_GP <= 0 else 'الترتيب بمتوسط الكفاءة لكل مباراة، وأي لاعبة لعبت أقل من %d مباريات مش داخلة.' % MIN_GP))
+    note = ('Ranked by average EF per game (total EF ÷ games played).' if lang == 'en'
+            else 'الترتيب بمتوسط الكفاءة لكل مباراة (مجموع EF ÷ عدد مبارياتها).')
     return ('<div class="t5"><h2>%s</h2><ol>%s</ol><p class="n5">%s</p></div>' % (head, ''.join(items), note))
 
 def top5_block(rows, lang='ar'):
@@ -145,11 +142,8 @@ def top5_block(rows, lang='ar'):
             gtxt = 'مباراة واحدة' if gp == 1 else ('مباراتين' if gp == 2 else '%d مباريات' % gp)
         items.append('<li><b>%d. %s</b> — EF %d · %s %.1f <span style="color:#6b7280;font-size:12px">(%s)</span></li>'
                      % (i, nm, int(r['ef'] or 0), ('EF/G' if lang == 'en' else 'EF/ماتش'), efpg, gtxt))
-    note = (('Ranked by average EF per game (total EF ÷ games played); every player is included.'
-             if MIN_GP <= 0 else 'Ranked by average EF per game; a player needs at least %d games to qualify.' % MIN_GP)
-            if lang == 'en' else
-            ('الترتيب بمتوسط الكفاءة لكل مباراة (مجموع EF ÷ عدد مبارياتها) لكل اللاعبات بدون حد أدنى للمباريات.'
-             if MIN_GP <= 0 else 'الترتيب بمتوسط الكفاءة لكل مباراة (مجموع EF ÷ عدد مبارياتها)، وأي لاعبة لعبت أقل من %d مباريات مش داخلة في الترتيب.' % MIN_GP))
+    note = ('Ranked by average EF per game (total EF ÷ games played).' if lang == 'en'
+            else 'الترتيب بمتوسط الكفاءة لكل مباراة (مجموع EF ÷ عدد مبارياتها).')
     head = 'Top 5 by average efficiency per game (EF/G)' if lang == 'en' else 'أفضل ٥ لاعبات بمتوسط الكفاءة لكل مباراة (EF/ماتش)'
     return ('<div class="t5"><h2>%s</h2><ol>%s</ol><p class="n5">%s</p></div>'
             % (head, ''.join(items), note))

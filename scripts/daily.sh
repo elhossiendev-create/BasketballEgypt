@@ -466,7 +466,8 @@ if $RUN2C && [ ! -s /tmp/central/tail1.done ]; then echo 'ALERT build: tail1 did
 if $RUN2C && [ ! -s /tmp/central/tail2.done ]; then echo 'ALERT build: tail2 did not finish (no /tmp/central/tail2.done)' >&2; fi
 if $RUN2C && [ ! -s /tmp/central/tail3.done ]; then echo 'ALERT build: tail3 did not finish (no /tmp/central/tail3.done)' >&2; fi
 $RUN2C && python3 $S/central/team_card_time_sync.py /tmp/gm --apply >&2 || true
-$RUN2C && python3 $S/central/courts_all_venues_2026_12_31.py /tmp/gm --apply >&2 || true   # صفحة الملاعب: كل الصالات من الداتابيز بالمحافظة والمنطقة واللينك (طلب المالك ٣١ ديسمبر)   # كروت الماتشات على صفحات الفرق: الميعاد والملعب من الداتابيز
+$RUN2C && python3 $S/central/courts_all_venues_2026_12_31.py /tmp/gm --apply >&2 || true
+$RUN2C && python3 $S/central/remove_min_games_note_2026_12_31.py /tmp/gm --apply >&2 || true   # مفيش سطر «أقل من N مباريات — مش داخلة في الترتيب» في أي صفحة (طلب المالك ٣١ ديسمبر)   # صفحة الملاعب: كل الصالات من الداتابيز بالمحافظة والمنطقة واللينك (طلب المالك ٣١ ديسمبر)   # كروت الماتشات على صفحات الفرق: الميعاد والملعب من الداتابيز
 $RUN2C && python3 $S/central/matches_strip_row.py /tmp/gm >&2 || true
 $RUN2C && python3 $S/central/matches_en.py /tmp/gm >&2 || true
 $RUN2C && python3 $S/central/match_page_extras.py /tmp/gm --all >&2 || true

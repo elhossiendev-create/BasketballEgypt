@@ -52,9 +52,7 @@ def fix_tbody(body, ar):
         out.append(r2)
     if rest:
         span = len(TDS.findall(qual[0][3])) + 1 if qual else 15
-        out.append('<tr><td colspan="%d" style="background:#EEF3FA;font-size:12px;color:#5b6b82">'
-                   '%s</td></tr>' % (span, 'أقل من %d مباريات — مش داخلة في الترتيب' % MIN_GP
-                                     if ar else 'Fewer than %d games — not ranked' % MIN_GP))
+        pass  # (المالك ٣١ ديسمبر ٢٠٢٦: مفيش سطر «أقل من N مباريات — مش داخلة في الترتيب» في أي جدول)
         for efg, gp_i, ef_i, r in rest:
             r2 = EF_CELL.sub('<td class="efg">%.1f</td><td class="ef">%d</td>' % (efg, ef_i), r, count=1)
             r2 = re.sub(r'<td class="rk">\d+</td>', '<td class="rk">—</td>', r2)
