@@ -124,7 +124,6 @@
 })();
 /* v2-tab-switch */
 
-
 /* ===== Egy Basketball — dark theme rollout (phase 1) ===== */
 (function(){
   try{
@@ -133,6 +132,7 @@
     var path=location.pathname;
     if(!PHASE1.some(function(r){return r.test(path);})) return;
 
+    document.documentElement.classList.add('eb-p1');
     var pref=null; try{pref=localStorage.getItem('eb-theme');}catch(e){}
     var dark=pref!=='light';
     var root=document.documentElement;
