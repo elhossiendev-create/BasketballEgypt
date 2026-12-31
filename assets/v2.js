@@ -159,7 +159,45 @@
       btn.addEventListener('click',function(){ dark=!dark; try{localStorage.setItem('eb-theme',dark?'dark':'light');}catch(e){} paint(); });
       slot.appendChild(btn);
       if(host){ host.appendChild(slot); } else { document.body.appendChild(slot); }
-      paint();
+  
+    function enhanceTeam(){
+      var h1=document.querySelector('.post-body h1, main h1'); if(!h1) return;
+      if(document.querySelector('.v2t-hero')) return;
+      var parts=(h1.textContent||'').split('|');
+      var name=(parts[0]||'').trim(), comp=(parts[1]||'').trim();
+      if(!name) return;
+      var row=null, idx={};
+      var tables=document.querySelectorAll('.post-body table, main table');
+      for(var i=0;i<tables.length && !row;i++){
+        var head=tables[i].querySelector('tr');
+        var hs=head?head.querySelectorAll('th,td'):[];
+        var map={}; for(var k=0;k<hs.length;k++){ map[(hs[k].textContent||'').trim()]=k; }
+        var rows=tables[i].querySelectorAll('tr');
+        for(var j=0;j<rows.length && !row;j++){
+          var tds=rows[j].querySelectorAll('td'); if(tds.length<5) continue;
+          var t=(tds[1]||tds[0]).textContent.trim();
+          if(t===name || t.indexOf(name)===0){ row=tds; idx=map; }
+        }
+      }
+      function val(label){ var k=idx[label]; if(k===undefined) return null; var v=row&&row[k]?row[k].textContent.trim():null; return (v&&v!=='-')?v:null; }
+      var tiles=[];
+      function tile(l,v,cls){ if(v===null||v===undefined||v==='') return; tiles.push('<div class="v2t-tile'+(cls?' '+cls:'')+'"><b>'+v+'</b><span>'+l+'</span></div>'); }
+      if(row){
+        var rank=(row[0]&&row[0].textContent.trim())||null;
+        tile('الترتيب', rank, 'rank');
+        tile('لعب', val('لعب')); tile('فوز', val('فوز'),'win'); tile('خسارة', val('خسارة'),'loss');
+        tile('النقاط', val('النقاط'),'pts'); tile('له', val('له')); tile('عليه', val('عليه')); tile('الفارق', val('الفارق')||val('الفارق'));
+      }
+      if(!tiles.length) return;
+      var hero=document.createElement('div'); hero.className='v2t-hero';
+      hero.innerHTML='<div class="v2t-top"><span class="v2t-mono">'+name.slice(0,1)+'</span><div><h2 class="v2t-name">'+name+'</h2>'+(comp?'<div class="v2t-comp">'+comp+'</div>':'')+'</div></div><div class="v2t-tiles">'+tiles.join('')+'</div>';
+      h1.parentNode.insertBefore(hero, h1);
+      h1.classList.add('v2t-sr');
+    }
+    if(document.documentElement.classList.contains('eb-team')){
+      if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',enhanceTeam); } else { enhanceTeam(); }
+    }
+    paint();
     }
     paint();
     if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',build); } else { build(); }
