@@ -82,6 +82,19 @@ parts.append('<p style="margin:22px 0 0;font-size:15px"><a href="match-venues.ht
 parts.append('</div>')
 parts.append(END)
 block = ''.join(parts)
+DARK = """<style id="ct-dark">
+body{background:#0F1A2B!important}
+.page,.page_body,.centered,main.centered-bottom,.main.section,.widget.Blog,.blog-posts,.post-outer,.post,.post-body{background:#0F1A2B!important}
+.sidebar-container{display:none!important}
+.centered{max-width:100%!important}
+.main.section,.post-outer,.post,.post-body{width:100%!important;max-width:100%!important}
+h1.post-title,.post-title{color:#FFF4E8!important}
+.post-body,.post-body p,.post-body small,.post-body b,.post-body div{color:#FFF4E8}
+.post-body a{color:#F0B27A}
+.post-footer,.post-footer a,.post-footer-line,.post-footer-line a{color:#C9BFB2!important}
+</style>"""
+
+block = block.replace(START, START + DARK, 1)
 
 p = os.path.join(ROOT, 'p', 'courts.html')
 s = io.open(p, encoding='utf8').read()
