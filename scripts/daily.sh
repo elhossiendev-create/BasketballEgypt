@@ -13,7 +13,7 @@ mkdir -p /tmp/central /tmp/learn2
 rsync -a --exclude 'multi_v3.db' --exclude '__pycache__' "$S/central/" /tmp/central/ 2>/dev/null
 rsync -a --exclude '__pycache__' "$S/learn2/" /tmp/learn2/ 2>/dev/null
 for f in "$S"/*.py; do ln -sf "$f" /tmp/"$(basename "$f")"; done
-RUN0=false; RUN1=false; RUN1B=false; RUN2A=false; RUN2B=false; RUN2B2=false; RUN2C=false
+RUN0=false; RUN1=false; RUN1B=false; RUN2A=false; RUN2B=false; RUN2B2=false; RUN2C=false; RUN2D=false; RUN2E=false; RUN2F=false; RUN2G=false; RUN2H=false
 # owner 23 Dec 2026: the tail runs as tail1..tail4 so a per-command time limit cannot cut it
 # in the middle; `tail` and `all` still run every part, in order.
 [ "$STAGE" = pre ] && RUN0=true
@@ -27,9 +27,11 @@ RUN0=false; RUN1=false; RUN1B=false; RUN2A=false; RUN2B=false; RUN2B2=false; RUN
 [ "$STAGE" = tail4 ] && RUN2C=true
 [ "$STAGE" = tail5 ] && RUN2D=true
 [ "$STAGE" = tail6 ] && RUN2E=true
+[ "$STAGE" = tail6b ] && RUN2G=true
+[ "$STAGE" = tail6c ] && RUN2H=true
 [ "$STAGE" = tail7 ] && RUN2F=true
-[ "$STAGE" = tail ] && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true
-[ "$STAGE" = all ] && RUN0=true && RUN1=true && RUN1B=true && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true
+[ "$STAGE" = tail ] && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true && RUN2G=true && RUN2H=true
+[ "$STAGE" = all ] && RUN2G=true && RUN2H=true && RUN0=true && RUN1=true && RUN1B=true && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true
 RUN2=$RUN2C
 cd /tmp/gm || exit 1
 git checkout -q main && git pull -q --ff-only 2>/dev/null
@@ -501,21 +503,21 @@ $RUN2D && python3 $S/central/orphan_noindex.py /tmp/gm >&2 || true   # match pag
 $RUN2D && python3 $S/news_guard.py /tmp/gm >&2 || true
 $RUN2D && python3 $S/central/superleague_hub.py /tmp/gm >&2 || true   # competition hub: standings, latest results, next matches, links to both group tables
 $RUN2D && python3 $S/central/news_pin.py /tmp/gm >&2 || true   # pinned news (data/news-pinned.json) stays first in the news list and the homepage block
-[ "$RUN2E" = true ] && python3 $S/player_guard.py /tmp/gm >&2 || true
+[ "$RUN2G" = true ] && python3 $S/player_guard.py /tmp/gm >&2 || true
 [ "$RUN2E" = true ] && python3 $S/title_guard.py /tmp/gm check >&2 || true
 [ "$RUN2E" = true ] && python3 $S/central/strip_unknown_labels.py /tmp/gm >&2 || true
 [ "$RUN2E" = true ] && python3 $S/strip_stage_labels.py /tmp/gm >&2 || true   # owner 20 Dec: no stage name inside a match card label   # owner 17 Dec: a missing time/hall stays empty, the words «لم يُعلن» never appear
 [ "$RUN2E" = true ] && python3 $S/central/data_freshness.py /tmp/gm >&2 || true
-[ "$RUN2E" = true ] && python3 $S/central/en_social_meta.py /tmp/gm --apply --sync >&2 || true   # og/twitter title+description على كل الصفحات الإنجليزية من عنوان الصفحة ووصفها
-[ "$RUN2E" = true ] && python3 $S/central/check_og_titles.py /tmp/gm >&2 || true   # كل og:title/twitter:title لازم يوصف صفحته نفسها (مش صفحة اتنسخت منها)
-[ "$RUN2E" = true ] && python3 $S/central/fix_weekdays.py /tmp/gm >&2 || true   # يوم الأسبوع يتحسب من التاريخ (تصحيح تلقائي)
-[ "$RUN2E" = true ] && python3 $S/central/check_dup_home.py /tmp/gm >&2 || true   # ممنوع نفس الخبر/اللينك يظهر مرتين في الرئيسية
+[ "$RUN2H" = true ] && python3 $S/central/en_social_meta.py /tmp/gm --apply --sync >&2 || true   # og/twitter title+description على كل الصفحات الإنجليزية من عنوان الصفحة ووصفها
+[ "$RUN2H" = true ] && python3 $S/central/check_og_titles.py /tmp/gm >&2 || true   # كل og:title/twitter:title لازم يوصف صفحته نفسها (مش صفحة اتنسخت منها)
+[ "$RUN2H" = true ] && python3 $S/central/fix_weekdays.py /tmp/gm >&2 || true   # يوم الأسبوع يتحسب من التاريخ (تصحيح تلقائي)
+[ "$RUN2H" = true ] && python3 $S/central/check_dup_home.py /tmp/gm >&2 || true   # ممنوع نفس الخبر/اللينك يظهر مرتين في الرئيسية
 # «صناعة الأبطال» (Making Champions): the series pages + the menu entry on every page, after all page
 # writers, so a nightly rebuild never drops the section or its menu link.
-[ "$RUN2E" = true ] && python3 $S/central/champions_series.py /tmp/gm >&2 || true
+[ "$RUN2H" = true ] && python3 $S/central/champions_series.py /tmp/gm >&2 || true
 # link guard, second pass, last: generators after the first pass (hub, news pin, hreflang) can add a
 # link to a page that is not there, so the repair is repeated once everything else has written.
-[ "$RUN2E" = true ] && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true
+[ "$RUN2H" = true ] && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true
 $RUN2A && python3 $S/central/fun_remove_basketball_elite.py /tmp/gm >&2 || true   # مسح موضوع باسكتبول ايليت من الطرائف ولينكات قنواتهم (طلب المالك ٢٧ ديسمبر)
 $RUN2A && python3 $S/central/cairo_u16b_5923_back_to_placement_2026_12_29.py --apply >&2 || true   # ماتش 5923 (الأهلي ٩٠–٥٨ الجزيرة) في مرحلة تحديد المراكز ١–٤ للقاهرة تحت ١٦ (قرار المالك ٢٩ ديسمبر)
 $RUN2A && python3 $S/central/gharbia_u18_final_2026_12_29.py --apply >&2 || true   # الغربية تحت ١٨ أولاد: بلدية المحلة ٤٤–٥٩ طنطا، ٢٩ ديسمبر (صفحة المنطقة الرسمية)

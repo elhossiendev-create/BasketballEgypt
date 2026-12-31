@@ -44,16 +44,18 @@ def main():
     pages = glob.glob(ROOT + '/p/*.html') + glob.glob(ROOT + '/en/p/*.html')
     hits = []
     if blocked:
-        texts = {}
+        # one page at a time and one regex pass per page: the old version held every page's text in
+        # memory at once and the box killed it (OOM) before it finished (owner build, 1 Jan 2027)
+        uniq = sorted(set(blocked))
+        rx = re.compile('|'.join(re.escape(n) for n in uniq))
         for p in pages:
             try:
-                texts[p] = norm(open(p, encoding='utf8', errors='ignore').read())
+                t = norm(open(p, encoding='utf8', errors='ignore').read())
             except OSError:
                 continue
-        for name in set(blocked):
-            for p, t in texts.items():
-                if name in t:
-                    hits.append((name, os.path.relpath(p, ROOT)))
+            for m in rx.finditer(t):
+                hits.append((m.group(0), os.path.relpath(p, ROOT)))
+            del t
     print('player_guard: players %d, under-18 blocked %d, unknown birth year %d, pages scanned %d, violations %d'
           % (len(rows), len(set(blocked)), unknown, len(pages), len(hits)))
     for name, p in hits[:20]:
