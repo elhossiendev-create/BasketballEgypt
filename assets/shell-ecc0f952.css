@@ -2552,3 +2552,5 @@ html.eb-match.theme-2027 #mcard .mc small{color:#93a3ba !important;font-size:13p
 html.eb-match.theme-2027 #mcard .mc small a{color:#FF9A57 !important}
 html.eb-match.theme-2027 .post-body>.nw>p{background:#121c2f !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:12px !important;padding:11px 14px !important;margin:9px 0 !important;color:#c9d4e0 !important;font-size:14px !important;line-height:1.7 !important}
 html.eb-match.theme-2027 .post-body>.nw>p a{color:#FF9A57 !important;text-decoration:none !important}
+html.eb-match.theme-2027 #mcard .mc .vs{max-width:660px !important;margin-left:auto !important;margin-right:auto !important}
+html.eb-match.theme-2027 #mcard .mc .tl,html.eb-match.theme-2027 #mcard .mc .tnl{font-size:16px !important}
