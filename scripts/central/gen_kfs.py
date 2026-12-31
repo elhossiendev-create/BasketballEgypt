@@ -66,7 +66,7 @@ for tid,code,agn in T:
 TPLK={r[0]:r[1] for r in db.execute("""select t.name_ar,l.page_slug from team_page_link l join teams t on t.id=l.team_id
   where l.lang='ar' and l.page_slug is not null and t.club_id in (select id from clubs where region_id=?)""",(rid,)).fetchall()}
 CHAMP={'u18-girls':('نادي سيتي','نادي دسوق'),'u16-girls':('نادي دسوق','مركز التنمية الشبابية بدسوق'),
- 'u14-girls':('م.ش الشمارقة','نادي سيتي'),'u16-boys':('مركز التنمية الشبابية بدسوق','نادي كفر الشيخ'),
+ 'u14-girls':('مركز شباب الشمارقة','نادي سيتي'),'u16-boys':('مركز التنمية الشبابية بدسوق','نادي كفر الشيخ'),
  'u20-boys':('مركز التنمية الشبابية بدسوق','نادي كفر الشيخ'),'u18-boys':('نادي كفر الشيخ','نادي ميت علوان'),
  'u14-boys':('مركز التنمية الشبابية بدسوق','نادي كفر الشيخ')}
 hb=body=('<div dir="rtl" style="text-align:right"><h2 class="pt">منطقة كفر الشيخ</h2><p>دوري منطقة كفر الشيخ لكرة السلة، موسم 2026/2027: ترتيب الفرق في كل فئة سنية، والجداول الرسمية المنشورة.</p><p>%s</p>'%chips(''))
