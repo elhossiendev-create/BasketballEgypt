@@ -13,6 +13,7 @@ ROOT = (args[0] if args else '/tmp/gm').rstrip('/')
 APPLY = '--apply' in sys.argv
 # tournament_id -> (page, extra sentence)
 MAP = {14: ('p/c-alex-u20-boys.html', 'بطل دوري منطقة الإسكندرية شباب تحت ٢٠ سنة ٢٠٢٦/٢٠٢٧'),
+       140: ('p/st-332.html', 'بطل بطولة النخبة ناشئات تحت ١٦ سنة القاهرة ٢٠٢٦/٢٠٢٧'),
        80: ('p/st-146.html', 'بطل منطقة قنا والأقصر والبحر الأحمر ناشئين تحت ١٨ سنة ٢٠٢٦/٢٠٢٧ — ومتأهل لبطولة الجمهورية')}
 START, END = '<!--CHAMP:start-->', '<!--CHAMP:end-->'
 c = sqlite3.connect('/tmp/central/multi_v3.db')
