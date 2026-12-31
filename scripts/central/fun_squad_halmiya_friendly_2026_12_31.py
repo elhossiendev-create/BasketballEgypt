@@ -65,6 +65,12 @@ SQUAD = [('نور', 'مركز 5', 'مهمته تأمين المنطقة تحت �
          ('كريم', 'مركز 4', 'دعم إضافي تحت السلة')]
 CAPTAIN = ('الحسين', 'لاعب ومدير فني', 'وفي أوقات الضرورة مسؤول التنظيم والعلاقات العامة وفض الاشتباكات! 😂')
 OTHER = ('وعلى الجانب الآخر، فريق مركز شباب الحلمية بقيادة كابتن باسل، ومعاه هوبا وعبد الرحمن ومازن وبوده.')
+OPP_H = '🔵 تشكيل مركز شباب الحلمية'
+OPP_LEAD = 'وعلى الجانب الآخر، فريق مركز شباب الحلمية بقيادة كابتن باسل:'
+OPP_PLAYERS = ['هوبا', 'عبد الرحمن', 'مازن', 'بوده']
+OPP_CAPTAIN = ('كابتن باسل', 'كابتن الفريق')
+OPP_PHOTO = 'fun-squad-halmiya-2026-12-31-a.jpg'
+OPP_CAP = 'فريق مركز شباب الحلمية في ملعبهم قبل المباراة'
 MATCH_H = '🔥 المباراة.. منافسة حقيقية!'
 MATCH = [
     'من أول دقيقة كان واضح إننا داخلين مباراة جدية، رغم إنها ودية.',
@@ -172,11 +178,18 @@ def body_html():
     cards.append('<div class="ts-pl cap"><span class="ts-n">6</span><span><b>%s</b><small>%s — %s</small></span></div>'
                  % (E(CAPTAIN[0]), E(CAPTAIN[1]), E(CAPTAIN[2])))
     h.append('<div class="ts-squad">%s</div>' % ''.join(cards))
-    h.append('<p>%s</p>' % E(OTHER))
+    h.append('<h2>%s</h2>' % E(OPP_H))
+    h.append('<p>%s</p>' % E(OPP_LEAD))
+    h.append('<figure class="ts-hero" style="margin:14px 0 6px"><img src="../img/%s" alt="%s"></figure>'
+             % (E(OPP_PHOTO), E(OPP_CAP)))
+    h.append('<p class="ts-cap">%s</p>' % E(OPP_CAP))
+    ocards = ['<div class="ts-pl"><span class="ts-n">%d</span><span><b>%s</b></span></div>'
+              % (i, E(n)) for i, n in enumerate(OPP_PLAYERS, 1)]
+    ocards.append('<div class="ts-pl cap"><span class="ts-n">%d</span><span><b>%s</b><small>%s</small></span></div>'
+                  % (len(OPP_PLAYERS) + 1, E(OPP_CAPTAIN[0]), E(OPP_CAPTAIN[1])))
+    h.append('<div class="ts-squad">%s</div>' % ''.join(ocards))
     h.append('<h2>%s</h2>' % E(MATCH_H))
     h += ['<p>%s</p>' % E(p) for p in MATCH]
-    h.append('<figure class="ts-hero" style="margin:18px 0 6px"><img src="../img/%s" alt="%s"></figure>'
-             % (E('fun-squad-halmiya-2026-12-31-a.jpg'), E('لاعبو The Squad Cairo في ملعب مركز شباب الحلمية')))
     h.append('<h2>%s</h2>' % E(END_H))
     h += ['<p>%s</p>' % E(p) for p in ENDGAME]
     h.append('<h2>%s</h2>' % E(PHOTO_H))
