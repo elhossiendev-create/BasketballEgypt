@@ -2525,3 +2525,4 @@ html.eb-p1:not(.theme-2027) .sidebar_top_wrapper,html.eb-p1:not(.theme-2027) .si
 
 /* tab panes: hidden panes must never show (site CSS order ties) */
 html.eb-p1 .v2-pane[hidden],html.eb-p1 .v2-matches .v2-pane[hidden]{display:none !important}
+html.eb-p1:not(.theme-2027) [class*="sidebar"],html.eb-p1:not(.theme-2027) [id*="sidebar"],html.eb-p1:not(.theme-2027) .vertical-ad-container,html.eb-p1:not(.theme-2027) #ads{background:transparent !important}
