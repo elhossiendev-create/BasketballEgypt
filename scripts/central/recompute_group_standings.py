@@ -57,13 +57,21 @@ for gid in gids:
         h2h[(r['a'], r['b'])] += r['x'] - r['y']
         h2h[(r['b'], r['a'])] += r['y'] - r['x']
 
+    # Head-to-head only decides once the tied teams have finished meeting each other: while a match
+    # between two of them is still to be played the mini-table is incomplete, so the overall
+    # difference decides (the region's own sheet does the same). 31 Dec 2026.
+    pending = set()
+    for r in db.execute("""select team_a_id a, team_b_id b from matches where group_id=?
+                           and (status is null or status<>'finished')""", (gid,)):
+        pending.add((r['a'], r['b'])); pending.add((r['b'], r['a']))
+
     by_pts = collections.defaultdict(list)
     for t in calc:
         by_pts[calc[t]['pts']].append(t)
     order = []
     for pts in sorted(by_pts, reverse=True):
         grp = by_pts[pts]
-        if len(grp) > 1:
+        if len(grp) > 1 and not any((x, y) in pending for x in grp for y in grp if x != y):
             # mini-table over the matches between the tied teams only
             def mini(t):
                 d = 0
