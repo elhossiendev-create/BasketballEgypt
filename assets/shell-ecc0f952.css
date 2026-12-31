@@ -2579,3 +2579,5 @@ html.theme-2027 .v2t-tile.rank b,html.theme-2027 .v2t-tile.pts b{color:#FF9A57 !
 html.theme-2027 .v2t-tile.win b{color:#86efac !important}
 html.theme-2027 .v2t-tile.loss b{color:#fca5a5 !important}
 @media(max-width:640px){.v2t-tiles{grid-template-columns:repeat(2,1fr)}}
+.v2t-name{border:0 !important;border-bottom:0 !important;padding:0 !important;text-decoration:none !important}
+.v2t-hero+.v2t-sr,.v2t-hero h2{box-shadow:none !important}
