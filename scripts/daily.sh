@@ -586,4 +586,4 @@ $RUN2F && python3 $S/central/opinion_covers_apply.py /tmp/gm >&2 || true   # opi
 $RUN2F && { bash $S/pages_deploy.sh 2>&1 | tail -4 >&2 || echo "MIRROR FAILED: basket-egypt.pages.dev لم يتحدث (GitHub Pages غير متأثر)" >&2; }
 
 $RUN0 && python3 $S/central/cairo_u18b_combined_standings.py /tmp/gm >&2 || true   # الترتيب النهائي بإجمالي الدورتين المجمعتين (تحت ١٨ ولاد القاهرة) — بعد بناء المراحل
-$RUN0 && python3 $S/central/gharbia_u14g_champion_badge.py /tmp/gm >&2 || true   # بادج بطل دوري الغربية ناشئات تحت 14 (ماتريكس)
+$RUN0 && python3 $S/central/gharbia_u14g_champion_badge.py /tmp/gm >&2 || true   # بادج بطل دوري الغربية ناشئات تحت 14 (ماتريكس)$RUN0 && python3 $S/central/group_page_323_2026_12_31.py /tmp/gm >&2 || true   # صفحة جدول المراكز ١–٤ لنهائيات الإسكندرية تحت ١٦ ولاد (g-323) — مفيش صفحة كانت موجودة
