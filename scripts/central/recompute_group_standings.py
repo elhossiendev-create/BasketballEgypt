@@ -71,7 +71,13 @@ for gid in gids:
     order = []
     for pts in sorted(by_pts, reverse=True):
         grp = by_pts[pts]
-        if len(grp) > 1 and not any((x, y) in pending for x in grp for y in grp if x != y):
+        # كل فريقين متعادلين لازم يكونوا لعبوا بعض فعلاً، وإلا مفيش مواجهة مباشرة تحكم
+        played_pairs = {(r['a'], r['b']) for r in db.execute(
+            "select team_a_id a, team_b_id b from matches where group_id=? and status='finished'"
+            " and score_a is not null", (gid,))}
+        all_met = all((x, y) in played_pairs or (y, x) in played_pairs
+                      for x in grp for y in grp if x != y)
+        if len(grp) > 1 and all_met and not any((x, y) in pending for x in grp for y in grp if x != y):
             # mini-table over the matches between the tied teams only
             def mini(t):
                 d = 0
@@ -80,6 +86,9 @@ for gid in gids:
                         d += h2h[(t, o)]
                 return d
             grp = sorted(grp, key=lambda t: (-mini(t), -calc[t]['diff'], -calc[t]['pf']))
+        elif len(grp) > 1:
+            # لسه فيه ماتش بينهم: الترتيب بالفارق العام بعدين «له» (مش بترتيب عشوائي)
+            grp = sorted(grp, key=lambda t: (-calc[t]['diff'], -calc[t]['pf']))
         order.extend(grp)
 
     print('== g-%d' % gid)
