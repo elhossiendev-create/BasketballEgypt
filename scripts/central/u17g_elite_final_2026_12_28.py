@@ -66,7 +66,10 @@ def main():
         row = c.execute('select id from matches where stage_id=? and match_date=? and team_a_id=? and team_b_id=?',
                         (sid, d, a, b)).fetchone()
         if row:
-            c.execute('update matches set match_time=?, venue_id=?, status=?, notes=? where id=?',
+            # البوستر الرسمي للمنطقة أحدث من الكشف: الكشف بيملأ الناقص بس ومش بيرجّع
+            # الميعاد/الصالة/الحالة اللي اتحددت من البوستر أو من نتيجة اتسجلت.
+            c.execute('update matches set match_time=coalesce(match_time,?), venue_id=coalesce(venue_id,?), '
+                      'status=coalesce(nullif(status,\'\'),?), notes=coalesce(notes,?) where id=?',
                       (tm, vid, 'scheduled', NOTE, row[0]))
             added.append('kept %d' % row[0])
             continue
