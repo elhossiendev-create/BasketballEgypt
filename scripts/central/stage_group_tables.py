@@ -84,9 +84,11 @@ def main():
                 s = s[:intro.end()] + block + s[intro.end():]
                 made += 1
                 continue
-            after = s[anchor.end():anchor.end() + 40]
-            if after.lstrip().startswith("<table"):
-                tbl = re.match(r'\s*<table.*?</table>', s[anchor.end():], re.S)
+            after = s[anchor.end():anchor.end() + 60]
+            # the table may sit inside a <div class="gt-wrap"> wrapper (group_tables_full_*.py)
+            if re.match(r'\s*(<div class="gt-wrap">\s*)?<table', after):
+                tbl = re.match(r'\s*(?:<div class="gt-wrap">\s*)?<table.*?</table>(?:\s*</div>)?',
+                               s[anchor.end():], re.S)
                 s = s[:anchor.end()] + table_for(rows, links) + s[anchor.end() + tbl.end():]
             else:
                 s = s[:anchor.end()] + table_for(rows, links) + s[anchor.end():]
