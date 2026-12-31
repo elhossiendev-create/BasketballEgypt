@@ -123,3 +123,43 @@
   });
 })();
 /* v2-tab-switch */
+
+
+/* ===== Egy Basketball — dark theme rollout (phase 1) ===== */
+(function(){
+  try{
+    var PHASE1=[/^\/$/, /^\/index\.html$/, /^\/p\/(c|t|m)-[^\/]+\.html$/,
+                /^\/p\/(matches|results|standings|tournaments|competitions)[^\/]*\.html$/];
+    var path=location.pathname;
+    if(!PHASE1.some(function(r){return r.test(path);})) return;
+
+    var pref=null; try{pref=localStorage.getItem('eb-theme');}catch(e){}
+    var dark=pref!=='light';
+    var root=document.documentElement;
+
+    function paint(){
+      root.classList.toggle('theme-2027', dark);
+      var b=document.querySelector('.theme-toggle');
+      if(b){
+        b.setAttribute('aria-pressed', dark?'true':'false');
+        b.setAttribute('aria-label', dark?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع الداكن');
+        b.innerHTML=(dark
+          ?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>'
+          :'<svg viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>')
+          +'<span>'+(dark?'فاتح':'داكن')+'</span>';
+      }
+    }
+    function build(){
+      if(document.querySelector('.theme-slot')) return;
+      var host=document.querySelector('.hdr nav')||document.querySelector('.hdr')||document.querySelector('body>header header')||document.querySelector('body>header');
+      var slot=document.createElement('div'); slot.className='theme-slot';
+      var btn=document.createElement('button'); btn.type='button'; btn.className='theme-toggle';
+      btn.addEventListener('click',function(){ dark=!dark; try{localStorage.setItem('eb-theme',dark?'dark':'light');}catch(e){} paint(); });
+      slot.appendChild(btn);
+      if(host){ host.appendChild(slot); } else { document.body.appendChild(slot); }
+      paint();
+    }
+    paint();
+    if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',build); } else { build(); }
+  }catch(e){}
+})();
