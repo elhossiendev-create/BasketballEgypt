@@ -67,8 +67,8 @@ CAPTAIN = ('الحسين', 'لاعب ومدير فني', 'وفي أوقات ال
 OTHER = ('وعلى الجانب الآخر، فريق مركز شباب الحلمية بقيادة كابتن باسل، ومعاه هوبا وعبد الرحمن ومازن وبوده.')
 OPP_H = '🔵 تشكيل مركز شباب الحلمية'
 OPP_LEAD = 'وعلى الجانب الآخر، فريق مركز شباب الحلمية بقيادة كابتن باسل:'
-OPP_PLAYERS = ['هوبا', 'عبد الرحمن', 'مازن', 'بوده']
-OPP_CAPTAIN = ('كابتن باسل', 'كابتن الفريق')
+OPP_PLAYERS = [('هوبا', 'مركز ١'), ('عبد الرحمن', 'مركز ١'), ('بوده', 'مركز ١'), ('مازن', 'مركز ٣')]
+OPP_CAPTAIN = ('كابتن باسل', 'مركز ٤ و٥ — كابتن الفريق')
 OPP_PHOTO = 'fun-squad-halmiya-2026-12-31-a.jpg'
 OPP_CAP = 'فريق مركز شباب الحلمية في ملعبهم قبل المباراة'
 MATCH_H = '🔥 المباراة.. منافسة حقيقية!'
@@ -183,8 +183,8 @@ def body_html():
     h.append('<figure class="ts-hero" style="margin:14px 0 6px"><img src="../img/%s" alt="%s"></figure>'
              % (E(OPP_PHOTO), E(OPP_CAP)))
     h.append('<p class="ts-cap">%s</p>' % E(OPP_CAP))
-    ocards = ['<div class="ts-pl"><span class="ts-n">%d</span><span><b>%s</b></span></div>'
-              % (i, E(n)) for i, n in enumerate(OPP_PLAYERS, 1)]
+    ocards = ['<div class="ts-pl"><span class="ts-n">%d</span><span><b>%s</b><small>%s</small></span></div>'
+              % (i, E(n), E(pos)) for i, (n, pos) in enumerate(OPP_PLAYERS, 1)]
     ocards.append('<div class="ts-pl cap"><span class="ts-n">%d</span><span><b>%s</b><small>%s</small></span></div>'
                   % (len(OPP_PLAYERS) + 1, E(OPP_CAPTAIN[0]), E(OPP_CAPTAIN[1])))
     h.append('<div class="ts-squad">%s</div>' % ''.join(ocards))
