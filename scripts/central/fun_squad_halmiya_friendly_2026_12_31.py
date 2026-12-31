@@ -64,7 +64,8 @@ SQUAD = [('نور', 'مركز 5', 'مهمته تأمين المنطقة تحت �
          ('غلاب', 'مركز 1', 'موزع اللعب وصاحب مفاتيح الهجمات'),
          ('حسن', 'مركز 3', 'الجناح المتحرك'),
          ('كريم', 'مركز 4', 'دعم إضافي تحت السلة')]
-STAFF = ('كابتن جوده', 'الكابتن الكبير — المدير الفني')
+STAFF = [('كابتن جوده', 'الكابتن الكبير — المدير الفني'),
+         ('كابتن كريم', 'دفع ١٢٠ جنيه')]
 CAPTAIN = ('الحسين', 'لاعب', 'وفي أوقات الضرورة مسؤول التنظيم والعلاقات العامة وفض الاشتباكات! 😂')
 OTHER = ('وعلى الجانب الآخر، فريق مركز شباب الحلمية بقيادة كابتن باسل، ومعاه هوبا وعبد الرحمن ومازن وبوده.')
 OPP_H = '🔵 تشكيل مركز شباب الحلمية'
@@ -176,8 +177,9 @@ def body_html():
     h.append('<h2>%s</h2>' % E(SQUAD_H))
     h.append('<p>%s</p>' % E(SQUAD_LEAD))
     # الكابتن الكبير أول اسم في الطاقم، مش وسط اللاعبين (المالك ٣١ ديسمبر ٢٠٢٦)
-    h.append('<div class="ts-squad"><div class="ts-pl cap"><span class="ts-n">★</span>'
-             '<span><b>%s</b><small>%s</small></span></div></div>' % (E(STAFF[0]), E(STAFF[1])))
+    h.append('<div class="ts-squad">%s</div>' % ''.join(
+        '<div class="ts-pl cap"><span class="ts-n">★</span><span><b>%s</b><small>%s</small></span></div>'
+        % (E(n), E(note)) for n, note in STAFF))
     cards = ['<div class="ts-pl"><span class="ts-n">%d</span><span><b>%s</b><small>%s — %s</small></span></div>'
              % (i, E(n), E(pos), E(note)) for i, (n, pos, note) in enumerate(SQUAD, 1)]
     cards.append('<div class="ts-pl cap"><span class="ts-n">6</span><span><b>%s</b><small>%s — %s</small></span></div>'
