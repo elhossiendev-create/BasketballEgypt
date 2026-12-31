@@ -142,7 +142,6 @@ body{line-height:1.75; color:var(--ink)}
 .nsh1 .sh,.nsh1 .cp{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border-radius:999px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:1.5px solid var(--brand);background:#fff;color:var(--brand)}
 .nsh1 .sh{background:var(--brand);color:#fff}
 .nsh1 .cp.done{background:#e8f5e9;border-color:#2e7d32;color:#2e7d32}
-
 /* design 2027 dark theme layer */
 
 /* ============================================================
@@ -283,3 +282,8 @@ html.theme-2027 .bg-photo-overlay{display:none !important}
 
 html.theme-2027 .sidebar_top_wrapper,html.theme-2027 .sidebar_bottom_wrapper,html.theme-2027 [class*="sidebar_"]{background:transparent !important}
 html.theme-2027 .sidebar_top_wrapper.no-items{background:transparent !important}
+
+/* light-mode consistency on phase-1 pages */
+html.eb-p1 .bg-photo,html.eb-p1 .bg-photo-overlay{opacity:0 !important;background:transparent !important}
+html.eb-p1:not(.theme-2027) body{background:#FFF4E8 !important}
+html.eb-p1:not(.theme-2027) .sidebar_top_wrapper,html.eb-p1:not(.theme-2027) .sidebar_bottom_wrapper,html.eb-p1:not(.theme-2027) [class*="sidebar_"]{background:transparent !important}
