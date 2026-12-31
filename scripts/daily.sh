@@ -13,11 +13,14 @@ mkdir -p /tmp/central /tmp/learn2
 rsync -a --exclude 'multi_v3.db' --exclude '__pycache__' "$S/central/" /tmp/central/ 2>/dev/null
 rsync -a --exclude '__pycache__' "$S/learn2/" /tmp/learn2/ 2>/dev/null
 for f in "$S"/*.py; do ln -sf "$f" /tmp/"$(basename "$f")"; done
-RUN0=false; RUN1=false; RUN2A=false; RUN2B=false; RUN2B2=false; RUN2C=false
+RUN0=false; RUN1=false; RUN1B=false; RUN2A=false; RUN2B=false; RUN2B2=false; RUN2C=false
 # owner 23 Dec 2026: the tail runs as tail1..tail4 so a per-command time limit cannot cut it
 # in the middle; `tail` and `all` still run every part, in order.
 [ "$STAGE" = pre ] && RUN0=true
-[ "$STAGE" = head ] && RUN1=true
+[ "$STAGE" = head ] && RUN1=true && RUN1B=true
+# owner 1 Jan 2027: head is split in two so a per-command time limit cannot cut the last guards
+[ "$STAGE" = head1 ] && RUN1=true
+[ "$STAGE" = head2 ] && RUN1B=true
 [ "$STAGE" = tail1 ] && RUN2A=true
 [ "$STAGE" = tail2 ] && RUN2B=true
 [ "$STAGE" = tail3 ] && RUN2B2=true
@@ -26,7 +29,7 @@ RUN0=false; RUN1=false; RUN2A=false; RUN2B=false; RUN2B2=false; RUN2C=false
 [ "$STAGE" = tail6 ] && RUN2E=true
 [ "$STAGE" = tail7 ] && RUN2F=true
 [ "$STAGE" = tail ] && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true
-[ "$STAGE" = all ] && RUN0=true && RUN1=true && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true
+[ "$STAGE" = all ] && RUN0=true && RUN1=true && RUN1B=true && RUN2A=true && RUN2B=true && RUN2B2=true && RUN2C=true
 RUN2=$RUN2C
 cd /tmp/gm || exit 1
 git checkout -q main && git pull -q --ff-only 2>/dev/null
@@ -84,60 +87,60 @@ $RUN1 && python3 $S/central/qlr_standings.py >&2 || true
 $RUN1 && python3 $S/central/venue_map_sync.py >&2 || true
 $RUN1 && python3 $S/central/gh_u18b.py >&2 || true
 $RUN1 && python3 $S/central/alex_fd.py >&2 || true
-$RUN1 && python3 $S/central/alex_u18b_final.py >&2 || true
-$RUN1 && python3 $S/central/comp_page_gen.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/cairo_comp_gen.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/cairo_card_scores.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/gen_kfs.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/add_dakahlia.py >&2 || true
-$RUN1 && python3 $S/central/add_dakahlia2.py >&2 || true
-$RUN1 && python3 $S/central/add_dakahlia_results.py >&2 || true
-$RUN1 && python3 $S/central/comp_page_gen.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/gen_dakahlia.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/gen_zone_hubs.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/gen_assiut.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/zone_home.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/zone_titles_fix.py /tmp/gm >&2 || true   # zone pages: title/og/twitter/h1 from the zone name, not the KFS shell
-$RUN1 && python3 $S/central/gen_giza_men.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/portsaid_fixtures.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/add_ebf_links.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/add_rent_venues.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/halftime_2900.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/banner_2900.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/champ_murtabit.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/home_champ_news.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/alex_u18b_final.py >&2 || true
+$RUN1B && python3 $S/central/comp_page_gen.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/cairo_comp_gen.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/cairo_card_scores.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/gen_kfs.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/add_dakahlia.py >&2 || true
+$RUN1B && python3 $S/central/add_dakahlia2.py >&2 || true
+$RUN1B && python3 $S/central/add_dakahlia_results.py >&2 || true
+$RUN1B && python3 $S/central/comp_page_gen.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/gen_dakahlia.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/gen_zone_hubs.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/gen_assiut.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/zone_home.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/zone_titles_fix.py /tmp/gm >&2 || true   # zone pages: title/og/twitter/h1 from the zone name, not the KFS shell
+$RUN1B && python3 $S/central/gen_giza_men.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/portsaid_fixtures.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/add_ebf_links.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/add_rent_venues.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/halftime_2900.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/banner_2900.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/champ_murtabit.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/home_champ_news.py /tmp/gm >&2 || true
 # DISABLED 09/12 12:39 (owner decision): no news at all, automatic or written.
-# $RUN1 && python3 $S/central/news_series.py /tmp/gm >&2 || true
+# $RUN1B && python3 $S/central/news_series.py /tmp/gm >&2 || true
 # DISABLED 09/12 (owner decision): no automatic news per match/preview/round-up. Existing pages stay as-is.
-# $RUN1 && python3 $S/central/news_matches.py 8 >&2 || true
+# $RUN1B && python3 $S/central/news_matches.py 8 >&2 || true
 # DISABLED 09/12 (owner decision): no automatic news per match/preview/round-up. Existing pages stay as-is.
-# $RUN1 && python3 $S/central/cairo_previews.py $(date +%F) $(date +%F) >&2 || true
+# $RUN1B && python3 $S/central/cairo_previews.py $(date +%F) $(date +%F) >&2 || true
 # DISABLED 09/12 (owner decision): no automatic news per match/preview/round-up. Existing pages stay as-is.
-# $RUN1 && python3 $S/central/cairo_previews.py rebuild >&2 || true
+# $RUN1B && python3 $S/central/cairo_previews.py rebuild >&2 || true
 # DISABLED 09/12 (owner decision): no automatic news per match/preview/round-up. Existing pages stay as-is.
-# $RUN1 && python3 $S/central/news_u20g_day1.py >&2 || true
+# $RUN1B && python3 $S/central/news_u20g_day1.py >&2 || true
 # DISABLED 09/12 (owner decision): no automatic news per match/preview/round-up. Existing pages stay as-is.
-# $RUN1 && python3 $S/central/news_stage_roundup.py 8 >&2 || true
-$RUN1 && python3 $S/central/club_venues.py >&2 || true
-$RUN1 && python3 $S/central/club_missing.py /tmp/gm >&2 || true
+# $RUN1B && python3 $S/central/news_stage_roundup.py 8 >&2 || true
+$RUN1B && python3 $S/central/club_venues.py >&2 || true
+$RUN1B && python3 $S/central/club_missing.py /tmp/gm >&2 || true
 # DISABLED 09/12 12:39 (owner decision): no news at all, automatic or written.
-# $RUN1 && python3 $S/central/news_ahly_zamalek.py >&2 || true
-$RUN1 && python3 $S/central/news_pages.py /tmp/gm >&2 || true
+# $RUN1B && python3 $S/central/news_ahly_zamalek.py >&2 || true
+$RUN1B && python3 $S/central/news_pages.py /tmp/gm >&2 || true
 # DISABLED 08/12: needs /tmp/central/u_fil.txt, u_yk.txt, u_y7.txt (source links used when the articles were built); those files were never committed and are gone. The four EN pages are live and unchanged; rebuild one only when the owner asks for a change to it.
-# $RUN1 && python3 $S/central/news_en_champion.py /tmp/gm >&2 || true
-# $RUN1 && python3 $S/central/news_en_stars.py /tmp/gm >&2 || true
-# $RUN1 && python3 $S/central/news_en_nasr.py /tmp/gm >&2 || true
-# $RUN1 && python3 $S/central/news_en_anas.py /tmp/gm >&2 || true
+# $RUN1B && python3 $S/central/news_en_champion.py /tmp/gm >&2 || true
+# $RUN1B && python3 $S/central/news_en_stars.py /tmp/gm >&2 || true
+# $RUN1B && python3 $S/central/news_en_nasr.py /tmp/gm >&2 || true
+# $RUN1B && python3 $S/central/news_en_anas.py /tmp/gm >&2 || true
 # DISABLED 07/12 (owner decision): no automatic news pages at all, AR or EN. Auto match/preview pages stay as-is, no new ones.
-# $RUN1 && python3 $S/central/news_en_auto.py /tmp/gm >&2 || true
+# $RUN1B && python3 $S/central/news_en_auto.py /tmp/gm >&2 || true
 # DISABLED 07/12 (owner decision): no links to auto news-match/news-preview pages.
-# $RUN1 && python3 $S/central/news_link_on_match.py /tmp/gm >&2 || true
+# $RUN1B && python3 $S/central/news_link_on_match.py /tmp/gm >&2 || true
 # DISABLED 07/12: needs $S/central/academy_template.html (missing). Rebuild properly when the user asks for the academy page.
-# $RUN1 && python3 $S/central/academy_page.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/return_page.py /tmp/gm >&2 || true
-$RUN1 && python3 $S/central/en_academy_pages.py /tmp/gm >&2 || true
+# $RUN1B && python3 $S/central/academy_page.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/return_page.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/en_academy_pages.py /tmp/gm >&2 || true
 # DISABLED 07/12: adds a duplicate <link rel=stylesheet> on every run (not idempotent). Fix before re-enabling.
-# $RUN1 && python3 $S/central/slim_pages.py /tmp/gm | tail -1
+# $RUN1B && python3 $S/central/slim_pages.py /tmp/gm | tail -1
 $RUN2A && python3 $S/central/no_noindex.py /tmp/gm >&2 || true
 # legends section stays hidden: re-apply noindex after the global strip
 $RUN2A && python3 $S/central/legends_hide.py /tmp/gm >&2 || true
@@ -198,7 +201,7 @@ $RUN2A && python3 $S/central/premb_men_r6_2026_12_22.py /tmp/gm >&2 || true   # 
 $RUN2A && python3 $S/central/tm_pages_refresh.py /tmp/gm >&2 || true   # every existing team page rebuilt from the DB (locked-group records included); a failing team is logged and skipped
 $RUN2A && python3 $S/central/fix_group_standings.py /tmp/gm --apply >&2 || true   # standings recomputed from each group's finished matches and its table rebuilt, so the group/stage pages never lag a late result
 $RUN2A && python3 $S/central/comp_standings_split.py /tmp/gm/p/c-u16-girls.html 46 >&2 || true   # صفحة البطولة: جدول ترتيب منفصل لكل مجموعة في «دوري النخبة» (طلب المالك ٢٨ ديسمبر)
-$RUN1 && python3 $S/central/cairo_u18g_round2.py --apply >&2 || true   # مواعيد وصالات مباريات الترتيب (الدورة المجمعة التانية) لمنطقة القاهرة ١٨ بنات من بوستر الاتحاد — idempotent
+$RUN1B && python3 $S/central/cairo_u18g_round2.py --apply >&2 || true   # مواعيد وصالات مباريات الترتيب (الدورة المجمعة التانية) لمنطقة القاهرة ١٨ بنات من بوستر الاتحاد — idempotent
 $RUN2A && python3 $S/central/cards_unify.py /tmp/gm >&2 || true   # كروت المباريات: اسم الفريق هو الرابط، من غير رابط «النادي» المنفصل
 $RUN2A && python3 $S/central/match_venue_line.py /tmp/gm --apply >&2 || true   # ماتش مربوط بصالة بعد ما صفحته اتبنت: يضيف سطر الملعب والخريطة
 $RUN0 && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
@@ -477,7 +480,7 @@ $RUN2C && python3 $S/central/merged_tournament_batches.py /tmp/gm >&2 || true
 $RUN2C && python3 $S/central/placement_tables_split.py /tmp/gm p/z-dk-u18-girls.html 197 --stages=197,198 --single --replace-heading='الدور الأول — المجموعة 1' >&2 || true   # Dakahlia U18 girls: the cumulative table computed from the recorded results, not from the stale standings rows
 $RUN2C && python3 $S/central/placement_tables_split.py /tmp/gm p/z-dk-u18-girls.html 198 --single --title='الدور الثاني' --after-heading='الدور الأول — المجموعة 1' >&2 || true   # Dakahlia U18 girls: الدور الثاني table beside the الدور الأول one   # standalone pages for merged tournaments, region batches
 $RUN2C && python3 $S/central/final_placements.py /tmp/gm >&2 || true   # المراكز النهائية blocks (after page builds)
-$RUN1 && python3 $S/central/normalize_names.py /tmp/gm --apply >&2 || true   # owner 19 Dec: one name «أصحاب الجياد» and one final-stage name «الدور النهائي» on every page
+$RUN1B && python3 $S/central/normalize_names.py /tmp/gm --apply >&2 || true   # owner 19 Dec: one name «أصحاب الجياد» and one final-stage name «الدور النهائي» on every page
 $RUN2C && python3 $S/central/champion_line.py /tmp/gm >&2 || true
 $RUN2C && python3 $S/central/venue_rename_apply.py /tmp/gm --apply >&2 || true
 $RUN2C && python3 $S/central/cairo_finals_2026_12_29_posters.py --apply >&2 || true   # بوسترات نهائيات القاهرة ٢٩/١٢ (ماتشات وميعاد)   # أي اسم ملعب قديم في venue_alias بيتصلح في كل الصفحات
@@ -498,21 +501,21 @@ $RUN2D && python3 $S/central/orphan_noindex.py /tmp/gm >&2 || true   # match pag
 $RUN2D && python3 $S/news_guard.py /tmp/gm >&2 || true
 $RUN2D && python3 $S/central/superleague_hub.py /tmp/gm >&2 || true   # competition hub: standings, latest results, next matches, links to both group tables
 $RUN2D && python3 $S/central/news_pin.py /tmp/gm >&2 || true   # pinned news (data/news-pinned.json) stays first in the news list and the homepage block
-$RUN2E && python3 $S/player_guard.py /tmp/gm >&2 || true
-$RUN2E && python3 $S/title_guard.py /tmp/gm check >&2 || true
-$RUN2E && python3 $S/central/strip_unknown_labels.py /tmp/gm >&2 || true
-$RUN2E && python3 $S/strip_stage_labels.py /tmp/gm >&2 || true   # owner 20 Dec: no stage name inside a match card label   # owner 17 Dec: a missing time/hall stays empty, the words «لم يُعلن» never appear
-$RUN2E && python3 $S/central/data_freshness.py /tmp/gm >&2 || true
-$RUN2E && python3 $S/central/en_social_meta.py /tmp/gm --apply --sync >&2 || true   # og/twitter title+description على كل الصفحات الإنجليزية من عنوان الصفحة ووصفها
-$RUN2E && python3 $S/central/check_og_titles.py /tmp/gm >&2 || true   # كل og:title/twitter:title لازم يوصف صفحته نفسها (مش صفحة اتنسخت منها)
-$RUN2E && python3 $S/central/fix_weekdays.py /tmp/gm >&2 || true   # يوم الأسبوع يتحسب من التاريخ (تصحيح تلقائي)
-$RUN2E && python3 $S/central/check_dup_home.py /tmp/gm >&2 || true   # ممنوع نفس الخبر/اللينك يظهر مرتين في الرئيسية
+[ "$RUN2E" = true ] && python3 $S/player_guard.py /tmp/gm >&2 || true
+[ "$RUN2E" = true ] && python3 $S/title_guard.py /tmp/gm check >&2 || true
+[ "$RUN2E" = true ] && python3 $S/central/strip_unknown_labels.py /tmp/gm >&2 || true
+[ "$RUN2E" = true ] && python3 $S/strip_stage_labels.py /tmp/gm >&2 || true   # owner 20 Dec: no stage name inside a match card label   # owner 17 Dec: a missing time/hall stays empty, the words «لم يُعلن» never appear
+[ "$RUN2E" = true ] && python3 $S/central/data_freshness.py /tmp/gm >&2 || true
+[ "$RUN2E" = true ] && python3 $S/central/en_social_meta.py /tmp/gm --apply --sync >&2 || true   # og/twitter title+description على كل الصفحات الإنجليزية من عنوان الصفحة ووصفها
+[ "$RUN2E" = true ] && python3 $S/central/check_og_titles.py /tmp/gm >&2 || true   # كل og:title/twitter:title لازم يوصف صفحته نفسها (مش صفحة اتنسخت منها)
+[ "$RUN2E" = true ] && python3 $S/central/fix_weekdays.py /tmp/gm >&2 || true   # يوم الأسبوع يتحسب من التاريخ (تصحيح تلقائي)
+[ "$RUN2E" = true ] && python3 $S/central/check_dup_home.py /tmp/gm >&2 || true   # ممنوع نفس الخبر/اللينك يظهر مرتين في الرئيسية
 # «صناعة الأبطال» (Making Champions): the series pages + the menu entry on every page, after all page
 # writers, so a nightly rebuild never drops the section or its menu link.
-$RUN2E && python3 $S/central/champions_series.py /tmp/gm >&2 || true
+[ "$RUN2E" = true ] && python3 $S/central/champions_series.py /tmp/gm >&2 || true
 # link guard, second pass, last: generators after the first pass (hub, news pin, hreflang) can add a
 # link to a page that is not there, so the repair is repeated once everything else has written.
-$RUN2E && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true
+[ "$RUN2E" = true ] && python3 $S/central/link_guard.py /tmp/gm --apply >&2 || true
 $RUN2A && python3 $S/central/fun_remove_basketball_elite.py /tmp/gm >&2 || true   # مسح موضوع باسكتبول ايليت من الطرائف ولينكات قنواتهم (طلب المالك ٢٧ ديسمبر)
 $RUN2A && python3 $S/central/cairo_u16b_5923_back_to_placement_2026_12_29.py --apply >&2 || true   # ماتش 5923 (الأهلي ٩٠–٥٨ الجزيرة) في مرحلة تحديد المراكز ١–٤ للقاهرة تحت ١٦ (قرار المالك ٢٩ ديسمبر)
 $RUN2A && python3 $S/central/gharbia_u18_final_2026_12_29.py --apply >&2 || true   # الغربية تحت ١٨ أولاد: بلدية المحلة ٤٤–٥٩ طنطا، ٢٩ ديسمبر (صفحة المنطقة الرسمية)
