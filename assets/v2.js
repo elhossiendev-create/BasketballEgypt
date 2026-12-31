@@ -212,6 +212,13 @@
     if(location.pathname==='/'||location.pathname==='/index.html'){
       if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',moveSidebarLinks); } else { moveSidebarLinks(); }
     }
+
+    function relocateSlot(){
+      var slot=document.querySelector('.theme-slot'); if(!slot) return;
+      var mh=document.querySelector('.v2-mh');
+      if(mh && slot.parentElement!==mh){ mh.appendChild(slot); }
+    }
+    var tries=0, iv=setInterval(function(){ relocateSlot(); if(++tries>20) clearInterval(iv); },400);
     paint();
     }
     paint();
