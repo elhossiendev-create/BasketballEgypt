@@ -39,7 +39,8 @@ DESC = ('حكاية أول مباراة ودية لفريق The Squad Cairo ضد
 DATE_AR = '٣١ ديسمبر ٢٠٢٦'
 DATE_ISO = '2026-12-31T13:00:00+02:00'
 URL = 'https://egybasketball.com/p/%s.html' % SLUG
-OG_IMG = 'https://egybasketball.com/img/%s' % (PHOTO or 'logo-b-512.png')
+PHOTO = PHOTO or 'fun-squad-halmiya-2026-12-31-team.jpg'
+OG_IMG = 'https://egybasketball.com/img/fun-squad-halmiya-2026-12-31-share.jpg'
 BYLINE = 'إعداد: الحسين محمود محمد'
 SITE_MAIL = 'info@egybasketball.com'
 E = html.escape
@@ -157,9 +158,9 @@ def sh(tag=''):
 def body_html():
     h = [CSS, '<div class="nw tsx">',
          '<p class="dt">مواقف وطرائف · %s</p>' % DATE_AR]
-    if PHOTO:
-        h.append('<figure class="ts-hero" style="margin:0"><img src="../img/%s" alt="%s"></figure>'
-                 % (E(PHOTO), E('The Squad Cairo في مباراتهم الودية ضد مركز شباب الحلمية')))
+    h.append('<figure class="ts-hero" style="margin:0"><img src="../img/%s" alt="%s"></figure>'
+             % (E(PHOTO), E('فريق The Squad Cairo في ملعب مركز شباب الحلمية قبل المباراة')))
+    h.append('<p class="ts-cap">%s</p>' % E('فريق The Squad Cairo في ملعب مركز شباب الحلمية قبل المباراة'))
     h.append(sh())
     h.append('<p class="ts-lead">%s</p>' % LEAD)
     h.append('<h2>%s</h2>' % E(START_H))
@@ -174,10 +175,15 @@ def body_html():
     h.append('<p>%s</p>' % E(OTHER))
     h.append('<h2>%s</h2>' % E(MATCH_H))
     h += ['<p>%s</p>' % E(p) for p in MATCH]
+    h.append('<figure class="ts-hero" style="margin:18px 0 6px"><img src="../img/%s" alt="%s"></figure>'
+             % (E('fun-squad-halmiya-2026-12-31-a.jpg'), E('لاعبو The Squad Cairo في ملعب مركز شباب الحلمية')))
     h.append('<h2>%s</h2>' % E(END_H))
     h += ['<p>%s</p>' % E(p) for p in ENDGAME]
     h.append('<h2>%s</h2>' % E(PHOTO_H))
     h += ['<p>%s</p>' % E(p) for p in PHOTO_P]
+    for ph in ('fun-squad-halmiya-2026-12-31-b.jpg', 'fun-squad-halmiya-2026-12-31-c.jpg'):
+        h.append('<figure class="ts-hero" style="margin:14px 0 6px"><img src="../img/%s" alt="%s"></figure>'
+                 % (E(ph), E('لقطة جماعية في ملعب مركز شباب الحلمية')))
     h.append('<h2>%s</h2>' % E(MONEY_H))
     h += ['<p>%s</p>' % E(p) for p in MONEY]
     h.append('<h2>%s</h2>' % E(CLOSE_H))
