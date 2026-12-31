@@ -470,3 +470,5 @@ html.eb-noside aside.sidebar-container,html.eb-noside .sidebar-container{display
 html.eb-noside .centered{margin-left:auto !important;margin-right:auto !important;max-width:1200px !important}
 html.eb-noside .bg-photo,html.eb-noside .bg-photo-overlay{display:none !important}
 .v2h-side-link{font-size:13.5px !important;padding:11px 16px !important}
+html.eb-noside .page_body{margin-left:0 !important;margin-right:0 !important}
+html.eb-noside .centered{padding-left:0 !important;padding-right:0 !important}
