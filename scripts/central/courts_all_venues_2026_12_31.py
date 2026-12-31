@@ -84,6 +84,8 @@ parts.append(END)
 block = ''.join(parts)
 DARK = """<style id="ct-dark">
 body{background:#0F1A2B!important}
+.bg-photo,.bg-photo-container,.bg-photo-overlay{background:#0F1A2B!important;opacity:1!important}
+.post-outer-container{background:#0F1A2B!important;box-shadow:none!important;border-radius:0!important}
 .page,.page_body,.centered,main.centered-bottom,.main.section,.widget.Blog,.blog-posts,.post-outer,.post,.post-body{background:#0F1A2B!important}
 .sidebar-container{display:none!important}
 .centered{max-width:100%!important}
