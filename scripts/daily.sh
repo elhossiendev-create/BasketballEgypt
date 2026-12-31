@@ -69,6 +69,7 @@ $RUN1 && python3 $S/central/venues_batch2.py >&2 || true
 $RUN1 && python3 $S/central/venues_build.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/venues_facts.py >&2 || true
 $RUN1 && python3 $S/central/area_merge.py /tmp/gm >&2 || true
+$RUN1 && python3 $S/central/venue_names_full_2026_12_31.py --apply >&2 || true   # أسماء الصالات كاملة: «م.ش» → «مركز شباب» (طلب المالك ٣١ ديسمبر)
 $RUN1 && python3 $S/central/venue_merge_capital_hall_2026_12_31.py /tmp/gm --apply >&2 || true   # صالة جامعة العاصمة: سجل واحد (166) بدل 166+194 والاسم القديم «حلوان السابقة» ألياس + ريديركت للصفحة القديمة
 $RUN1 && python3 $S/central/gen_venue_pages_p1.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/link_venues.py /tmp/gm >&2 || true

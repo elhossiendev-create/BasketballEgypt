@@ -10,7 +10,7 @@ back to the region). Idempotent: the block is rewritten between its markers.
 
 Usage: courts_all_venues_2026_12_31.py ROOT [--apply]
 """
-import html, io, os, sqlite3, sys
+import html, io, os, re, sqlite3, sys
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 ROOT = (args[0] if args else '/tmp/gm').rstrip('/')
@@ -29,16 +29,22 @@ rows = list(c.execute("""
   left join venue_places p on p.id = a.place_id
   order by v.id"""))
 
-seen = set(); items = []
+seen = set(); seen_name = set(); items = []
 for r in rows:
     if r['pid'] is not None:
         if r['pid'] in seen:
             continue
         seen.add(r['pid'])
+    if re.search(r'يُ?علن\s*لاحق', (r['pname'] or r['vname']) or ''):
+        continue   # «يُعلن لاحقاً» مش صالة — خانة ملعب متأكدش (المالك ٣١ ديسمبر ٢٠٢٦)
     gov = (r['gov'] or r['rn'] or 'صالات أخرى').strip()
     if gov in ('أولمبياد الجامعات المصرية', 'الدوريات الوطنية (كبار)', 'مصر', 'إفريقيا'):
         gov = 'صالات أخرى'   # مش محافظة: بنعرضها في مجموعة عامة بدل ما نخترع محافظة
     name = (r['pname'] or r['vname']).strip()
+    key = (gov, re.sub(r'\s+', ' ', name))
+    if key in seen_name:
+        continue          # نفس الاسم في نفس المحافظة: صف واحد بس في الدليل
+    seen_name.add(key)
     items.append({'gov': gov, 'name': name, 'area': (r['area'] or '').strip(),
                   'link': ('v-%d.html' % r['pid']) if r['pid'] else None})
 
