@@ -588,3 +588,8 @@ $RUN2F && { bash $S/pages_deploy.sh 2>&1 | tail -4 >&2 || echo "MIRROR FAILED: b
 $RUN0 && python3 $S/central/cairo_u18b_combined_standings.py /tmp/gm >&2 || true   # الترتيب النهائي بإجمالي الدورتين المجمعتين (تحت ١٨ ولاد القاهرة) — بعد بناء المراحل
 $RUN0 && python3 $S/central/gharbia_u14g_champion_badge.py /tmp/gm >&2 || true   # بادج بطل دوري الغربية ناشئات تحت 14 (ماتريكس)$RUN0 && python3 $S/central/group_page_323_2026_12_31.py /tmp/gm >&2 || true   # صفحة جدول المراكز ١–٤ لنهائيات الإسكندرية تحت ١٦ ولاد (g-323) — مفيش صفحة كانت موجودة
 $RUN0 && python3 $S/central/group_pages_auto.py /tmp/gm >&2 || true   # أي مجموعة ليها جدول في الداتابيز ومفيهاش صفحة (٣ ماتشات على الأقل) بيتعملها صفحة وبتتربط بمرحلتها (الحسين ٣١ ديسمبر: الجداول مكانها الموقع)
+# الدرجة الأولى رجال — الدور قبل النهائي: ٦ مجموعات بنقاط تصعيد من بوستر الاتحاد (٣١ ديسمبر ٢٠٢٦)
+$RUN0 && python3 $S/central/dfirst_men_prefinal_groups_2026_12_31.py --apply >&2 || true
+$RUN0 && python3 $S/central/dfirst_men_prefinal_pages_2026_12_31.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/dfirst_men_prefinal_points_table.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/dfirst_men_prefinal_block.py /tmp/gm >&2 || true
