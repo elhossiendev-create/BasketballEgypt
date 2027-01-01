@@ -353,6 +353,7 @@ $RUN2A && python3 $S/central/news_feat.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/share_all.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/dark_mode_css.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/home_latest_results.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/alex_u16g_finals_stats_2027_01_01.py /tmp/gm --apply >&2 || true   # إحصائيات نهائي بنات ١٦ إسكندرية (٤ فرق) من بوكس سكور FIBA
 $RUN2A && python3 $S/central/stats_index.py /tmp/gm >&2 || true
 $RUN0 && python3 $S/central/cairo_u20g_to_sunday_2027_01_03.py /tmp/gm --apply >&2 || true
 $RUN0 && python3 $S/central/alex_u18g_finals_2027_01_01.py /tmp/gm --apply >&2 || true
