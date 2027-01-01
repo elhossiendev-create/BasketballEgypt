@@ -60,6 +60,17 @@ def main():
                 if new_h1 != m.group(1):
                     s = s[:m.start(1)] + new_h1 + s[m.end(1):]
                     n_vs += 1
+            # refresh a stale share text on an .nsh1 block: the day pages carry «مباريات يوم <date>»
+            # in their title, and a block written before the title changed kept the old date
+            # (owner caught it 1 Jan 2027: the 2 Jan page shared as «1 يناير»).
+            from urllib.parse import unquote as _uq
+            msh = re.search(r'<div class="nsh1">.*?</div>', s, re.S)
+            if msh and 'مباريات يوم' in _uq(msh.group(0)):
+                _t = re.search(r'wa\.me/\?text=([^"]+)', msh.group(0))
+                old_txt = _uq(_t.group(1)).split('\n')[0] if _t else ''
+                if old_txt.strip() and old_txt.strip() != title.strip():
+                    s = s[:msh.start()] + share_block(title, url) + s[msh.end():]
+                    n_share += 1
             # keep a single .nsh1 block per page
             if s.count('class="nsh1"') > 1:
                 _seen = [0]
