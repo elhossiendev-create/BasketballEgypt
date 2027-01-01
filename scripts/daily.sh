@@ -355,7 +355,8 @@ $RUN2A && python3 $S/central/dark_mode_css.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/home_latest_results.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/stats_index.py /tmp/gm >&2 || true
 $RUN0 && python3 $S/central/cairo_u20g_to_sunday_2027_01_03.py /tmp/gm --apply >&2 || true
-$RUN0 && python3 $S/central/alex_u18g_finals_2027_01_01.py /tmp/gm --apply >&2 || true   # نهائيات إسكندرية ١٨ بنات ١ يناير ٢٠٢٧ (بوكس سكور رسمي)   # شابات ٢٠ القاهرة: ماتشاتها المتبقية الأحد ٣ يناير (قرار المالك)   # stats.html: فهرس كل صفحات الإحصائيات بلينكات (المالك ١ يناير ٢٠٢٧)   # الرئيسية: أحدث النتائج من الداتابيز (المالك ١ يناير ٢٠٢٧)   # الوضع الليلي: تباين أسماء الفرق ونصوص الماتشات (المالك ١ يناير ٢٠٢٧)
+$RUN0 && python3 $S/central/alex_u18g_finals_2027_01_01.py /tmp/gm --apply >&2 || true
+$RUN0 && python3 $S/central/cairo_u16g_5to8_result_2027_01_02.py /tmp/gm --apply >&2 || true   # القاهرة ١٦ ناشئات: هليوبوليس ٩٠–٦٩ مصر للبترول (بوستر رسمي)   # نهائيات إسكندرية ١٨ بنات ١ يناير ٢٠٢٧ (بوكس سكور رسمي)   # شابات ٢٠ القاهرة: ماتشاتها المتبقية الأحد ٣ يناير (قرار المالك)   # stats.html: فهرس كل صفحات الإحصائيات بلينكات (المالك ١ يناير ٢٠٢٧)   # الرئيسية: أحدث النتائج من الداتابيز (المالك ١ يناير ٢٠٢٧)   # الوضع الليلي: تباين أسماء الفرق ونصوص الماتشات (المالك ١ يناير ٢٠٢٧)
 # owner rule 2026-12-06: every news article must link the teams it talks about
 $RUN2A && python3 $S/central/ensure_internal_links.py /tmp/gm --apply --only-empty >&2 || true
 $RUN2A && python3 $S/central/home_poll.py /tmp/gm >&2 || true
@@ -485,6 +486,7 @@ if $RUN2C && [ ! -s /tmp/central/tail1.done ]; then echo 'ALERT build: tail1 did
 if $RUN2C && [ ! -s /tmp/central/tail2.done ]; then echo 'ALERT build: tail2 did not finish (no /tmp/central/tail2.done)' >&2; fi
 if $RUN2C && [ ! -s /tmp/central/tail3.done ]; then echo 'ALERT build: tail3 did not finish (no /tmp/central/tail3.done)' >&2; fi
 $RUN2C && python3 $S/central/team_card_time_sync.py /tmp/gm --apply >&2 || true
+$RUN2C && python3 $S/central/team_card_result_sync.py /tmp/gm --apply >&2 || true   # كروت صفحات الفرق: الماتش اللي ليه نتيجة يتحول من «×» لنتيجة نهائية
 $RUN2C && python3 $S/central/courts_all_venues_2026_12_31.py /tmp/gm --apply >&2 || true
 $RUN2C && python3 $S/central/remove_min_games_note_2026_12_31.py /tmp/gm --apply >&2 || true   # مفيش سطر «أقل من N مباريات — مش داخلة في الترتيب» في أي صفحة (طلب المالك ٣١ ديسمبر)   # صفحة الملاعب: كل الصالات من الداتابيز بالمحافظة والمنطقة واللينك (طلب المالك ٣١ ديسمبر)   # كروت الماتشات على صفحات الفرق: الميعاد والملعب من الداتابيز
 $RUN2C && python3 $S/central/matches_strip_row.py /tmp/gm >&2 || true
