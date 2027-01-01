@@ -37,6 +37,9 @@ for rel, sid, groups, prev in JOBS:
         m = re.search(r'(<li><a class="tl" href="st-%d\.html">[^<]*</a>[^<]*</li>)' % prev, s)
         if m:
             s = s[:m.end()] + li + s[m.end():]
+    # عدد المباريات في قائمة «نظام البطولة» لازم يتبع الداتابيز (كان بيفضل على رقم قديم)
+    s = re.sub(r'(href="st-%d\.html">[^<]*</a>)\s*—\s*\d+\s*(مباراة|مباريات)' % sid,
+               lambda m: m.group(1) + ' — %d %s' % (n, _mpl(n)), s, count=1)
     if 'id="st%d"' % sid in s and 'class="stnav"' not in s.split('id="st%d"' % sid)[1][:1200]:
         links = ' · '.join('<a class="tl" href="g-%d.html">%s</a>' % (g, lab) for g, lab in groups)
         nav = ('<p class="stnav" style="margin:6px 0 2px;font-size:14px">'
