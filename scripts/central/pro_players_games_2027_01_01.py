@@ -45,6 +45,9 @@ DATA = {
     '<a href="https://gozips.com/" rel="noopener nofollow" target="_blank">gozips.com</a>'),
  ],
 }
+LATIN = set(['assem-marei', 'omar-el-sheikh'])   # الجداول القديمة في الصفحتين دول بأرقام لاتينية
+_D = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+
 HEAD = '<tr><th>التاريخ</th><th>المباراة</th><th>النتيجة</th><th>أرقامه</th><th>المصدر</th></tr>'
 
 # كارت «آخر ماتش» أعلى الصفحة — يتحدّث لأحدث ماتش مسجّل (لو الكارت موجود)
@@ -61,10 +64,18 @@ for slug, rows in DATA.items():
     added = 0
     newrows = ''
     for d, m, r, st, src in rows:
-        key = '<td>%s</td><td>%s</td>' % (d, m)
-        if key in s:
+        if slug in LATIN:
+            d, r, st = d.translate(_D), r.translate(_D), st.translate(_D)
+        row = '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (d, m, r, st, src)
+        # لو نفس الماتش موجود (بأرقام عربية قديمة) نستبدل الصف بدل ما نكرره
+        m2 = re.sub(r'<tr><td>[^<]*</td><td>%s</td>.*?</tr>' % re.escape(m), row, s, count=1, flags=re.S)
+        if m2 != s:
+            s = m2
+            added += 1
             continue
-        newrows += '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (d, m, r, st, src)
+        if '<td>%s</td><td>%s</td>' % (d, m) in s:
+            continue
+        newrows += row
         added += 1
     if newrows:
         if '<table class="plm">' in s:
