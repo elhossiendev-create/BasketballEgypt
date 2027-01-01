@@ -6,6 +6,8 @@ from match_card import card,longdate
 import match_card as _MC; _MC.load_coaches(); _MC.load_stages()
 sys.path.insert(0,'/tmp/central')
 import poll_block
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import champion_policy
 ROOT=sys.argv[1] if len(sys.argv)>1 else '/tmp/gm'
 E=html.escape;B='https://egybasketball.com/'
 c=sqlite3.connect('/tmp/central/multi_v3.db')
@@ -220,7 +222,7 @@ for (mid,d,tm,stt,wo,sa,sb,ia,na,ib,nb,vid,vn,vmu,tn,sea,agid,ra,stn,stid,gid,gn
     open(ROOT+'/p/m-%d.html'%mid,'w',encoding='utf8').write(mk('m-%d.html'%mid,h1,title,desc,body,('المباريات','p/matches.html'),ld,idx,ogp));nm+=1
     MD.setdefault(gid,[]).append((d,tm or '99',card(tourn,d,tm,na,TL.get(ROOT,tid,ia,slug.get(ia)),nb,TL.get(ROOT,tid,ib,slug.get(ib)),vn,vmu or PLACE.get(vid),stt=='postponed',pref='',score=sc,href='m-%d.html'%mid,mid=mid,tids=(ia,ib))))
     # champion: final stage named exactly النهائي, finished, with a winner, results allowed
-    if fin and not nos and stn.strip()=='النهائي' and win: champ[tid]=(tourn,sea,win)
+    if fin and not nos and stn.strip()=='النهائي' and win and not champ_policy.blocked(tid): champ[tid]=(tourn,sea,win)
 # groups
 ng=0;titles={}
 G=c.execute("""select g.id,g.name_ar,st.name_ar,t.id,t.name_ar,s.label,r.name_ar,ag.results_allowed,t.name_ar from groups g join stages st on st.id=g.stage_id join tournaments t on t.id=st.tournament_id join seasons s on s.id=t.season_id join regions r on r.id=t.region_id join age_groups ag on ag.id=t.age_group_id""").fetchall()

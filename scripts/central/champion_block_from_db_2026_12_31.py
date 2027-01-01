@@ -7,6 +7,8 @@ The text comes from the DB (tournament_champion) so nothing is typed twice. Idem
 replaced between its markers. Usage: champion_block_from_db_2026_12_31.py ROOT [--apply]
 """
 import html, io, os, re, sqlite3, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import champion_policy
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 ROOT = (args[0] if args else '/tmp/gm').rstrip('/')
@@ -19,6 +21,8 @@ START, END = '<!--CHAMP:start-->', '<!--CHAMP:end-->'
 c = sqlite3.connect('/tmp/central/multi_v3.db')
 done = 0
 for tid, (page, label) in MAP.items():
+    if champion_policy.blocked(tid):
+        print('skip blocked by no-champion policy', tid); continue
     row = c.execute('select champion from tournament_champion where tournament_id=?', (tid,)).fetchone()
     p = os.path.join(ROOT, page)
     if not row or not os.path.exists(p):
