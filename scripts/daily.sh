@@ -353,7 +353,8 @@ $RUN2A && python3 $S/central/news_feat.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/share_all.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/dark_mode_css.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/home_latest_results.py /tmp/gm >&2 || true
-$RUN2A && python3 $S/central/stats_index.py /tmp/gm >&2 || true   # stats.html: فهرس كل صفحات الإحصائيات بلينكات (المالك ١ يناير ٢٠٢٧)   # الرئيسية: أحدث النتائج من الداتابيز (المالك ١ يناير ٢٠٢٧)   # الوضع الليلي: تباين أسماء الفرق ونصوص الماتشات (المالك ١ يناير ٢٠٢٧)
+$RUN2A && python3 $S/central/stats_index.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/cairo_u20g_to_sunday_2027_01_03.py /tmp/gm --apply >&2 || true   # شابات ٢٠ القاهرة: ماتشاتها المتبقية الأحد ٣ يناير (قرار المالك)   # stats.html: فهرس كل صفحات الإحصائيات بلينكات (المالك ١ يناير ٢٠٢٧)   # الرئيسية: أحدث النتائج من الداتابيز (المالك ١ يناير ٢٠٢٧)   # الوضع الليلي: تباين أسماء الفرق ونصوص الماتشات (المالك ١ يناير ٢٠٢٧)
 # owner rule 2026-12-06: every news article must link the teams it talks about
 $RUN2A && python3 $S/central/ensure_internal_links.py /tmp/gm --apply --only-empty >&2 || true
 $RUN2A && python3 $S/central/home_poll.py /tmp/gm >&2 || true
