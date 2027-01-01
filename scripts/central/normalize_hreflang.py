@@ -27,6 +27,12 @@ def twins(rel):
         if not has(ar) and f.startswith('en-'):
             ar = 'p/' + f[3:]
         return (ar if has(ar) else None), 'en/p/' + f
+    if d == 'p/players':
+        en = 'en/p/players/' + f
+        return 'p/players/' + f, (en if has(en) else None)
+    if d == 'en/p/players':
+        ar = 'p/players/' + f
+        return (ar if has(ar) else None), 'en/p/players/' + f
     if d == 'p':
         en = 'en/p/' + f
         if not has(en):

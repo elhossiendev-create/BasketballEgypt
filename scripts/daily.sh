@@ -41,7 +41,9 @@ $RUN0 && python3 $S/title_guard.py /tmp/gm snapshot >&2 || true
 # keep the DB in step with the published match pages before any rebuild
 $RUN0 && python3 $S/central/sync_from_pages.py /tmp/gm --apply 2>&1 | tail -3 >&2 || true
 
-$RUN1 && python3 $S/central/pro_players_games_2027_01_01.py /tmp/gm --apply >&2 || true   # نتايج وأرقام المصريين المحترفين في صفحاتهم الموجودة (١ يناير)
+$RUN1 && python3 $S/central/pro_players_games_2027_01_01.py /tmp/gm --apply >&2 || true
+$RUN1 && python3 $S/central/pro_players_seo_2027_01_01.py /tmp/gm --apply >&2 || true   # SEO صفحات المصريين المحترفين: عنوان/وصف/Person+SportsEvent/hreflang/sitemap
+   # نتايج وأرقام المصريين المحترفين في صفحاتهم الموجودة (١ يناير)
 $RUN1 && python3 $S/central/news_ebf_players_committee_row.py >&2 || true   # خبر لجنة اللاعبين: الصف في جدول news عشان يفضل أول خبر في الرئيسية
 $RUN1 && python3 $S/central/news_ebf_players_committee_2026_12_23.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/dk_mark_withdrawals.py --apply >&2 || true   # الدقهلية/دمياط: صفوف الانسحاب تفضل في الداتابيز بحالة انسحاب (قرار المستخدم ٢٣ ديسمبر ٢٠٢٦)
