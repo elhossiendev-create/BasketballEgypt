@@ -40,6 +40,29 @@ for page in ('p/st-326.html', 'p/t-gz-new-giza-u20-girls.html'):
     if APPLY and s2 != s:
         io.open(fp, 'w', encoding='utf8').write(s2)
 
+# 1ب) الترتيب النهائي الرسمي (قرار المالك ١ يناير): نيو جيزة · صيد الدقى · ٦ أكتوبر · الزمالك
+FINAL = ['نيو جيزة', 'صيد الدقى', '٦ أكتوبر', 'الزمالك']
+FS, FE = '<!--CHAMPSTAND:start-->', '<!--CHAMPSTAND:end-->'
+rows = ''.join('<tr><td style="text-align:center;font-weight:700">%d</td><td%s>%s%s</td></tr>'
+               % (i + 1, ' style="color:#E8590C;font-weight:900"' if i == 0 else '', t,
+                  ' 🏆' if i == 0 else '') for i, t in enumerate(FINAL))
+STAND = (FS + '<h2>الترتيب النهائي</h2><table style="width:100%;border-collapse:collapse;margin:8px 0">'
+         '<tr><th style="background:#1B2A41;color:#fff;padding:6px 8px">#</th>'
+         '<th style="background:#1B2A41;color:#fff;padding:6px 8px;text-align:right">الفريق</th></tr>'
+         + rows.replace('<tr>', '<tr style="border-bottom:1px solid #f2d9bf">') + '</table>' + FE)
+fp = os.path.join(ROOT, 'p/st-326.html')
+if os.path.exists(fp):
+    s326 = io.open(fp, encoding='utf8').read()
+    if FS in s326 and FE in s326:
+        i, j = s326.index(FS), s326.index(FE) + len(FE)
+        s326b = s326[:i] + STAND + s326[j:]
+    else:
+        k = s326.find(END) + len(END) if END in s326 else s326.find('</h1>') + 5
+        s326b = s326[:k] + STAND + s326[k:]
+    print('p/st-326.html final standings', 'updated' if s326b != s326 else 'already')
+    if APPLY and s326b != s326:
+        io.open(fp, 'w', encoding='utf8').write(s326b)
+
 # 2) الخبر
 SLUG = 'news-new-giza-u20g-giza-champion-2027-01-01'
 OUT = 'p/%s.html' % SLUG

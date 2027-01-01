@@ -210,6 +210,8 @@ $RUN1B && python3 $S/central/cairo_u18g_round2.py --apply >&2 || true   # موا
 $RUN2A && python3 $S/central/cards_unify.py /tmp/gm >&2 || true   # كروت المباريات: اسم الفريق هو الرابط، من غير رابط «النادي» المنفصل
 $RUN2A && python3 $S/central/match_venue_line.py /tmp/gm --apply >&2 || true   # ماتش مربوط بصالة بعد ما صفحته اتبنت: يضيف سطر الملعب والخريطة
 $RUN0 && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
+$RUN0 && python3 $S/central/giza_u20g_champion_2027_01_01.py /tmp/gm --apply >&2 || true   # بلوك البطل والترتيب النهائي الرسمي لشابات ٢٠ جيزة (قرار المالك ١ يناير)
+
 $RUN0 && python3 $S/central/stage_page_kooora.py /tmp/gm 332 >&2 || true   # صفحة نهائي دوري النخبة (تحت ١٦ بنات) بشكل كورة: أيام + سطور ماتشات (طلب المالك ٢٨ ديسمبر)
 $RUN2A && python3 $S/central/alex_comp_cards.py /tmp/gm >&2 || true   # Alexandria age-group comp pages: append the cards for matches recorded after the page was built
 $RUN2A && python3 $S/central/alex_u14g_final_round.py /tmp/gm --apply >&2 || true   # Alex U14 girls final round: one round robin (stage 288), table = the zone poster, st-282 redirects
