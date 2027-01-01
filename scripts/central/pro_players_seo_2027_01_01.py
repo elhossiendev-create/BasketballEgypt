@@ -171,5 +171,34 @@ for slug, info in P.items():
     print('%-20s rows=%d title_changed=%s' % (slug, len(rows), old_title.strip() != info['title']))
     if APPLY:
         io.open(fp, 'w', encoding='utf8').write(s)
+# ── صفحة «المصريون خارج مصر»: عنوان ووصف طبيعي فيه نتائج وأرقام 2026/2027 + روابط اللاعبين ──
+HUB = os.path.join(ROOT, 'p', 'egyptians-abroad.html')
+if os.path.exists(HUB):
+    h = io.open(HUB, encoding='utf8').read()
+    htitle = 'المصريون المحترفون في الخارج — نتائج وأرقام 2026/2027 | Egy Basketball'
+    hdesc = ('عاصم مرعي في كوريا الجنوبية وأواك كوير في تركيا وسيف الدين هنداوي وعبد الله أحمد في NCAA: '
+             'نتائج وأرقام المصريين المحترفين في الخارج موسم 2026/2027، مع مصدر لكل رقم وتاريخ آخر تحديث.')
+    h = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % htitle, h, count=1, flags=re.S)
+    for rx in (r'(<meta (?:data-seo="1" )?name="description" content=")[^"]*(")',
+               r'(<meta property="og:description" content=")[^"]*(")',
+               r'(<meta name="twitter:description" content=")[^"]*(")'):
+        h = set_meta(h, rx, hdesc)
+    for rx in (r'(<meta property="og:title" content=")[^"]*(")',
+               r'(<meta name="twitter:title" content=")[^"]*(")'):
+        h = set_meta(h, rx, htitle)
+    h = re.sub(r'<meta name="robots" content="[^"]*"',
+               '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"', h, count=1)
+    print('hub updated')
+    SPG = os.path.join(ROOT, 'sitemap-pages.xml')
+    if APPLY and os.path.exists(SPG):
+        g = io.open(SPG, encoding='utf8').read()
+        g2 = re.sub(r'(<loc>https://egybasketball\.com/p/egyptians-abroad\.html</loc>.*?<lastmod>)[^<]*(</lastmod>)',
+                    lambda m: m.group(1) + TODAY + m.group(2), g, count=1, flags=re.S)
+        if g2 != g:
+            io.open(SPG, 'w', encoding='utf8').write(g2)
+            print('hub sitemap lastmod updated')
+    if APPLY:
+        io.open(HUB, 'w', encoding='utf8').write(h)
+
 if APPLY:
     print('sitemap lastmod updated:', touch_sitemap(list(P.keys())))
