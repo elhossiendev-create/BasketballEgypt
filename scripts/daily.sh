@@ -351,6 +351,7 @@ $RUN2A && python3 $S/central/home_tourn.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/honor_temp.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/news_feat.py /tmp/gm >&2 || true
 $RUN2A && python3 $S/central/share_all.py /tmp/gm >&2 || true
+$RUN2A && python3 $S/central/dark_mode_css.py /tmp/gm >&2 || true   # الوضع الليلي: تباين أسماء الفرق ونصوص الماتشات (المالك ١ يناير ٢٠٢٧)
 # owner rule 2026-12-06: every news article must link the teams it talks about
 $RUN2A && python3 $S/central/ensure_internal_links.py /tmp/gm --apply --only-empty >&2 || true
 $RUN2A && python3 $S/central/home_poll.py /tmp/gm >&2 || true
