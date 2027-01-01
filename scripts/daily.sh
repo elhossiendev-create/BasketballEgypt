@@ -611,3 +611,7 @@ $RUN0 && python3 $S/central/dfirst_men_prefinal_groups_2026_12_31.py --apply >&2
 $RUN0 && python3 $S/central/dfirst_men_prefinal_pages_2026_12_31.py /tmp/gm >&2 || true
 $RUN0 && python3 $S/central/dfirst_men_prefinal_points_table.py /tmp/gm >&2 || true
 $RUN0 && python3 $S/central/dfirst_men_prefinal_block.py /tmp/gm >&2 || true
+
+# قاعدة اللينك المكسور: اللينك إما ليه صفحة أو يتشال — آخر خطوة بعد كل المولّدات
+$RUN2A && python3 $S/central/clean_dead_cards.py /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/unlink_missing_targets.py /tmp/gm --apply >&2 || true
