@@ -52,10 +52,17 @@ def cards_for(db, day):
             tail.append(artime(r['match_time']) if r['match_time'] else '')
         if r['venue']:
             tail.append('📍 %s' % E(r['venue']))
-        out.append('<div class="mc%s" data-mu="m-%d.html"><small><a href="m-%d.html">%s</a></small>'
-                   '<div class="vs">%s</div><small>%s</small></div>'
-                   % (' done' if r['status'] == 'finished' else '', r['id'], r['id'], E(head), vs,
-                      ' | '.join(tail)))
+        # قاعدة المالك: أي لينك إما ليه صفحة أو يتشال — ماتش من غير صفحة يظهر كارت بدون لينك
+        if os.path.exists(os.path.join(ROOT, 'p', 'm-%d.html' % r['id'])):
+            out.append('<div class="mc%s" data-mu="m-%d.html"><small><a href="m-%d.html">%s</a></small>'
+                       '<div class="vs">%s</div><small>%s</small></div>'
+                       % (' done' if r['status'] == 'finished' else '', r['id'], r['id'], E(head), vs,
+                          ' | '.join(tail)))
+        else:
+            out.append('<div class="mc%s"><small>%s</small>'
+                       '<div class="vs">%s</div><small>%s</small></div>'
+                       % (' done' if r['status'] == 'finished' else '', E(head), vs,
+                          ' | '.join(tail)))
     return out
 
 

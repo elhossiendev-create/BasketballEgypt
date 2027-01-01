@@ -193,6 +193,15 @@ def build_team(tid):
 
 
 def build_match(mid):
+    # owner decision via Main, 1 Jan 2027: no English match pages at all (existing ones stay as they are)
+    import os as _os
+    if _os.path.exists(ROOT + '/en/p/m-%d.html' % mid):
+        return 0, 0
+    print('en match twin skipped by policy:', mid)
+    return 0, 0
+
+
+def _build_match_legacy(mid):
     r = db.execute("""select m.*, tr.name_ar tour, s.name_ar stage, g.name_ar grp,
                              ta.name_ar tan, ta.slug tas, tb.name_ar tbn, tb.slug tbs
                       from matches m left join tournaments tr on tr.id=m.tournament_id

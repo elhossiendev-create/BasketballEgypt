@@ -41,6 +41,7 @@ $RUN0 && python3 $S/title_guard.py /tmp/gm snapshot >&2 || true
 # keep the DB in step with the published match pages before any rebuild
 $RUN0 && python3 $S/central/sync_from_pages.py /tmp/gm --apply 2>&1 | tail -3 >&2 || true
 
+$RUN1 && python3 $S/central/pro_players_games_2027_01_01.py /tmp/gm --apply >&2 || true   # نتايج وأرقام المصريين المحترفين في صفحاتهم الموجودة (١ يناير)
 $RUN1 && python3 $S/central/news_ebf_players_committee_row.py >&2 || true   # خبر لجنة اللاعبين: الصف في جدول news عشان يفضل أول خبر في الرئيسية
 $RUN1 && python3 $S/central/news_ebf_players_committee_2026_12_23.py /tmp/gm >&2 || true
 $RUN1 && python3 $S/central/dk_mark_withdrawals.py --apply >&2 || true   # الدقهلية/دمياط: صفوف الانسحاب تفضل في الداتابيز بحالة انسحاب (قرار المستخدم ٢٣ ديسمبر ٢٠٢٦)
@@ -172,7 +173,7 @@ $RUN0 && python3 $S/central/day_cards_links.py /tmp/gm >&2 || true   # صفحا�
 # never a champion row or a crowning news item (owner via Main, 27 Dec 2026).
 $RUN2A && python3 $S/central/murtabit_u16g_final_2026_12_26.py >&2 || true
 $RUN2A && python3 $S/central/prembw_week13_2026_12_27.py /tmp/gm >&2 || true
-$RUN2A && python3 $S/central/match_pages_missing.py /tmp/gm >&2 || true
+$RUN2A && [ ! -f "$S/../data/no-new-match-pages.flag" ] && python3 $S/central/match_pages_missing.py /tmp/gm >&2 || true   # مفتاح إيقاف توليد صفحات الماتشات (قرار المالك ١ يناير) — امسح الملف عشان ترجع
 $RUN2A && python3 $S/central/murtabit_r8_refresh.py /tmp/gm >&2 || true   # z-ebf-murtabit-r8: the merged section rebuilt from the DB, so no result recorded after the page was first written goes missing
 $RUN2A && python3 $S/central/murtabit_final_series_note.py /tmp/gm >&2 || true   # صفحة لقاء ناشئات ١٦ في النهائي: سطر السلسلة (كبار + ناشئات) محسوب من الداتابيز، ومفيش بطل
 $RUN2A && python3 $S/central/sl_match_desc.py /tmp/gm >&2 || true   # وصف صفحات مباريات السوبر: التاريخ والصالة والوقت من الداتابيز (الباني بيقصّها)
