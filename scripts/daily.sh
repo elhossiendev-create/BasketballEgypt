@@ -213,6 +213,7 @@ $RUN0 && python3 $S/central/stage_hub.py /tmp/gm >&2 || true
 $RUN0 && python3 $S/central/giza_u20g_champion_2027_01_01.py /tmp/gm --apply >&2 || true   # بلوك البطل والترتيب النهائي الرسمي لشابات ٢٠ جيزة (قرار المالك ١ يناير)
 $RUN0 && python3 $S/central/alex_u16g_finals_2027_01_01.py /tmp/gm --apply >&2 || true   # نهائيات ١٦ سنة ناشئات إسكندرية ١ يناير ٢٠٢٧ (بوكس سكور رسمي)
 $RUN0 && python3 $S/central/cairo_u20b_finals_2027_01_02.py /tmp/gm --apply >&2 || true   # القاهرة شباب ٢٠: نهائي/برونزية الدورة المجمعة الثانية ٢ يناير ٢٠٢٧ (قرار المالك)
+$RUN0 && python3 $S/central/cairo_u20b_ahly_telecom_2026_12_31.py /tmp/gm --apply >&2 || true   # القاهرة شباب ٢٠: الأهلي ٦٢–٤١ الاتصالات ٣١ ديسمبر ٢٠٢٦ (المالك)
 
 $RUN0 && python3 $S/central/stage_page_kooora.py /tmp/gm 332 >&2 || true   # صفحة نهائي دوري النخبة (تحت ١٦ بنات) بشكل كورة: أيام + سطور ماتشات (طلب المالك ٢٨ ديسمبر)
 $RUN2A && python3 $S/central/alex_comp_cards.py /tmp/gm >&2 || true   # Alexandria age-group comp pages: append the cards for matches recorded after the page was built
