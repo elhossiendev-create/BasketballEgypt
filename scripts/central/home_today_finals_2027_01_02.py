@@ -4,7 +4,7 @@
 • نتايج النهاردة: كل ماتش خلص النهاردة واتسجلت نتيجته، بيتحسب من الداتابيز في كل بيلد،
   فبيتحدث أوتوماتيك وبيفضى لوحده لما اليوم يخلص.
 • جداول النهائيات: ترتيب مراحل النهائيات (الجيزة ناشئين ١٦ / القاهرة ناشئات ١٦ المراكز ١–٤ /
-  إسكندرية ناشئات ١٦) — فوز ٢ وخسارة ١، والفرق اللي لسه ما لعبتش بتظهر «بانتظار النتيجة».
+  إسكندرية ناشئات ١٦) — فوز ٢ وخسارة ١، من غير أي كلام عن الفرق اللي لسه ما لعبتش.
 ونفس الجداول بتتحط فوق الماتشات على صفحة كل مرحلة. idempotent بمarkers.
 Usage: home_today_finals_2027_01_02.py [ROOT] [--apply]
 """
@@ -16,6 +16,8 @@ DB = '/tmp/central/multi_v3.db'
 STAGES = [(353, 'الجيزة — ناشئين تحت ١٦ — الدور النهائي'),
           (345, 'القاهرة — ناشئات تحت ١٦ — المراكز ١–٤'),
           (281, 'الإسكندرية — ناشئات تحت ١٦')]
+# الرئيسية: جداول النهائيات بس (الإسكندرية مجموعة عادية — جدولها على صفحة المرحلة فقط)
+HOME_STAGES = STAGES[:2]
 HSTART, HEND = '<!--TODAY:start-->', '<!--TODAY:end-->'
 FSTART, FEND = '<!--FINALS:start-->', '<!--FINALS:end-->'
 
@@ -66,7 +68,7 @@ for sid, label in STAGES:
     rows, nm = standings(sid)
     block = ('<!--FST%d:start--><h2 style="font-size:17px;margin:18px 0 8px">جدول ترتيب المرحلة</h2>'
              '<div class="tw" style="overflow-x:auto">%s</div><!--FST%d:end-->'
-             % (sid, table(rows, 'فوز ٢ · خسارة ١ · الفرق اللي لسه ما لعبتش «بانتظار النتيجة»'), sid))
+             % (sid, table(rows, 'فوز ٢ · خسارة ١'), sid))
     s = open(path, encoding='utf8').read()
     orig = s
     # شيل أي بلوك قديم الأول (حتى لو اتحط في مكان غلط)
@@ -103,10 +105,10 @@ else:
     today_card = '<div class="card" style="margin:0 0 16px"><h2>نتايج النهاردة</h2><div style="font-size:13px;opacity:.8">لسه مفيش نتايج مسجلة النهاردة.</div></div>'
 
 tables = ''
-for sid, label in STAGES:
+for sid, label in HOME_STAGES:
     rows, nm = standings(sid)
     tables += ('<div style="margin:0 0 14px"><div style="font-size:13px;font-weight:800;margin:0 0 4px">%s</div>%s</div>'
-               % (label, table(rows, 'فوز ٢ · خسارة ١ · «بانتظار النتيجة» للفرق اللي لسه ما لعبتش')))
+               % (label, table(rows, 'فوز ٢ · خسارة ١')))
 finals_card = ('<div class="card" style="margin:0 0 16px"><h2>جداول النهائيات</h2>'
                '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">%s</div></div>' % tables)
 

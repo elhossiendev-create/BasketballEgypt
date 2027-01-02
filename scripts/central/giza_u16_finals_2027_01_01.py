@@ -13,7 +13,9 @@ APPLY = '--apply' in sys.argv
 DB = '/tmp/central/multi_v3.db'
 TID, VENUE, DATE = 30, 176, '2027-01-01'
 ZAMALEK_A, AHRAM, SAID_A, OCT_A = 257, 217, 208, 261
-GAMES = [(ZAMALEK_A, AHRAM, 82, 53), (SAID_A, OCT_A, 62, 61)]
+GAMES = [(ZAMALEK_A, AHRAM, 82, 53, '2027-01-01', None), (SAID_A, OCT_A, 62, 61, '2027-01-01', None),
+         # السبت ٢ يناير — مباريات قادمة من البوستر التاني (LIVE STREAMING)، صالة جامعة مصر
+         (SAID_A, AHRAM, None, None, '2027-01-02', '16:00'), (OCT_A, ZAMALEK_A, None, None, '2027-01-02', '18:00')]
 NOTE = 'بوستر منطقة الجيزة الرسمي — الدور النهائي، صالة جامعة مصر'
 
 c = sqlite3.connect(DB)
@@ -30,9 +32,9 @@ else:
         sid = None
 
 added = updated = 0
-for a, b, sa, sb in GAMES:
+for a, b, sa, sb, d, t in GAMES:
     ex = c.execute('select id,score_a,score_b from matches where tournament_id=? and match_date=? and team_a_id=? and team_b_id=?',
-                   (TID, DATE, a, b)).fetchone()
+                   (TID, d, a, b)).fetchone()
     if ex:
         if (ex['score_a'], ex['score_b']) != (sa, sb):
             if APPLY:
@@ -41,11 +43,11 @@ for a, b, sa, sb in GAMES:
             print('updated', ex['id'], sa, sb)
         continue
     if APPLY:
-        c.execute('''insert into matches(tournament_id,stage_id,match_date,venue_id,team_a_id,team_b_id,score_a,score_b,
-                     status,is_walkover,result_missing,notes) values(?,?,?,?,?,?,?,?,?,0,0,?)''',
-                  (TID, sid, DATE, VENUE, a, b, sa, sb, 'finished', NOTE))
+        c.execute('''insert into matches(tournament_id,stage_id,match_date,match_time,venue_id,team_a_id,team_b_id,score_a,score_b,
+                     status,is_walkover,result_missing,notes) values(?,?,?,?,?,?,?,?,?,?,0,0,?)''',
+                  (TID, sid, d, t, VENUE, a, b, sa, sb, 'finished' if sa is not None else 'scheduled', NOTE))
     added += 1
-    print('added %s %s-%s %s' % (a, sa, sb, b))
+    print('added %s %s %s-%s %s' % (d, a, sa, sb, b))
 if APPLY:
     c.commit()
 print('giza u16 finals: added %d, updated %d, stage %s' % (added, updated, sid))
