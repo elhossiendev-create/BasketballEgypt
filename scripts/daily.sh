@@ -64,6 +64,7 @@ $RUN1 && python3 $S/central/beheira_champions_2027_01_02.py /tmp/gm --apply >&2 
 $RUN1 && python3 $S/central/beheira_finals_2027_01_02.py --apply >&2 || true   # ماتشات «الدور النهائي» في بطولات البحيرة من بوسترات المنطقة (قرار المالك ٢ يناير)
 $RUN1 && python3 $S/central/beheira_finals_table_2027_01_02.py /tmp/gm --apply >&2 || true   # جدول «الدور النهائي» بعد التمهيدي في صفحات بطولات البحيرة
 $RUN1 && python3 $S/central/superleague_2027_01_02_times.py --apply >&2 || true   # سوبر ليج ٢ يناير: مواعيد وصالات المجموعة الثانية من منصة الاتحاد
+$RUN2A && python3 $S/central/cairo_finals_display_2027_01_02.py /tmp/gm --apply >&2 || true   # نهائيات القاهرة: الأهلي والزهور من غير لاحقة على صفحة المرحلة (قرار المالك ٢ يناير)
 $RUN1 && python3 $S/central/gen_giza_u16.py >&2 || true
 $RUN1 && python3 $S/central/gen_giza_u14g.py /tmp/gm >&2 || true   # Giza U14 girls: results + standings straight from the DB (owner 20 Dec)
 $RUN1 && for r in 4 2 3 5 6 7; do python3 $S/central/gen_team_pages.py $r >&2 || true; done
