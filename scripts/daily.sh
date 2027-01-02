@@ -621,4 +621,5 @@ $RUN0 && python3 $S/central/dfirst_men_prefinal_block.py /tmp/gm >&2 || true
 
 # قاعدة اللينك المكسور: اللينك إما ليه صفحة أو يتشال — آخر خطوة بعد كل المولّدات
 $RUN2A && python3 $S/central/clean_dead_cards.py /tmp/gm --apply >&2 || true
+$RUN2A && python3 $S/central/wording_purge_2027_01_02.py /tmp/gm --apply >&2 || true   # قاعدة الكلمات الممنوعة: مفيش «غير معلنة / لم تُعلن» على أي صفحة
 $RUN2A && python3 $S/central/unlink_missing_targets.py /tmp/gm --apply >&2 || true
