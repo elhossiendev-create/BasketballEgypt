@@ -16,22 +16,20 @@ START, END = '<!--AWARDS:start-->', '<!--AWARDS:end-->'
 
 # (الدور, اللاعبة, النادي) — الأسماء كما وصلت من المالك
 AWARDS = [
-    ('أفضل لاعب في النهائيات (MVP)', 'جودي محمد', 'سموحة'),
-    ('أفضل مدرب', 'محمد ياسر', 'سموحة'),
-    ('أفضل صانع ألعاب (Point Guard)', 'روضة أسامة', 'سبورتنج'),
-    ('', 'بسملة حسام', 'سموحة'),
-    ('أفضل مسدد (Shooting Guard)', 'جنى على', 'الاتحاد السكندري'),
-    ('أفضل لاعب في مركز ٣ (Small Forward)', 'مايا عصام', 'سموحة'),
-    ('أفضل لاعب في مركز ٤ (Power Forward)', 'فاطمة فوزى', 'سموحة'),
-    ('أفضل لاعب في مركز ٥ (Center)', 'جودي محمد', 'سموحة'),
+    ('أفضل لاعب في النهائيات (MVP)', [('جودي محمد', 'سموحة')]),
+    ('أفضل مدرب', [('محمد ياسر', 'سموحة')]),
+    ('أفضل صانع ألعاب (Point Guard)', [('روضة أسامة', 'سبورتنج'), ('بسملة حسام', 'سموحة')]),
+    ('أفضل مسدد (Shooting Guard)', [('جنى على', 'الاتحاد السكندري')]),
+    ('أفضل لاعب في مركز ٣ (Small Forward)', [('مايا عصام', 'سموحة')]),
+    ('أفضل لاعب في مركز ٤ (Power Forward)', [('فاطمة فوزى', 'سموحة')]),
+    ('أفضل لاعب في مركز ٥ (Center)', [('جودي محمد', 'سموحة')]),
 ]
 
 rows = []
-for role, name, club in AWARDS:
-    r = ('<td style="border-bottom:1px solid #eee;padding:7px 6px;color:#8a6d3b;width:44%%">%s</td>'
-         % role if role else '<td style="border-bottom:1px solid #eee;padding:7px 6px"></td>')
-    rows.append('<tr>%s<td style="border-bottom:1px solid #eee;padding:7px 6px"><b>%s</b> — %s</td></tr>'
-                % (r, name, club))
+for role, winners in AWARDS:
+    names = ' · '.join('<b>%s</b> — %s' % (n, c) for n, c in winners)
+    rows.append('<tr><td style="border-bottom:1px solid #eee;padding:7px 6px;color:#8a6d3b;width:44%%">%s</td>'
+                '<td style="border-bottom:1px solid #eee;padding:7px 6px">%s</td></tr>' % (role, names))
 
 BLOCK = (START +
          '<div dir="rtl" style="background:#fff;border:1px solid #E8590C;border-radius:14px;padding:14px 16px;margin:12px 0">'
