@@ -5,6 +5,7 @@
   • مركز شباب الحرية — بطل دوري منطقة البحيرة شباب تحت ٢٠ سنة (بوست ٢٧ ديسمبر ١٢:٣٤ ص)
   • ألعاب دمنهور — بطل ناشئين تحت ١٦ سنة (بوست ٢٧ ديسمبر ١٢:٣١ ص)
   • ألعاب دمنهور — بطل ناشئين تحت ١٨ سنة (بوست ٢٣ ديسمبر ٦:٠١ م)
+ومصدر رابع من المالك نفسه (٢ يناير ٢٠٢٧): مركز شباب الحرية بطل منطقة البحيرة ناشئين تحت ١٤ سنة.
 
 بلوك بادج بس، من غير أي نتايج أو جداول. idempotent: بيمسح البلوك ويكتبه تاني.
 Usage: beheira_champions_2027_01_02.py [ROOT] [--apply]
@@ -14,17 +15,20 @@ import os, re, sys
 ROOT = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm').rstrip('/')
 APPLY = '--apply' in sys.argv
 START, END = '<!--BCHAMP:start-->', '<!--BCHAMP:end-->'
-SRC = 'المصدر: الصفحة الرسمية لمنطقة البحيرة لكرة السلة على فيسبوك (٢٣ و٢٧ ديسمبر ٢٠٢٦).'
+SRC = ('المصادر: الصفحة الرسمية لمنطقة البحيرة لكرة السلة على فيسبوك (٢٣ و٢٧ ديسمبر ٢٠٢٦)، '
+       'والحسين محمود محمد (٢ يناير ٢٠٢٧) لتحت ١٤ سنة.')
 
 CHAMPS = [
     ('p/s-beheira-u20.html', ['بطل دوري منطقة البحيرة شباب تحت ٢٠ سنة ٢٠٢٦/٢٠٢٧', 'مركز شباب الحرية']),
     ('p/s-beheira-u16.html', ['بطل منطقة البحيرة ناشئين تحت ١٦ سنة ٢٠٢٦/٢٠٢٧', 'ألعاب دمنهور']),
     ('p/s-beheira-u18.html', ['بطل منطقة البحيرة ناشئين تحت ١٨ سنة ٢٠٢٦/٢٠٢٧', 'ألعاب دمنهور']),
+    ('p/s-beheira-u14.html', ['بطل منطقة البحيرة ناشئين تحت ١٤ سنة ٢٠٢٦/٢٠٢٧', 'مركز شباب الحرية']),
 ]
 ZONE = ('p/z-beheira.html', [
     ['بطل دوري منطقة البحيرة شباب تحت ٢٠ سنة ٢٠٢٦/٢٠٢٧', 'مركز شباب الحرية'],
     ['بطل منطقة البحيرة ناشئين تحت ١٦ سنة ٢٠٢٦/٢٠٢٧', 'ألعاب دمنهور'],
     ['بطل منطقة البحيرة ناشئين تحت ١٨ سنة ٢٠٢٦/٢٠٢٧', 'ألعاب دمنهور'],
+    ['بطل منطقة البحيرة ناشئين تحت ١٤ سنة ٢٠٢٦/٢٠٢٧', 'مركز شباب الحرية'],
 ])
 
 
@@ -35,6 +39,23 @@ def block(items):
             + lines +
             '<div style="font-size:12px;opacity:.85;margin-top:6px">' + SRC + '</div></div>' + END)
 
+
+# سجل البطل في الداتابيز (tournament_champion) — مصدر واحد للحقيقة
+import sqlite3
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import champion_policy
+DB = '/tmp/central/multi_v3.db'
+DB_ROWS = [(49, 'مركز شباب الحرية'), (33, 'ألعاب دمنهور'), (41, 'ألعاب دمنهور'), (25, 'مركز شباب الحرية')]
+blocked = champion_policy.load()
+if APPLY:
+    c = sqlite3.connect(DB)
+    for tid, champ in DB_ROWS:
+        if tid in blocked:
+            print('champion blocked by policy, not recorded:', tid)
+            continue
+        c.execute('insert or replace into tournament_champion(tournament_id,champion) values(?,?)', (tid, champ))
+    c.commit(); c.close()
+    print('tournament_champion updated:', DB_ROWS)
 
 jobs = [(p, [c]) for p, c in CHAMPS] + [(ZONE[0], ZONE[1])]
 for rel, items in jobs:
