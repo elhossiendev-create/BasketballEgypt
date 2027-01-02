@@ -600,6 +600,7 @@ fi
 $RUN2F && git status --short | wc -l
 $RUN2F && bash $S/subcheck.sh
 $RUN2F && python3 $S/central/minor_names_guard.py /tmp/gm >&2 || true   # owner 21 Dec: under-14 player names stay private (no public roster/export/JSON/metadata/page); duplicate source rows are never merged
+$RUN2F && python3 $S/central/name_spelling_guard.py /tmp/gm --apply >&2 || true   # «جودي محمد» بالياء المكسورة على كل الصفحات (قرار المالك ٢ يناير)
 $RUN2F && python3 $S/central/match_result_inject.py /tmp/gm --apply >&2 || true   # a finished match's page shows its result, never the old fixture line
 $RUN2F && python3 $S/central/opinion_covers_apply.py /tmp/gm >&2 || true   # opinion covers (data/opinion-covers.json) on match pages + competition centre, re-applied after every rebuild
 
