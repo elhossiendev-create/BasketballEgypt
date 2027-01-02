@@ -35,7 +35,7 @@ BLOCK = (START +
          '<div dir="rtl" style="background:#fff;border:1px solid #E8590C;border-radius:14px;padding:14px 16px;margin:12px 0">'
          '<h2 style="margin:0 0 8px;font-size:18px;color:#1B2A41">جوائز النهائيات</h2>'
          '<table style="width:100%;border-collapse:collapse;font-size:15px"><tbody>' + ''.join(rows) + '</tbody></table>'
-         '<p style="margin:8px 0 0;font-size:12px;color:#8a6d3b">الجوائز الفردية لنهائيات منطقة الإسكندرية ناشئات تحت ١٨ سنة ٢٠٢٦/٢٠٢٧.</p>'
+         '<p style="margin:8px 0 0;font-size:13px">الجوائز الفردية لنهائيات منطقة الإسكندرية ناشئات تحت ١٨ سنة ٢٠٢٦/٢٠٢٧.</p>'
          '</div>' + END)
 
 path = os.path.join(ROOT, PAGE)
