@@ -39,6 +39,16 @@ for path in glob.glob(os.path.join(root, '**', '*.html'), recursive=True):
             continue
         out = out.replace(m.group(0), m.group(4), 1)
         n += 1
+    # data-mu="m-N.html" بتخلي الكارت يدوس وينقل — لو الصفحة مش موجودة (توليد صفحات الماتشات موقوف)
+    # بنشيل الأتريبيوت نفسه والكارت بيفضل بكل بياناته من غير دوسة تودّي 404
+    for mm in list(re.finditer(r'\s+data-mu="([^"]+\.html)"', out)):
+        h = unquote(mm.group(1))
+        # mx.js بيبني العنوان /p/<data-mu>، فالملف المقصود دايمًا تحت p/ مهما كان مكان الكارت
+        target = os.path.normpath(os.path.join(root, 'p', h.lstrip('/')))
+        if os.path.exists(target):
+            continue
+        out = out.replace(mm.group(0), '', 1)
+        n += 1
     if n:
         fixed += n
         files += 1

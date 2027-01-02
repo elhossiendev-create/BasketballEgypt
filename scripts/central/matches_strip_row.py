@@ -84,6 +84,15 @@ def comp(pref,allbase,title_tag,cap=None):
         else: cards='<div class="none">لا توجد مباريات مجدولة في هذا اليوم</div>'
         panes.append('<div class="pn%s" data-d="%s">%s</div>'%(' on' if k==ON else '',ds,cards))
     return '<!--MS--><div class="ms" id="ms-top"><h2 style="margin:0 0 8px;font-size:20px;color:#1B2A41;display:flex;justify-content:space-between;align-items:center;gap:8px">المباريات <a class="all" data-base="%s" href="%s?d=%s#ms-top" style="font-size:13px;color:#E8590C!important;font-weight:700;text-decoration:none">عرض الكل</a></h2><div class="strip" dir="rtl">%s</div>%s<div class="shr"><a class="sh wa" target="_blank" rel="noopener" href="#">📲 شارك مباريات اليوم</a><button type="button" class="sh cp">🔗 نسخ الرابط</button></div>%s</div><!--/MS-->'%(allbase,allbase,TODAY.isoformat(),ALLB+''.join(strip),FLT if title_tag=='m' else '',''.join(panes))
+def _dedupe_cch(s):
+    """بلوك «المدربون» كان بيتكرر مع كل بيلد (الصفحة بتتجمع من كذا قسم) — بنسيب نسخة واحدة لكل نص."""
+    seen=set()
+    def _rep(m):
+        inner=m.group(1)
+        if inner in seen: return ''
+        seen.add(inner); return m.group(0)
+    return re.sub(r'<div class="cch" style="margin:10px 0;font-size:14px">(.*?)</div>',_rep,s,flags=re.S)
+
 def put(path,block,find_old):
     s=open(path,encoding='utf-8').read()
     if '<!--MS-->' in s:
@@ -97,6 +106,7 @@ def put(path,block,find_old):
     else:
         s=re.sub(r'<style data-ms="1">.*?</style>',lambda m:CSS,s,count=1,flags=re.S)
         s=re.sub(r'<script data-ms="1">.*?</script>',lambda m:JS,s,count=1,flags=re.S)
+    s=_dedupe_cch(s)
     open(path,'w',encoding='utf-8').write(s)
 # homepage: replace the old card content (h2 + cards) inside the first cols2 card
 def home_old(s):
