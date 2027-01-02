@@ -101,6 +101,7 @@ $RUN1B && python3 $S/central/add_dakahlia.py >&2 || true
 $RUN1B && python3 $S/central/add_dakahlia2.py >&2 || true
 $RUN1B && python3 $S/central/add_dakahlia_results.py >&2 || true
 $RUN1B && python3 $S/central/comp_page_gen.py /tmp/gm >&2 || true
+$RUN1B && python3 $S/central/alex_u18g_awards_2027_01_02.py /tmp/gm --apply >&2 || true   # جوائز نهائيات الإسكندرية ١٨ ناشئات على صفحة البطولة (قرار المالك ٢ يناير)
 $RUN1B && python3 $S/central/gen_dakahlia.py /tmp/gm >&2 || true
 $RUN1B && python3 $S/central/gen_zone_hubs.py /tmp/gm >&2 || true
 $RUN1B && python3 $S/central/gen_assiut.py /tmp/gm >&2 || true
