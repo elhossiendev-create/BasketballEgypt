@@ -1,0 +1,42 @@
+# English match pages with at least one view in GA4 — these stay in the Cloudflare Pages mirror.
+# Property egybasketball.com, range 2026-12-04 .. 2027-01-02 (all data since the property was created),
+# dimension Page path and screen class, filter: contains "en/p/m-".
+# 37 paths, 49 views in total. Every other en/p/m-*.html is left out of the mirror only
+# (owner decision 2 Jan 2027); GitHub Pages keeps every page.
+/en/p/m-4296.html
+/en/p/m-5035.html
+/en/p/m-553.html
+/en/p/m-612.html
+/en/p/m-3482.html
+/en/p/m-4927.html
+/en/p/m-5182.html
+/en/p/m-5306.html
+/en/p/m-1297.html
+/en/p/m-2577.html
+/en/p/m-2814.html
+/en/p/m-3304.html
+/en/p/m-3320.html
+/en/p/m-3593.html
+/en/p/m-366.html
+/en/p/m-3713.html
+/en/p/m-4850.html
+/en/p/m-4931.html
+/en/p/m-4933.html
+/en/p/m-5001.html
+/en/p/m-5018.html
+/en/p/m-5073.html
+/en/p/m-5077.html
+/en/p/m-5131.html
+/en/p/m-5170.html
+/en/p/m-5180.html
+/en/p/m-5183.html
+/en/p/m-5185.html
+/en/p/m-5199.html
+/en/p/m-5221.html
+/en/p/m-5242.html
+/en/p/m-5717.html
+/en/p/m-5807.html
+/en/p/m-5887.html
+/en/p/m-5901.html
+/en/p/m-5906.html
+/en/p/m-600.html

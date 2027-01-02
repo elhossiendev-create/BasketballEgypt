@@ -12,10 +12,13 @@ rsync -a --delete --exclude='.git/' --exclude='scripts/' --exclude='data/' --exc
 # Match pages with no result in finished tournaments, and orphan pages, are not published
 # on the mirror (owner rule 19 Dec 2026). The repo and GitHub Pages keep them.
 python3 /tmp/gm/scripts/central/pages_prune_matches.py /tmp/pages-site /tmp/central/multi_v3.db || true
+# English match pages with zero GA4 views are not published on the mirror (owner 2 Jan 2027)
+python3 /tmp/gm/scripts/central/pages_prune_en_matches.py /tmp/pages-site /tmp/gm/data/en-match-views-keep.txt || true
 python3 /tmp/gm/scripts/central/prune_dead_news_cards.py /tmp/pages-site --apply || true
 # Pruning can leave a link pointing at a page that is no longer in the mirror; repair the relative
 # links that still have a real target (owner rule: no broken internal links).
 python3 /tmp/gm/scripts/central/fix_local_links.py /tmp/pages-site --apply || true
+python3 /tmp/gm/scripts/central/unlink_missing_targets.py /tmp/pages-site --apply || true
 FILES=$(find /tmp/pages-site -type f | wc -l)
 echo "pages files: $FILES / 20000"
 if [ "$FILES" -ge 19900 ]; then
